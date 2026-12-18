@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Posty 사용권</title><style>*{box-sizing:border-box}
+:root{color-scheme:light;--paper:white;--ink:#202229;--muted:#585865;--tint:#f6f6fa;--line:#e2e2ec;--accent:#5840cf;--wash:#eceafd}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#202128;--ink:#f1f1f5;--muted:#c0c0cd;--tint:#262831;--line:#414454;--accent:#c6baff;--wash:#343057}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+.page{max-width:1190px;margin:auto;display:grid;grid-template-columns:266px minmax(0,1fr)}
+nav{background:var(--tint);height:100vh;height:100dvh;overflow:auto;padding:22px 15px;position:sticky;top:0;border-right:1px solid var(--line)}
+nav a{display:block;line-height:1.45;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:7px;font-size:.89rem;letter-spacing:-.02em}
+nav a.section{font-weight:680;font-size:.94rem;margin-top:8px;color:var(--ink)}
+nav a:hover,nav a.current{background:var(--wash);color:var(--accent)}
+nav a.home{margin:0 0 14px;color:var(--accent);font-weight:700}
+nav summary{padding:4px 12px 12px;font-weight:650;cursor:pointer}
+main{max-width:870px;min-width:0;padding:38px clamp(28px,4vw,64px) 40vh}
+h1,h2,h3,h4{line-height:1.45;letter-spacing:-.04em;text-wrap:pretty}
+h1{font-size:2rem;line-height:1.2;margin:0 0 24px;letter-spacing:-.055em}
+sup{font-size:60%;color:var(--accent);vertical-align:middle}
+h2{font-size:1.48rem;margin-top:55px;padding-top:26px;border-top:1px solid var(--line)}
+h3{margin-top:32px;font-size:1.22rem}h4{font-size:1.07rem;margin-top:30px}
+[id]{scroll-margin-top:25px}
+a{color:var(--accent);text-underline-offset:.21em}
+hr{display:none}
+p{margin:16px 0}
+li{margin:.28em 0}ul,ol{padding-left:1.5em}
+blockquote{background:var(--tint);color:var(--muted);font-size:.93rem;margin:20px 0;padding:14px 19px;border-left:3px solid var(--accent);border-radius:2px 10px 10px 2px}
+blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+code,kbd{padding:2px 5px;background:var(--tint);border:1px solid var(--line);border-radius:5px;font-size:.87rem}
+pre{padding:16px;overflow:auto;border-radius:12px;background:var(--tint)}
+pre code{padding:0;border:none}
+img{max-width:100%;height:auto;border-radius:10px}
+table{border-collapse:collapse;display:block;overflow:auto;max-width:100%;font-size:.91rem}
+td,th{border:1px solid var(--line);text-align:left;padding:8px 12px;min-width:93px}
+th{background:var(--tint)}
+math[display=block]{max-width:100%;overflow:auto;padding-block:5px}
+@media(max-width:780px){.page{display:block}nav{height:auto;z-index:1;border-right:0;border-bottom:1px solid var(--line);padding:5px 12px;max-height:58dvh}nav summary{padding:7px 10px}nav a.home{margin:0}main{padding:24px 20px 40vh}h1{font-size:1.65rem}h2{font-size:1.32rem}[id]{scroll-margin-top:65px}nav:has(.home){position:relative}}
+</style><meta name="referrer" content="no-referrer"></head><body id="top"><div class="page"><nav aria-label="Posty 사용권 목차"><a class="home" href="manual.html">설명서로 돌아가기</a><details open><summary>목차</summary><a class="section" href="#posty">Posty</a><a class="section" href="#article-01--definitions--parties--정의-및-당사자">ARTICLE 01 — Definitions &amp; Parties · 정의 및 당사자</a><a class="section" href="#article-02--grant-of-license--사용권-부여">ARTICLE 02 — Grant of License · 사용권 부여</a><a class="section" href="#article-03--prohibited-activities--금지-행위">ARTICLE 03 — Prohibited Activities · 금지 행위</a><a class="section" href="#article-04--modifications--수정">ARTICLE 04 — Modifications · 수정</a><a class="section" href="#article-05--intellectual-property--지적-재산권">ARTICLE 05 — Intellectual Property · 지적 재산권</a><a class="section" href="#article-06--user-content--사용자-저작물">ARTICLE 06 — User Content · 사용자 저작물</a><a class="section" href="#article-07--disclaimer-of-warranties--보증-부인">ARTICLE 07 — Disclaimer of Warranties · 보증 부인</a><a class="section" href="#article-08--limitation-of-liability--책임-제한">ARTICLE 08 — Limitation of Liability · 책임 제한</a><a class="section" href="#article-09--termination--계약-해지">ARTICLE 09 — Termination · 계약 해지</a><a class="section" href="#article-10--contact--permissions--문의-및-허가-요청">ARTICLE 10 — Contact &amp; Permissions · 문의 및 허가 요청</a><a class="section" href="#article-11--paid-business--group-use--업무단체상업적-이용은-유료">ARTICLE 11 — Paid Business &amp; Group Use · 업무·단체·상업적 이용은 유료</a><a class="section" href="#article-12--source-code-review--analysis--소스-코드-열람-및-분석-허용">ARTICLE 12 — Source Code Review &amp; Analysis · 소스 코드 열람 및 분석 허용</a><a class="section" href="#article-13--prohibition-of-reverse-engineering--역공학-금지">ARTICLE 13 — Prohibition of Reverse Engineering · 역공학 금지</a><a class="section" href="#trademarks--상표">TRADEMARKS · 상표</a></details></nav><main><h1 id="posty">Posty</h1>
+<p><strong>END USER LICENSE AGREEMENT · 소프트웨어 사용권 계약서</strong><br>
+Version 1.2 · Effective Date: 2026-12-18</p>
+<p>Copyright (c) 2026 Velvitty(연이). All Rights Reserved.</p>
+<p>This file applies to Posty as a whole: the program (<code>index.html</code>), its source code, its documents and the README files in this repository.<br>
+이 문서는 이 저장소에 있는 Posty 전체, 곧 프로그램(<code>index.html</code>)과 그 소스 코드, 설명서, README 파일에 적용됩니다.</p>
+<p>Please read this agreement carefully. Using this software, including entering a plot or importing a manuscript, constitutes your acceptance of all terms below.<br>
+본 계약서를 주의 깊게 읽어주시기 바랍니다. 줄거리를 입력하거나 원고를 가져오는 것을 포함하여 이 소프트웨어를 사용하는 행위는 아래 모든 조항에 동의한 것으로 간주됩니다.</p>
+<h2 id="article-01--definitions--parties--정의-및-당사자">ARTICLE 01 — Definitions &amp; Parties · 정의 및 당사자</h2>
+<p>"Software" refers to Posty, including all associated source code, algorithms, writing engine logic, scene templates, style statistics, documents and interface elements developed by the Author.<br>
+"Author" refers to Velvitty(연이), the sole copyright holder.<br>
+"User" refers to any individual or entity accessing or using the Software.<br>
+"User Content" refers to the plots, manuscripts, titles, covers and other material that the User enters into or produces with the Software.</p>
+<p>"소프트웨어"란 저작자가 개발한 Posty의 소스 코드, 알고리즘, 집필 엔진 로직, 장면 틀, 문체 통계, 문서 및 인터페이스 요소 전체를 의미합니다.<br>
+"저작자"란 유일한 저작권자인 Velvitty(연이)를 의미합니다.<br>
+"사용자"란 본 소프트웨어에 접근하거나 사용하는 모든 개인 또는 단체를 의미합니다.<br>
+"사용자 저작물"이란 사용자가 소프트웨어에 입력하거나 소프트웨어로 만든 줄거리, 원고, 제목, 표지 및 그 밖의 자료를 의미합니다.</p>
+<h2 id="article-02--grant-of-license--사용권-부여">ARTICLE 02 — Grant of License · 사용권 부여</h2>
+<p>The Author grants the User a limited, non-exclusive, non-transferable, revocable license to access and run this Software solely for personal, educational, and non-commercial research purposes.</p>
+<p>저작자는 사용자에게 개인적·교육적·비영리 연구 목적에 한정하여 본 소프트웨어를 실행할 수 있는 제한적·비독점적·양도 불가·취소 가능한 사용권을 부여합니다.</p>
+<h2 id="article-03--prohibited-activities--금지-행위">ARTICLE 03 — Prohibited Activities · 금지 행위</h2>
+<p>The following are strictly prohibited without explicit written permission from the Author:</p>
+<ul>
+<li>Distribution, redistribution, or sharing of the Software in original or modified form</li>
+<li>Sub-licensing, selling, renting, or leasing the Software</li>
+<li>Any commercial use of the Software, including use in paid products, services, or workflows</li>
+<li>Claiming authorship or ownership of the Software</li>
+<li>Removing or obscuring copyright notices or license information</li>
+</ul>
+<p>저작자의 서면 허가 없이 아래 행위를 엄격히 금지합니다:</p>
+<ul>
+<li>원본 또는 수정된 형태의 소프트웨어 배포·재배포·공유</li>
+<li>서브라이선스 부여·판매·임대·대여</li>
+<li>유료 제품·서비스·워크플로우에의 사용을 포함한 소프트웨어의 모든 상업적 이용</li>
+<li>저작권 또는 소유권 주장</li>
+<li>저작권 표시 또는 라이선스 정보 삭제·은폐</li>
+</ul>
+<h2 id="article-04--modifications--수정">ARTICLE 04 — Modifications · 수정</h2>
+<p>The User may not modify the source code without the Author's prior written permission, even for personal study. Modified versions must retain all original copyright notices. Distribution of any modified version is strictly prohibited.</p>
+<p>개인 학습 목적이라도 저작자의 사전 서면 허가 없이 소스 코드를 수정할 수 없습니다. 수정된 버전에는 모든 원본 저작권 표시를 유지해야 합니다. 수정된 버전의 배포는 엄격히 금지됩니다.</p>
+<h2 id="article-05--intellectual-property--지적-재산권">ARTICLE 05 — Intellectual Property · 지적 재산권</h2>
+<p>All intellectual property rights in the Software, including but not limited to copyrights, design rights, and trade secrets, remain exclusively with Velvitty(연이). This Agreement does not transfer any ownership rights to the User.</p>
+<p>저작권, 디자인권, 영업 비밀을 포함한 소프트웨어의 모든 지적 재산권은 Velvitty(연이)에게 귀속됩니다. 본 계약은 사용자에게 어떠한 소유권도 이전하지 않습니다.</p>
+<h2 id="article-06--user-content--사용자-저작물">ARTICLE 06 — User Content · 사용자 저작물</h2>
+<p>The Author claims no rights in User Content. The Software processes User Content only inside the User's browser on the User's device and does not send it to the Author or to any server. The User is responsible for keeping backups of User Content.</p>
+<p>저작자는 사용자 저작물에 대하여 어떠한 권리도 주장하지 않습니다. 소프트웨어는 사용자 저작물을 사용자 기기의 브라우저 안에서만 처리하며 저작자나 어떠한 서버로도 보내지 않습니다. 사용자 저작물의 백업은 사용자가 책임집니다.</p>
+<h2 id="article-07--disclaimer-of-warranties--보증-부인">ARTICLE 07 — Disclaimer of Warranties · 보증 부인</h2>
+<p>The Software is provided "AS IS" without warranty of any kind. The Author makes no representations or warranties regarding the accuracy, reliability, literary quality, or fitness for a particular purpose of the Software or of the drafts it produces. Drafts produced by the Software are generated by rules, statistics and prepared templates and must be reviewed and revised by the User. The Software is developed and tested on the latest desktop Google Chrome; in other browsers some displays or behaviors may differ.</p>
+<p>본 소프트웨어는 어떠한 보증도 없이 "있는 그대로(AS IS)" 제공됩니다. 저작자는 소프트웨어와 소프트웨어가 만든 초안의 정확성·신뢰성·문학적 완성도·특정 목적 적합성에 관하여 어떠한 진술이나 보증도 하지 않습니다. 소프트웨어가 만든 초안은 규칙과 통계와 미리 작성한 틀로 만든 것이므로 사용자가 검토하고 퇴고해야 합니다. 본 소프트웨어는 최신 데스크톱 Google Chrome에서 원활히 동작하는 것을 전제로 개발·시험되었으며, 다른 브라우저에서는 일부 표시나 동작이 다를 수 있습니다.</p>
+<h2 id="article-08--limitation-of-liability--책임-제한">ARTICLE 08 — Limitation of Liability · 책임 제한</h2>
+<p>To the maximum extent permitted by applicable law, the Author shall not be liable for any indirect, incidental, special, or consequential damages arising from the use or inability to use the Software, including the loss of User Content stored in the browser.</p>
+<p>관련 법률이 허용하는 최대 범위 내에서, 저작자는 브라우저에 저장된 사용자 저작물의 손실을 포함하여 소프트웨어의 사용 또는 사용 불능으로 인한 간접적·부수적·특수적·결과적 손해에 대해 책임을 지지 않습니다.</p>
+<h2 id="article-09--termination--계약-해지">ARTICLE 09 — Termination · 계약 해지</h2>
+<p>This license is effective until terminated. The Author may terminate this license immediately upon notice if the User breaches any provision of this Agreement. Upon termination, the User must cease all use of the Software.</p>
+<p>본 라이선스는 해지될 때까지 유효합니다. 사용자가 본 계약의 어느 조항이라도 위반하는 경우, 저작자는 즉시 본 라이선스를 해지할 수 있습니다. 해지 시 사용자는 소프트웨어의 모든 사용을 즉시 중단해야 합니다.</p>
+<h2 id="article-10--contact--permissions--문의-및-허가-요청">ARTICLE 10 — Contact &amp; Permissions · 문의 및 허가 요청</h2>
+<p>For permissions beyond the scope of this license, including commercial use inquiries, please contact the Author directly.</p>
+<p>상업적 이용 문의를 포함하여 본 라이선스 범위를 초과하는 허가 요청은 저작자에게 직접 문의하시기 바랍니다.</p>
+<h2 id="article-11--paid-business--group-use--업무단체상업적-이용은-유료">ARTICLE 11 — Paid Business &amp; Group Use · 업무·단체·상업적 이용은 유료</h2>
+<p>All professional, business, group and commercial use requires a separate written paid license from the Author in advance. This includes freelancers and sole proprietors working alone, even on their own devices, for internal work, without charging a client or before earning any income. Companies, schools, private academies, clubs, churches, other religious bodies, nonprofits and informal groups must also pay, even if one person operates the program or the activity is free. Payment alone does not confer permission or override other restrictions.</p>
+<p>업무·단체·상업적 목적으로 이용하려면 반드시 사전에 저작자와 별도의 서면 유료 계약을 맺어야 합니다. 프리랜서와 1인 사업자가 혼자 업무에 사용하는 경우도 유료입니다. 개인 기기를 쓰거나 내부 업무·무상 의뢰에 사용하거나 아직 매출이나 이익이 없어도 같습니다. 기업·업체·학교·학원·동아리·교회 등 종교단체·비영리단체·모임 등 단체의 활동에 쓰면 한 명만 실행하거나 무료 행사여도 유료입니다. 비용을 내는 것만으로 허가를 받거나 다른 제한이 해제되지는 않습니다.</p>
+<h2 id="article-12--source-code-review--analysis--소스-코드-열람-및-분석-허용">ARTICLE 12 — Source Code Review &amp; Analysis · 소스 코드 열람 및 분석 허용</h2>
+<p>Eligible users may read and analyze source code they lawfully access in the form provided. Individual, private, non-commercial analysis is free. Analysis for professional, group or commercial purposes requires the paid license described above. This permission is separate from running the program. It does not authorize modification, redistribution or reverse engineering.</p>
+<p>이용 자격을 갖춘 사용자는 정당하게 접근한 소스 코드를 제공된 형태 그대로 읽고 분석할 수 있습니다. 개인이 혼자 사적·비영리 목적으로 분석하는 것은 무료이며, 업무·단체·상업적 목적의 분석에는 위 유료 계약이 필요합니다. 이는 프로그램의 정상 실행과 별개의 허용 사항입니다. 분석 허용만으로 수정·재배포·역공학 권한이 생기지 않습니다.</p>
+<h2 id="article-13--prohibition-of-reverse-engineering--역공학-금지">ARTICLE 13 — Prohibition of Reverse Engineering · 역공학 금지</h2>
+<p>Reverse engineering is prohibited. This includes disassembly, decompilation, deobfuscation and reconstructing source code from executable or obfuscated material, whether done directly, through another person or with automated tools. No free or paid license under this Agreement, permission to analyze source code or permission to modify it authorizes these acts. This prohibition prevails over any conflicting permission in this Agreement. Rights that applicable law does not allow a contract to restrict, rights independently granted under the GitHub Terms of Service and separate third-party licenses remain unaffected.</p>
+<p>역공학을 금지합니다. 디스어셈블(역어셈블), 디컴파일(역컴파일), 역난독화, 실행 파일이나 난독화된 코드에서 원래 소스 코드를 복원하는 행위를 포함합니다. 직접 하거나 타인에게 맡기거나 자동화 도구를 사용하는 경우 모두 금지합니다. 이 계약에서는 유료·무료 여부나 소스 분석·수정 허가 여부와 관계없이 역공학을 일절 허용하지 않습니다. 이 금지 조항은 이 계약의 다른 허용 조항보다 우선합니다. 계약으로 제한할 수 없는 법률상 권리, GitHub 이용약관이 별도로 부여하는 권리 및 제3자 구성 요소의 별도 라이선스는 그대로 유지됩니다.</p>
+<hr>
+<h2 id="trademarks--상표">TRADEMARKS · 상표</h2>
+<p>Microsoft Word is a trademark of Microsoft Corporation, and Google Chrome is a trademark of Google LLC. The Software writes files in the Office Open XML (DOCX) format so that word processors can open them; it has no relationship with those companies.</p>
+<p>Microsoft Word는 Microsoft Corporation의, Google Chrome은 Google LLC의 상표입니다. 소프트웨어는 워드프로세서가 열 수 있도록 Office Open XML(DOCX) 형식으로 파일을 쓸 뿐이며 해당 회사와 관계가 없습니다.</p>
+<hr>
+<p>© 2026 Velvitty(연이) · All Rights Reserved</p>
+</main></div><script>
+const details=document.querySelector('details'),phone=matchMedia('(max-width:780px)');
+function adapt(){details.open=!phone.matches}
+phone.addEventListener?.('change',adapt);adapt();
+document.querySelector('nav').addEventListener('click',e=>{
+ if(e.target.closest('a')&&phone.matches)details.open=false
+});
+function update(){
+ const id=decodeURIComponent(location.hash.slice(1));
+ for(const a of details.querySelectorAll('a'))a.classList.toggle('current',a.getAttribute('href')==='#'+id)
+}
+window.addEventListener('hashchange',update);update()
+</script><script>
+/* Keep in-document jumps in this reader, without creating an extra browser back step. */
+document.addEventListener('click',function(e){
+ const a=e.target.closest('a[href]');
+ if(!a||e.defaultPrevented||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||a.target==='_blank')return;
+ const target=a.getAttribute('href');
+ if(!target||target[0]!=='#'||target.length<2)return;
+ let h;try{h=document.getElementById(decodeURIComponent(target.slice(1)))}catch{return}
+ if(!h)return;
+ e.preventDefault();
+ location.replace(target);
+});
+</script>
+</body></html>

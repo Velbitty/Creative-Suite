@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Illustracy, Posity, Chordity, Posty, Analog Soul, Upscaly를 한곳에서 여는 창작 작업실.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Yeony Pro">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="canonical" href="https://yeon.pro/">
+<link rel="manifest" crossorigin="use-credentials" href="./manifest.webmanifest">
+<link rel="icon" href="./yeony.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/icon-180.png">
+<title>Yeony Pro Creative Suite</title>
+<script>if(new URLSearchParams(location.search).get('open')==='analog-soul')document.documentElement.classList.add('launching');try{if(localStorage.getItem('yeony:theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#fff;--canvas:#f7f8fa;--ink:#18191e;--sub:#565964;--muted:#70737e;--line:#e5e6eb;--line-strong:#dddfe6;--soft:#f4f5f7;--hover:#f0f1f6;--accent:#5943e8;--press:#462fd0;--tint:#efedff;--selected:#553cda;--shadow:0 2px 4px #1b1e3004;--pop:0 12px 40px #1b1b3920,0 2px 8px #1b1b390a;--sidebar:clamp(210px,16.8vw,254px);--top:70px;--gap:clamp(16px,1.55vw,25px);--pad:clamp(26px,3vw,52px)}
+html[data-theme=dark]{color-scheme:dark;--paper:#212227;--canvas:#16171b;--ink:#f9f9fb;--sub:#c9cbd3;--muted:#a9acba;--line:#35363f;--line-strong:#42434e;--soft:#2a2b32;--hover:#34363f;--accent:#6954ef;--press:#5640df;--tint:#38315d;--selected:#c0b4ff;--shadow:0 3px 6px #0001;--pop:0 16px 48px #0005}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+a,button{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{padding:0;border:0;background:none}
+button,a,.search{transition:background .16s,color .16s,border-color .16s,box-shadow .16s}
+:focus-visible{outline:3px solid #9180ff;outline-offset:3px}
+::selection{color:#342197;background:#e8e4ff}
+svg{display:block;flex-shrink:0}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap;width:1px;height:1px}
+.row,.btn,.symbol,.avatar,.brand,.search,.tools,.nav-item,.sort,.bar,.app-head,.actions,.select-view,.chip,.app-name,.top-right,.profile-row,.list-line,.check-row{display:flex;align-items:center}
+.btn,.symbol,.avatar,.app-logo,.chip{justify-content:center;flex-shrink:0}
+.btn,.chip{font-size:.9rem;font-weight:600;gap:8px;line-height:1.2;min-height:36px;border-radius:40px;padding:0 19px}
+.btn{background:var(--paper);border:1px solid var(--line-strong)}
+.btn:hover,.symbol:hover,.nav-item:hover,.sort:hover,.option:hover,.list-line:hover{background:var(--hover)}
+.btn.primary{background:var(--accent);color:white;border-color:transparent}
+.btn.primary:hover{background:var(--press)}
+.btn:active,.symbol:active{transform:scale(.97)}
+.symbol{width:36px;height:36px;border-radius:10px;color:var(--sub)}
+.topbar{height:calc(var(--top) + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(27px,env(safe-area-inset-right)) 0 max(26px,env(safe-area-inset-left));background:var(--paper);border-bottom:1px solid var(--line);position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.brand{gap:11px;white-space:nowrap;font-size:1.25rem;font-weight:700;letter-spacing:-.053em;flex-shrink:0}
+.brand img{width:42px;height:auto}.brand .suffix{font-weight:500;margin-left:5px;letter-spacing:-.045em}
+.search{position:absolute;left:50%;transform:translateX(-50%);width:min(32vw,485px);height:40px;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:0 13px;color:var(--muted)}
+.search input{padding:0;min-width:0;flex:1;border:none;outline:0;background:none;color:var(--ink);font-size:.9rem}
+.search input::-webkit-search-cancel-button{display:none}
+.search input::placeholder{color:var(--muted)}
+.search:focus-within{box-shadow:0 0 0 3px #7657ff19;border-color:#978bf5;background:var(--paper)}
+.search .ico{width:19px}.search kbd{font-weight:500;line-height:1.5;font-family:inherit;font-size:.75rem;white-space:nowrap;border:1px solid var(--line-strong);padding:1px 6px;border-radius:5px;color:var(--muted)}
+.search .symbol{width:26px;height:26px}
+.top-right{gap:12px;margin-left:auto}
+.top-right .btn{padding:0 14px 0 13px;min-height:34px;font-size:.86rem}
+.top-right .btn .ico{width:17px}
+.divider{height:22px;border-left:1px solid var(--line);margin:0 6px 0 1px}
+.avatar{width:35px;height:35px;border-radius:50%;background:linear-gradient(135deg,#8d78fe 5%,#6349e7 56%,#b846f0);font-size:1rem;color:#fff;font-weight:650;box-shadow:inset 0 0 0 1px #1e153612;text-transform:uppercase}
+.mobile-only,.mobile-search{display:none}
+aside{width:var(--sidebar);position:fixed;inset:calc(var(--top) + env(safe-area-inset-top)) auto 0 0;border-right:1px solid var(--line);background:var(--paper);z-index:22;display:flex;flex-direction:column;overflow-y:auto;padding:26px 15px max(19px,env(safe-area-inset-bottom));gap:24px}
+nav,.nav-group,.side-bottom{display:grid;gap:5px}
+.nav-item{position:relative;width:100%;padding:0 15px;gap:13px;height:44px;flex-shrink:0;border-radius:10px;font-weight:500;font-size:.945rem;white-space:nowrap;color:var(--sub)}
+.nav-item .ico{width:19.5px;height:19.5px}
+.nav-item.active{background:var(--tint);color:var(--selected);font-weight:700}
+.nav-item.active .ico{stroke-width:2}
+.nav-count{font-size:.8rem;font-weight:600;margin-left:auto;color:inherit;font-variant-numeric:tabular-nums}
+.cat{border-top:1px solid var(--line);margin:18px 10px 6px;padding:21px 5px 2px;font-size:.8rem;color:var(--muted);font-weight:600}
+.side-bottom{margin-top:auto}
+.side-bottom .nav-item{font-size:.9rem;height:40px}
+.connection{margin:11px 10px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:9px;padding:19px 5px 4px;color:var(--muted);font-size:.825rem}
+.indicator{display:inline-block;width:8px;height:8px;border-radius:50%;background:#21ae79;box-shadow:0 0 0 3px #25b67c14;margin:0 5px}
+.offline .indicator{background:#e69b31;box-shadow:0 0 0 3px #f2962617}
+main{margin-left:var(--sidebar);padding:calc(var(--top) + env(safe-area-inset-top) + 32px) var(--pad) max(34px,env(safe-area-inset-bottom));min-height:100vh}
+.workspace{max-width:1500px;margin:auto}
+.bar{justify-content:space-between;gap:14px;margin-bottom:23px}
+h1{display:flex;align-items:center;gap:11px;font-size:1.78rem;letter-spacing:-.055em;line-height:1.3;font-weight:730}
+.count{font-size:.93rem;line-height:1;display:grid;place-items:center;border-radius:9px;padding:6px 8px;min-width:27px;font-weight:600;background:var(--line);color:var(--sub);letter-spacing:-.01em}
+.tools{gap:15px}
+.sort{height:34px;justify-content:center;gap:7px;font-size:.88rem;font-weight:500;white-space:nowrap;padding:0 8px;border-radius:7px;color:var(--sub)}
+.sort .ico{width:16px}
+.select-view{background:var(--line);padding:3px;border-radius:10px;gap:2px}
+.select-view .symbol{width:35px;height:29px;border-radius:7px;color:var(--muted)}
+.select-view .ico{width:18px;height:18px}
+.select-view button[aria-pressed=true]{background:var(--paper);color:var(--selected);box-shadow:0 1px 4px #10093219}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.card{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:var(--shadow);transition:box-shadow .2s,border-color .2s}
+.card:hover{box-shadow:0 5px 20px #20213e0b;border-color:var(--line-strong)}
+.art{position:relative;overflow:hidden;display:block;border-radius:0;isolation:isolate;width:100%;height:clamp(125px,min(10.35vw,calc(50vh - 306px)),194px);background:var(--soft)}
+.art:focus-visible{outline-offset:-4px}
+.artbox{position:absolute;inset:0;display:grid;place-items:center;container-type:size}
+.artbox:before{content:'';position:absolute;width:max(100cqw,230cqh);height:max(100cqh,43.4783cqw);background:url('./assets/gallery.webp') var(--pos) no-repeat;background-size:201.4% 304%;transition:transform .45s cubic-bezier(.2,.75,.25,1);transform:scale(1.01)}
+.art:hover .artbox:before{transform:scale(1.045)}
+.inner{display:flex;flex-direction:column;flex:1;min-width:0;padding:18px 20px 19px}
+.app-head{gap:12px;margin-bottom:11px;min-width:0}
+.app-name{min-width:0;gap:12px;text-align:left}
+.app-logo{width:44px;height:44px;border-radius:11px;background:linear-gradient(133deg,var(--tile2),var(--tile));color:var(--letter);display:flex;align-items:center;font:650 1.41rem/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.047em;box-shadow:inset 0 0 0 1px #14103915;flex-shrink:0}
+.title{font-size:1.2rem;line-height:1.3;font-weight:670;letter-spacing:-.04em;display:block}
+.app-name:hover .title{color:var(--selected)}
+.subtitle{display:block;font-size:.79rem;color:var(--muted);margin-top:2px;line-height:1.35}
+.star-btn{margin-left:auto;color:var(--muted);margin-right:-6px}
+.star-btn .ico{height:20px;width:20px}
+.star-btn[aria-pressed=true] .ico{fill:#ffbe35;stroke:#eaa014}
+.desc{font-size:.925rem;line-height:1.6;color:var(--sub);word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.032em}
+.actions{margin-top:auto;padding-top:17px;justify-content:space-between;gap:7px}
+.actions .primary{min-width:74px;font-size:.88rem;min-height:34px}
+.actions .more{margin-right:-7px;color:var(--ink)}
+.actions .more .ico{width:22px;height:22px}
+.tag-date{color:var(--muted);font-size:.78rem;margin-left:auto}
+.list{display:grid;gap:12px}
+.list .card{flex-direction:row;align-items:center;padding:14px 20px 14px 14px;gap:20px;border-radius:15px}
+.list .art{width:140px;height:81px;border-radius:10px;flex-shrink:0}
+.list .inner{padding:0;display:grid;flex:1;align-items:center;grid-template-columns:minmax(175px,1fr) minmax(200px,1.7fr) auto;gap:26px}
+.list .app-head{margin:0;display:contents}
+.list .star-btn{position:absolute;right:157px;margin:0}
+.list .desc{font-size:.88rem}
+.list .actions{gap:11px;padding:0 0 0 42px;margin:0}
+.list .tag-date{display:none}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:100px 18px;gap:12px}
+.empty>.symbol{width:65px;height:65px;border-radius:20px;background:var(--tint);color:var(--selected);margin-bottom:7px}
+.empty .ico{width:30px;height:30px}
+.empty h2{font-size:1.25rem}
+.empty p{color:var(--sub);max-width:410px}
+.empty .btn{margin-top:7px}
+.banner{background:var(--tint);color:var(--selected);border-radius:12px;margin-bottom:17px;padding:12px 16px;font-size:.9rem}
+.menu{position:fixed;z-index:51;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:var(--pop);min-width:169px;max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);overflow:auto}
+.option{display:flex;width:100%;align-items:center;gap:11px;padding:10px 12px;border-radius:8px;color:var(--ink);font-size:.9rem;text-align:left}
+.option .ico{width:17px;height:17px}
+.option .end{margin-left:auto}
+.option.active{color:var(--selected);font-weight:600}
+.danger{color:#d33b52}
+dialog{width:min(445px,calc(100vw - 28px));padding:0;max-height:90dvh;border:0;border-radius:21px;color:var(--ink);background:var(--paper);box-shadow:0 32px 100px #0c0d2929;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#17142c66;backdrop-filter:blur(4px)}
+body:has(dialog[open]){overflow:hidden}
+.close{position:absolute;z-index:3;right:15px;top:15px;background:var(--soft);border-radius:50%}
+.with-art .close{background:#fff;color:#30323b}
+.panel{padding:28px}
+.panel h2{font-size:1.33rem;letter-spacing:-.045em;margin:0 37px 18px 0}
+.panel h3{font-size:.97rem;letter-spacing:-.035em;margin:21px 0 5px}
+.panel p,.panel li{font-size:.92rem;color:var(--sub);line-height:1.7}
+.panel li+li{margin-top:6px}
+.panel ol,.panel ul{padding-left:22px;margin:13px 0}
+.panel .article{margin:15px 0 20px}
+.panel .app-head{margin-bottom:16px}
+.panel .app-logo{width:50px;height:50px}
+.panel .title{font-size:1.35rem;margin:0}
+.panel .actions{justify-content:flex-end;padding-top:20px;gap:9px;flex-wrap:wrap}
+.panel .actions .btn{min-height:39px}
+.panel .list-line,.check-row{font:inherit;font-size:.93rem;font-weight:500;justify-content:space-between;width:100%;gap:10px;text-align:left;padding:15px 0;border-top:1px solid var(--line);min-height:53px;cursor:pointer}
+.panel .list-line:hover{background:transparent;color:var(--selected)}
+.panel .list-line .ico{width:17px}
+.panel .label-icon{gap:9px;display:flex;align-items:center}
+.panel .note{font-size:.82rem;color:var(--muted);padding-top:8px}
+.panel .copy{padding:12px;border-radius:10px;background:var(--soft);font-size:.84rem;word-break:break-all;user-select:all}
+.panel .avatar{width:44px;height:44px;font-size:1.25rem}
+.profile-row{gap:13px;margin-bottom:20px}
+.profile-row input,.copybox{font-size:1rem;padding:9px 10px;border-radius:9px;border:1px solid var(--line-strong);background:var(--soft);min-width:0;flex:1}
+.check-row input{width:38px;height:23px;position:relative;appearance:none;cursor:pointer;background:var(--line-strong);border-radius:20px;margin:0;transition:background .2s;flex-shrink:0}
+.check-row input:checked{background:var(--accent)}
+.check-row input:after{content:"";position:absolute;width:17px;height:17px;top:3px;left:3px;background:#fff;box-shadow:0 1px 4px #0002;border-radius:50%;transition:transform .16s}
+.check-row input:checked:after{transform:translateX(15px)}
+.btn:disabled{opacity:.55;cursor:default}
+.toast{position:fixed;z-index:200;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#272731;color:#fff;border-radius:12px;padding:13px 19px;font-size:.9rem;max-width:92%;width:max-content;box-shadow:var(--pop)}
+.shade{display:none}
+@media(min-width:1151px) and (max-height:849px){
+ :root{--top:64px;--gap:16px}
+ main{padding-top:calc(var(--top) + env(safe-area-inset-top) + 23px);padding-bottom:22px}
+ .bar{margin-bottom:18px}h1{font-size:1.65rem}
+ .art{height:clamp(104px,min(10.35vw,calc(50vh - 260px)),150px)}
+ .inner{padding:14px 18px}.actions{padding-top:11px}.app-head{margin-bottom:8px}
+ .app-logo{height:40px;width:40px}.desc{font-size:.9rem;line-height:1.5}.title{font-size:1.13rem}
+}
+@media(max-width:1150px){
+ :root{--sidebar:187px;--pad:24px;--gap:15px}
+ .topbar{padding-inline:21px}.brand{font-size:1.12rem;gap:7px}.brand img{width:37px}.search{width:29vw;left:52%}
+ aside{padding-inline:11px}.nav-item{padding:0 12px;gap:10px}
+ .inner{padding:15px}.title{font-size:1.12rem}.desc{font-size:.893rem}
+ .grid .app-head,.app-name{gap:9px}.app-logo{width:39px;height:39px;font-size:1.28rem}
+ .list .inner{grid-template-columns:minmax(165px,1fr) minmax(160px,1.7fr) auto;gap:16px}
+ .list .art{width:112px;height:72px}
+}
+@media(max-width:1024px){
+ :root{--top:64px;--sidebar:0px;--pad:24px;--gap:17px}
+ .menu-btn{display:flex}
+ .topbar{gap:11px;padding-inline:17px}.top-right{gap:6px}
+ aside{width:247px;transform:translateX(-104%);visibility:hidden;transition:transform .2s,visibility .2s}
+ .drawer aside{visibility:visible;transform:none}
+ .drawer .shade{display:block;position:fixed;inset:calc(var(--top) + env(safe-area-inset-top)) 0 0;background:#13142e50;z-index:21}
+ .drawer{overflow:hidden}
+ .search{width:29%;left:54%}
+ .bar{margin-bottom:19px}
+ main{padding-top:calc(var(--top) + env(safe-area-inset-top) + 23px)}
+ .list .inner{gap:12px}
+ .art{height:12.6vw}
+}
+@media(max-width:900px){
+ .brand .suffix{display:none}.search{width:35%;left:48%}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .art{height:18vw}.list .art{width:89px;height:67px}.list .card{gap:14px}
+ .list .inner{display:flex;flex-direction:row}.list .app-name{flex:1}.list .desc{display:none}.list .star-btn{position:static}
+ .list .actions{padding:0;gap:5px}
+}
+@media(max-width:700px){
+ :root{--pad:17px;--gap:14px;--top:61px}
+ .search:not(.expanded){display:none}.mobile-search{display:flex}
+ .search.expanded{display:flex;z-index:4;width:calc(100% - 24px);height:43px;left:50%;box-shadow:0 0 0 15px var(--paper)}
+ .search kbd,.divider,.top-right .btn span{display:none!important}
+ .topbar{gap:6px;padding-inline:11px}.top-right{gap:3px}.brand{font-size:1.13rem}.brand img{width:33px}
+ .top-right .btn{border:0;padding:0;width:36px;color:var(--sub)}
+ .top-right .btn .ico{width:20px}
+ .top-right .avatar{width:31px;height:31px;margin-inline:6px}
+ .bar{gap:4px}h1{font-size:1.47rem;gap:8px}
+ .tools{gap:5px}.sort{padding-inline:4px;gap:3px;font-size:.83rem}
+ .grid .title{font-size:1.05rem}.grid .inner{padding:13px}
+ .panel{padding:24px}.count{padding:5px 7px;font-size:.88rem}
+ .grid .app-head{gap:3px}.grid .app-logo{width:36px;height:36px;font-size:1.2rem}
+ .grid .desc{line-height:1.55}.grid .actions{padding-top:12px}
+ .select-view button.symbol{width:32px}
+ .list .card{gap:10px;padding:15px}.list .art{display:none}.list .inner{gap:8px}
+}
+@media(max-width:565px){
+ .grid{grid-template-columns:1fr}.art{height:clamp(122px,38vw,190px)}
+ .grid .inner{padding:16px 18px}.grid .title{font-size:1.17rem}.grid .app-head{gap:10px}.grid .app-logo{width:42px;height:42px;font-size:1.34rem}
+ .grid .desc{font-size:.925rem}.grid .actions{padding-top:14px}
+ .list .inner{gap:2px}.list .actions .primary{min-width:0;padding:0 13px;font-size:.83rem}
+ .list .app-logo{width:36px;height:36px;font-size:1.18rem}
+ .list .title{font-size:1rem}.list .subtitle{font-size:.76rem}
+ .art-dialog{height:auto;aspect-ratio:2.45}
+ .list .app-name{gap:8px}
+ .top-right #theme-btn{display:none}
+ h1{font-size:1.36rem}.bar{flex-wrap:wrap;row-gap:12px}
+ .sort{font-size:.815rem}.tools{margin-left:auto}
+}
+@media(max-width:405px){.list .title{font-size:.97rem}.list .app-logo{width:32px;height:32px}.list .actions{gap:0}.list .card{padding-inline:12px}.list .star-btn{width:30px}}
+@media(max-width:365px){
+ :root{--pad:12px}.topbar{padding-inline:5px}.brand{font-size:1rem}.brand img{width:29px}.list .star-btn{display:none}
+ .list .card{padding:12px}.top-right{gap:1px}.sort span{max-width:65px;text-overflow:ellipsis;overflow:hidden}
+}
+.launching .topbar,.launching aside,.launching body>main,.launching .shade{display:none}
+main.launch-screen{display:grid;place-items:center;min-height:100svh;margin:0;padding:18px}
+.launch-screen .card{width:min(100%,410px)}
+.launch-screen .art-dialog{height:auto;aspect-ratio:2.5}
+.launch-screen .actions{justify-content:space-between}
+.route-note{margin:0 0 12px;padding:12px 15px;background:var(--soft);border-radius:12px}
+.panel .option{font-weight:550;color:var(--selected)}
+
+#reader{width:min(1280px,calc(100vw - 64px));max-width:100%;height:min(1040px,calc(100dvh - 54px));max-height:100dvh;overflow:hidden;overscroll-behavior:contain}
+#reader[open]{display:flex;flex-direction:column}
+#reader::backdrop{background:rgb(17 19 32 / .43)}
+.reader-head{display:flex;align-items:center;padding:10px 16px 10px 20px;gap:11px;border-bottom:1px solid var(--line)}
+.reader-head .app-logo{width:34px;height:34px;border-radius:9px;font-size:1.16rem}
+#reader-title{display:flex;align-items:center;font-size:1.08rem;gap:10px;letter-spacing:-.035em}
+#reader-title span{font-size:.91rem;font-weight:500;color:var(--sub);padding-left:11px;border-left:1px solid var(--line)}
+#reader-close{margin-left:auto;border-radius:50%;background:var(--soft);width:38px;height:38px}
+#reader-close:hover{background:var(--hover)}
+#reader-body{min-height:0;flex:1;position:relative;background:var(--canvas)}
+#reader-body iframe{display:block;width:100%;height:100%;position:absolute;inset:0;border:none;background:white}
+#reader-body .opening{position:absolute;inset:38% 0 auto;text-align:center;color:var(--sub)}
+#reader-body iframe.pending{opacity:0}
+.panel .actions button[data-guide]{margin-right:auto;font-size:.87rem;padding-inline:9px;gap:6px;color:var(--selected);background:transparent;border:0;border-radius:10px}
+.panel .actions button[data-guide]:hover{background:var(--tint)}
+.panel .actions button[data-guide] .ico{width:17px;height:17px}
+@media(max-width:760px){
+ #reader{margin:0;border-radius:0;width:100%;height:100%;height:100dvh;max-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
+ .reader-head{padding:calc(8px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));gap:9px}
+ #reader-title{font-size:1rem;gap:8px}#reader-title span{font-size:.84rem;padding-left:8px}
+ .panel .actions{gap:6px}.panel .actions .btn{padding-inline:13px}
+ .panel .actions button[data-guide]{padding-inline:2px}
+}
+@media(max-width:363px){.panel .actions button[data-guide] .ico{display:none}}
+@media(prefers-reduced-motion:reduce){*,:before,:after{transition:none!important;animation:none!important}}
+.actions .app-install{gap:5px;padding:0 13px;min-height:34px;font-size:.88rem;margin-right:auto}
+.app-install .ico{width:16px;height:16px}
+.app-install:hover{background:var(--tint);color:var(--selected);border-color:transparent}
+.list .app-install{width:74px;padding:0}
+.list .star-btn{right:242px}
+.panel .option[data-install-app]{margin-top:8px}
+dialog.setup-modal{width:min(500px,calc(100vw - 24px));max-height:94vh;max-height:94dvh;word-break:keep-all;overflow-wrap:anywhere}
+.setup-head,.setup-copy,.setup-cta,.setup-trouble summary,#setup-steps li{display:flex;align-items:center;gap:11px}
+.setup-head{margin-right:32px;gap:15px}
+.setup-head img{border-radius:10px}
+.setup-kicker{font-size:.83rem;font-weight:650;color:var(--selected)}
+.setup-head h2{margin:3px 0 0;line-height:1.27}
+.setup-which{margin:14px 0 17px}
+.setup-choice{display:grid;grid-template-columns:1.12fr 1fr;gap:10px}
+.setup-choice label{font-size:.85rem;font-weight:600;color:var(--sub);min-width:0}
+.setup-choice span{position:relative;display:block;margin-top:6px}
+.setup-choice .ico{position:absolute;top:50%;transform:translateY(-50%);right:10px;width:16px;pointer-events:none}
+.setup-choice select{width:100%;display:block;appearance:none;-webkit-appearance:none;cursor:pointer;opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;font-size:.94rem;padding:10px 25px 10px 12px}
+.setup-choice select:disabled{cursor:default}
+.setup-choice select:disabled+.ico{display:none}
+.setup-cta{flex-wrap:wrap;gap:8px}
+.setup-cta .btn{flex:1 1 auto;text-align:center;padding:10px 13px;min-height:42px;margin-top:15px}
+#setup-status{color:var(--selected);background:var(--tint);border-radius:9px;margin-top:15px;padding:10px 13px;font-size:.88rem}
+#setup-intro{margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+#setup-steps{padding:0;list-style:none;margin:14px 0}
+#setup-steps li{align-items:flex-start;line-height:1.58}
+#setup-steps li+li{margin-top:12px}
+#setup-steps li>span{flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.835rem;color:var(--selected);background:var(--tint);width:23px;height:23px}
+.setup-modal b{font-weight:650;color:var(--ink)}
+#setup-result,.setup-trouble p{font-size:.86rem}
+#setup-result{padding-left:34px}
+.setup-trouble{margin:18px 0 12px;padding-top:13px;border-top:1px solid var(--line)}
+.setup-trouble summary{list-style:none;color:var(--selected);font-size:.9rem;font-weight:600;cursor:pointer;justify-content:space-between;min-height:28px}
+.setup-trouble summary::-webkit-details-marker{display:none}
+.setup-trouble summary .ico{width:16px}
+.setup-trouble[open] summary .ico{transform:rotate(180deg)}
+.setup-trouble p{margin-top:8px}
+.setup-copy{gap:8px}
+.setup-copy .copybox{color:var(--sub);font-size:.84rem;min-height:39px}
+.setup-copy .btn{min-height:39px;padding:0 14px}
+@media(min-width:901px) and (max-width:1190px){
+ .list .inner{grid-template-columns:minmax(155px,1fr) minmax(135px,1.6fr) auto;gap:12px}
+ .list .card{gap:14px}
+ .list .art{width:90px}
+ .list .title{font-size:1.08rem}
+}
+@media(min-width:701px) and (max-width:900px){.top-right #theme-btn,.top-right .divider{display:none}}
+@media(min-width:701px){.top-right #install .short-install{display:none}}
+@media(max-width:700px){
+ .top-right #install .short-install{display:inline!important}
+ .top-right #install{font-size:.83rem;width:auto;background:var(--tint);color:var(--selected);padding:0 11px}
+ .top-right #install i{display:none}
+ .setup-modal .panel{padding:21px}
+ .setup-choice select{font-size:1rem}
+}
+@media(max-width:565px){
+ .list .app-install{width:auto;padding:0 12px;font-size:.83rem}
+ .list .app-install svg{display:none}
+ .list .actions{gap:5px}
+}
+@media(max-width:418px){
+ .list .star-btn{display:none}
+ .list .app-install,.list .actions .primary{padding-inline:10px}
+ .setup-modal .panel{padding:19px}
+ .setup-head{gap:10px}
+ .setup-head .app-logo{height:40px;width:40px;font-size:1.2rem}
+ .setup-head h2{font-size:1.23rem}
+ .setup-choice select{padding-left:8px}
+}
+@media(max-width:365px){
+ .topbar .brand{gap:4px}.top-right #install{padding:0 7px}
+ .top-right .avatar{margin-inline:3px}
+ .list .actions .btn{padding-inline:8px}
+ .list .more{width:29px}
+ .list .app-name{gap:6px}
+ .setup-modal .panel{padding:16px}
+ .setup-choice{grid-template-columns:1fr 1fr}
+ .setup-choice select{font-size:.91rem}
+}
+
+@media(min-width:901px) and (max-width:1024px){.top-right #install{padding-inline:11px}.search{width:26%;left:54%}}
+@media(max-width:345px){.topbar .brand img{width:25px}.topbar .brand{font-size:.95rem}.top-right .avatar{margin-inline:1px}.topbar{gap:3px}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+<button id="drawer" class="symbol menu-btn mobile-only" data-icon="menu" aria-label="메뉴" aria-expanded="false" aria-controls="sidebar"></button>
+<a class="brand" href="./" aria-label="Yeony Pro Creative Suite 홈"><img src="./yeony.svg" width="42" height="37" alt=""><span>Yeony Pro<span class="suffix">Creative Suite</span></span></a>
+<form class="search" role="search">
+<span data-icon="search"></span>
+<input aria-label="앱 및 기능 검색" placeholder="앱 및 기능 검색" type="search" id="query" autocomplete="off" spellcheck="false">
+<kbd id="shortcut">Ctrl K</kbd>
+<button type="button" class="symbol" id="clear" aria-label="검색 닫기" data-icon="close" hidden></button>
+</form>
+<div class="top-right">
+<button class="symbol mobile-search" data-icon="search" aria-label="검색"></button>
+<button class="btn" id="install" aria-label="Yeony Pro 설치" title="Yeony Pro Creative Suite만 PWA로 설치"><i data-icon="install"></i><span class="long-install">Yeony Pro 설치</span><span class="short-install">스위트 설치</span></button>
+<div class="divider"></div>
+<button class="symbol" id="theme-btn" aria-label="다크 모드" title="다크 모드"></button>
+<button class="avatar" id="avatar" aria-label="내 프로필 설정">Y</button>
+</div>
+</header>
+<div class="shade"></div>
+<aside id="sidebar">
+<nav aria-label="내 앱" id="nav"></nav>
+<div class="side-bottom">
+<button data-action="install" class="nav-item"><i data-icon="install"></i>스위트 설치 방법</button>
+<button data-action="help" class="nav-item"><i data-icon="help"></i>도움말</button>
+<button data-action="settings" class="nav-item"><i data-icon="settings"></i>설정</button>
+<div class="connection" role="status"><i class="indicator"></i><span id="online">온라인</span></div>
+</div>
+</aside>
+<main><div class="workspace">
+<div class="banner" role="status" hidden id="notice"></div>
+<div class="bar">
+<h1><span id="heading">모든 앱</span><span class="count" id="count">6</span></h1>
+<div class="tools">
+<button class="sort" aria-controls="menu" aria-expanded="false" id="sort"><span>기본 순서</span><i data-icon="down"></i></button>
+<div class="select-view" role="group" aria-label="보기 방식">
+<button class="symbol" data-icon="grid" data-view="grid" title="그리드 보기" aria-label="그리드 보기" aria-pressed="true"></button>
+<button class="symbol" data-icon="list" data-view="list" title="목록 보기" aria-label="목록 보기" aria-pressed="false"></button>
+</div>
+</div>
+</div>
+<section class="grid" id="apps" aria-label="앱 목록"></section>
+<div class="empty" id="empty" hidden></div>
+<div class="sr" id="announce" role="status"></div>
+<noscript>앱을 표시하려면 JavaScript를 켜 주세요.</noscript>
+</div></main>
+<div class="menu" id="menu" hidden></div>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<dialog id="reader" aria-labelledby="reader-title">
+ <header class="reader-head"><div class="reader-brand" id="reader-brand"></div>
+ <h2 id="reader-title"></h2><button type="button" class="symbol" id="reader-close" data-icon="close" title="닫기" aria-label="사용 설명서 닫기" autofocus></button></header>
+ <div id="reader-body"></div>
+</dialog>
+<div class="toast" role="status" id="toast" hidden></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const symbols={
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/>',
+ list:'<path d="M8 5h13M8 12h13M8 19h13M3 5h.8M3 12h.8M3 19h.8"/>',
+ star:'<path d="M11.13 3a.96.96 0 0 1 1.74 0l2.5 5.08 5.61.82a.96.96 0 0 1 .53 1.64l-4.06 3.95.96 5.59a.96.96 0 0 1-1.4 1.01L12 18.45 6.99 21.1a.96.96 0 0 1-1.4-1.01l.96-5.59-4.06-3.95a.96.96 0 0 1 .53-1.64l5.61-.82Z"/>',
+ clock:'<circle cx="12" cy="12" r="9.2"/><path d="M12 6.5v6l4 2"/>',
+ pen:'<path d="m4 16-1 5 5-1L21 7 17 3 4 16ZM14 6l4 4M3 21h17"/>',
+ photo:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.4" cy="8.5" r="1.7"/><path d="m3.5 18 5-5 3 3 5-6 4.5 4.5"/>',
+ music:'<path d="M9 17.5V5.2L21 3v12.5M9 9l12-2.2"/><ellipse cx="5.8" cy="17.7" rx="3.2" ry="2.8"/><ellipse cx="17.8" cy="15.7" rx="3.2" ry="2.8"/>',
+ layers:'<path d="m12 2 10 5.5L12 13 2 7.5 12 2ZM2 12l10 5.5L22 12M2 16.5 12 22l10-5.5"/>',
+ search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
+ menu:'<path d="M3 5h18M3 12h18M3 19h18"/>',
+ close:'<path d="m6 6 12 12M18 6 6 18"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',
+ more:'<g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></g>',
+ check:'<path d="m5 12 4 4L20 5"/>',
+ install:'<path d="M12 3v11M8 10l4 4 4-4M4 15v3q0 2 2 2h12q2 0 2-2v-3"/>',
+ help:'<circle cx="12" cy="12" r="9.4"/><path d="M9.1 9a3 3 0 1 1 4.45 2.6C12.45 12.25 12 12.8 12 14M12 17h.02"/>',
+ settings:'<path d="M10 2h4l.6 2.6 2.3 1.3 2.5-.7 2 3.5-1.9 1.9v2.8l1.9 1.9-2 3.5-2.5-.7-2.3 1.3L14 22h-4l-.6-2.6-2.3-1.3-2.5.7-2-3.5 1.9-1.9v-2.8L2.6 8.7l2-3.5 2.5.7 2.3-1.3Z"/><circle cx="12" cy="12" r="3.6"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/>',
+ moon:'<path d="M20.9 14A9.25 9.25 0 0 1 10 3a9.25 9.25 0 1 0 10.9 11Z"/>',
+ info:'<circle cx="12" cy="12" r="9.4"/><path d="M12 11v6M12 7.2h.01"/>',
+ link:'<path d="m9 15 6-6m-4-2 2-2a4.25 4.25 0 1 1 6 6l-2 2M7 11l-2 2a4.25 4.25 0 0 0 6 6l2-2"/>',
+ window:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.1M9.5 6.5h.1"/>',
+ book:'<path d="M12 6C8 3 4 4 2 4.5V19c3-1 7-1 10 1 3-2 7-2 10-1V4.5C20 4 16 3 12 6v14"/>'
+};
+const icon=name=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">'+symbols[name]+'</svg>';
+$$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+const apps=[
+ {id:'illustracy',name:'Illustracy',mark:'Is',colors:['#101443','#272370','#abbfff'],category:'art',domain:'illustracy',repo:'Illustracy',pos:'0% 0%',desc:'한 장의 일러스트에서 배경과 러프, 선화와 채색을 분리해 PSD로 저장합니다.',tags:'일러스트레이시 일러스트러시 레이어 그림 스케치 그림자 포토샵 layer',info:'완성된 이미지에서 인물과 배경을 나누고, 선을 그리기 전의 러프를 추정합니다. 추출한 레이어는 PSD에서 개별 편집할 수 있습니다.'},
+ {id:'posity',name:'Posity',mark:'Pt',colors:['#411807','#622708','#ffb668'],category:'photo',domain:'scanner',repo:'Scanner',pos:'100% 0%',desc:'필름 네거티브를 사진으로 변환하고 컷마다 색상과 노출을 자동으로 보정합니다.',tags:'포지티 스캔 스캐너 필름 네가티브 인화 scanner film ai+',info:'일반 변환으로 필름 네거티브를 스캔하거나 Ai+로 디지털 인화용 sRGB 색공간을 적용합니다. 여러 장을 불러와 각 사진에 맞게 조정할 수 있습니다.'},
+ {id:'chordity',name:'Chordity',mark:'Ch',colors:['#320c53','#54156a','#ecabff'],category:'music',domain:'chordity',repo:'Chordity',pos:'0% 50%',desc:'음악에서 코드와 비트, 스트로크를 추출해 피아노와 기타, 드럼으로 연주합니다.',tags:'코디티 코드 반주 악보 합주 분석 chord beat bpm',info:'음원의 코드 진행과 리듬을 분석하고 악기별 소리로 확인합니다. 기타의 감은 현과 강철 단선, 드럼 막의 진동과 벽면 반사를 물리 모델로 표현합니다.'},
+ {id:'posty',name:'Posty',mark:'Po',colors:['#4f0c25','#731935','#ffa7bf'],category:'writing',domain:'posty',repo:'Posty',pos:'100% 50%',desc:'짧은 줄거리로 소설 초안을 만들고 장별로 다듬어 Word 문서로 내보냅니다.',tags:'포스티 글 원고 집필 한글 문서 워드 소설 책 writing',info:'140~280자의 줄거리를 입력하고 장르와 문체, 시점, 분량을 고릅니다. 초안을 장별로 다시 쓰고 완성한 원고를 문서로 저장하세요.'},
+ {id:'analog-soul',name:'Analog Soul',mark:'Ag',colors:['#261e16','#4a3722','#ffd08b'],category:'music',domain:'efx',path:'analog-soul-dsp.html',repo:'efx',pos:'0% 100%',desc:'음색과 공간감을 다듬고 초고역을 복원해 고해상도 WAV로 저장합니다.',tags:'아날로그 소울 아날로그소울 에펙스 efx v3.1.19 마스터링 dsp 음원 음향 384kHz 오디오 믹싱',info:'음원과 프리셋에 맞춰 배음과 초고역 합성량을 조절합니다. 최대 384 kHz, 32비트 부동소수점 WAV로 내보낼 수 있습니다.'},
+ {id:'upscaly',name:'Upscaly',mark:'Up',colors:['#03333c','#00505a','#7aefec'],category:'photo',domain:'upscaly',repo:'Upscaly',pos:'100% 100%',desc:'이미지에 맞는 프리셋을 찾아 노이즈를 줄이고 선명하게 확대합니다.',tags:'업스케일리 업스케일링 해상도 보정 디테일 화질 확대 복원 upscale',info:'자동 분석으로 그림과 사진에 맞는 프리셋을 고릅니다. 배율과 선명도, 노이즈 억제 강도를 바꿔 가는 선과 부드러운 곡선을 살릴 수 있습니다.'}
+].map(a=>({...a,url:'https://'+a.domain+'.yeon.at/'+(a.path||'')}));
+const pages={all:['모든 앱','grid'],fav:['즐겨찾기','star'],recent:['최근 사용','clock'],art:['일러스트','layers'],photo:['사진 및 이미지','photo'],music:['음악 및 오디오','music'],writing:['글쓰기','pen']};
+const sorts={base:'기본 순서',name:'이름순',recent:'최근 사용순'};
+const byId=id=>apps.find(a=>a.id===id);
+const localDSP='./analog-soul/analog-soul-dsp.html';
+const dspLaunch='?open=analog-soul';
+const launchTarget=a=>a.id==='analog-soul'?(location.protocol==='file:'||!navigator.onLine?localDSP:dspLaunch):a.url;
+const storage={
+ get(k,def){try{return JSON.parse(localStorage.getItem('yeony:'+k)??'null')??def}catch{return def}},
+ set(k,v){try{localStorage.setItem('yeony:'+k,JSON.stringify(v));return true}catch{return false}}
+};
+const prefs={name:'Yeony',view:'grid',sort:'base',newTab:true,record:true,...storage.get('prefs',{})};
+if(!Object.hasOwn(sorts,prefs.sort))prefs.sort='base';
+const fav=new Set([].concat(storage.get('stars',[])).filter(byId));
+let historyMap=storage.get('recent',{}),active='all',installEvent=null,anchor=null,toastTimer;
+const menu=$('#menu'),dlg=$('#dialog'),query=$('#query'),out=$('#apps');
+const escape=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const onPhone=()=>matchMedia('(max-width:700px)').matches;
+const savePrefs=()=>storage.set('prefs',prefs);
+const isDark=()=>document.documentElement.dataset.theme==='dark';
+const iconLabel=(button,name,svg)=>{button.innerHTML=icon(svg);button.title=name;button.setAttribute('aria-label',name)};
+function theme(dark,save=true){
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ $('meta[name=theme-color]').content=dark?'#212227':'#ffffff';
+ iconLabel($('#theme-btn'),dark?'라이트 모드':'다크 모드',dark?'sun':'moon');
+ if(save)try{localStorage.setItem('yeony:theme',dark?'dark':'light')}catch{}
+}
+function toast(msg){
+ clearTimeout(toastTimer);$('#toast').textContent=msg;$('#toast').hidden=false;
+ toastTimer=setTimeout(()=>{$('#toast').hidden=true},2300)
+}
+function profile(){
+ $('#avatar').textContent=Array.from(prefs.name)[0]||'Y';
+ $('#avatar').title=prefs.name+' · 내 설정';
+}
+function setupNav(){
+ $('#nav').innerHTML=Object.entries(pages).map(([id,[label,ic]])=>(id==='art'?'<div class="cat">카테고리</div>':'')+
+ '<button class="nav-item" data-page="'+id+'">'+icon(ic)+label+(id==='fav'?'<span class="nav-count" id="fav-count"></span>':'')+'</button>').join('');
+}
+function cardArt(a,modal=false){
+ const tag=modal?'div':'button';
+ return '<'+tag+' class="art'+(modal?' art-dialog':'')+'" '+(modal?'aria-hidden="true"':'data-detail="'+a.id+'" aria-label="'+a.name+' 자세히 보기"')+'><span class="artbox" style="--pos:'+a.pos+'"></span></'+tag+'>'
+}
+const appLogo=a=>'<span class="app-logo" aria-hidden="true" style="--tile:'+a.colors[0]+';--tile2:'+a.colors[1]+';--letter:'+a.colors[2]+'">'+a.mark+'</span>';
+const starLabel=a=>a.name+(fav.has(a.id)?' 즐겨찾기 해제':' 즐겨찾기 추가');
+const starButton=a=>'<button class="symbol star-btn" data-star="'+a.id+'" title="'+starLabel(a)+'" aria-label="'+starLabel(a)+'" aria-pressed="'+fav.has(a.id)+'">'+icon('star')+'</button>';
+const openLink=(a,other=false)=>'<a href="'+launchTarget(a)+'" rel="noopener noreferrer" target="'+((other?!prefs.newTab:prefs.newTab)?'_blank':'_self')+'" data-launch="'+a.id+'" '+(other?'class="option">'+icon('window')+(prefs.newTab?'현재 창에서 열기':'새 탭에서 열기'):'class="btn primary" aria-label="'+a.name+' 열기">열기')+'</a>';
+const appInstall=(a,menu=false)=>'<button type="button" class="'+(menu?'option':'btn app-install')+'" data-install-app="'+a.id+'" aria-label="'+a.name+' 개별 앱 설치" title="'+a.name+' 설치">'+icon('install')+'<span>'+(menu?'개별 앱 설치':'설치')+'</span></button>';
+function timeLabel(id){
+ const time=historyMap[id];if(!time)return '';
+ const min=Math.max(0,Math.floor((Date.now()-time)/60000));
+ return min===0?'방금 전':min<60?min+'분 전':min<1440?Math.floor(min/60)+'시간 전':new Date(time).toLocaleDateString('ko-KR',{month:'short',day:'numeric'});
+}
+function card(a){
+ const showTime=active==='recent'&&historyMap[a.id];
+ return '<article class="card" aria-label="'+a.name+'">'+cardArt(a)+'<div class="inner"><div class="app-head"><button class="app-name" data-detail="'+a.id+'">'+appLogo(a)+'<span><span class="title">'+a.name+'</span><span class="subtitle">'+(showTime?timeLabel(a.id):pages[a.category][0])+'</span></span></button>'+starButton(a)+'</div><p class="desc">'+a.desc+'</p><div class="actions">'+openLink(a)+appInstall(a)+'<button class="symbol more" aria-label="'+a.name+' 더보기" title="더보기" aria-expanded="false" data-more="'+a.id+'">'+icon('more')+'</button></div></div></article>'
+}
+const normalize=s=>s.toLowerCase().replace(/[\s._-]/g,'');
+function visible(){
+ const terms=query.value.trim().toLowerCase().split(/\s+/).map(normalize);
+ let list=apps.filter(a=>query.value.trim()?terms.every(q=>normalize([a.name,a.tags,a.desc,a.info,pages[a.category][0]].join(' ')).includes(q)):
+ active==='all'||active===a.category||active==='fav'&&fav.has(a.id)||active==='recent'&&historyMap[a.id]);
+ if(prefs.sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'en'));
+ if(prefs.sort==='recent'||(active==='recent'&&prefs.sort==='base'))list.sort((a,b)=>(historyMap[b.id]||0)-(historyMap[a.id]||0));
+ return list
+}
+function render(){
+ const list=visible(),searching=!!query.value.trim(),label=searching?'검색 결과':pages[active][0];
+ $('#heading').textContent=label;$('#count').textContent=list.length;$('#announce').textContent=label+' '+list.length+'개';
+ $('#fav-count').textContent=fav.size||'';
+ $$('#nav button').forEach(el=>{const current=!searching&&el.dataset.page===active;el.classList.toggle('active',current);if(current)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
+ $('#sort span').textContent=active==='recent'&&prefs.sort==='base'?'최근 사용순':sorts[prefs.sort];
+ $$('[data-view]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.view===prefs.view));
+ out.className=prefs.view==='list'?'list':'grid';out.innerHTML=list.map(card).join('');
+ $('#empty').hidden=!!list.length;
+ if(!list.length){
+  const [i,t,d]=searching?['search','검색 결과가 없습니다','앱 이름이나 기능을 다른 단어로 검색해 보세요.']:active==='fav'?['star','즐겨찾는 앱을 모아 보세요','앱 이름 옆 별표를 누르면 여기에 표시됩니다.']:['clock','최근에 연 앱이 없습니다',prefs.record?'이 작업실에서 연 앱이 여기에 표시됩니다.':'설정에서 최근 사용 기록을 켤 수 있습니다.'];
+  $('#empty').innerHTML='<div class="symbol">'+icon(i)+'</div><h2>'+t+'</h2><p>'+d+'</p><button class="btn" data-page="all">모든 앱 보기</button>';
+ }
+ const expanded=$('.search').classList.contains('expanded');
+ $('#clear').hidden=!query.value&&!expanded;$('#shortcut').hidden=!$('#clear').hidden
+}
+function drawer(open){
+ document.body.classList.toggle('drawer',open);$('#drawer').setAttribute('aria-expanded',open);
+ $('main').inert=open;if(open)$('#nav button').focus();
+}
+function changePage(id){
+ if(!Object.hasOwn(pages,id))return;
+ active=id;closeSearch();drawer(false);render();window.scrollTo(0,0);
+}
+function toggleStar(id,button){
+ const a=byId(id);if(fav.has(id))fav.delete(id);else fav.add(id);
+ const saved=storage.set('stars',[...fav]);
+ render();
+ if(button&&!dlg.open)out.querySelector('[data-star="'+id+'"]')?.focus({preventScroll:true});
+ if(dlg.open)showDetails(a);
+ else toast(saved?(fav.has(id)?a.name+' · 즐겨찾기에 추가했습니다.':'즐겨찾기에서 해제했습니다.'):'현재 창에서만 변경 사항이 유지됩니다.');
+}
+function closeSearch(){
+ query.value='';$('.search').classList.remove('expanded');query.blur()
+}
+function startSearch(){
+ if(onPhone())$('.search').classList.add('expanded');
+ drawer(false);render();query.focus();query.select()
+}
+function closeMenu(focus=false){
+ if(anchor){anchor.setAttribute('aria-expanded','false');if(focus)anchor.focus({preventScroll:true})}
+ menu.hidden=true;anchor=null
+}
+function popup(el,html){
+ if(el===anchor){closeMenu(true);return}closeMenu();anchor=el;el.setAttribute('aria-expanded','true');
+ menu.innerHTML=html;menu.hidden=false;
+ const rect=el.getBoundingClientRect(),w=menu.offsetWidth,h=menu.offsetHeight;
+ menu.style.left=Math.max(12,Math.min(innerWidth-w-12,rect.right-w))+'px';
+ menu.style.top=Math.max(12,rect.bottom+h+17>innerHeight?rect.top-h-6:rect.bottom+6)+'px';
+ menu.querySelector('button,a')?.focus({preventScroll:true})
+}
+function dspChoices(a,cls){
+ if(a.id!=='analog-soul')return '';
+ const link=(href,label,glyph)=>'<a class="'+cls+'" data-launch="analog-soul" rel="noopener noreferrer" href="'+href+'" target="'+(prefs.newTab?'_blank':'_self')+'">'+icon(glyph)+label+'</a>';
+ return link(a.url,'공식 사이트에서 열기','link')+link(localDSP,'v3.1.19 원본 바로 열기','music')
+}
+function options(a,el){
+ popup(el,'<button class="option" data-detail="'+a.id+'">'+icon('info')+'앱 정보</button>'+openLink(a,true)+appInstall(a,true)+dspChoices(a,'option')+'<button class="option" data-star="'+a.id+'">'+icon('star')+(fav.has(a.id)?'즐겨찾기 해제':'즐겨찾기 추가')+'</button><button class="option" data-copy="'+a.id+'">'+icon('link')+'앱 링크 복사</button>'+guide(a,'option'))
+}
+const guide=(a,cls='btn')=>'<button type="button" class="'+cls+'" data-guide="'+a.id+'">'+icon('book')+'사용 설명서</button>';
+const manuals=Object.freeze({
+ illustracy:'./manuals/illustracy/illustracy-help.html',
+ posity:'./manuals/posity/information.html',
+ chordity:'./manuals/chordity/manual.html',
+ posty:'./manuals/posty/manual.html',
+ 'analog-soul':'./analog-soul/analog-soul-manual.html',
+ upscaly:'./manuals/upscaly/instruction.html'
+});
+const reader=$('#reader'),readerBody=$('#reader-body');
+let returnFocus=null,readerToken=null;
+function openGuide(id){
+ const a=byId(id);
+ if(!a||!Object.hasOwn(manuals,id))return;
+ returnFocus=dlg.open?dlg.querySelector('[data-guide]'):out.querySelector('[data-more="'+id+'"]');
+ $('#reader-brand').innerHTML=appLogo(a);
+ $('#reader-title').innerHTML=a.name+'<span>사용 설명서</span>';
+ readerBody.innerHTML='<p class="opening" role="status">설명서를 여는 중입니다…</p>';
+ const frame=document.createElement('iframe');
+ frame.title=a.name+' 사용 설명서';
+ frame.className='pending';
+ frame.setAttribute('referrerpolicy','no-referrer');
+ frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');
+ frame.addEventListener('load',()=>{
+  if(frame.parentNode!==readerBody)return;
+  frame.classList.remove('pending');
+  readerBody.querySelector('.opening')?.remove();
+ });
+ frame.src=manuals[id];
+ readerToken='guide-'+id+'-'+Date.now();
+ try{history.pushState({yeonyGuide:readerToken},'')}catch{readerToken=null}
+ readerBody.append(frame);
+ if(!reader.open)reader.showModal();
+}
+function closeGuide(pop=true){
+ if(!reader.open)return;
+ readerBody.replaceChildren();
+ reader.close();
+ returnFocus?.focus({preventScroll:true});returnFocus=null;
+ if(pop&&readerToken&&history.state?.yeonyGuide===readerToken)history.back();
+ readerToken=null;
+}
+$('#reader-close').onclick=()=>closeGuide();
+reader.addEventListener('cancel',e=>{e.preventDefault();closeGuide()});
+reader.addEventListener('click',e=>{
+ if(e.target!==reader)return;
+ const r=reader.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeGuide();
+});
+window.addEventListener('popstate',e=>{
+ if(reader.open&&e.state?.yeonyGuide!==readerToken)closeGuide(false);
+});
+function modal(html,art=''){
+ closeMenu();drawer(false);dlg.classList.remove("setup-modal");dlg.classList.toggle('with-art',!!art);
+ dlg.innerHTML='<button class="symbol close" data-action="close" aria-label="닫기">'+icon('close')+'</button>'+art+'<div class="panel">'+html+'</div>';
+ if(!dlg.open)dlg.showModal();
+ dlg.scrollTop=0
+}
+function showDetails(a){
+ modal('<div class="app-head">'+appLogo(a)+'<div><h2 class="title" id="dialog-title">'+a.name+'</h2><span class="subtitle">'+pages[a.category][0]+'</span></div>'+starButton(a)+'</div><p class="article">'+a.info+'</p>'+(a.id==='analog-soul'?'<p class="route-note">먼저 efx.yeon.at에 연결합니다. 응답을 확인할 수 없으면 작업실에 저장한 v3.1.19 원본을 엽니다.</p>'+dspChoices(a,'option'):'<p class="copy">'+a.url+'</p>') +appInstall(a,true)+'<div class="actions">'+guide(a)+'<button class="btn" data-copy="'+a.id+'">링크 복사</button>'+openLink(a)+'</div>',cardArt(a,true))
+}
+const optionCheck=(id,title,checked)=>'<label class="check-row">'+title+'<input type="checkbox" id="'+id+'" role="switch" '+(checked?'checked':'')+'></label>';
+function settings(){
+ modal('<h2 id="dialog-title">작업실 설정</h2><form id="settings-form"><label class="profile-row"><span class="avatar" id="initial">'+escape(Array.from(prefs.name)[0]||'Y')+'</span><input aria-label="표시 이름" maxlength="32" placeholder="표시 이름" id="nickname" value="'+escape(prefs.name)+'"></label>'+
+ optionCheck('dark','다크 모드',isDark())+optionCheck('newtab','새 탭에서 앱 열기',prefs.newTab)+optionCheck('record','최근 사용 기록 저장',prefs.record)+
+ '<button type="button" class="list-line danger" data-action="erase" '+(!Object.keys(historyMap).length?'disabled':'')+'>최근 사용 기록 지우기</button><p class="note">표시 이름과 즐겨찾기, 최근 사용 기록은 이 브라우저에만 저장됩니다.</p><div class="actions"><button type="button" class="btn" data-action="close">취소</button><button class="btn primary">저장</button></div></form>');
+ $('#nickname').oninput=e=>$('#initial').textContent=Array.from(e.target.value.trim())[0]||'Y';
+ $('#settings-form').onsubmit=e=>{
+  e.preventDefault();prefs.name=$('#nickname').value.trim()||'Yeony';prefs.newTab=$('#newtab').checked;prefs.record=$('#record').checked;
+  theme($('#dark').checked);profile();const saved=savePrefs();render();dlg.close();toast(saved?'설정을 저장했습니다.':'현재 창에 설정을 적용했습니다.')
+ }
+}
+function help(){
+ modal('<h2 id="dialog-title">Yeony Pro Creative Suite</h2><p>여섯 개의 창작 앱을 한곳에서 여는 웹 작업실입니다. 앱의 표지나 이름을 눌러 기능을 살펴보고, 열기를 누르면 해당 앱으로 이동합니다.</p><h3>앱 하나만 설치하기</h3><p>원하는 앱 카드에서 <b>설치</b>를 누르세요. 해당 앱의 설치 페이지를 열고 기기별 안내를 따라 설치하면 아이콘으로 바로 실행할 수 있습니다. 작업실 자체는 상단의 <b>Yeony Pro 설치</b>를 누르세요. 휴대폰에서는 <b>스위트 설치</b>로 표시됩니다.</p><h3>빠르게 찾기</h3><p>검색창에 PSD, 필름, 코드처럼 작업할 내용을 입력하세요. 검색 결과가 하나일 때 Enter로 바로 열 수 있습니다.</p><h3>오프라인 사용</h3><p>처음 온라인에서 불러온 뒤에는 작업실 목록을 오프라인에서도 볼 수 있습니다. Analog Soul은 작업실에서 함께 저장하며, 나머지 다섯 앱의 오프라인 실행은 각 앱의 저장 상태에 따라 달라집니다.</p><h3>내 자료와 기록</h3><p>이 런처는 원본 파일을 읽거나 업로드하지 않습니다. 앱 사이에 파일이 자동으로 전달되지 않습니다.</p><div class="actions"><button class="btn" data-action="settings">설정</button><button class="btn primary" data-action="install">스위트 설치 방법</button></div>')
+}
+/* Shared by the Suite and the independent Analog Soul install page. */
+const isStudio=document.documentElement.hasAttribute('data-studio');
+const suiteLabel='Yeony Pro';
+const liveSuite='https://yeon.pro/';
+const setupHome=location.protocol==='file:' ? liveSuite : new URL(isStudio?'../':'./',location.href).href;
+const deviceNames={iphone:'iPhone',ipad:'iPad',android:'Android',mac:'Mac',pc:'Windows · PC'};
+const browsers={iphone:['Safari'],ipad:['Safari'],android:['Chrome'],mac:['Safari','Chrome','Edge'],pc:['Chrome','Edge']};
+function detectClient(ua,platform,touch){
+ const pad=/iPad/i.test(ua)||(/Mac/i.test(platform+' '+ua)&&touch>1&&!/iPhone|iPod|Android/i.test(ua));
+ const device=pad?'ipad':/iPhone|iPod/i.test(ua)?'iphone':/Android/i.test(ua)?'android':/Mac/i.test(platform+' '+ua)?'mac':'pc';
+ const wanted=/Edg\//i.test(ua)?'Edge':/Chrome|Chromium/i.test(ua)?'Chrome':'Safari';
+ return {device,browser:browsers[device].includes(wanted)?wanted:browsers[device][0]};
+}
+const client=detectClient(navigator.userAgent,navigator.platform,navigator.maxTouchPoints);
+const installRoutes={
+ iphone:{Safari:[
+  'Safari에서 <b>공유</b>를 누르세요. 바로 보이지 않으면 주소창의 <b>페이지 메뉴</b>에서 공유를 선택하세요.',
+  '목록을 아래로 내려 <b>홈 화면에 추가</b>를 누르세요.',
+  '<b>웹 앱으로 열기</b>가 보이면 켜고 이름을 확인한 뒤 <b>추가</b>를 누르세요.'
+ ]},
+ ipad:{Safari:[
+  'Safari 도구 막대의 <b>공유</b> 버튼을 누르세요.',
+  '<b>더 보기</b>를 누르고 <b>홈 화면에 추가</b>를 선택하세요. 바로 보이면 그 항목을 누르세요.',
+  '<b>웹 앱으로 열기</b>가 보이면 켜고 이름을 확인한 뒤 <b>추가</b>를 누르세요.'
+ ]},
+ android:{Chrome:[
+  'Chrome 주소창 오른쪽의 <b>⋮ 더보기</b>를 누르세요.',
+  '<b>설치 및 바로가기 만들기</b> 또는 <b>홈 화면에 추가</b>를 누르세요.',
+  '<b>설치</b>를 선택하고 확인 창에서 앱 이름을 확인한 뒤 설치를 마치세요.'
+ ]},
+ mac:{Safari:[
+  'Mac에서 Safari를 여세요. <b>macOS Sonoma 14 이상</b>에서 사용할 수 있습니다.',
+  '화면 상단 메뉴 막대에서 <b>파일</b>을 열고 <b>Dock에 추가</b>를 선택하세요.',
+  '앱 이름을 확인하고 <b>추가</b>를 누르세요. 이제 Dock에서 아이콘을 눌러 열 수 있습니다.'
+ ]},
+ pc:{Chrome:[
+  'Chrome 오른쪽 위의 <b>⋮ 더보기</b>를 여세요.',
+  '<b>전송, 저장 및 공유</b>에서 <b>페이지를 앱으로 설치…</b>를 선택하세요.',
+  '창에 표시된 앱 이름을 확인하고 <b>설치</b>를 누르세요.'
+ ],Edge:[
+  'Edge 오른쪽 위의 <b>… 설정 및 기타</b>를 여세요.',
+  '<b>추가 도구</b>에서 <b>앱</b>을 여세요. 앱 메뉴가 바로 보이면 그대로 선택하세요.',
+  '<b>이 사이트를 앱으로 설치</b>를 선택하고 앱 이름을 확인한 뒤 <b>설치</b>를 누르세요.'
+ ]}
+};
+let installTarget=null;
+let currentInstalled=false;
+let installBusy=false;
+let chosenDevice=client.device,chosenBrowser=client.browser;
+function setupTarget(a){
+ const name=a?a.name:suiteLabel;
+ const current=isStudio||!a;
+ const analog=a&&a.id==='analog-soul';
+ const base=!a?setupHome:analog?new URL('analog-soul/',setupHome).href:a.url;
+ const url=analog?new URL('studio.html',base).href:base;
+ return {name,current,url,manifest:new URL('manifest.webmanifest',base).href,analog};
+}
+function setupMessage(text){
+ const status=$('#setup-status');
+ if(status){status.textContent=text;status.hidden=!text}
+}
+function nativeReady(t){
+ if(!window.isSecureContext||location.protocol==='file:'||window.top!==window.self)return false;
+ if(t.current){
+  if(standalone()||currentInstalled)return false;
+  if(installEvent)return true;
+ }
+ // The bundled DSP manifest on a private site may require a signed-in visit.
+ if(!t.current&&t.analog&&location.hostname.endsWith('.chatgpt.site'))return false;
+ return typeof navigator.install==='function';
+}
+function syncInstallButtons(){
+ const trigger=$('#install');
+ if(trigger)trigger.hidden=standalone()||currentInstalled;
+ if(!installTarget||!$('#native-install')||!dlg.open)return;
+ const here=client.device===chosenDevice&&client.browser===chosenBrowser;
+ const ready=here&&nativeReady(installTarget);
+ const primary=$('#native-install');
+ primary.hidden=!ready;
+ const visit=$('#install-page');
+ visit.hidden=installTarget.current&&location.protocol!=='file:';
+ visit.classList.toggle('primary',!ready);
+ visit.textContent=ready?'설치 페이지 열기':installTarget.name+' 설치 페이지 열기';
+ if(installTarget.current&&(standalone()||currentInstalled)){
+  setupMessage(standalone()?'현재 이 앱을 독립된 창에서 사용하고 있습니다.':'이 기기에 앱을 설치했습니다.');
+ }
+}
+function installRoute(){
+ const t=installTarget;
+ const m=chosenDevice,b=chosenBrowser;
+ const mobile=['iphone','ipad','android'].includes(m);
+ const ios=m==='iphone'||m==='ipad';
+ const path=installRoutes[m][b]||installRoutes.pc[b];
+ const file=location.protocol==='file:';
+ const canUseCurrent=t.current&&!file;
+ const instructions=canUseCurrent?
+  '<b>'+b+'</b>에서 이 페이지를 열고 다음 순서로 설치하세요.':
+  '<b>설치 페이지 열기</b>를 누르고 <b>'+b+'</b>에서 '+escape(t.name)+' 화면으로 이동하세요.';
+ const hint=ios?'공유 목록 맨 아래의 <b>동작 편집</b>에서 <b>홈 화면에 추가</b>를 찾아보세요.':
+  mobile?'바로가기만 보인다면 기본 Chrome 앱에서 다시 여세요.':
+  b==='Safari'?'Safari의 공유 메뉴에서도 <b>Dock에 추가</b>를 선택할 수 있습니다. 이전 macOS에서는 Chrome으로 전환해 보세요.':
+  '주소창 오른쪽에 설치 아이콘이 보이면 눌러도 됩니다. 설치한 앱은 '+(b==='Edge'?'Edge의 앱 메뉴':'Chrome의 앱 목록')+'에서도 확인할 수 있습니다.';
+ const extra=!t.current?'열린 <b>'+escape(t.name)+'</b> 화면에서 브라우저 메뉴를 열어 주세요. ':'';
+ $('#setup-intro').innerHTML=(file?'<b>내려받은 파일에서는 설치할 수 없습니다.</b> ':'')+instructions;
+ $('#setup-steps').innerHTML=path.map((s,i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div>'+s+'</div></li>').join('');
+ $('#setup-tip').innerHTML=extra+hint;
+ $('#setup-embedded').textContent='앱 안의 미리보기에서 보고 계신다면 아래 주소를 복사해 '+b+' 주소창에 붙여넣으세요.'+(location.hostname.endsWith('.chatgpt.site')&&(t.current||t.analog)?' 비공개 작업실은 로그인 후 이용할 수 있습니다.':'');
+ $('#setup-result').textContent=mobile?'설치 후 홈 화면에서 '+t.name+' 아이콘을 찾아보세요.':b==='Safari'?'':'설치 후 '+(m==='mac'?'Mac의 앱 목록':'시작 메뉴나 앱 목록')+'에서 '+t.name+' 아이콘을 찾아보세요.';
+ $('#setup-result').hidden=!$('#setup-result').textContent;
+ syncInstallButtons();
+}
+function setupBrowsers(){
+ const bs=browsers[chosenDevice];
+ if(!bs.includes(chosenBrowser))chosenBrowser=bs[0];
+ const select=$('#setup-browser');
+ select.innerHTML=bs.map(b=>'<option'+(b===chosenBrowser?' selected':'')+'>'+b+'</option>').join('');
+ select.disabled=bs.length===1;
+}
+function installGuide(a=null){
+ installTarget=setupTarget(a);
+ const t=installTarget;
+ chosenDevice=client.device;chosenBrowser=client.browser;
+ const mark=a?appLogo(a):'<img src="./yeony.svg" alt="" width="42" height="40">';
+ const which=a?(t.analog?'설치 후 아이콘을 누르면 Analog Soul v3.1.19 편집기가 바로 열립니다.':'설치 후 아이콘을 누르면 '+escape(t.name)+' 앱이 바로 열립니다.'):'<b>Yeony Pro Creative Suite</b>만 설치합니다. 여섯 앱은 각 카드의 <b>설치</b>를 눌러 필요한 앱만 따로 추가할 수 있습니다.';
+ const opts=Object.entries(deviceNames).map(([d,n])=>'<option value="'+d+'"'+(chosenDevice===d?' selected':'')+'>'+n+'</option>').join('');
+ modal('<div class="setup-head">'+mark+'<div><div class="setup-kicker">PWA 설치 방법</div><h2 id="dialog-title">'+escape(t.name)+' 설치</h2></div></div>'+
+  '<p class="setup-which">'+which+'</p>'+
+  '<div class="setup-choice"><label>기기<span><select id="setup-device">'+opts+'</select>'+icon('down')+'</span></label><label>브라우저<span><select id="setup-browser"></select>'+icon('down')+'</span></label></div>'+
+  '<div class="setup-cta"><button type="button" class="btn primary" id="native-install" hidden>'+icon('install')+'지금 설치</button><a id="install-page" class="btn" rel="noopener noreferrer" target="_blank" href="'+escape(t.url)+'" hidden></a></div>'+
+  '<p role="status" id="setup-status" tabindex="-1" hidden></p>'+
+  '<div aria-live="polite"><p id="setup-intro"></p><ol id="setup-steps"></ol><p id="setup-result"></p></div>'+
+  '<details class="setup-trouble"><summary>설치 메뉴가 보이지 않나요?'+icon('down')+'</summary><p id="setup-tip"></p><p id="setup-embedded"></p></details>'+
+  '<div class="setup-copy"><input class="copybox" aria-label="설치 주소" value="'+escape(t.url)+'" readonly><button type="button" id="copy-install" class="btn">주소 복사</button></div>');
+ dlg.classList.add('setup-modal');
+ setupBrowsers();installRoute();
+ $('#setup-device').onchange=e=>{
+  chosenDevice=e.target.value;
+  chosenBrowser=chosenDevice===client.device?client.browser:browsers[chosenDevice][0];
+  setupBrowsers();setupMessage('');installRoute()
+ };
+ $('#setup-browser').onchange=e=>{chosenBrowser=e.target.value;setupMessage('');installRoute()};
+ $('#native-install').onclick=()=>promptForInstall(t);
+ $('#copy-install').onclick=async e=>{
+  const btn=e.currentTarget;
+  try{await navigator.clipboard.writeText(t.url);btn.textContent='복사됨';setTimeout(()=>btn.textContent='주소 복사',1800)}
+  catch{if(!btn.isConnected)return;const field=$('.setup-copy input');field.focus();field.select();setupMessage('선택된 주소를 복사하세요.')}
+ };
+}
+async function promptForInstall(t){
+ if(installBusy||!nativeReady(t))return;
+ installBusy=true;
+ const button=$('#native-install');
+ button.disabled=true;
+ const tell=msg=>{if(dlg.open&&installTarget===t){setupMessage(msg);$('#setup-status')?.focus({preventScroll:true})}};
+ try{
+  if(t.current&&installEvent&&typeof navigator.install!=='function'){
+   const pending=installEvent;installEvent=null;
+   await pending.prompt();
+   const choice=await pending.userChoice;
+   if(!currentInstalled)tell(choice.outcome==='accepted'?'브라우저에서 설치 요청을 수락했습니다.':'설치 창을 닫았습니다. 아래 안내에 따라 다시 진행할 수 있습니다.')
+  }else{
+   // A prompt captured for Yeony Pro can never install an individual app.
+   if(t.current)await navigator.install();
+   else await navigator.install({manifest:t.manifest});
+   tell(t.name+' 설치 또는 열기 요청을 처리했습니다.')
+  }
+ }catch(error){
+  tell(error.name==='AbortError'?'설치가 취소되었거나 권한이 허용되지 않았습니다.':t.current?'아래 단계에 따라 브라우저 메뉴에서 설치해 주세요.':'설치 페이지를 연 뒤 브라우저 메뉴에서 설치해 주세요.')
+ }finally{
+  installBusy=false;button.disabled=false;syncInstallButtons()
+ }
+}
+window.addEventListener('beforeinstallprompt',e=>{
+ e.preventDefault();installEvent=e;syncInstallButtons()
+});
+window.addEventListener('appinstalled',()=>{
+ currentInstalled=true;installEvent=null;
+ if(dlg.open&&installTarget?.current&&$('#native-install')){setupMessage('이 기기에 앱을 설치했습니다.');$('#setup-status')?.focus({preventScroll:true})}
+ else toast((isStudio?'Analog Soul':'Yeony Pro')+' 설치가 완료되었습니다.');
+ syncInstallButtons()
+});
+
+
+async function copy(a,b){
+ const url=a.id==='analog-soul'&&location.protocol!=='file:'?new URL(dspLaunch,location.href).href:a.url;
+ try{
+  await navigator.clipboard.writeText(url);
+  if(dlg.open){b.textContent='복사됨';setTimeout(()=>{b.textContent='링크 복사'},1400)}
+  else toast('앱 링크를 복사했습니다.')
+ }catch{
+  modal('<h2 id="dialog-title">앱 링크 복사</h2><input aria-label="앱 주소" readonly class="copybox" style="width:100%" value="'+url+'"><p class="note">선택한 주소를 복사하세요.</p>');$('.copybox').select()
+ }
+}
+function connection(){
+ document.body.classList.toggle('offline',!navigator.onLine);$('#online').textContent=navigator.onLine?'온라인':'오프라인';
+ $('#notice').hidden=navigator.onLine;
+ if(!navigator.onLine)$('#notice').textContent='오프라인입니다. 아직 기기에 저장하지 않은 앱을 열려면 인터넷에 연결하세요.'
+}
+function track(a){
+ if(!prefs.record)return;historyMap[a.id]=Date.now();storage.set('recent',historyMap)
+}
+function act(action){
+ switch(action){
+  case 'close':dlg.close();break;
+  case 'install':installGuide();break;
+  case 'help':help();break;
+  case 'settings':settings();break;
+  case 'erase':
+   modal('<h2 id="dialog-title">최근 사용 기록 지우기</h2><p>이 기기의 런처에서 최근에 연 앱 목록을 비웁니다. 즐겨찾기와 각 앱의 작업 파일은 유지됩니다.</p><div class="actions"><button class="btn" data-action="settings">취소</button><button class="btn primary" data-action="confirm">지우기</button></div>');break;
+  case 'confirm':historyMap={};storage.set('recent',{});dlg.close();render();toast('최근 사용 기록을 지웠습니다.');break
+ }
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button,a');
+ if(!el||(!el.dataset.more&&el.id!=='sort'))closeMenu();
+ if(!el)return;
+ const d=el.dataset;
+ if(d.launch){track(byId(d.launch));if(dlg.open)dlg.close();setTimeout(render,0);return}
+ if(el.matches('.brand')){e.preventDefault();changePage('all');return}
+ if(d.installApp){installGuide(byId(d.installApp));return}
+ if(d.guide){openGuide(d.guide);return}
+ if(d.action)act(d.action);
+ if(d.page)changePage(d.page);
+ if(d.view){prefs.view=d.view;savePrefs();render()}
+ if(d.star)toggleStar(d.star,el);
+ if(d.detail)showDetails(byId(d.detail));
+ if(d.more)options(byId(d.more),el);
+ if(d.copy)copy(byId(d.copy),el);
+ if(d.sort){prefs.sort=d.sort;savePrefs();render();$('#sort').focus()}
+});
+$('#sort').onclick=e=>popup(e.currentTarget,Object.entries(sorts).map(([key,label])=>'<button class="option '+(key===prefs.sort?'active':'')+'" data-sort="'+key+'">'+label+(prefs.sort===key?'<span class="end">'+icon('check')+'</span>':'')+'</button>').join(''));
+$('#theme-btn').onclick=()=>theme(!isDark());
+$('#drawer').onclick=()=>drawer(!document.body.classList.contains('drawer'));
+$('.shade').onclick=()=>drawer(false);
+$('#install').onclick=()=>installGuide();
+$('#avatar').onclick=settings;
+$('.mobile-search').onclick=startSearch;
+$('#clear').onclick=()=>{closeSearch();render()};
+query.oninput=()=>{render();window.scrollTo(0,0)};
+$('.search').onsubmit=e=>{e.preventDefault();const list=visible();if(list.length===1)out.querySelector('[data-launch]').click();else if(list.length)out.querySelector('[data-detail]').focus()};
+dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}});
+document.addEventListener('keydown',e=>{
+ if(dlg.open||reader.open)return;
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();closeMenu();startSearch()}
+ if(e.key==='Escape'){
+  if(!menu.hidden)closeMenu(true);
+  else if(document.body.classList.contains('drawer')){drawer(false);$('#drawer').focus()}
+  else{closeSearch();render()}
+ }
+ if(!menu.hidden&&['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();const items=$$('#menu .option');items[(items.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:-1)+items.length)%items.length].focus()}
+});
+menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget)&&e.relatedTarget!==anchor)closeMenu()});
+window.addEventListener('resize',()=>{closeMenu();if(innerWidth>1024)drawer(false);if(!onPhone())$('.search').classList.remove('expanded')});
+window.addEventListener('scroll',()=>closeMenu(),{passive:true});
+window.addEventListener('online',connection);window.addEventListener('offline',connection);
+window.addEventListener('storage',e=>{
+ if(e.key==='yeony:stars'){fav.clear();for(const id of storage.get('stars',[]))if(byId(id))fav.add(id);render()}
+ if(e.key==='yeony:recent'){historyMap=storage.get('recent',{});render()}
+});
+if(/Mac|iPhone|iPad/.test(navigator.platform))$('#shortcut').textContent='⌘ K';
+
+async function chooseDSP(remote){
+ if(!navigator.onLine||location.protocol==='file:')return localDSP;
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),2500);
+ try{
+  const check=await fetch(remote,{method:'HEAD',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:controller.signal});
+  return check.ok&&/^text\/html(?:;|$)/i.test(check.headers.get('content-type')||'')?remote:localDSP;
+ }catch{return localDSP}
+ finally{clearTimeout(timer)}
+}
+async function enterDSP(){
+ const app=byId('analog-soul');
+ document.title='Analog Soul · Yeony Pro Creative Suite';
+ const stage=document.createElement('div');
+ stage.innerHTML='<main class="launch-screen"><section class="card">'+cardArt(app,true)+'<div class="panel"><div class="app-head">'+appLogo(app)+'<h1 class="title">Analog Soul</h1></div><p role="status">공식 사이트에 연결하고 있습니다.</p><div class="actions"><a href="./" class="btn">작업실</a><a href="'+localDSP+'" class="btn primary">v3.1.19 바로 열기</a></div></div></section></main>';
+ document.body.append(stage);
+ let cancelled=false;
+ for(const link of stage.querySelectorAll('a'))link.onclick=()=>{cancelled=true};
+ const next=await chooseDSP(app.url);
+ if(!cancelled)location.replace(next)
+}
+const params=new URLSearchParams(location.search);
+if(params.get('open')==='analog-soul'){
+ enterDSP();
+}else{
+$('#install').hidden=standalone();theme(isDark(),false);profile();setupNav();connection();
+const destination=params.get('view');
+if(Object.hasOwn(pages,destination))active=destination;
+render();
+function openInstallLink(){
+ const route=location.hash.match(/^#install(?:=([a-z-]+))?$/);
+ if(!route||(route[1]&&!byId(route[1])))return;
+ installGuide(byId(route[1]));
+ try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+}
+openInstallLink();
+window.addEventListener('hashchange',openInstallLink);
+if('serviceWorker'in navigator && location.protocol!=='file:'){
+ navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{toast('오프라인 저장을 준비하지 못했습니다. 온라인에서는 계속 사용할 수 있습니다.')})
+}
+}
+
+</script>
+</body></html>

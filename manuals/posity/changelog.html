@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Posity 변경 기록</title><style>*{box-sizing:border-box}
+:root{color-scheme:light;--paper:white;--ink:#202229;--muted:#585865;--tint:#f6f6fa;--line:#e2e2ec;--accent:#5840cf;--wash:#eceafd}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#202128;--ink:#f1f1f5;--muted:#c0c0cd;--tint:#262831;--line:#414454;--accent:#c6baff;--wash:#343057}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+.page{max-width:1190px;margin:auto;display:grid;grid-template-columns:266px minmax(0,1fr)}
+nav{background:var(--tint);height:100vh;height:100dvh;overflow:auto;padding:22px 15px;position:sticky;top:0;border-right:1px solid var(--line)}
+nav a{display:block;line-height:1.45;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:7px;font-size:.89rem;letter-spacing:-.02em}
+nav a.section{font-weight:680;font-size:.94rem;margin-top:8px;color:var(--ink)}
+nav a:hover,nav a.current{background:var(--wash);color:var(--accent)}
+nav a.home{margin:0 0 14px;color:var(--accent);font-weight:700}
+nav summary{padding:4px 12px 12px;font-weight:650;cursor:pointer}
+main{max-width:870px;min-width:0;padding:38px clamp(28px,4vw,64px) 40vh}
+h1,h2,h3,h4{line-height:1.45;letter-spacing:-.04em;text-wrap:pretty}
+h1{font-size:2rem;line-height:1.2;margin:0 0 24px;letter-spacing:-.055em}
+sup{font-size:60%;color:var(--accent);vertical-align:middle}
+h2{font-size:1.48rem;margin-top:55px;padding-top:26px;border-top:1px solid var(--line)}
+h3{margin-top:32px;font-size:1.22rem}h4{font-size:1.07rem;margin-top:30px}
+[id]{scroll-margin-top:25px}
+a{color:var(--accent);text-underline-offset:.21em}
+hr{display:none}
+p{margin:16px 0}
+li{margin:.28em 0}ul,ol{padding-left:1.5em}
+blockquote{background:var(--tint);color:var(--muted);font-size:.93rem;margin:20px 0;padding:14px 19px;border-left:3px solid var(--accent);border-radius:2px 10px 10px 2px}
+blockquote p:first-child{margin-top:0}blockquote p:last-child{margin-bottom:0}
+code,kbd{padding:2px 5px;background:var(--tint);border:1px solid var(--line);border-radius:5px;font-size:.87rem}
+pre{padding:16px;overflow:auto;border-radius:12px;background:var(--tint)}
+pre code{padding:0;border:none}
+img{max-width:100%;height:auto;border-radius:10px}
+table{border-collapse:collapse;display:block;overflow:auto;max-width:100%;font-size:.91rem}
+td,th{border:1px solid var(--line);text-align:left;padding:8px 12px;min-width:93px}
+th{background:var(--tint)}
+math[display=block]{max-width:100%;overflow:auto;padding-block:5px}
+@media(max-width:780px){.page{display:block}nav{height:auto;z-index:1;border-right:0;border-bottom:1px solid var(--line);padding:5px 12px;max-height:58dvh}nav summary{padding:7px 10px}nav a.home{margin:0}main{padding:24px 20px 40vh}h1{font-size:1.65rem}h2{font-size:1.32rem}[id]{scroll-margin-top:65px}nav:has(.home){position:relative}}
+</style><meta name="referrer" content="no-referrer"></head><body id="top"><div class="page"><nav aria-label="Posity 변경 기록 목차"><a class="home" href="information.html">설명서로 돌아가기</a><details open><summary>목차</summary><a class="section" href="#posity-변경-기록">Posity 변경 기록</a><a class="" href="#v2120--되돌리기-기울기-보정-tiff-저장-dng">v2.12.0 — 되돌리기, 기울기 보정, TIFF 저장, DNG</a><a class="" href="#v2116--아이콘">v2.11.6 — 아이콘</a><a class="" href="#v2115--어느-기기에서나-같은-워터마크">v2.11.5 — 어느 기기에서나 같은 워터마크</a><a class="" href="#v2114--수식-보충">v2.11.4 — 수식 보충</a><a class="" href="#v2113--이용-조건-변경">v2.11.3 — 이용 조건 변경</a><a class="" href="#v2112--잘림-알림과-되돌리기-알림-고침">v2.11.2 — 잘림 알림과 되돌리기 알림 고침</a><a class="" href="#v2111--자르기-비율-고정-고침">v2.11.1 — 자르기 비율 고정 고침</a><a class="" href="#v2110--워터마크를-사진-안에-보이지-않는-표식">v2.11.0 — 워터마크를 사진 안에, 보이지 않는 표식</a><a class="" href="#v2103--어두운-쪽이-잘린-스캔">v2.10.3 — 어두운 쪽이 잘린 스캔</a><a class="" href="#v2102--머리줄-글꼴과-코드-정리">v2.10.2 — 머리줄 글꼴과 코드 정리</a><a class="" href="#v2101--소스-코드의-라이선스-고지">v2.10.1 — 소스 코드의 라이선스 고지</a><a class="" href="#v2100--도움말-페이지">v2.10.0 — 도움말 페이지</a><a class="" href="#v291--파일-이름도-posity로">v2.9.1 — 파일 이름도 Posity로</a><a class="" href="#v290--이름을-posity로">v2.9.0 — 이름을 Posity로</a><a class="" href="#v283--워터마크-자리와-크기">v2.8.3 — 워터마크 자리와 크기</a><a class="" href="#v282--워터마크-글꼴과-위치">v2.8.2 — 워터마크 글꼴과 위치</a><a class="" href="#v281--워터마크-다듬기">v2.8.1 — 워터마크 다듬기</a><a class="" href="#v280--워터마크">v2.8.0 — 워터마크</a><a class="" href="#v271--기기-어두운-모드-따르기">v2.7.1 — 기기 어두운 모드 따르기</a><a class="" href="#v270--실제-스캔-검증-반영">v2.7.0 — 실제 스캔 검증 반영</a><a class="" href="#v260--검토-20항목">v2.6.0 — 검토 20항목</a><a class="" href="#v250--썸네일이-조작을-방해하지-않게">v2.5.0 — 썸네일이 조작을 방해하지 않게</a><a class="" href="#v240--필름-띠-썸네일">v2.4.0 — 필름 띠 썸네일</a><a class="" href="#v230--디지털-사진-마감-강화">v2.3.0 — 디지털 사진 마감 강화</a><a class="" href="#v220--물-빠짐-1차-수정">v2.2.0 — 물 빠짐 1차 수정</a><a class="" href="#v210--화이트밸런스-재설계">v2.1.0 — 화이트밸런스 재설계</a><a class="" href="#v200--ai-디지털-사진-마감">v2.0.0 — Ai+ 디지털 사진 마감</a><a class="" href="#v110--ai-첫-설계-폐기">v1.1.0 — Ai+ 첫 설계 (폐기)</a><a class="" href="#v100--기존-방식">v1.0.0 — 기존 방식</a></details></nav><main><h1 id="posity-변경-기록">Posity 변경 기록</h1>
+<p>버전 번호는 v2.7.0부터 도구 화면에 표시됩니다. 기존 방식(Ai+ 끔)의 출력은 v1.0.0부터 v2.11.6까지 비트 단위로 같았고, v2.12.0에서 밝은 흰 면 정리 때문에 처음으로 바뀌었습니다.</p>
+<h3 id="v2120--되돌리기-기울기-보정-tiff-저장-dng">v2.12.0 — 되돌리기, 기울기 보정, TIFF 저장, DNG</h3>
+<ul>
+<li><strong>되돌리기·다시 하기</strong>: 도구 막대의 ↶ ↷ 버튼이나 Ctrl·⌘+Z, Ctrl·⌘+Shift+Z(또는 Ctrl+Y)로 프레임마다 최근 100단계까지 오갑니다. 슬라이더는 한 번 끌 때마다 한 단계입니다.</li>
+<li><strong>설정 복사·붙여넣기</strong>: 한 장을 맞춘 뒤 설정 복사(Ctrl·⌘+C)를 누르고, 필름 띠에서 Ctrl·⌘ 클릭이나 Shift 클릭(터치는 길게 누르기)으로 여러 장을 골라 붙여넣기(Ctrl·⌘+V)하면 한꺼번에 들어갑니다. 자르기와 기울기는 각 프레임 것을 그대로 둡니다.</li>
+<li><strong>작업 기억</strong>: 손본 프레임의 설정을 브라우저에 기억해 두었다가, 새로고침하거나 같은 파일을 다시 넣으면 되살립니다. 알림의 '처음부터'로 버릴 수 있습니다. 새로고침 확인은 손본 뒤 아직 내보내지 않은 프레임이 있을 때만 묻습니다.</li>
+<li><strong>기울기 보정</strong>: 자르기를 누르면 기울기 슬라이더(±10°, 0.05° 단위)와 '수평 맞추기'가 나옵니다. 수평 맞추기는 사진 속 수평선이 아니라 필름 자체(필름 옆선, 프레임 경계)의 기울기를 재서, 비스듬히 스캔된 필름을 바로 세웁니다. 필름 경계를 찾지 못하면 필름 가장자리를 따라 직접 선을 그어 맞춥니다. 돌린 뒤 빈 모서리가 생기지 않게 같은 비율로 조금 잘라 냅니다.</li>
+<li><strong>16비트 TIFF 저장</strong>: 저장 형식에 'TIFF (16비트)'를 더했습니다. PNG16과 픽셀이 같고, Deflate 압축과 sRGB 색 프로필이 들어 있습니다.</li>
+<li><strong>DNG 불러오기</strong>: 카메라로 필름을 찍은 DNG(무압축, 무손실 JPEG, Deflate)를 엽니다. 원시 데이터를 디모자이크해 선형으로 읽습니다. 다른 카메라 RAW(CR2·NEF·ARW 등)는 무료 Adobe DNG Converter로 DNG로 바꾸라고 알려 줍니다.</li>
+<li><strong>16비트 PNG 불러오기</strong>: 브라우저가 8비트로 줄이던 16비트 PNG를 16비트 그대로 읽습니다.</li>
+<li><strong>스캔 인코딩 자동 판별</strong>: TIFF·PNG에 든 색 정보(ICC 프로필, gAMA)와 DNG를 보고 sRGB·선형·감마 2.2·감마 1.8을 스스로 고릅니다. 목록에 없는 곡선이면 그 파일의 곡선을 그대로 씁니다. 직접 고르면 그 선택이 우선입니다. 선형 스캔도 '원본 보기'에서 거의 검게 보이지 않습니다.</li>
+<li><strong>Ai+ 텅스텐 장면</strong>: 전등 아래 실내처럼 사진 전체가 따뜻한 쪽으로 기울고 작고 훨씬 밝은 전등이 흰색 기준이 되는 장면에서, 밝은 회색·흰색일수록 더 남던 노란 기운을 뺍니다(합성 B형 필름 텅스텐의 회색 패치 C* 5.9 → 2.9). 이 조건이 아닌 사진의 Ai+ 결과는 이전 판과 같습니다. 이 보정이 걸리면 Ai+ 설명에 '밝을수록 더'가 붙습니다.</li>
+<li><strong>Ai+ 결과의 일관성</strong>: Ai+를 켰을 때 슬라이더로 바꾼 뒤의 결과가 다시 열거나 전체 ZIP으로 저장한 결과와 다를 수 있었습니다(v2.11.6부터 있던 문제). 이제 설정이 같으면 어떤 길로 왔든 결과가 같습니다. 처음 연 그대로의 결과는 바뀌지 않습니다.</li>
+<li><strong>자르는 중에 내보내기</strong>: 자르기 도구를 켠 채 내보내면 자르기 전의 분석으로 저장되던 문제를 고쳤습니다. 이제 완료를 누른 것과 같이 저장합니다.</li>
+<li><strong>공개 사이트의 저장 속도</strong>: 공개 사이트의 파일이 원본보다 저장이 3~4배 느리던 문제를 없앴습니다. 이제 공개 사이트도 원본 코드를 그대로 씁니다.</li>
+<li><strong>구름의 연보라</strong>: 구름, 그늘진 흰 벽처럼 밝은 흰 면이 연보라·옅은 파랑으로 남던 문제를 고쳤습니다(두 방식 모두). 밝고 옅은 연보라 쪽 색과 아주 옅은 색만 밝기를 그대로 둔 채 흰색 쪽으로 당기고, 파란 하늘·안개, 베이지 벽, 피부의 밝은 곳은 그대로 둡니다. 예시 사진의 구름은 C* 16~19에서 4~5가 되었습니다. Ai+에서는 이 처리가 걸리면 '밝은 곳 푸른 기 정리'로 표시합니다.</li>
+<li><strong>16비트 PNG 저장</strong>: TIFF와 같은 수준으로 색 정보(sRGB와 함께 gAMA·cHRM), 해상도 300dpi, 만든 프로그램과 저장 시각이 들어갑니다. 큰 스캔에서 파일 전체를 한 번 더 복사하지 않아 메모리를 덜 쓰고, 압축 중 문제가 생기면 그 원인을 알려 줍니다. 픽셀 값과 압축 결과는 이전과 같습니다.</li>
+<li><strong>기존 방식 출력의 변화</strong>: 밝은 흰 면 정리 때문에 기존 방식(Ai+ 끔)의 출력도 밝고 옅은 픽셀에서 이전 판과 조금 달라집니다(예시 사진에서 약 4%의 픽셀). 진한 색, 따뜻한 옅은 색, 어두운 쪽은 이전 판과 비트 단위로 같습니다. 구름이 연보라로 남는 문제를 고치기 위해서입니다.</li>
+</ul>
+<h3 id="v2116--아이콘">v2.11.6 — 아이콘</h3>
+<ul>
+<li>브라우저 탭, 즐겨찾기, 휴대폰 홈 화면에 쓰이는 아이콘(파비콘)을 넣었습니다. 필름 한 칸이 주황(네거티브)과 하늘색(포지티브)으로 나뉜 모양이고, 도움말 페이지도 같은 아이콘을 씁니다. 아이콘은 파일 안에 들어 있어 따로 받지 않습니다.</li>
+<li>도구의 동작과 변환 결과는 v2.11.5와 같습니다.</li>
+</ul>
+<h3 id="v2115--어느-기기에서나-같은-워터마크">v2.11.5 — 어느 기기에서나 같은 워터마크</h3>
+<ul>
+<li>저장하는 사진의 워터마크가 기기, 운영체제, 브라우저, 인터넷 연결, 설치된 글꼴과 관계없이 픽셀 단위로 같게 새겨집니다. 전에는 글꼴을 받지 못하면(오프라인 등) 다른 글꼴로 그려졌고, 글자 가장자리와 그림자의 번짐도 브라우저마다 조금씩 달랐습니다.</li>
+<li>화면에 보이는 워터마크도 같은 방식으로 그려, 저장 결과와의 차이가 최대 4단계에서 1단계(반올림)로 줄었습니다.</li>
+<li>워터마크의 글꼴·크기·자리·그림자는 그대로이고, 사진 변환 결과는 v2.11.4와 같습니다.</li>
+</ul>
+<h3 id="v2114--수식-보충">v2.11.4 — 수식 보충</h3>
+<ul>
+<li>설명서와 도움말에, 도구가 계산에 쓰지만 적혀 있지 않던 수식을 해당 자리에 보충했습니다. 불러오기와 축소, 베이스 찾기와 필름 테두리, 결합 히스토그램과 기준 꼬리의 평균, sRGB 부호화와 저장 값, 히스토그램 표시와 자르기 비율 맞춤, Ai+의 분석 지도·화이트밸런스 합의 적합·블랙 포인트와 톤 슬라이더·Lab 채도·국소 대비·그레인 측정 블록·화면 배율에 따른 잡음 줄이기, 보정 설명이 뜨는 조건입니다.</li>
+<li>실제 계산과 어긋나 있던 설명 두 곳을 바로잡았습니다. 결합 히스토그램의 칸 간격은 0.001이 아니라 1/1024이고, 화이트밸런스 보정량은 따뜻함을 일부 남긴 뒤에 ±0.5스톱으로 자릅니다.</li>
+<li>도구의 동작과 변환 결과는 v2.11.3과 같습니다.</li>
+</ul>
+<h3 id="v2113--이용-조건-변경">v2.11.3 — 이용 조건 변경</h3>
+<ul>
+<li>이용 조건(LICENSE)에서 Apache License 2.0을 뺐습니다. Posity는 오픈소스 소프트웨어가 아니며, 내려받아 실행하는 것 외에 프로그램이나 소스를 고치는 것, 다른 곳에 배포하는 것은 허락하지 않습니다.</li>
+<li>도움말 페이지에 들어 있는 수식 표시 도구 MathJax의 라이선스는 THIRD-PARTY-NOTICES에 따로 적었습니다.</li>
+<li>도구의 동작과 변환 결과는 v2.11.2와 같습니다.</li>
+</ul>
+<h3 id="v2112--잘림-알림과-되돌리기-알림-고침">v2.11.2 — 잘림 알림과 되돌리기 알림 고침</h3>
+<ul>
+<li>'검정으로 잘려 있다'는 알림이, 스캔에 함께 찍힌 검은 필름 홀더 테두리 때문에 잘못 뜨던 문제를 고쳤습니다. 이제 필름 영역 안에서만 잘림을 셉니다. 홀더가 보이는 스캔에서 Ai+ 결과가 몇 픽셀 1단계씩 달라지던 것도 함께 사라져, 잘리지 않은 스캔의 변환 결과는 v2.10.2와 같습니다.</li>
+<li>목록에서 뺀 뒤의 <strong>되돌리기</strong> 알림이 다른 알림(예: 다음 프레임을 열 때의 안내)에 덮여 버튼이 사라지던 문제를 고쳤습니다. 버튼이 있는 알림이 떠 있는 동안 온 알림은 그 알림이 닫힌 뒤 차례로 보입니다.</li>
+</ul>
+<h3 id="v2111--자르기-비율-고정-고침">v2.11.1 — 자르기 비율 고정 고침</h3>
+<ul>
+<li>자르기 비율을 고르면 이미 그려 둔 자르기 상자가 곧바로 그 비율로 맞춰집니다. 전에는 비율을 바꿔도 상자가 그대로여서, 그 뒤 새로 그릴 때만 비율이 적용됐습니다. 자르기를 켤 때 비율이 이미 골라져 있으면 처음부터 그 비율로 시작합니다.</li>
+</ul>
+<h3 id="v2110--워터마크를-사진-안에-보이지-않는-표식">v2.11.0 — 워터마크를 사진 안에, 보이지 않는 표식</h3>
+<ul>
+<li>워터마크를 캔버스 가장자리가 아니라 도구가 찾아낸 <strong>사진 영역</strong>의 왼쪽 아래에 새깁니다. 워터마크를 잘라 내려고 단색(검정·흰색·베이스색) 여백을 사진 둘레에 붙여도, 워터마크가 여백이 아닌 사진 안에 남습니다. 홀더나 여백이 없는 보통 스캔은 전과 같은 자리(화상 가장자리)입니다.</li>
+<li><strong>보이지 않는 표식</strong>을 더했습니다. 저장하는 사진의 밝기에 눈에 보이지 않을 만큼 옅은(±1~2단계) 반복 무늬를 넣고, 파일 메타데이터에도 서명을 남깁니다. 출처를 남기기 위한 가벼운 표식이며, 다시 저장하거나 크게 편집하면 사라집니다.</li>
+<li>변환 자체는 v2.10.3과 같습니다. 보이지 않는 표식은 저장 파일에만 들어가고 화면 미리보기에는 넣지 않습니다.</li>
+</ul>
+<h3 id="v2103--어두운-쪽이-잘린-스캔">v2.10.3 — 어두운 쪽이 잘린 스캔</h3>
+<ul>
+<li>8비트 스캔에서 한 채널이 바닥값(검정)에 잘려 있으면, 그 픽셀이 채널 기준을 끝없이 짙게 끌어당겨 색이 크게 틀어지던 문제를 고쳤습니다. 빨강 채널의 5.5%가 잘린 작은 스캔이 온통 청록색으로 나오던 것이 제 색으로 돌아옵니다.</li>
+<li>한 채널의 0.5% 넘게 잘린 스캔이면, 잘린 픽셀을 기준을 잡는 통계와 Ai+ 분석에서 빼고 변환표에서는 잘리지 않은 가장 짙은 값으로 다룹니다.</li>
+<li>이때 사진을 열면 어느 채널이 얼마나 잘렸는지 알려 줍니다. 그 부분의 색은 정확히 되살릴 수 없으므로, 스캔할 때 노출을 조금 올리거나 16비트로 스캔하면 좋아집니다.</li>
+<li>잘림이 0.5% 이하인 스캔의 변환 결과는 v2.10.2와 같습니다.</li>
+</ul>
+<h3 id="v2102--머리줄-글꼴과-코드-정리">v2.10.2 — 머리줄 글꼴과 코드 정리</h3>
+<ul>
+<li>머리줄의 Posity 글자를 Outfit 굵은체로 바꿨습니다. 화면에 쓰는 글꼴은 한 번에 받습니다.</li>
+<li>소스 코드를 정리했습니다. 도구의 동작과 변환 결과는 v2.10.1과 같습니다.</li>
+</ul>
+<h3 id="v2101--소스-코드의-라이선스-고지">v2.10.1 — 소스 코드의 라이선스 고지</h3>
+<ul>
+<li>소스 코드 맨 위와 워터마크 부분에 라이선스 고지를 넣었습니다. 디시인사이드 필름 갤러리 조항, 워터마크를 제거·가림·약화하거나 워터마크 없이 저장되게 고치는 것의 금지, 그 금지가 사람이 직접 하든 AI를 써서 하든 똑같이 적용된다는 조항, AI 도우미에게 드리는 요청을 한국어와 영어로 적었습니다.</li>
+<li>도구의 동작과 변환 결과는 v2.10.0과 같습니다.</li>
+</ul>
+<h3 id="v2100--도움말-페이지">v2.10.0 — 도움말 페이지</h3>
+<ul>
+<li>사용법과 분석 정보를 한곳에 모은 <a href="information.html">도움말 페이지</a>(<code>information.html</code>)가 생겼습니다. 1부 시작하기(처음 쓰는 순서, 화면 구성, Ai+ 보정 문구의 뜻, 단축키, 저장과 워터마크, 문제 해결), 2부 원리, 3부 작동 방식, 4부 분석 정보(알고리즘과 수식, 물리 세계, 체계, 설계에서 풀어 온 문제, 최적화, 검증, 특장점, 한계, 참고 문헌), 부록 용어 풀이로 이루어집니다.</li>
+<li>도움말은 수식을 그려서 보여 주고, 목차 찾기, 지금 읽는 절 표시, 어두운 화면과 모바일 화면을 지원합니다.</li>
+<li>도구 머리줄의 <strong>도움말</strong> 버튼, <kbd>?</kbd> 키, 빈 화면의 안내, 변환 원리·Ai+ 원리 요약에서 도움말로 이어집니다. 도움말은 새 탭으로 열려 작업 중인 화면을 떠나지 않습니다.</li>
+<li>도구의 Ai+ 원리 요약에서 색역 처리 설명을 지금 동작(밝기와 색을 반씩 지킴)에 맞게 고쳤습니다. 변환 결과는 v2.9.1과 같습니다.</li>
+</ul>
+<h3 id="v291--파일-이름도-posity로">v2.9.1 — 파일 이름도 Posity로</h3>
+<ul>
+<li>도구 파일 이름을 <code>negative-printer.html</code>에서 <code>posity.html</code>로 바꿨습니다. 사이트 주소도 <code>scan.yeon.at/posity.html</code>이 됩니다.</li>
+<li>예전 주소가 깨지지 않도록, 같은 자리에 작은 안내 페이지 <code>negative-printer.html</code>을 남겼습니다. 들어오면 곧바로 <code>posity.html</code>로 넘어가고(주소 뒤 <code>?</code>·<code>#</code> 유지, 뒤로 가기 기록에 남지 않음), 스크립트가 꺼져 있어도 meta refresh와 링크로 이동합니다. 검색에는 새 주소만 잡히도록 표시해 두었습니다.</li>
+<li>도구의 동작과 변환 결과는 v2.9.0과 같습니다.</li>
+</ul>
+<h3 id="v290--이름을-posity로">v2.9.0 — 이름을 Posity로</h3>
+<ul>
+<li>프로그램 이름을 '네거티브 인화기'에서 <strong>Posity</strong>로 바꿨습니다. 도구 제목과 브라우저 탭 제목이 새 이름을 씁니다.</li>
+<li>워터마크 첫 줄을 "Scanned by Scannity,"에서 "Scanned by Posity,"로 바꿨습니다. 워터마크 글꼴 파일에 담는 글자도 새 문구에 맞췄습니다(소문자 s 추가).</li>
+<li>저장해 두는 설정(Ai+ 켜짐, 저장 형식, JPEG 품질)의 열쇠 이름도 바꾸되, 예전 이름으로 저장된 설정을 그대로 읽어 와 다시 고를 필요가 없습니다.</li>
+<li>이 판까지는 파일 이름이 <code>negative-printer.html</code>이었습니다(v2.9.1에서 <code>posity.html</code>로 바꿈).</li>
+<li>변환 결과는 워터마크 문구 말고는 v2.8.3과 같습니다.</li>
+</ul>
+<h3 id="v283--워터마크-자리와-크기">v2.8.3 — 워터마크 자리와 크기</h3>
+<ul>
+<li>가장자리에서 짧은 변의 6% 안쪽으로 옮겼습니다(v2.8.2는 5%). 5640×4160 스캔이면 왼쪽·아래에서 약 250px 안쪽입니다.</li>
+<li>글자를 짧은 변의 2.2% → 2.5%로 조금 키웠습니다(같은 스캔에서 약 92px → 104px, 최소 10 → 11px).</li>
+</ul>
+<h3 id="v282--워터마크-글꼴과-위치">v2.8.2 — 워터마크 글꼴과 위치</h3>
+<ul>
+<li>워터마크 글꼴을 Outfit 굵은체(700, 기하학적인 산세리프)로 바꿨습니다. 워터마크에 쓰는 글자만 담은 작은 파일을 Google Fonts에서 받고, 받지 못하면 시스템의 굵은 산세리프로 그립니다.</li>
+<li>가장자리에서 짧은 변의 5% 안쪽에 둡니다(v2.8.1은 6%). 5640×4160 스캔이면 글자 약 92px, 왼쪽·아래에서 약 208px 안쪽입니다.</li>
+</ul>
+<h3 id="v281--워터마크-다듬기">v2.8.1 — 워터마크 다듬기</h3>
+<ul>
+<li>워터마크를 가장자리에서 짧은 변의 4.5% → 6% 안쪽으로 옮겼습니다.</li>
+<li>글꼴을 Playfair Display 굵은(700) 기울임체로 바꿨습니다. 워터마크에 쓰는 글자만 담은 작은 파일로 받고, 받지 못하면 시스템의 굵은 기울임 세리프로 그립니다.</li>
+</ul>
+<h3 id="v280--워터마크">v2.8.0 — 워터마크</h3>
+<ul>
+<li>모든 저장 결과(JPEG, PNG8, PNG16, 전체 ZIP)의 왼쪽 아래에 "Scanned by Scannity," / "-Programmed by Yeony" 두 줄을 새깁니다. 자르기·회전 뒤의 최종 화상에 새기므로 도구의 자르기로 지울 수 없고, 가장자리에서 짧은 변의 4.5%만큼 안쪽에 둡니다. 크기는 짧은 변의 2.2%입니다.</li>
+<li>화면에도 같은 자리·같은 비율로 보여 저장 결과를 미리 알 수 있습니다. 자르는 중에는 자르기 사각형 안쪽에 보입니다.</li>
+<li>워터마크 자리를 뺀 변환 결과는 v2.7.1과 같습니다.</li>
+</ul>
+<h3 id="v271--기기-어두운-모드-따르기">v2.7.1 — 기기 어두운 모드 따르기</h3>
+<ul>
+<li>기기가 어두운 모드이면 언제나 어두운 테마를 씁니다. 전에는 이 페이지를 안에 넣어 보여 주는 화면이 밝은 테마를 지정하면 기기가 어두워도 밝게 남았습니다. 기기가 밝은 모드일 때 감싼 화면이 어두운 테마를 지정하면 그대로 어둡게 따릅니다.</li>
+<li><code>color-scheme</code>을 선언해 선택 상자 목록, 체크박스, 스크롤 막대 같은 브라우저 기본 부품도 어두운 모드에서 어둡게 그립니다. 전에는 이 부품들이 어두운 화면에서도 밝게 남았습니다.</li>
+<li>변환 결과(픽셀)는 v2.7.0과 같습니다.</li>
+</ul>
+<h3 id="v270--실제-스캔-검증-반영">v2.7.0 — 실제 스캔 검증 반영</h3>
+<p>처음으로 실제 네거티브 스캔(맑은 날의 거리, <a href="information.html#s4-6-real">예시</a>)을 넣어 두 방식을 검증하고, 드러난 문제를 고쳤습니다. 측정값은 <a href="information.html#s4-6-real">실제 스캔 예시</a>에 있습니다.</p>
+<ul>
+<li><strong>Ai+ 검은점</strong>: 명암 범위가 좁으면 검은점을 올려 잡는 규칙의 기준을 8스톱에서 6스톱으로 낮추고, 그림자 쪽 곡선 기울기 상한을 1.7에서 2.0으로 올렸습니다. 실제 스캔에서 가장 어두운 1%가 L* 12 → 7로 내려가 옅어 보이던 것이 사라졌습니다. 안개처럼 정말 흐린 장면은 그대로 부드럽게 남습니다.</li>
+<li><strong>Ai+ 밝고 선명한 색</strong>: 색역을 넘는 색(밝은 파란 하늘 등)을 휘도 유지와 색도 유지를 반씩 섞어 처리합니다. 하늘 C* 27 → 36. 흰색에 가까운 곳은 휘도 유지만 써서 잘린 하이라이트는 흰색으로 날아갑니다.</li>
+<li><strong>Ai+ 채도 상한</strong>: 맑은 장면(명암 범위 6스톱 이상)은 채도 배율 상한을 1.3에서 1.4로 올려, 채도가 옅게 스캔된 필름도 살립니다. 흐린 장면은 1.3 그대로입니다. 실제 스캔 평균 C* 11.6 → 13.5.</li>
+<li><strong>버전 표시</strong>: 도구 제목 옆에 버전을 보여 줍니다.</li>
+<li><strong>코드 정리</strong>: 쓰이지 않던 함수 2개를 지우고, 채도 통계를 내는 분석용 톤 함수를 화면 처리와 같은 색역 처리로 맞췄습니다.</li>
+<li><strong>검증 추가</strong>: 컬러 체커 18색의 색상·채도·명도를 두 방식 모두 패치별로 재서 <a href="information.html#s4-6">9절</a>에 실었습니다.</li>
+<li><strong>시도했지만 넣지 않은 것</strong>: 기존 방식의 자동 인화 노출(안개·눈·야경을 망침), 화이트밸런스의 마젠타–초록 밝기 기울기(구름 색에 효과 없음). 자세한 내용은 <a href="information.html#s1-6">7절</a>에 있습니다.</li>
+<li><strong>달라지는 점</strong>: 명암 범위가 원래 좁은 장면에서는 그림자가 전보다 짙습니다(합성 주광의 체커 검정 L* 8 → 3). 합성 22장면의 흰색 클리핑은 7.7% → 9.6%(대부분 하늘), 잡음은 0.77 → 0.88로 조금 늘었습니다.</li>
+</ul>
+<h3 id="v260--검토-20항목">v2.6.0 — 검토 20항목</h3>
+<ul>
+<li>버그: '모든 프레임에 적용' 뒤 썸네일 갱신, 파일 추가 뒤 적용 버튼 상태, 썸네일 갱신 때 키보드 포커스 유지, 회전 실패 시 화면 잠김, 예기치 못한 오류 알림, Ai+의 블랙 포인트 슬라이더가 사실상 무효이던 것(이제 그림자 깊이를 조절).</li>
+<li>기능: 목록에서 빼기와 되돌리기, 전체 ZIP 취소, ← → Home End로 프레임 이동, 폴더 끌어다 놓기, 중복 파일 건너뛰기, JPEG 품질 선택(92 / 95 / 100), Ai+·형식·품질 기억, 편집 뒤 새로고침 확인, 읽을 수 없는 파일 표시와 이유, 화밸 보정량을 색온도·색조 슬라이더 단위로 표시.</li>
+<li>Ai+ 야경을 덜 밝게(평균 L* 32 → 25).</li>
+</ul>
+<h3 id="v250--썸네일이-조작을-방해하지-않게">v2.5.0 — 썸네일이 조작을 방해하지 않게</h3>
+<ul>
+<li>조작이 1.2초 멈췄을 때만 썸네일을 만들고, 해독·축소·분석을 잘게 나눠 사이마다 쉼. 조작 중 최대 멈춤 0.5초 → 0.1초.</li>
+<li>무압축 16비트 TIFF를 복사 없이 읽음, 화밸 후보 정렬을 계수 정렬로(71 → 28ms).</li>
+</ul>
+<h3 id="v240--필름-띠-썸네일">v2.4.0 — 필름 띠 썸네일</h3>
+<ul>
+<li>열지 않은 프레임의 썸네일을 뒤에서 한 장씩 만듦('미리보기 없음' 해결).</li>
+</ul>
+<h3 id="v230--디지털-사진-마감-강화">v2.3.0 — 디지털 사진 마감 강화</h3>
+<ul>
+<li>그레인 측정을 5×5 고역 분산(다섯 블록)으로, 밝기 잡음 줄이기 반경 2·75%, 색 잡음 반경 3, 선명화 1.5배, 중간 톤 곡선 기울기 하한.</li>
+</ul>
+<h3 id="v220--물-빠짐-1차-수정">v2.2.0 — 물 빠짐 1차 수정</h3>
+<ul>
+<li>밝은 쪽 곡선 기울기 상한을 따로 2.0으로, 채도 목표 30·하한 1.0, 바이브런스 0.25, 국소 대비 0.3.</li>
+</ul>
+<h3 id="v210--화이트밸런스-재설계">v2.1.0 — 화이트밸런스 재설계</h3>
+<ul>
+<li>밝기 구간별 중성 후보 합의(초록 캐스트 보고에 따라). 필름 층별 특성곡선 차이(크로스오버)로 생기는 중간 톤 캐스트까지 보정.</li>
+</ul>
+<h3 id="v200--ai-디지털-사진-마감">v2.0.0 — Ai+ 디지털 사진 마감</h3>
+<ul>
+<li>Ai+를 '디지털카메라로 찍은 사진처럼'으로 다시 설계. 기존 방식의 필름 해석 위에 휘도 톤 곡선, 채도 평준화, 국소 대비, 잡음 줄이기.</li>
+</ul>
+<h3 id="v110--ai-첫-설계-폐기">v1.1.0 — Ai+ 첫 설계 (폐기)</h3>
+<ul>
+<li>네거티브를 RAW처럼 장면 선형으로 복원하는 방식. v2.0.0에서 교체.</li>
+</ul>
+<h3 id="v100--기존-방식">v1.0.0 — 기존 방식</h3>
+<ul>
+<li>베이스 자동 감지, 채널별 정규화, 가상 인화지, 16비트 처리, TIFF 해독기, 자르기·회전, 전체 ZIP 저장.</li>
+</ul>
+</main></div><script>
+const details=document.querySelector('details'),phone=matchMedia('(max-width:780px)');
+function adapt(){details.open=!phone.matches}
+phone.addEventListener?.('change',adapt);adapt();
+document.querySelector('nav').addEventListener('click',e=>{
+ if(e.target.closest('a')&&phone.matches)details.open=false
+});
+function update(){
+ const id=decodeURIComponent(location.hash.slice(1));
+ for(const a of details.querySelectorAll('a'))a.classList.toggle('current',a.getAttribute('href')==='#'+id)
+}
+window.addEventListener('hashchange',update);update()
+</script><script>
+/* Keep in-document jumps in this reader, without creating an extra browser back step. */
+document.addEventListener('click',function(e){
+ const a=e.target.closest('a[href]');
+ if(!a||e.defaultPrevented||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||a.target==='_blank')return;
+ const target=a.getAttribute('href');
+ if(!target||target[0]!=='#'||target.length<2)return;
+ let h;try{h=document.getElementById(decodeURIComponent(target.slice(1)))}catch{return}
+ if(!h)return;
+ e.preventDefault();
+ location.replace(target);
+});
+</script>
+</body></html>
