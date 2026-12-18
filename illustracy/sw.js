@@ -44,7 +44,7 @@ async function rangedBytes(url,meta,api=false){
 }
 /* Install bundle. Cache only named application assets, never user requests. */
 'use strict';
-const VERSION = "a728dcf0cc038539";
+const VERSION = "e97f8227d59b7b7b";
 const APP = "suite-illustracy";
 const FILES = ["apple-touch-icon.png","illustracy-help.html","illustracy.html","manifest.webmanifest","pwa-icon-192.png","pwa-icon-512.png","pwa-icon-maskable.png","studio.html"];
 const MODELS = {"illustracy-cut-model.js":{"sha256":"3db02aaa73b734254bc51e41b1403618c762072d5049f5c3a9f56b121cb212be","bytes":50054991,"url":"https://raw.githubusercontent.com/Velbitty/Illustracy/2039de5cfdaa51064a45e4146e43f1c773be2ea9/illustracy-cut-model.js"},"illustracy-cut-tuned.js":{"sha256":"f49077b703a7a4d126b792cdb854ff27e86647a41ed20c6a764cde3e87e1ae55","bytes":21897115,"url":"https://raw.githubusercontent.com/Velbitty/Illustracy/2039de5cfdaa51064a45e4146e43f1c773be2ea9/illustracy-cut-tuned.js"},"illustracy-fill-graph.js":{"sha256":"493f0720306e323b33f48d01af81121de1c2a91d1ce9af8d8bab4e4db5754fb2","bytes":1038918,"url":"https://raw.githubusercontent.com/Velbitty/Illustracy/2039de5cfdaa51064a45e4146e43f1c773be2ea9/illustracy-fill-graph.js"},"illustracy-fill-weights-back.js":{"sha256":"20b1389cbf2d7e14683266cbff7cab0d5e6a4e83183ea5fa323f379fd30c8078","bytes":42046758,"url":"https://raw.githubusercontent.com/Velbitty/Illustracy/2039de5cfdaa51064a45e4146e43f1c773be2ea9/illustracy-fill-weights-back.js"},"illustracy-fill-weights-front.js":{"sha256":"a32945d6758894eaf7005089354d44206d060fc8296ff721f25ad5ef01336713","bytes":42046760,"url":"https://raw.githubusercontent.com/Velbitty/Illustracy/2039de5cfdaa51064a45e4146e43f1c773be2ea9/illustracy-fill-weights-front.js"},"illustracy-fill-weights-middle.js":{"sha256":"4bd4d04f6b1b4085bde1452871a5addd74e66fee37620bf70b7d1b10361f70bb","bytes":42046762,"url":"https://raw.githubusercontent.com/Velbitty/Illustracy/2039de5cfdaa51064a45e4146e43f1c773be2ea9/illustracy-fill-weights-middle.js"},"illustracy-mat.js":{"sha256":"4a71e0cf09d2b40400e5936500043d84bcc20610d32aebefe588cfbecc23bea9","bytes":15942776,"url":"https://raw.githubusercontent.com/Velbitty/Illustracy/2039de5cfdaa51064a45e4146e43f1c773be2ea9/illustracy-mat.js"},"illustracy-ort.js":{"sha256":"d6eaf1dcdbf0243b45fb4639097dba502af7d001156bf2ee5a59e67153b01e7d","bytes":4792958,"url":"https://raw.githubusercontent.com/Velbitty/Illustracy/2039de5cfdaa51064a45e4146e43f1c773be2ea9/illustracy-ort.js"}};
@@ -74,17 +74,52 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
   await Promise.all((await caches.keys()).filter(k=>k.startsWith(PREFIX)&&!keep.has(k)).map(k=>caches.delete(k)));
   await self.clients.claim();
 })()));
+// Cache each completed model in small entries. Retain prior whole-file caches.
+const stride=2*1024*1024;
+const failures=new Map();
+function chunksOf(url,meta){
+  return Array.from({length:Math.ceil(meta.bytes/stride)},(_,i)=>url+'?pwa-part='+i);
+}
+async function storedModel(cache,url,meta,checkOnly=false) {
+  const urls=new Set((await cache.keys()).map(r=>r.url));
+  if(urls.has(url))return checkOnly?true:cache.match(url);
+  const keys=chunksOf(url,meta);
+  if(!keys.every(k=>urls.has(k)))return null;
+  if(checkOnly)return true;
+  const parts=[];
+  for(const key of keys){
+    const response=await cache.match(key);
+    if(!response)return null;
+    parts.push(await response.blob());
+  }
+  const data=new Blob(parts,{type:'text/javascript; charset=utf-8'});
+  if(data.size!==meta.bytes)return null;
+  return new Response(data,{headers:{'Content-Length':String(data.size)}});
+}
 async function loadModel(url,meta) {
-  const cache = await caches.open(modelKey(meta));
-  const saved = await cache.match(url);
-  if(saved)return saved;
+  let cache;
+  try{
+    cache=await caches.open(modelKey(meta));
+    const saved=await storedModel(cache,url,meta);
+    if(saved)return saved;
+  }catch{ /* Allow a verified online response when offline storage is unavailable. */ }
   const bytes = await modelBytes(url,meta);
-  if(bytes.byteLength!==meta.bytes)throw Error('size');
+  if(bytes.byteLength!==meta.bytes)throw Error('모델 파일 크기를 확인하세요.');
   const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
-  if(hash!==meta.sha256)throw Error('integrity');
-  const response = new Response(bytes,{headers:{'Content-Type':'text/javascript; charset=utf-8','Content-Length':String(bytes.byteLength)}});
-  try {await cache.put(url,response.clone())} catch { /* Still usable online. */ }
-  return response;
+  if(hash!==meta.sha256)throw Error('무결성 검증 실패 · 온라인에서 다시 열어 주세요.');
+  try{
+    const keys=chunksOf(url,meta);
+    for(const [i,key] of keys.entries()){
+      const part=new Uint8Array(bytes,i*stride,Math.min(stride,bytes.byteLength-i*stride));
+      await cache.put(key,new Response(part));
+    }
+    failures.delete(url);
+  }catch(error){
+    const estimate=await self.navigator?.storage?.estimate().catch(()=>null);
+    const capacity=estimate?.quota?' · 사용 '+Math.ceil(estimate.usage/1048576)+' / '+Math.floor(estimate.quota/1048576)+' MiB':'';
+    failures.set(url,'저장 공간과 브라우저 설정을 확인하세요. '+error.name+capacity);
+  }
+  return new Response(bytes,{headers:{'Content-Type':'text/javascript; charset=utf-8','Content-Length':String(bytes.byteLength)}});
 }
 function model(url,meta) {
   if(!running.has(url))running.set(url,loadModel(url,meta).finally(()=>running.delete(url)));
@@ -99,10 +134,10 @@ async function prepare(port) {
     for(const [url,file] of files)if(!stored.has(url))await fill(cache,file);
     if(total)report('models');
     for(const [url,meta] of [...models].sort((a,b)=>a[1].bytes-b[1].bytes)) {
-      const key=modelKey(meta);
-      if(!await caches.match(url,{cacheName:key})){
+      const parts=await caches.open(modelKey(meta));
+      if(!await storedModel(parts,url,meta,true)){
         await model(url,meta);
-        if(!await caches.match(url,{cacheName:key}))throw Error('space');
+        if(!await storedModel(parts,url,meta,true))throw Error(failures.get(url)||'저장 공간을 확인하세요.');
       }
       count++; report('models');
     }
