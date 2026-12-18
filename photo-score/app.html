@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Velvitty launch screen -->
+<!-- Velvitty UI snapshot -->
+<template id="velvitty-ui-fallback">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;&lt;base href=&quot;./&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;none&#x27;; connect-src &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https:; img-src &#x27;self&#x27; data: https:; font-src &#x27;self&#x27; data: https:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; form-action &#x27;none&#x27;; base-uri &#x27;self&#x27;&quot;&gt;&lt;style&gt;html{pointer-events:none!important}*{animation-play-state:paused!important;caret-color:transparent!important}&lt;/style&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+
+
+&lt;title&gt;Photo Score — 사진 채점&lt;/title&gt;
+
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&amp;amp;family=Noto+Sans+KR:wght@300;400;500;700&amp;amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:#0A0A0F;font-family:&#x27;Noto Sans KR&#x27;,&#x27;Pretendard&#x27;,-apple-system,sans-serif;color:#fff;overflow-x:hidden}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes gradeIn{from{opacity:0;transform:scale(.5) rotate(-10deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes eulaFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes eulaSlideUp{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.container{max-width:520px;margin:0 auto;padding:24px 16px 60px}
+.upload-zone{border:2px dashed rgba(255,255,255,0.1);border-radius:20px;padding:56px 32px;text-align:center;cursor:pointer;transition:all .3s;background:rgba(255,255,255,0.02);animation:fadeUp .6s ease}
+.upload-zone:hover,.upload-zone.dragover{border-color:#7CFFCB;background:rgba(124,255,203,0.04)}
+.btn-primary{padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,#7CFFCB,#4AEAAA);color:#0A0A0F;font-size:15px;font-weight:700;cursor:pointer;flex:2}
+.btn-secondary{padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.6);font-size:14px;font-weight:500;cursor:pointer;flex:1}
+.btn-analyze-other{width:100%;padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);color:rgba(255,255,255,0.6);font-size:14px;font-weight:500;cursor:pointer}
+.tab{flex:1;padding:10px 0;text-align:center;font-size:13px;font-weight:600;cursor:pointer;background:none;border:none;border-bottom:2px solid transparent;color:rgba(255,255,255,0.35);letter-spacing:.04em;transition:all .2s}
+.tab.active{color:#fff;border-bottom-color:#7CFFCB}
+.card{background:rgba(255,255,255,0.02);border-radius:16px;border:1px solid rgba(255,255,255,0.05);padding:20px;margin-bottom:16px}
+.tag{font-size:10px;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.4);display:inline-block}
+.minibar-track{width:100%;height:6px;border-radius:3px;background:rgba(255,255,255,0.06);overflow:hidden}
+.minibar-fill{height:100%;border-radius:3px;width:0;transition:width 1s cubic-bezier(.22,1,.36,1)}
+/* EULA */
+.eula-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:rgba(20,20,30,.97);backdrop-filter:blur(20px);animation:eulaFadeIn .4s ease}
+.eula-box{width:92%;max-width:480px;max-height:88vh;display:flex;flex-direction:column;background:linear-gradient(160deg,rgba(30,30,45,.95),rgba(15,15,25,.98));border-radius:20px;border:1px solid rgba(255,255,255,.06);box-shadow:0 30px 80px rgba(0,0,0,.6);animation:eulaSlideUp .5s ease .15s both;overflow:hidden}
+.eula-header{padding:28px 28px 16px;text-align:center;border-bottom:1px solid rgba(255,255,255,.04)}
+.eula-content{padding:28px;overflow-y:auto;flex:1;line-height:1.7}
+.eula-section h3{font-size:14px;font-weight:700;color:#7CFFCB;margin-bottom:8px}
+.eula-section p{font-size:12px;color:rgba(255,255,255,.45);margin-bottom:16px}
+.eula-footer{padding:20px 28px 24px;border-top:1px solid rgba(255,255,255,.04);display:flex;flex-direction:column;gap:12px}
+.eula-check{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:12px;color:rgba(255,255,255,.5);padding:6px 0}
+.eula-check input{appearance:none;width:18px;height:18px;border-radius:5px;border:1.5px solid rgba(255,255,255,.15);background:rgba(255,255,255,.03);cursor:pointer;position:relative;flex-shrink:0}
+.eula-check input:checked{border-color:transparent;background:linear-gradient(135deg,#7CFFCB,#4AEAAA)}
+.eula-check input:checked::after{content:&#x27;✓&#x27;;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#0A0A0F;font-size:12px;font-weight:800}
+
+.btn-eula-accept{width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,#7CFFCB,#4AEAAA);color:#0A0A0F;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-eula-accept:disabled{opacity:.3;cursor:not-allowed}
+.btn-eula-decline{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.06);background:transparent;color:rgba(255,255,255,.3);font-size:12px;cursor:pointer}
+.btn-eula-close{width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,#7CFFCB,#4AEAAA);color:#0A0A0F;font-size:14px;font-weight:700;cursor:pointer}
+#loading-overlay{position:absolute;inset:0;background:rgba(10,10,15,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;backdrop-filter:blur(8px);display:none}
+.spinner{width:48px;height:48px;border-radius:50%;border:3px solid rgba(124,255,203,.2);border-top-color:#7CFFCB;animation:spin .8s linear infinite}
+.hidden{display:none!important}
+&lt;/style&gt;
+&lt;meta name=&quot;theme-color&quot; content=&quot;#0a0a0f&quot;&gt;
+
+
+
+&lt;meta name=&quot;mobile-web-app-capable&quot; content=&quot;yes&quot;&gt;
+&lt;meta name=&quot;apple-mobile-web-app-capable&quot; content=&quot;yes&quot;&gt;
+&lt;meta name=&quot;apple-mobile-web-app-status-bar-style&quot; content=&quot;default&quot;&gt;
+
+
+&lt;/head&gt;
+&lt;body inert&gt;
+
+
+&lt;div id=&quot;eula-modal&quot; class=&quot;eula-overlay&quot;&gt;
+  &lt;div class=&quot;eula-box&quot;&gt;
+    &lt;div class=&quot;eula-header&quot;&gt;
+      &lt;h2 style=&quot;font-size:22px;font-weight:800;background:linear-gradient(135deg,#7CFFCB,#72B8FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:&amp;#x27;Playfair Display&amp;#x27;,serif&quot;&gt;사용권 계약서&lt;/h2&gt;
+      &lt;p style=&quot;font-size:12px;color:rgba(255,255,255,.35);letter-spacing:.05em;margin-top:4px&quot;&gt;Software End-User License Agreement (EULA) · 2026-12-18&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;eula-content&quot;&gt;
+      &lt;div class=&quot;eula-section&quot;&gt;&lt;h3&gt;1. 사용권 허여&lt;/h3&gt;&lt;p&gt;개인의 비영리 단독 사용은 무료입니다. 업무·단체·상업적 이용에는 제6조가 적용됩니다. 사용자에게 비독점적, 양도 불가능한 제한적 사용권이 부여됩니다.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;eula-section&quot;&gt;&lt;h3&gt;2. 사용 제한&lt;/h3&gt;&lt;p&gt;다음 행위는 엄격히 금지됩니다: 본 소프트웨어의 무단 배포, 복제 또는 전송 / 소스 코드의 수정 후 재배포 / 사전 유료 계약 없는 업무·단체·상업적 이용 또는 유료 서비스 제공 / 타인에게 재판매 또는 서브라이선스 부여&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;eula-section&quot;&gt;&lt;h3&gt;3. 저작권&lt;/h3&gt;&lt;p&gt;본 소프트웨어의 모든 지적재산권은 저작권자에게 귀속됩니다. Copyright © 2026 Velvitty(연이-Yeony). All Rights Reserved.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;eula-section&quot;&gt;&lt;h3&gt;4. 보증 부인 및 책임 제한&lt;/h3&gt;&lt;p&gt;본 소프트웨어는 &quot;있는 그대로(AS IS)&quot; 제공됩니다. 저작권자는 소프트웨어의 사용으로 인한 어떠한 직접적, 간접적, 부수적 또는 결과적 손해에 대해서도 책임을 지지 않습니다.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;eula-section&quot;&gt;&lt;h3&gt;5. 데이터 처리&lt;/h3&gt;&lt;p&gt;본 소프트웨어는 사용자의 사진을 브라우저 내에서만 처리하며, 어떠한 데이터도 외부 서버로 전송하지 않습니다. 모든 분석은 사용자의 기기에서 로컬로 수행됩니다.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;eula-section&quot;&gt;&lt;h3&gt;6. 업무·단체·상업적 이용은 유료&lt;/h3&gt;&lt;p&gt;업무·단체·상업적 목적으로 이용하려면 반드시 사전에 저작자와 별도의 서면 유료 계약을 맺어야 합니다. 프리랜서와 1인 사업자가 혼자 업무에 사용하는 경우도 유료입니다. 개인 기기를 쓰거나 내부 업무·무상 의뢰에 사용하거나 아직 매출이나 이익이 없어도 같습니다. 기업·업체·학교·학원·동아리·교회 등 종교단체·비영리단체·모임 등 단체의 활동에 쓰면 한 명만 실행하거나 무료 행사여도 유료입니다. 비용을 내는 것만으로 허가를 받거나 다른 제한이 해제되지는 않습니다.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;eula-section&quot;&gt;&lt;h3&gt;7. 소스 코드 열람 및 분석 허용&lt;/h3&gt;&lt;p&gt;이용 자격을 갖춘 사용자는 정당하게 접근한 소스 코드를 제공된 형태 그대로 읽고 분석할 수 있습니다. 개인이 혼자 사적·비영리 목적으로 분석하는 것은 무료이며, 업무·단체·상업적 목적의 분석에는 위 유료 계약이 필요합니다. 이는 프로그램의 정상 실행과 별개의 허용 사항입니다. 분석 허용만으로 수정·재배포·역공학 권한이 생기지 않습니다.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;eula-section&quot;&gt;&lt;h3&gt;8. 역공학 금지&lt;/h3&gt;&lt;p&gt;역공학을 금지합니다. 디스어셈블(역어셈블), 디컴파일(역컴파일), 역난독화, 실행 파일이나 난독화된 코드에서 원래 소스 코드를 복원하는 행위를 포함합니다. 직접 하거나 타인에게 맡기거나 자동화 도구를 사용하는 경우 모두 금지합니다. 이 계약에서는 유료·무료 여부나 소스 분석·수정 허가 여부와 관계없이 역공학을 일절 허용하지 않습니다. 이 금지 조항은 이 계약의 다른 허용 조항보다 우선합니다. 계약으로 제한할 수 없는 법률상 권리, GitHub 이용약관이 별도로 부여하는 권리 및 제3자 구성 요소의 별도 라이선스는 그대로 유지됩니다.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;eula-footer&quot; id=&quot;eula-footer-checks&quot;&gt;
+      &lt;label class=&quot;eula-check&quot;&gt;&lt;input type=&quot;checkbox&quot; class=&quot;eula-cb&quot;&gt;위 사용권 계약의 모든 조항을 읽고 이해하였습니다&lt;/label&gt;
+      &lt;label class=&quot;eula-check&quot;&gt;&lt;input type=&quot;checkbox&quot; class=&quot;eula-cb&quot;&gt;사용 제한 사항을 준수할 것에 동의합니다&lt;/label&gt;
+      &lt;label class=&quot;eula-check&quot;&gt;&lt;input type=&quot;checkbox&quot; class=&quot;eula-cb&quot;&gt;데이터 처리 방식에 동의합니다&lt;/label&gt;
+      &lt;button class=&quot;btn-eula-accept&quot; id=&quot;btn-accept&quot; disabled&gt;동의하고 시작하기&lt;/button&gt;
+      &lt;button class=&quot;btn-eula-decline&quot;&gt;동의하지 않음&lt;/button&gt;
+    &lt;/div&gt;
+    
+    &lt;div class=&quot;eula-footer hidden&quot; id=&quot;eula-footer-review&quot;&gt;
+      &lt;button class=&quot;btn-eula-close&quot;&gt;닫기&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+
+&lt;div id=&quot;declined-screen&quot; class=&quot;hidden&quot; style=&quot;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px&quot;&gt;
+  &lt;div style=&quot;font-size:64px;margin-bottom:20px&quot;&gt;🚫&lt;/div&gt;
+  &lt;h2 style=&quot;font-size:20px;font-weight:700;color:rgba(255,255,255,.7);margin-bottom:12px&quot;&gt;사용권 계약에 동의하지 않으셨습니다&lt;/h2&gt;
+  &lt;p style=&quot;font-size:13px;color:rgba(255,255,255,.35);margin-bottom:24px;line-height:1.7&quot;&gt;본 소프트웨어를 사용하려면 사용권 계약에 동의해야 합니다.&lt;/p&gt;
+  &lt;button style=&quot;padding:12px 32px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:rgba(255,255,255,.6);font-size:14px;cursor:pointer&quot;&gt;다시 시도&lt;/button&gt;
+&lt;/div&gt;
+
+
+&lt;div id=&quot;main-app&quot; class=&quot;hidden&quot;&gt;
+  
+  &lt;div style=&quot;padding:28px 24px 16px;text-align:center;border-bottom:1px solid rgba(255,255,255,.04);background:linear-gradient(180deg,rgba(124,255,203,.03) 0%,transparent 100%)&quot;&gt;
+    &lt;div style=&quot;display:flex;align-items:center;justify-content:center;gap:12px&quot;&gt;
+      &lt;span style=&quot;font-size:28px&quot;&gt;📷&lt;/span&gt;
+      &lt;h1 style=&quot;font-size:26px;font-weight:800;letter-spacing:-.02em;font-family:&amp;#x27;Playfair Display&amp;#x27;,serif;background:linear-gradient(135deg,#fff 0%,rgba(255,255,255,.6) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent&quot;&gt;Photo Score&lt;/h1&gt;
+    &lt;/div&gt;
+    &lt;p style=&quot;font-size:12px;color:rgba(255,255,255,.3);margin-top:6px;letter-spacing:.05em&quot;&gt;로그인 불필요 · 100% 브라우저 분석 · 사진이 서버로 전송되지 않습니다&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;container&quot;&gt;
+    
+    &lt;div id=&quot;upload-area&quot; class=&quot;upload-zone&quot;&gt;
+      &lt;input type=&quot;file&quot; id=&quot;file-input&quot; accept=&quot;image/*&quot; hidden&gt;
+      &lt;div style=&quot;font-size:48px;margin-bottom:16px;opacity:.6&quot;&gt;🖼️&lt;/div&gt;
+      &lt;p style=&quot;font-size:16px;font-weight:500;color:rgba(255,255,255,.7)&quot;&gt;사진을 드래그하거나 클릭하여 업로드&lt;/p&gt;
+      &lt;p style=&quot;font-size:12px;color:rgba(255,255,255,.25);margin-top:8px&quot;&gt;JPG, PNG, WEBP · 계정 불필요 · 개인 비영리 사용 무료&lt;/p&gt;
+    &lt;/div&gt;
+
+    
+    &lt;div id=&quot;preview-area&quot; class=&quot;hidden&quot; style=&quot;animation:fadeUp .5s ease&quot;&gt;
+      &lt;div style=&quot;border-radius:16px;overflow:hidden;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.5)&quot;&gt;
+        &lt;img id=&quot;preview-img&quot; style=&quot;width:100%;max-height:400px;object-fit:cover;display:block&quot;&gt;
+        &lt;div id=&quot;loading-overlay&quot;&gt;&lt;div class=&quot;spinner&quot;&gt;&lt;/div&gt;&lt;p style=&quot;font-size:14px;color:rgba(255,255,255,.7);animation:pulse 1.5s infinite&quot;&gt;픽셀 데이터 분석 중...&lt;/p&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div style=&quot;display:flex;gap:10px;margin-top:16px&quot;&gt;
+        &lt;button class=&quot;btn-secondary&quot;&gt;다시 선택&lt;/button&gt;
+        &lt;button class=&quot;btn-primary&quot; id=&quot;btn-analyze&quot;&gt;✨ 분석 시작&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    
+    &lt;div id=&quot;result-area&quot; class=&quot;hidden&quot; style=&quot;animation:fadeUp .6s ease&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  
+  &lt;div style=&quot;text-align:center;padding:24px 16px 40px;border-top:1px solid rgba(255,255,255,.04);max-width:520px;margin:0 auto&quot;&gt;
+    &lt;p style=&quot;font-size:11px;color:rgba(255,255,255,.2);margin-bottom:8px&quot;&gt;Copyright © 2026 &lt;strong style=&quot;color:rgba(255,255,255,.35)&quot;&gt;Velvitty(연이-Yeony)&lt;/strong&gt;. All Rights Reserved.&lt;/p&gt;
+    &lt;p style=&quot;font-size:10px;color:rgba(255,255,255,.15);margin-bottom:12px;line-height:1.6&quot;&gt;개인의 비영리 단독 실행과 소스 분석은 무료입니다. 업무·단체·상업적 이용은 유료이며, 무단 배포·재판매와 역공학은 금지됩니다.&lt;/p&gt;
+    &lt;button style=&quot;padding:8px 18px;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:rgba(255,255,255,.35);font-size:11px;cursor:pointer&quot;&gt;사용권 계약서 다시 보기&lt;/button&gt;
+    &lt;p style=&quot;font-size:9px;color:rgba(255,255,255,.1);margin-top:8px&quot;&gt;본 소프트웨어의 사용은 사용권 계약에 대한 동의를 의미합니다.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+
+&lt;/body&gt;
+&lt;/html&gt;</template>
+<!-- /Velvitty UI snapshot -->
+<script data-velvitty-launch>
+(() => {
+  'use strict';
+  function applyGlassMaterial(glass, brightness, light) {
+    const middleTone = 1 - Math.abs(brightness * 2 - 1);
+    glass.style.setProperty('--glass-alpha', (.055 + .075 * middleTone).toFixed(3));
+    glass.style.setProperty('--glass-rgb', light ? '255 255 255' : '12 12 12');
+    glass.style.setProperty('--glass-shadow-opacity', (.42 - .16 * brightness).toFixed(3));
+  }
+  if (window.top !== window) return;
+
+  const source = document.currentScript.dataset.app;
+  const host = document.createElement('velvitty-launch');
+  const root = host.attachShadow({mode: 'open'});
+  root.innerHTML = "<style>:host{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;align-items:safe center;overflow:auto;box-sizing:border-box;padding:28px;background:var(--app-ui-background,#181818);color:#fff;font:16px/1.7 system-ui,-apple-system,\"Noto Sans KR\",sans-serif;text-align:center;isolation:isolate}\n*{box-sizing:border-box}.app-backdrop{position:fixed;inset:-5px;z-index:0;width:calc(100% + 10px);height:calc(100% + 10px);border:0;pointer-events:none;opacity:.84;filter:none;background:transparent}.scene{position:fixed;inset:0;z-index:1;background:transparent;backdrop-filter:blur(1.8px);-webkit-backdrop-filter:blur(1.8px);pointer-events:none}\n.glass{--lens-radius:32px;position:relative;z-index:2;isolation:isolate;width:min(620px,100%);padding:38px 42px 34px;border:1px solid #ffffff1a;border-radius:var(--lens-radius);background:rgb(var(--glass-rgb,255 255 255)/var(--glass-alpha,.075));backdrop-filter:blur(8.5px);-webkit-backdrop-filter:blur(8.5px);box-shadow:0 36px 88px -22px rgb(0 0 0/var(--glass-shadow-opacity,.34)),0 12px 32px -10px #0000002e,0 2px 8px -3px #0000001a,inset 0 1px 2px #ffffff30,inset 0 -1px 2px #ffffff12;pointer-events:none;filter:none;opacity:1}.lens-clip{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none}.lens-optics{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none;background:transparent;filter:none}.lens-copy{position:absolute;display:block;max-width:none;margin:0;padding:0;border:0;pointer-events:none;opacity:calc(1 - var(--glass-alpha,.075));background:transparent;filter:none}.glass:before{content:\"\";position:absolute;z-index:2;inset:0;padding:1px;border-radius:inherit;pointer-events:none;background:conic-gradient(from 142deg at 50% 50%,transparent 0deg,#ff9d7f88 9deg,#ffd17377 19deg,#a8edc777 29deg,#88dcff88 39deg,#aeb4ff88 49deg,#e0acff77 59deg,transparent 78deg,transparent 175deg,#e0acff66 190deg,#88dcff77 205deg,#a8edc766 217deg,#ffd17366 229deg,#ff9d7f66 241deg,transparent 260deg,transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}.glass:after{content:\"\";position:absolute;z-index:2;inset:-4px -3px -7px;border-radius:calc(var(--lens-radius) + 4px);border:1px solid #ffffff0d;box-shadow:inset 0 -2px 3px #ffffff0d;pointer-events:none}.brand{position:relative;z-index:3;margin:0 0 28px;color:#f4f4f4;font-size:13px;font-weight:500;letter-spacing:.04em;overflow-wrap:anywhere;text-shadow:0 1px 4px #0007}.symbol{position:relative;z-index:3;display:grid;place-items:center;width:72px;height:72px;margin:0 auto 26px;border:1px solid #ffffff35;border-radius:22px;background:linear-gradient(135deg,#ffffff14,#ffffff02);box-shadow:inset 0 1px 1px #ffffff70,inset 0 -2px 2px #ffffff20,0 3px 7px #0002;color:#fff}.symbol svg{width:32px;height:32px}.primary{position:relative;z-index:3;margin:0;font-size:clamp(18px,2.8vw,23px);line-height:1.75;font-weight:600;letter-spacing:-.04em;word-break:keep-all;overflow-wrap:anywhere;text-shadow:0 1px 5px #0008}.secondary{position:relative;z-index:3;margin:20px 0 29px;color:#f1f1f1;font-size:15px;line-height:1.75;word-break:keep-all;text-shadow:0 1px 4px #0007}.retry-note{position:relative;z-index:3;margin:27px 0 0;color:#e5e5e5;font-size:12px;line-height:1.8;word-break:keep-all;letter-spacing:-.02em;text-shadow:0 1px 3px #0006}.retry-surface{position:fixed;inset:0;z-index:5;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent;cursor:pointer;outline:none}.retry-surface:focus-visible~.glass{outline:3px solid #fff;outline-offset:10px}\n@media(max-width:540px){:host{padding:20px}.glass{padding:28px 23px}.brand{margin-bottom:25px}.symbol{width:64px;height:64px;margin-bottom:23px}.secondary{font-size:14px;margin-top:17px;margin-bottom:25px}}\n\n.glass{--lens-ink:#fff;--lens-muted:#ededed}.glass[data-surface=\"light\"]{--lens-ink:#171717;--lens-muted:#444}.glass :is(.brand,.primary,.symbol){color:var(--lens-ink)}.glass :is(.secondary,.retry-note){color:var(--lens-muted)}.glass[data-surface=\"light\"] :is(.brand,.primary,.secondary,.retry-note){text-shadow:none}\n\n[hidden]{display:none!important}\n:host([data-page-visible]){background:transparent}\n.loading-meter{display:grid;grid-template-columns:1fr 3.5em;align-items:center;gap:12px;margin-top:26px}\nprogress{appearance:none;width:100%;height:7px;overflow:hidden;border:0;border-radius:999px;background:#ffffff24;color:#e7edf7}\nprogress::-webkit-progress-bar{background:transparent}\nprogress::-webkit-progress-value{border-radius:inherit;background:currentColor}\nprogress::-moz-progress-bar{border-radius:inherit;background:currentColor}\n.glass[data-surface=\"light\"] progress{background:#1b202222;color:#434b54}\n.percent{font-size:13px;font-variant-numeric:tabular-nums;color:var(--lens-muted);text-align:right}\n</style><iframe class=\"app-backdrop\" title=\"\" sandbox=\"allow-same-origin\" tabindex=\"-1\" inert aria-hidden=\"true\"></iframe>\n<div class=\"scene\" aria-hidden=\"true\"></div>\n<button class=\"retry-surface\" type=\"button\" aria-label=\"연결을 다시 시도하려면 화면을 아무 곳이나 누르세요.\" hidden></button>\n<main class=\"glass\">\n  <p class=\"primary\" role=\"status\">어플리케이션이 실행 중 입니다. 잠시만 기다려 주세요.</p>\n  <p class=\"secondary\" hidden>네트워크 환경을 확인해 주세요.</p>\n  <div class=\"loading-meter\"><progress aria-label=\"앱 실행 진행률\" max=\"100\" value=\"0\">0%</progress><span class=\"percent\" aria-hidden=\"true\">0%</span></div>\n  <p class=\"retry-note\" hidden>연결을 다시 시도하려면 화면을 아무 곳이나 누르세요.</p>\n</main>";
+  document.documentElement.append(host);
+
+  const glass = root.querySelector('.glass');
+  const message = root.querySelector('.primary');
+  const guidance = root.querySelector('.secondary');
+  const retry = root.querySelector('.retry-surface');
+  const hint = root.querySelector('.retry-note');
+  const meter = root.querySelector('.loading-meter');
+  const progress = root.querySelector('progress');
+  const percent = root.querySelector('.percent');
+  const backdrop = root.querySelector('.app-backdrop');
+  const fallback = document.getElementById('velvitty-ui-fallback');
+  if (fallback) backdrop.srcdoc = fallback.content.textContent;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let frame;
+  let ready = false;
+  let offline = false;
+  let startTime;
+  let finishTime;
+  let finishFrom;
+
+  function removeSplash() {
+    window.removeEventListener('offline', showOffline);
+    host.remove();
+  }
+
+  function showOffline() {
+    offline = true;
+    frame?.removeAttribute('src');
+    delete host.dataset.pageVisible;
+    delete glass.dataset.surface;
+    message.textContent = '인터넷 연결 상태가 불안정하여 어플리케이션을 실행할 수 없습니다.';
+    guidance.hidden = false;
+    hint.hidden = false;
+    retry.hidden = false;
+    meter.hidden = true;
+  }
+
+  function showPageBehindGlass(page, snapshot = false) {
+    const bodyStyle = page.defaultView.getComputedStyle(page.body);
+    const bodyColor = bodyStyle.backgroundColor.match(/[\d.]+/g)?.map(Number);
+    const htmlColor = page.defaultView.getComputedStyle(page.documentElement)
+      .backgroundColor.match(/[\d.]+/g)?.map(Number);
+    const color = bodyColor && bodyColor[3] !== 0 ? bodyColor : htmlColor;
+    const ink = bodyStyle.color.match(/[\d.]+/g)?.map(Number) || [0, 0, 0];
+    const light = color && color[3] !== 0
+      ? .2126 * color[0] + .7152 * color[1] + .0722 * color[2] > 140
+      : (ink[0] + ink[1] + ink[2]) / 3 < 140;
+    glass.dataset.surface = light ? 'light' : 'dark';
+    const brightness = color && color[3] !== 0
+      ? (.2126 * color[0] + .7152 * color[1] + .0722 * color[2]) / 255
+      : (light ? 245 : 24) / 255;
+    applyGlassMaterial(glass, brightness, light);
+    if (snapshot) {
+      host.style.setProperty('--app-ui-background', light ? '#f5f5f5' : '#181818');
+    } else {
+      backdrop.hidden = true;
+      host.dataset.pageVisible = '';
+    }
+  }
+
+  async function loadSavedBackdrop() {
+    if (!('caches' in window)) return;
+    const scope = new URL('./', location.href).href;
+    const marker = ':' + encodeURIComponent(scope) + ':';
+    const url = new URL('./pwa-ui.html', scope).href;
+    const names = (await caches.keys()).filter(name => name.startsWith('velvitty-pwa:') && name.includes(marker) && name.endsWith(':shell')).reverse();
+    for (const cacheName of names) {
+      const response = await caches.match(url, {cacheName});
+      if (!response?.ok) continue;
+      const html = await response.text();
+      if (!ready && host.isConnected) backdrop.srcdoc = html;
+      return;
+    }
+  }
+
+  function pageReady(page) {
+    if (offline || ready || !page?.body) return;
+    if (page.querySelector('#connection-message') && page.querySelector('.retry-surface')) {
+      removeSplash();
+      return;
+    }
+    ready = true;
+    showPageBehindGlass(page);
+  }
+
+  function connectFrame() {
+    frame = document.getElementById('application');
+    if (!frame || offline) return;
+    frame.addEventListener('load', function loaded() {
+      const page = frame.contentDocument;
+      if (page?.URL === 'about:blank') return;
+      frame.removeEventListener('load', loaded);
+      if (page) pageReady(page);
+      else if (host.isConnected) showOffline();
+    });
+    frame.src = source + location.search + location.hash;
+  }
+
+  function paintProgress(now) {
+    if (offline || !host.isConnected) return;
+    startTime ??= now;
+    const page = frame?.contentDocument;
+    if (page && page.URL !== 'about:blank' && page.readyState !== 'loading') pageReady(page);
+    if (!host.isConnected) return;
+
+    let value;
+    if (ready) {
+      finishTime ??= now;
+      finishFrom ??= progress.value;
+      const fraction = reducedMotion ? 1 : Math.min((now - finishTime) / 96, 1);
+      value = Math.round(finishFrom + (96 - finishFrom) * fraction);
+    } else {
+      value = Math.round(88 * (1 - Math.exp(-(now - startTime) / 430)));
+    }
+    if (progress.value !== value) {
+      progress.value = value;
+      percent.textContent = value + '%';
+    }
+    if (value === 96) {
+      requestAnimationFrame(() => {
+        if (!offline) removeSplash();
+      });
+    } else {
+      requestAnimationFrame(paintProgress);
+    }
+  }
+
+  retry.addEventListener('click', () => location.reload());
+  backdrop.addEventListener('load', () => {
+    const page = backdrop.contentDocument;
+    if (!ready && page?.body && page.URL !== 'about:blank') showPageBehindGlass(page, true);
+  });
+  loadSavedBackdrop().catch(() => {});
+
+  if (source) {
+    document.addEventListener('DOMContentLoaded', connectFrame, {once: true});
+  } else {
+    document.addEventListener('DOMContentLoaded', () => pageReady(document), {once: true});
+  }
+  requestAnimationFrame(paintProgress);
+})();
+</script>
+<!-- /Velvitty launch screen -->
+
+<title>Photo Score — 사진 채점</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:#0A0A0F;font-family:'Noto Sans KR','Pretendard',-apple-system,sans-serif;color:#fff;overflow-x:hidden}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes gradeIn{from{opacity:0;transform:scale(.5) rotate(-10deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes eulaFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes eulaSlideUp{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.container{max-width:520px;margin:0 auto;padding:24px 16px 60px}
+.upload-zone{border:2px dashed rgba(255,255,255,0.1);border-radius:20px;padding:56px 32px;text-align:center;cursor:pointer;transition:all .3s;background:rgba(255,255,255,0.02);animation:fadeUp .6s ease}
+.upload-zone:hover,.upload-zone.dragover{border-color:#7CFFCB;background:rgba(124,255,203,0.04)}
+.btn-primary{padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,#7CFFCB,#4AEAAA);color:#0A0A0F;font-size:15px;font-weight:700;cursor:pointer;flex:2}
+.btn-secondary{padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.6);font-size:14px;font-weight:500;cursor:pointer;flex:1}
+.btn-analyze-other{width:100%;padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);color:rgba(255,255,255,0.6);font-size:14px;font-weight:500;cursor:pointer}
+.tab{flex:1;padding:10px 0;text-align:center;font-size:13px;font-weight:600;cursor:pointer;background:none;border:none;border-bottom:2px solid transparent;color:rgba(255,255,255,0.35);letter-spacing:.04em;transition:all .2s}
+.tab.active{color:#fff;border-bottom-color:#7CFFCB}
+.card{background:rgba(255,255,255,0.02);border-radius:16px;border:1px solid rgba(255,255,255,0.05);padding:20px;margin-bottom:16px}
+.tag{font-size:10px;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.4);display:inline-block}
+.minibar-track{width:100%;height:6px;border-radius:3px;background:rgba(255,255,255,0.06);overflow:hidden}
+.minibar-fill{height:100%;border-radius:3px;width:0;transition:width 1s cubic-bezier(.22,1,.36,1)}
+/* EULA */
+.eula-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:rgba(20,20,30,.97);backdrop-filter:blur(20px);animation:eulaFadeIn .4s ease}
+.eula-box{width:92%;max-width:480px;max-height:88vh;display:flex;flex-direction:column;background:linear-gradient(160deg,rgba(30,30,45,.95),rgba(15,15,25,.98));border-radius:20px;border:1px solid rgba(255,255,255,.06);box-shadow:0 30px 80px rgba(0,0,0,.6);animation:eulaSlideUp .5s ease .15s both;overflow:hidden}
+.eula-header{padding:28px 28px 16px;text-align:center;border-bottom:1px solid rgba(255,255,255,.04)}
+.eula-content{padding:28px;overflow-y:auto;flex:1;line-height:1.7}
+.eula-section h3{font-size:14px;font-weight:700;color:#7CFFCB;margin-bottom:8px}
+.eula-section p{font-size:12px;color:rgba(255,255,255,.45);margin-bottom:16px}
+.eula-footer{padding:20px 28px 24px;border-top:1px solid rgba(255,255,255,.04);display:flex;flex-direction:column;gap:12px}
+.eula-check{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:12px;color:rgba(255,255,255,.5);padding:6px 0}
+.eula-check input{appearance:none;width:18px;height:18px;border-radius:5px;border:1.5px solid rgba(255,255,255,.15);background:rgba(255,255,255,.03);cursor:pointer;position:relative;flex-shrink:0}
+.eula-check input:checked{border-color:transparent;background:linear-gradient(135deg,#7CFFCB,#4AEAAA)}
+.eula-check input:checked::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#0A0A0F;font-size:12px;font-weight:800}
+
+.btn-eula-accept{width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,#7CFFCB,#4AEAAA);color:#0A0A0F;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-eula-accept:disabled{opacity:.3;cursor:not-allowed}
+.btn-eula-decline{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.06);background:transparent;color:rgba(255,255,255,.3);font-size:12px;cursor:pointer}
+.btn-eula-close{width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,#7CFFCB,#4AEAAA);color:#0A0A0F;font-size:14px;font-weight:700;cursor:pointer}
+#loading-overlay{position:absolute;inset:0;background:rgba(10,10,15,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;backdrop-filter:blur(8px);display:none}
+.spinner{width:48px;height:48px;border-radius:50%;border:3px solid rgba(124,255,203,.2);border-top-color:#7CFFCB;animation:spin .8s linear infinite}
+.hidden{display:none!important}
+</style>
+<meta name="theme-color" content="#0a0a0f">
+<!-- Velvitty PWA -->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script src="./pwa.js" async></script>
+<!-- /Velvitty PWA -->
+</head>
+<body>
+
+<!-- ═══ EULA MODAL ═══ -->
+<div id="eula-modal" class="eula-overlay">
+  <div class="eula-box">
+    <div class="eula-header">
+      <h2 style="font-size:22px;font-weight:800;background:linear-gradient(135deg,#7CFFCB,#72B8FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:'Playfair Display',serif">사용권 계약서</h2>
+      <p style="font-size:12px;color:rgba(255,255,255,.35);letter-spacing:.05em;margin-top:4px">Software End-User License Agreement (EULA) · 2026-12-18</p>
+    </div>
+    <div class="eula-content">
+      <div class="eula-section"><h3>1. 사용권 허여</h3><p>개인의 비영리 단독 사용은 무료입니다. 업무·단체·상업적 이용에는 제6조가 적용됩니다. 사용자에게 비독점적, 양도 불가능한 제한적 사용권이 부여됩니다.</p></div>
+      <div class="eula-section"><h3>2. 사용 제한</h3><p>다음 행위는 엄격히 금지됩니다: 본 소프트웨어의 무단 배포, 복제 또는 전송 / 소스 코드의 수정 후 재배포 / 사전 유료 계약 없는 업무·단체·상업적 이용 또는 유료 서비스 제공 / 타인에게 재판매 또는 서브라이선스 부여</p></div>
+      <div class="eula-section"><h3>3. 저작권</h3><p>본 소프트웨어의 모든 지적재산권은 저작권자에게 귀속됩니다. Copyright © 2026 Velvitty(연이-Yeony). All Rights Reserved.</p></div>
+      <div class="eula-section"><h3>4. 보증 부인 및 책임 제한</h3><p>본 소프트웨어는 "있는 그대로(AS IS)" 제공됩니다. 저작권자는 소프트웨어의 사용으로 인한 어떠한 직접적, 간접적, 부수적 또는 결과적 손해에 대해서도 책임을 지지 않습니다.</p></div>
+      <div class="eula-section"><h3>5. 데이터 처리</h3><p>본 소프트웨어는 사용자의 사진을 브라우저 내에서만 처리하며, 어떠한 데이터도 외부 서버로 전송하지 않습니다. 모든 분석은 사용자의 기기에서 로컬로 수행됩니다.</p></div>
+      <div class="eula-section"><h3>6. 업무·단체·상업적 이용은 유료</h3><p>업무·단체·상업적 목적으로 이용하려면 반드시 사전에 저작자와 별도의 서면 유료 계약을 맺어야 합니다. 프리랜서와 1인 사업자가 혼자 업무에 사용하는 경우도 유료입니다. 개인 기기를 쓰거나 내부 업무·무상 의뢰에 사용하거나 아직 매출이나 이익이 없어도 같습니다. 기업·업체·학교·학원·동아리·교회 등 종교단체·비영리단체·모임 등 단체의 활동에 쓰면 한 명만 실행하거나 무료 행사여도 유료입니다. 비용을 내는 것만으로 허가를 받거나 다른 제한이 해제되지는 않습니다.</p></div>
+      <div class="eula-section"><h3>7. 소스 코드 열람 및 분석 허용</h3><p>이용 자격을 갖춘 사용자는 정당하게 접근한 소스 코드를 제공된 형태 그대로 읽고 분석할 수 있습니다. 개인이 혼자 사적·비영리 목적으로 분석하는 것은 무료이며, 업무·단체·상업적 목적의 분석에는 위 유료 계약이 필요합니다. 이는 프로그램의 정상 실행과 별개의 허용 사항입니다. 분석 허용만으로 수정·재배포·역공학 권한이 생기지 않습니다.</p></div>
+      <div class="eula-section"><h3>8. 역공학 금지</h3><p>역공학을 금지합니다. 디스어셈블(역어셈블), 디컴파일(역컴파일), 역난독화, 실행 파일이나 난독화된 코드에서 원래 소스 코드를 복원하는 행위를 포함합니다. 직접 하거나 타인에게 맡기거나 자동화 도구를 사용하는 경우 모두 금지합니다. 이 계약에서는 유료·무료 여부나 소스 분석·수정 허가 여부와 관계없이 역공학을 일절 허용하지 않습니다. 이 금지 조항은 이 계약의 다른 허용 조항보다 우선합니다. 계약으로 제한할 수 없는 법률상 권리, GitHub 이용약관이 별도로 부여하는 권리 및 제3자 구성 요소의 별도 라이선스는 그대로 유지됩니다.</p></div>
+    </div>
+    <div class="eula-footer" id="eula-footer-checks">
+      <label class="eula-check"><input type="checkbox" class="eula-cb" onchange="updateEulaBtn()">위 사용권 계약의 모든 조항을 읽고 이해하였습니다</label>
+      <label class="eula-check"><input type="checkbox" class="eula-cb" onchange="updateEulaBtn()">사용 제한 사항을 준수할 것에 동의합니다</label>
+      <label class="eula-check"><input type="checkbox" class="eula-cb" onchange="updateEulaBtn()">데이터 처리 방식에 동의합니다</label>
+      <button class="btn-eula-accept" id="btn-accept" disabled onclick="acceptEula()">동의하고 시작하기</button>
+      <button class="btn-eula-decline" onclick="declineEula()">동의하지 않음</button>
+    </div>
+    <!-- Review mode footer (hidden by default) -->
+    <div class="eula-footer hidden" id="eula-footer-review">
+      <button class="btn-eula-close" onclick="closeEulaReview()">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DECLINED SCREEN ═══ -->
+<div id="declined-screen" class="hidden" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px">
+  <div style="font-size:64px;margin-bottom:20px">🚫</div>
+  <h2 style="font-size:20px;font-weight:700;color:rgba(255,255,255,.7);margin-bottom:12px">사용권 계약에 동의하지 않으셨습니다</h2>
+  <p style="font-size:13px;color:rgba(255,255,255,.35);margin-bottom:24px;line-height:1.7">본 소프트웨어를 사용하려면 사용권 계약에 동의해야 합니다.</p>
+  <button onclick="location.reload()" style="padding:12px 32px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:rgba(255,255,255,.6);font-size:14px;cursor:pointer">다시 시도</button>
+</div>
+
+<!-- ═══ MAIN APP ═══ -->
+<div id="main-app" class="hidden">
+  <!-- Header -->
+  <div style="padding:28px 24px 16px;text-align:center;border-bottom:1px solid rgba(255,255,255,.04);background:linear-gradient(180deg,rgba(124,255,203,.03) 0%,transparent 100%)">
+    <div style="display:flex;align-items:center;justify-content:center;gap:12px">
+      <span style="font-size:28px">📷</span>
+      <h1 style="font-size:26px;font-weight:800;letter-spacing:-.02em;font-family:'Playfair Display',serif;background:linear-gradient(135deg,#fff 0%,rgba(255,255,255,.6) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Photo Score</h1>
+    </div>
+    <p style="font-size:12px;color:rgba(255,255,255,.3);margin-top:6px;letter-spacing:.05em">로그인 불필요 · 100% 브라우저 분석 · 사진이 서버로 전송되지 않습니다</p>
+  </div>
+
+  <div class="container">
+    <!-- Upload -->
+    <div id="upload-area" class="upload-zone" onclick="document.getElementById('file-input').click()">
+      <input type="file" id="file-input" accept="image/*" hidden>
+      <div style="font-size:48px;margin-bottom:16px;opacity:.6">🖼️</div>
+      <p style="font-size:16px;font-weight:500;color:rgba(255,255,255,.7)">사진을 드래그하거나 클릭하여 업로드</p>
+      <p style="font-size:12px;color:rgba(255,255,255,.25);margin-top:8px">JPG, PNG, WEBP · 계정 불필요 · 개인 비영리 사용 무료</p>
+    </div>
+
+    <!-- Preview -->
+    <div id="preview-area" class="hidden" style="animation:fadeUp .5s ease">
+      <div style="border-radius:16px;overflow:hidden;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.5)">
+        <img id="preview-img" style="width:100%;max-height:400px;object-fit:cover;display:block">
+        <div id="loading-overlay"><div class="spinner"></div><p style="font-size:14px;color:rgba(255,255,255,.7);animation:pulse 1.5s infinite">픽셀 데이터 분석 중...</p></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <button class="btn-secondary" onclick="resetApp()">다시 선택</button>
+        <button class="btn-primary" id="btn-analyze" onclick="startAnalyze()">✨ 분석 시작</button>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div id="result-area" class="hidden" style="animation:fadeUp .6s ease"></div>
+  </div>
+
+  <!-- Footer -->
+  <div style="text-align:center;padding:24px 16px 40px;border-top:1px solid rgba(255,255,255,.04);max-width:520px;margin:0 auto">
+    <p style="font-size:11px;color:rgba(255,255,255,.2);margin-bottom:8px">Copyright © 2026 <strong style="color:rgba(255,255,255,.35)">Velvitty(연이-Yeony)</strong>. All Rights Reserved.</p>
+    <p style="font-size:10px;color:rgba(255,255,255,.15);margin-bottom:12px;line-height:1.6">개인의 비영리 단독 실행과 소스 분석은 무료입니다. 업무·단체·상업적 이용은 유료이며, 무단 배포·재판매와 역공학은 금지됩니다.</p>
+    <button onclick="openEulaReview()" style="padding:8px 18px;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:rgba(255,255,255,.35);font-size:11px;cursor:pointer">사용권 계약서 다시 보기</button>
+    <p style="font-size:9px;color:rgba(255,255,255,.1);margin-top:8px">본 소프트웨어의 사용은 사용권 계약에 대한 동의를 의미합니다.</p>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════
+   ANALYSIS ENGINE
+   ═══════════════════════════════════════ */
+function analyzeImage(canvas) {
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const w = canvas.width, h = canvas.height;
+  const imageData = ctx.getImageData(0, 0, w, h);
+  const d = imageData.data;
+  const getPixel = (x, y) => { const i = (y * w + x) * 4; return [d[i], d[i+1], d[i+2]]; };
+  const luminance = (r, g, b) => 0.299 * r + 0.587 * g + 0.114 * b;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+  // 1. EXPOSURE
+  const histogram = new Array(256).fill(0);
+  let totalLum = 0, lumValues = [];
+  const totalPixels = w * h;
+  for (let i = 0; i < d.length; i += 4) {
+    const lum = Math.round(luminance(d[i], d[i+1], d[i+2]));
+    histogram[lum]++; totalLum += lum; lumValues.push(lum);
+  }
+  const meanBrightness = totalLum / totalPixels;
+  const clipShadow = histogram.slice(0, 8).reduce((a, b) => a + b, 0) / totalPixels;
+  const clipHighlight = histogram.slice(248).reduce((a, b) => a + b, 0) / totalPixels;
+  const lumVariance = lumValues.reduce((s, v) => s + (v - meanBrightness) ** 2, 0) / totalPixels;
+  const lumStd = Math.sqrt(lumVariance);
+  let p5 = 0, p95 = 0, cumul = 0;
+  for (let i = 0; i < 256; i++) {
+    cumul += histogram[i];
+    if (cumul / totalPixels >= 0.05 && p5 === 0) p5 = i;
+    if (cumul / totalPixels >= 0.95 && p95 === 0) p95 = i;
+  }
+  const dynamicRange = p95 - p5;
+  let exposureScore = 50;
+  const brightnessDev = Math.abs(meanBrightness - 128) / 128;
+  if (brightnessDev < 0.1) exposureScore += 30;
+  else if (brightnessDev < 0.2) exposureScore += 25;
+  else if (brightnessDev < 0.35) exposureScore += 15;
+  else exposureScore -= brightnessDev * 25;
+  exposureScore -= clamp(clipShadow * 150, 0, 15);
+  exposureScore -= clamp(clipHighlight * 150, 0, 15);
+  if (dynamicRange > 180) exposureScore += 12;
+  else if (dynamicRange > 120) exposureScore += 8;
+  else if (dynamicRange < 60) exposureScore -= 8;
+  if (lumStd > 35 && lumStd < 85) exposureScore += 8;
+  exposureScore = clamp(Math.round(exposureScore), 10, 97);
+
+  // 2. COMPOSITION — Multi-pattern detection engine
+  // Build a fine energy map (9x9 = 81 cells) for precise composition analysis
+  const cGridN = 9;
+  const cCellW = Math.floor(w / cGridN), cCellH = Math.floor(h / cGridN);
+  const energyMap = [];
+  for (let gr = 0; gr < cGridN; gr++) {
+    for (let gc = 0; gc < cGridN; gc++) {
+      let energy = 0, count = 0;
+      const sx = gc * cCellW, sy = gr * cCellH;
+      for (let y = sy; y < sy + cCellH && y < h - 1; y += 3) {
+        for (let x = sx; x < sx + cCellW && x < w - 1; x += 3) {
+          const [r1,g1,b1] = getPixel(x,y), [r2,g2,b2] = getPixel(x+1,y), [r3,g3,b3] = getPixel(x,y+1);
+          energy += Math.abs(luminance(r1,g1,b1) - luminance(r2,g2,b2));
+          energy += Math.abs(luminance(r1,g1,b1) - luminance(r3,g3,b3));
+          count++;
+        }
+      }
+      energyMap.push(count > 0 ? energy / count : 0);
+    }
+  }
+  const getE = (r, c) => energyMap[r * cGridN + c] || 0;
+  const totalEnergy = energyMap.reduce((a, b) => a + b, 0);
+  const avgEnergy = totalEnergy / (cGridN * cGridN);
+
+  // Helper: sum energy near specific normalized points (0-1 range)
+  const energyNearPoint = (nx, ny, radius = 1) => {
+    const cr = Math.round(ny * (cGridN - 1)), cc = Math.round(nx * (cGridN - 1));
+    let sum = 0, cnt = 0;
+    for (let dr = -radius; dr <= radius; dr++)
+      for (let dc = -radius; dc <= radius; dc++) {
+        const r = cr + dr, c = cc + dc;
+        if (r >= 0 && r < cGridN && c >= 0 && c < cGridN) { sum += getE(r, c); cnt++; }
+      }
+    return cnt > 0 ? sum / cnt : 0;
+  };
+
+  // Helper: energy along a line between two normalized points
+  const energyAlongLine = (x1, y1, x2, y2, samples = 12) => {
+    let sum = 0;
+    for (let i = 0; i <= samples; i++) {
+      const t = i / samples;
+      sum += energyNearPoint(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, 0);
+    }
+    return sum / (samples + 1);
+  };
+
+  // ── Pattern 1: Rule of Thirds (삼분법) ──
+  const thirdPts = [[1/3,1/3],[2/3,1/3],[1/3,2/3],[2/3,2/3]];
+  const thirdEnergy = thirdPts.reduce((s, [x, y]) => s + energyNearPoint(x, y), 0) / 4;
+  const thirdScore = avgEnergy > 0 ? clamp(thirdEnergy / avgEnergy, 0, 3) : 0;
+
+  // ── Pattern 2: Golden Ratio (황금비율 ≈ 0.382, 0.618) ──
+  const phi = 0.618;
+  const goldenPts = [[1-phi,1-phi],[phi,1-phi],[1-phi,phi],[phi,phi]];
+  const goldenEnergy = goldenPts.reduce((s, [x, y]) => s + energyNearPoint(x, y), 0) / 4;
+  const goldenScore = avgEnergy > 0 ? clamp(goldenEnergy / avgEnergy, 0, 3) : 0;
+
+  // ── Pattern 3: Fibonacci Spiral (나선형 구도) ──
+  // Approximate spiral path: starts from golden point and curves outward
+  const spiralPts = [
+    [phi, phi], [phi, 0.45], [0.55, 1-phi], [1-phi, 0.4],
+    [0.35, 0.5], [0.4, phi], [0.5, 0.7], [phi, 0.65],
+  ];
+  const spiralEnergy = spiralPts.reduce((s, [x, y]) => s + energyNearPoint(x, y, 0), 0) / spiralPts.length;
+  const spiralScore = avgEnergy > 0 ? clamp(spiralEnergy / avgEnergy, 0, 3) : 0;
+
+  // ── Pattern 4: Diagonal (대각선 구도) ──
+  const diag1 = energyAlongLine(0, 0, 1, 1);
+  const diag2 = energyAlongLine(1, 0, 0, 1);
+  const diagScore = avgEnergy > 0 ? clamp(Math.max(diag1, diag2) / avgEnergy, 0, 3) : 0;
+
+  // ── Pattern 5: Center-weighted (중앙 집중) ──
+  const centerEnergy = energyNearPoint(0.5, 0.5, 1);
+  const centerScore = avgEnergy > 0 ? clamp(centerEnergy / avgEnergy, 0, 3) : 0;
+
+  // ── Pattern 6: Symmetry (대칭 구도) ──
+  let symDiff = 0, symCount = 0;
+  for (let r = 0; r < cGridN; r++) {
+    for (let c = 0; c < Math.floor(cGridN / 2); c++) {
+      symDiff += Math.abs(getE(r, c) - getE(r, cGridN - 1 - c));
+      symCount++;
+    }
+  }
+  const maxE = Math.max(...energyMap, 1);
+  const symmetryScore = symCount > 0 ? 1 - (symDiff / symCount) / maxE : 0;
+
+  // ── Pattern 7: Trapezoid / Converging lines (사다리꼴/수렴 구도) ──
+  // Energy concentrated at bottom-wider, top-narrower — perspective depth
+  const topRow = energyMap.slice(0, cGridN).reduce((a, b) => a + b, 0);
+  const botRow = energyMap.slice((cGridN - 1) * cGridN).reduce((a, b) => a + b, 0);
+  const midCols = []; // energy in middle columns vs edge columns
+  for (let r = 0; r < cGridN; r++) {
+    midCols.push(getE(r, Math.floor(cGridN / 2)));
+  }
+  const convergeFactor = midCols.reduce((a, b) => a + b, 0) / (cGridN * avgEnergy + 0.01);
+  const perspectiveRatio = botRow > 0 ? topRow / botRow : 1;
+  const trapezoidScore = clamp(convergeFactor * (perspectiveRatio < 0.8 ? 1.5 : perspectiveRatio < 1.2 ? 1.0 : 0.5), 0, 2);
+
+  // ── Balance metrics ──
+  let leftSum = 0, rightSum = 0, topSum = 0, botSum = 0;
+  for (let r = 0; r < cGridN; r++) for (let c = 0; c < cGridN; c++) {
+    const e = getE(r, c);
+    if (c < cGridN / 2) leftSum += e; else rightSum += e;
+    if (r < cGridN / 2) topSum += e; else botSum += e;
+  }
+  const hBal = 1 - Math.abs(leftSum - rightSum) / Math.max(leftSum + rightSum, 1);
+  const vBal = 1 - Math.abs(topSum - botSum) / Math.max(topSum + botSum, 1);
+
+  // ── Combine: evaluate ALL patterns fairly ──
+  // Thirds & golden ratio overlap heavily (33% vs 38%), so only keep the better one
+  const thirdsOrGolden = thirdScore >= goldenScore
+    ? { name: "thirds", score: thirdScore }
+    : { name: "golden", score: goldenScore };
+
+  const patternScores = [
+    thirdsOrGolden,
+    { name: "spiral", score: spiralScore },
+    { name: "diagonal", score: diagScore },
+    { name: "center", score: centerScore },
+    { name: "trapezoid", score: trapezoidScore },
+  ];
+  patternScores.sort((a, b) => b.score - a.score);
+  const bestPattern = patternScores[0];
+  const secondPattern = patternScores[1];
+
+  let compositionScore = 20;
+
+  // Best pattern (up to +32)
+  if (bestPattern.score > 2.0) compositionScore += 32;
+  else if (bestPattern.score > 1.6) compositionScore += 27;
+  else if (bestPattern.score > 1.3) compositionScore += 22;
+  else if (bestPattern.score > 1.0) compositionScore += 17;
+  else if (bestPattern.score > 0.8) compositionScore += 12;
+  else compositionScore += clamp(Math.round(bestPattern.score * 10), 0, 8);
+
+  // Second pattern bonus — genuine multi-pattern (up to +12)
+  if (secondPattern.score > 1.4) compositionScore += 12;
+  else if (secondPattern.score > 1.1) compositionScore += 8;
+  else if (secondPattern.score > 0.9) compositionScore += 5;
+  else if (secondPattern.score > 0.7) compositionScore += 2;
+
+  // Symmetry (up to +8)
+  if (symmetryScore > 0.88) compositionScore += 8;
+  else if (symmetryScore > 0.75) compositionScore += 5;
+  else if (symmetryScore > 0.6) compositionScore += 3;
+
+  // Balance (up to +10)
+  compositionScore += Math.round(clamp(hBal - 0.4, 0, 0.6) * 10);
+  compositionScore += Math.round(clamp(vBal - 0.4, 0, 0.6) * 6);
+
+  // ── Penalties ──
+  const energyVariance = energyMap.reduce((s, e) => s + (e - avgEnergy) ** 2, 0) / energyMap.length;
+  const energyCV = avgEnergy > 0 ? Math.sqrt(energyVariance) / avgEnergy : 0;
+  if (energyCV < 0.1) compositionScore -= 10;
+  else if (energyCV < 0.18) compositionScore -= 4;
+
+  if (bestPattern.score < 0.7) compositionScore -= 6;
+  if (hBal < 0.35) compositionScore -= 6;
+  if (vBal < 0.35) compositionScore -= 4;
+
+  compositionScore = clamp(Math.round(compositionScore), 10, 97);
+
+  // Also store for 3x3 grid legacy (used by other parts)
+  const gridEnergy = [];
+  for (let gr = 0; gr < 3; gr++) for (let gc = 0; gc < 3; gc++) {
+    let sum = 0, cnt = 0;
+    const sr = gr * 3, sc = gc * 3;
+    for (let r = sr; r < sr + 3 && r < cGridN; r++)
+      for (let c = sc; c < sc + 3 && c < cGridN; c++) { sum += getE(r, c); cnt++; }
+    gridEnergy.push(cnt > 0 ? sum / cnt : 0);
+  }
+  const thirdLineEnergy = [gridEnergy[1],gridEnergy[3],gridEnergy[5],gridEnergy[7]].reduce((a,b)=>a+b,0);
+  const thirdRatio = totalEnergy > 0 ? thirdLineEnergy / totalEnergy : 0;
+
+  // 3. COLOR
+  let totalSat = 0, hueHist = new Array(12).fill(0), satValues = [];
+  for (let i = 0; i < d.length; i += 16) {
+    const r = d[i]/255, g = d[i+1]/255, b = d[i+2]/255;
+    const mx = Math.max(r,g,b), mn = Math.min(r,g,b), delta = mx-mn;
+    const sat = mx > 0 ? delta/mx : 0;
+    totalSat += sat; satValues.push(sat);
+    if (delta > 0.05) {
+      let hue; if (mx===r) hue=((g-b)/delta)%6; else if (mx===g) hue=(b-r)/delta+2; else hue=(r-g)/delta+4;
+      hue = ((hue*60)+360)%360; hueHist[Math.floor(hue/30)]++;
+    }
+  }
+  const sampleCount = Math.floor(d.length/16);
+  const avgSat = totalSat/sampleCount;
+  const satStd = Math.sqrt(satValues.reduce((s,v)=>s+(v-avgSat)**2,0)/sampleCount);
+  const activeHues = hueHist.filter(h=>h>sampleCount*0.02).length;
+  let maxHueRun = 0, currentRun = 0;
+  for (let i = 0; i < 24; i++) { if (hueHist[i%12]>sampleCount*0.02){currentRun++;maxHueRun=Math.max(maxHueRun,currentRun);}else currentRun=0; }
+  let colorScore = 30;
+  // A) Saturation quality (moderate weight)
+  if (avgSat > 0.2 && avgSat < 0.55) colorScore += 18;
+  else if (avgSat > 0.12 && avgSat <= 0.2) colorScore += 12;
+  else if (avgSat >= 0.55 && avgSat < 0.7) colorScore += 10;
+  else if (avgSat > 0.05) colorScore += 5;
+  else colorScore -= 3; // near-zero saturation
+  // B) Hue diversity — THE key metric for "color richness"
+  if (activeHues >= 6) colorScore += 25;
+  else if (activeHues >= 4) colorScore += 18;
+  else if (activeHues === 3) colorScore += 12;
+  else if (activeHues === 2) colorScore += 6;
+  else if (activeHues === 1) colorScore += 0;
+  else colorScore -= 5; // no hues at all
+  // C) Color harmony — adjacent hues working together
+  if (maxHueRun >= 4) colorScore += 10;
+  else if (maxHueRun >= 3) colorScore += 7;
+  else if (maxHueRun >= 2) colorScore += 4;
+  // D) Saturation variation — richer feel
+  if (satStd > 0.08 && satStd < 0.3) colorScore += 6;
+  // E) Penalty for very monotone photos with decent saturation
+  if (activeHues <= 1 && avgSat > 0.15) colorScore -= 8;
+  if (activeHues <= 2 && avgSat > 0.1) colorScore -= 3;
+  // F) Intentional monochrome bonus (very low sat = artistic BW)
+  if (avgSat < 0.05 && activeHues <= 1) colorScore = Math.max(colorScore, 45);
+  colorScore = clamp(Math.round(colorScore), 10, 97);
+
+  // 4. SHARPNESS
+  let sharpSum = 0, sharpCount = 0;
+  for (let y = 1; y < h-1; y += 2) {
+    for (let x = 1; x < w-1; x += 2) {
+      const c=luminance(...getPixel(x,y)),t=luminance(...getPixel(x,y-1)),b2=luminance(...getPixel(x,y+1)),l=luminance(...getPixel(x-1,y)),r2=luminance(...getPixel(x+1,y));
+      sharpSum += Math.abs(4*c-t-b2-l-r2); sharpCount++;
+    }
+  }
+  const avgSharpness = sharpSum/sharpCount;
+  let sharpnessScore = 25;
+  if (avgSharpness > 15) sharpnessScore += 65;
+  else if (avgSharpness > 10) sharpnessScore += 55;
+  else if (avgSharpness > 7) sharpnessScore += 45;
+  else if (avgSharpness > 5) sharpnessScore += 35;
+  else if (avgSharpness > 3) sharpnessScore += 22;
+  else sharpnessScore += clamp(avgSharpness * 6, 0, 15);
+  // Extra bonus for very crisp detail
+  if (avgSharpness > 12) sharpnessScore += 8;
+  // Noise penalty only for extreme values
+  if (avgSharpness > 35) sharpnessScore -= clamp((avgSharpness - 35) * 1.5, 0, 15);
+  sharpnessScore = clamp(Math.round(sharpnessScore), 10, 97);
+
+  // 5. SUBJECT & 6. BOKEH — with dynamic focal point detection
+  // 7x7 grid = 49 cells for fine-grained depth map
+  const gCols = 7, gRows = 7;
+  const gCellW = Math.floor(w / gCols), gCellH = Math.floor(h / gRows);
+  const regionSharpness = (sx,sy,ex,ey) => {
+    let sum=0,cnt=0;
+    for (let y=Math.max(1,Math.floor(sy));y<Math.min(h-1,Math.floor(ey));y+=2)
+      for (let x=Math.max(1,Math.floor(sx));x<Math.min(w-1,Math.floor(ex));x+=2) {
+        const c=luminance(...getPixel(x,y)),r2=luminance(...getPixel(x+1,y)),d2=luminance(...getPixel(x,y+1));
+        sum+=Math.abs(c-r2)+Math.abs(c-d2);cnt++;
+      }
+    return cnt>0?sum/cnt:0;
+  };
+
+  const sharpGrid = [];
+  for (let gr = 0; gr < gRows; gr++) {
+    for (let gc = 0; gc < gCols; gc++) {
+      const sx = gc * gCellW, sy = gr * gCellH;
+      sharpGrid.push({ r: gr, c: gc, sharp: regionSharpness(sx, sy, sx + gCellW, sy + gCellH) });
+    }
+  }
+  // Sort by sharpness descending
+  const sortedCells = [...sharpGrid].sort((a, b) => b.sharp - a.sharp);
+  // Top 12% sharpest = subject, bottom 20% blurriest = true background
+  const totalCells = gCols * gRows;
+  const subjectCells = sortedCells.slice(0, Math.max(4, Math.round(totalCells * 0.12)));
+  const subjectPositions = subjectCells.map(cell => ({
+    x: ((cell.c + 0.5) / gCols) * 100,
+    y: ((cell.r + 0.5) / gRows) * 100,
+  }));
+  const bgCells = sortedCells.slice(totalCells - Math.max(8, Math.round(totalCells * 0.20)));
+  const subjectSharp = subjectCells.reduce((s, c) => s + c.sharp, 0) / subjectCells.length;
+  const bgSharp = bgCells.reduce((s, c) => s + c.sharp, 0) / bgCells.length;
+
+  const subjectContrast = bgSharp > 0.05 ? subjectSharp / bgSharp : (subjectSharp > 0.5 ? subjectSharp * 3 : 1);
+  const depthDiff = subjectSharp - bgSharp;
+  const blurRatio = subjectContrast;
+
+  const avgGridSharp = sharpGrid.reduce((s, c) => s + c.sharp, 0) / totalCells;
+  const sharpCellCount = sharpGrid.filter(c => c.sharp > avgGridSharp * 1.15).length;
+  const sharpAreaRatio = sharpCellCount / totalCells;
+
+  // ── Subject score — does the photo have a CLEAR focal point? ──
+  // Key insight: clear subject = high variance in sharpness across grid
+  // Unclear subject = uniform sharpness everywhere
+  const sharpValues = sharpGrid.map(c => c.sharp);
+  const sharpMean = sharpValues.reduce((a, b) => a + b, 0) / sharpValues.length;
+  const sharpVariance = sharpValues.reduce((s, v) => s + (v - sharpMean) ** 2, 0) / sharpValues.length;
+  const sharpCV = sharpMean > 0 ? Math.sqrt(sharpVariance) / sharpMean : 0; // coefficient of variation
+  // sharpCV < 0.15 = very uniform (no clear subject)
+  // sharpCV > 0.4 = high variation (clear focal point)
+
+  let subjectScore = 25;
+  // A) Depth separation — subject stands out from background
+  if (subjectContrast > 2.5) subjectScore += 30;
+  else if (subjectContrast > 2.0) subjectScore += 25;
+  else if (subjectContrast > 1.5) subjectScore += 20;
+  else if (subjectContrast > 1.2) subjectScore += 13;
+  else if (subjectContrast > 1.05) subjectScore += 6;
+  // B) Sharpness variation — THE critical metric for "clear subject"
+  if (sharpCV > 0.6) subjectScore += 28;
+  else if (sharpCV > 0.45) subjectScore += 23;
+  else if (sharpCV > 0.3) subjectScore += 16;
+  else if (sharpCV > 0.2) subjectScore += 9;
+  else if (sharpCV > 0.12) subjectScore += 4;
+  else subjectScore -= 5; // very uniform = no clear subject at all
+  // C) Focus area size — too much in focus = no clear subject
+  if (sharpAreaRatio < 0.15) subjectScore += 12;
+  else if (sharpAreaRatio < 0.35) subjectScore += 8;
+  else if (sharpAreaRatio < 0.5) subjectScore += 4;
+  else if (sharpAreaRatio > 0.75) subjectScore -= 8; // almost everything sharp
+  // D) Minor bonuses
+  if (centerEnergy > totalEnergy / 9) subjectScore += 4;
+  if (subjectSharp > 12) subjectScore += 5;
+  else if (subjectSharp > 8) subjectScore += 3;
+  subjectScore = clamp(Math.round(subjectScore), 15, 97);
+
+  // Bokeh score — depth separation quality
+  let bokehScore = 25;
+  // A) Subject-to-background ratio (primary)
+  if (subjectContrast > 4.0) bokehScore += 52;
+  else if (subjectContrast > 3.0) bokehScore += 48;
+  else if (subjectContrast > 2.5) bokehScore += 43;
+  else if (subjectContrast > 2.0) bokehScore += 38;
+  else if (subjectContrast > 1.6) bokehScore += 32;
+  else if (subjectContrast > 1.3) bokehScore += 24;
+  else if (subjectContrast > 1.1) bokehScore += 14;
+  else if (subjectContrast > 1.03) bokehScore += 6;
+  // B) Background absolute smoothness
+  if (bgSharp < 0.8) bokehScore += 22;
+  else if (bgSharp < 1.5) bokehScore += 18;
+  else if (bgSharp < 2.5) bokehScore += 14;
+  else if (bgSharp < 4.0) bokehScore += 10;
+  else if (bgSharp < 6.0) bokehScore += 6;
+  else if (bgSharp < 8.0) bokehScore += 3;
+  // C) Absolute depth difference
+  if (depthDiff > 12) bokehScore += 10;
+  else if (depthDiff > 7) bokehScore += 7;
+  else if (depthDiff > 3) bokehScore += 4;
+  else if (depthDiff > 1) bokehScore += 2;
+  // D) Focus area tightness
+  if (sharpAreaRatio < 0.15) bokehScore += 10;
+  else if (sharpAreaRatio < 0.3) bokehScore += 6;
+  else if (sharpAreaRatio < 0.45) bokehScore += 3;
+  // Penalty: uniform sharpness = no depth
+  if (sharpAreaRatio > 0.8 && subjectContrast < 1.1) bokehScore -= 12;
+  // Floor for deep DOF landscape
+  if (sharpAreaRatio > 0.6 && avgSharpness > 8) bokehScore = Math.max(bokehScore, 55);
+  bokehScore = clamp(Math.round(bokehScore), 10, 97);
+
+  // 7. CREATIVITY — strict scoring, must EARN points
+  const aspectRatio = w/h;
+  const isUnusual = aspectRatio>2||aspectRatio<0.5||(Math.abs(aspectRatio-1)<0.05);
+
+  let creativityScore = 30;
+
+  // A) Unusual aspect ratio (panorama, square, ultra-tall)
+  if (isUnusual) creativityScore += 10;
+
+  // B) Color palette character — reward intentionality
+  if (activeHues >= 7) creativityScore += 18;
+  else if (activeHues >= 5) creativityScore += 14;
+  else if (activeHues >= 3) creativityScore += 8;
+  else if (activeHues <= 1 && avgSat > 0.15) creativityScore += 16; // intentional monochrome
+  else if (activeHues <= 1 && avgSat < 0.05) creativityScore += 12; // true B&W
+  else if (activeHues === 2) creativityScore += 5;
+
+  // C) Lighting drama — big contrast = dramatic
+  if (lumStd > 70) creativityScore += 18;
+  else if (lumStd > 55) creativityScore += 13;
+  else if (lumStd > 40) creativityScore += 8;
+  else if (lumStd > 28) creativityScore += 4;
+  else creativityScore += 1;
+
+  // D) Mood & atmosphere — distinctive feeling
+  if (meanBrightness < 70 && lumStd > 45) creativityScore += 14; // dramatic dark
+  else if (meanBrightness > 190 && avgSat < 0.2) creativityScore += 12; // ethereal high-key
+  else if (meanBrightness < 100 && avgSat > 0.4) creativityScore += 10; // rich moody
+  else if (meanBrightness > 160 || meanBrightness < 90) creativityScore += 6;
+  else creativityScore += 2; // neutral mood
+
+  // E) Composition intent — symmetry, diagonals
+  if (symmetryScore > 0.88) creativityScore += 8;
+  else if (symmetryScore > 0.75) creativityScore += 5;
+  else if (symmetryScore > 0.6) creativityScore += 3;
+
+  // F) Subject separation = intentional framing
+  if (subjectContrast > 2.0) creativityScore += 8;
+  else if (subjectContrast > 1.5) creativityScore += 5;
+  else if (subjectContrast > 1.2) creativityScore += 3;
+
+  // G) Saturation variation = visual richness
+  if (satStd > 0.15) creativityScore += 5;
+  else if (satStd > 0.08) creativityScore += 3;
+
+  // H) Penalty: truly generic snapshot (all metrics completely average)
+  if (lumStd < 25 && avgSat > 0.1 && avgSat < 0.35 && activeHues >= 2 && activeHues <= 4
+      && Math.abs(meanBrightness - 128) < 15 && sharpCV < 0.15) creativityScore -= 8;
+
+  creativityScore = clamp(Math.round(creativityScore), 15, 97);
+
+  // OVERALL
+  const overall = Math.round(compositionScore*0.25+subjectScore*0.20+exposureScore*0.15+colorScore*0.15+sharpnessScore*0.10+bokehScore*0.10+creativityScore*0.05);
+  const scores = {composition:compositionScore,exposure:exposureScore,subject:subjectScore,bokeh:bokehScore,color:colorScore,sharpness:sharpnessScore,creativity:creativityScore};
+  const meta = {meanBrightness,clipShadow,clipHighlight,dynamicRange,avgSat,avgSharpness,subjectContrast,blurRatio,thirdRatio,symmetryScore,activeHues,lumStd,sharpAreaRatio,bgSharp,sharpCV};
+
+  return {
+    ...scores, overall,
+    summary: generateSummary(scores, overall),
+    detailed_tips: generateDetailedTips(scores, meta),
+    quick_tips: generateQuickTips(scores, meta),
+    meta: { meanBrightness:Math.round(meanBrightness), dynamicRange, avgSaturation:(avgSat*100).toFixed(1), avgSharpness:avgSharpness.toFixed(1), subjectContrast:subjectContrast.toFixed(2), bgSharp:bgSharp.toFixed(1), subjectSharp:subjectSharp.toFixed(1), sharpAreaRatio:(sharpAreaRatio*100).toFixed(0), sharpCV:sharpCV.toFixed(2), compPattern:bestPattern.name, compScore2:secondPattern.name, compBest:bestPattern.score.toFixed(2), compPatterns:patternScores.map(p=>({name:p.name,score:+p.score.toFixed(2)})), symmetryScore:+symmetryScore.toFixed(2), subjectPositions, imgW:w, imgH:h }
+  };
+}
+
+function generateSummary(scores, overall) {
+  const sorted = Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+  const best=sorted[0], worst=sorted[sorted.length-1];
+  const nm={composition:"구도",exposure:"노출",subject:"피사체",bokeh:"보케/심도",color:"색감",sharpness:"선명도",creativity:"창의성"};
+  let s = overall>=80?"전반적으로 완성도 높은 사진입니다. ":overall>=65?"균형 잡힌 괜찮은 사진입니다. ":overall>=50?"기본기는 갖추었으나 개선 여지가 있는 사진입니다. ":"몇 가지 기본적인 요소를 개선하면 훨씬 좋아질 사진입니다. ";
+  return s+`특히 ${nm[best[0]]}(${best[1]}점)이 강점이며, ${nm[worst[0]]}(${worst[1]}점) 부분을 보강하면 더 좋은 결과를 얻을 수 있습니다.`;
+}
+
+function generateDetailedTips(scores, m) {
+  const tips = [];
+  const mb = Math.round(m.meanBrightness);
+  const satPct = (m.avgSat*100).toFixed(0);
+  const patNm = {thirds:"삼분법",golden:"황금비율",spiral:"나선형",diagonal:"대각선",center:"중앙집중",trapezoid:"사다리꼴"};
+  const bv = parseFloat(m.compBest)||0;
+  const pat = m.compPattern;
+  const sar = (m.sharpAreaRatio*100).toFixed(0);
+  const sc = parseFloat(m.subjectContrast)||1;
+  const cv = parseFloat(m.sharpCV)||0;
+  const bg = parseFloat(m.bgSharp)||0;
+  const dr = m.dynamicRange;
+  const sh = parseFloat(m.avgSharpness)||0;
+
+  // ═══════════════════════════════════
+  // EXPOSURE (20 variants)
+  // ═══════════════════════════════════
+  if (scores.exposure<40) {
+    if (mb<50) tips.push({title:"극심한 노출 부족",description:`평균 밝기 ${mb}/255로 거의 암흑 수준입니다. ISO를 3~4단계 올리거나, 셔터스피드를 대폭 낮추세요. 삼각대+리모트 셔터 조합이 필수적입니다. 후보정만으로는 노이즈가 심하게 올라올 수 있어요.`});
+    else if (mb<70) tips.push({title:"심한 노출 부족",description:`밝기 ${mb}/255로 상당히 어둡습니다. EV +1.5 이상 보정이 필요해요. 촬영 환경이 어둡다면 f/1.8~2.8 밝은 렌즈를 활용하거나, 벽·기둥에 몸을 기대어 흔들림을 줄여보세요.`});
+    else if (mb>220) tips.push({title:"극심한 과노출",description:`밝기 ${mb}/255로 하이라이트가 대량 손실됐습니다. 하이라이트 클리핑 ${(m.clipHighlight*100).toFixed(1)}%나 날아갔어요. 조리개를 3스톱 이상 조이거나, ND 필터(ND8~64)를 반드시 사용하세요.`});
+    else tips.push({title:"과노출 상태입니다",description:`밝기 ${mb}/255로 전체적으로 하얗게 날아간 부분이 많습니다. 스팟 측광으로 밝은 영역에 노출을 맞추고, RAW 촬영 후 하이라이트 복구를 최대로 적용하세요.`});
+  } else if (scores.exposure<55) {
+    if (mb<85 && m.clipShadow>0.05) tips.push({title:"암부 디테일 손실",description:`어두운 영역 ${(m.clipShadow*100).toFixed(1)}%가 뭉개졌습니다. 밝기(${mb})도 부족해요. 촬영 시 '노출 오른쪽으로(ETTR)' 기법을 사용하면 암부 디테일을 살릴 수 있습니다. 후보정에서 섀도우 +50, 블랙 +20을 시도해 보세요.`});
+    else if (mb>185) tips.push({title:"하이라이트 복구 필요",description:`밝기 ${mb}/255에 하이라이트 ${(m.clipHighlight*100).toFixed(1)}%가 날아갔어요. RAW 파일이라면 하이라이트 -70~-100으로 상당 부분 복구할 수 있습니다. JPEG라면 재촬영 시 EV -0.7~1.0을 적용하세요.`});
+    else if (dr<60) tips.push({title:"다이내믹 레인지가 매우 좁아요",description:`명암 범위 ${dr}으로 밋밋한 톤입니다. 이는 안개·흐린 날씨에서 자주 나타나요. HDR 합성이나 RAW 촬영 후 커브 보정으로 명암을 인위적으로 벌려주세요. 클래리티 +30도 효과적입니다.`});
+    else if (m.lumStd<20) tips.push({title:"톤이 전체적으로 평탄해요",description:`명암 표준편차 ${m.lumStd.toFixed(0)}으로 거의 변화가 없습니다. 콘트라스트를 +25~40 올리거나, 커브에서 S자 보정(섀도우 내리고 하이라이트 올리기)을 적용해 보세요.`});
+    else tips.push({title:"노출 밸런스 개선이 필요해요",description:`밝기 ${mb}, 다이내믹 레인지 ${dr}으로 아쉬운 편입니다. 히스토그램이 한쪽으로 치우쳐 있을 가능성이 높아요. 레벨 보정에서 흰점/검은점을 각각 조정해 전체 톤 범위를 펼쳐보세요.`});
+  } else if (scores.exposure<70) {
+    if (m.clipShadow>0.04 && m.clipHighlight>0.04) tips.push({title:"양쪽 끝이 모두 잘렸어요",description:`섀도우 ${(m.clipShadow*100).toFixed(1)}%, 하이라이트 ${(m.clipHighlight*100).toFixed(1)}%가 동시에 클리핑되었습니다. 콘트라스트가 너무 높거나 다이내믹 레인지가 좁은 환경이에요. HDR 촬영이나 GND 필터를 활용하세요.`});
+    else if (m.lumStd<30) tips.push({title:"콘트라스트를 올려보세요",description:`명암 표준편차 ${m.lumStd.toFixed(0)}으로 대비가 약합니다. S자 커브 보정이나 클래리티 +15~25를 적용하면 중간톤 대비가 살아나면서 입체감이 생깁니다.`});
+    else if (m.lumStd>85) tips.push({title:"콘트라스트가 과해요",description:`명암 표준편차 ${m.lumStd.toFixed(0)}으로 대비가 극단적입니다. 콘트라스트를 -15~25 낮추고, 섀도우를 올려 암부 디테일을 살려보세요.`});
+    else if (dr<90) tips.push({title:"톤 범위를 넓혀보세요",description:`다이내믹 레인지 ${dr}으로 약간 좁습니다. RAW 촬영 후 섀도우와 하이라이트를 각각 ±30 정도 조정하면 풍부한 톤을 얻을 수 있어요.`});
+    else if (mb>=100 && mb<=110) tips.push({title:"살짝 어두운 톤이에요",description:`밝기 ${mb}/255로 약간 언더노출입니다. 이 톤이 의도적이라면 좋지만, 밝게 하고 싶다면 노출을 +0.3~0.5 올려보세요. 후보정에서 밝기 슬라이더를 약간만 올려도 차이가 큽니다.`});
+    else tips.push({title:"노출 미세조정이 필요해요",description:`밝기 ${mb}/255, 다이내믹 레인지 ${dr}으로 괜찮지만 최적은 아닙니다. 히스토그램의 양끝이 조금만 더 펼쳐지면 훨씬 풍부한 톤을 얻을 수 있어요. 레벨 보정을 시도해 보세요.`});
+  } else if (scores.exposure>=85) {
+    tips.push({title:"노출이 훌륭합니다",description:`밝기 ${mb}/255, 다이내믹 레인지 ${dr}, 콘트라스트(표준편차 ${m.lumStd.toFixed(0)})가 모두 우수합니다. 이 노출 감각을 유지하세요. 까다로운 조명에서도 이 정도 노출을 잡는 건 상당한 실력입니다.`});
+  }
+
+  // ═══════════════════════════════════
+  // COMPOSITION (20 variants)
+  // ═══════════════════════════════════
+  if (scores.composition<40) {
+    if (bv<0.6) tips.push({title:"구도 구조가 보이지 않아요",description:"어떤 구도 패턴도 감지되지 않았습니다. 촬영 전 3초만 멈추고 '주제를 어디에 놓을까'를 생각해 보세요. 카메라 그리드 라인을 켜두면 구도 잡기가 훨씬 수월해집니다."});
+    else tips.push({title:"구도 의도가 약합니다",description:`${patNm[pat]||"감지된"} 패턴이 희미하게 보이지만(${bv.toFixed(1)}) 확실하지 않아요. 피사체 위치를 더 극단적으로 옮겨보세요. 중앙도 아니고 1/3도 아닌 애매한 위치가 가장 불안정합니다.`});
+  } else if (scores.composition<55) {
+    if (m.symmetryScore<0.4) tips.push({title:"좌우 균형이 심하게 무너졌어요",description:`대칭도 ${(m.symmetryScore*100).toFixed(0)}%로 한쪽으로 치우쳐 있습니다. 의도적인 역동성이 아니라면 크롭으로 균형을 잡거나, 촬영 시 반대편에 보조 요소(그림자, 선, 물체)를 배치하세요.`});
+    else if (bv<0.9) tips.push({title:"구도 패턴을 강화하세요",description:`현재 ${patNm[pat]||"감지된"} 구도(${bv.toFixed(1)})가 약합니다. 이 구도를 의도했다면 피사체를 더 과감하게 이동시키세요. 아니라면 대각선 리딩라인이나 프레임 인 프레임을 시도해 보세요.`});
+    else tips.push({title:"시선의 흐름을 만들어 보세요",description:"사진에 시선을 끌어당기는 흐름이 약합니다. 도로, 강, 울타리 같은 리딩라인을 활용하거나, 전경에 흥미 요소를 배치해 깊이감을 더해보세요."});
+  } else if (scores.composition<70) {
+    if (pat==="center" && m.symmetryScore<0.7) tips.push({title:"중앙 배치를 활용하려면",description:"피사체가 중앙에 있지만 대칭이 약해서 불안정해 보입니다. 중앙 구도는 강한 대칭(건물, 도로, 반영)과 함께 쓸 때 가장 효과적이에요. 아니면 피사체를 1/3 지점으로 옮겨보세요."});
+    else if (pat==="diagonal") tips.push({title:"대각선 구도를 더 살려보세요",description:`대각선 패턴(${bv.toFixed(1)})이 감지됐지만 약합니다. 카메라를 살짝 기울이거나, 대각선 요소(계단, 난간, 그림자)를 더 두드러지게 포함시켜 보세요. 네덜란드 앵글도 시도해 볼만합니다.`});
+    else if (pat==="spiral"||pat==="golden") tips.push({title:"나선/황금비 구도를 강화하세요",description:`${patNm[pat]} 구도(${bv.toFixed(1)})가 감지되었습니다. 피사체를 황금 비율 교차점(프레임의 약 38% 지점)에 더 정확히 배치하면 시선 흐름이 한층 자연스러워집니다.`});
+    else tips.push({title:"구도를 한 단계 올려보세요",description:`${patNm[pat]||"감지된"} 구도(${bv.toFixed(1)})가 있지만 강도가 약합니다. 같은 장면에서 한 발짝 왼쪽/오른쪽으로 이동하거나, 높이를 바꿔보세요. 작은 변화로 구도가 극적으로 좋아질 수 있습니다.`});
+  } else if (scores.composition>=85) {
+    if (bv>1.8) tips.push({title:"탁월한 구도입니다",description:`${patNm[pat]} 구도가 ${bv.toFixed(1)}로 매우 강하게 잡혔고, 시각적 균형과 패턴이 조화를 이루고 있습니다. 구도에 대한 직감이 훌륭해요. 이 시선으로 다양한 장면에 도전해 보세요.`});
+    else tips.push({title:"구도 감각이 좋습니다",description:`${patNm[pat]} 패턴과 균형이 잘 어우러져 있어요. 여기에 리딩라인이나 프레임 인 프레임을 더하면 한 차원 더 높은 사진이 됩니다.`});
+  }
+
+  // ═══════════════════════════════════
+  // COLOR (20 variants)
+  // ═══════════════════════════════════
+  if (scores.color<40) {
+    if (m.avgSat<0.05) tips.push({title:"색이 거의 없습니다",description:`채도 ${satPct}%로 흑백에 가깝습니다. 의도적 흑백이 아니라면 화이트밸런스가 틀어졌을 수 있어요. AWB 대신 환경에 맞는 프리셋(일광/텅스텐/형광등)을 선택하거나, 후보정에서 WB를 수동 조정해 보세요.`});
+    else if (m.activeHues<=1) tips.push({title:"단일 색조만 있어요",description:`${m.activeHues}가지 색상만 감지되었습니다. 포인트 컬러가 될 소품(빨간 우산, 노란 꽃 등)을 프레임에 포함시키면 시선이 확 끌립니다. 또는 보색(반대색) 요소를 찾아보세요.`});
+    else tips.push({title:"색감을 근본적으로 개선하세요",description:`채도 ${satPct}%, 색상 수 ${m.activeHues}개로 전반적으로 칙칙합니다. 골든아워(일출/일몰 전후)에 촬영하면 따뜻한 톤이 자연스럽게 생깁니다. 후보정에서 활기(Vibrance) +25~35를 시도해 보세요.`});
+  } else if (scores.color<55) {
+    if (m.avgSat<0.12) tips.push({title:"채도가 많이 부족해요",description:`${satPct}%의 낮은 채도입니다. 촬영 시 '풍경' 또는 '비비드' 픽처 프로파일을 사용하면 카메라 자체에서 채도를 올려줍니다. 후보정에서는 활기(Vibrance) +20~30이 자연스러운 보정법입니다.`});
+    else if (m.activeHues<=2) tips.push({title:"색상 팔레트가 너무 좁아요",description:`${m.activeHues}개 색상만 사용되고 있어요. 의도적 모노톤이 아니라면, 다른 색조의 배경 앞에서 촬영하거나 소품으로 색을 추가해 보세요. 보색 대비(파랑-주황, 초록-빨강)가 가장 효과적입니다.`});
+    else if (m.avgSat>0.65) tips.push({title:"채도가 너무 높습니다",description:`${satPct}%로 과포화되어 부자연스럽습니다. 채도를 -20~30 내리세요. 특히 피부톤이 있다면 HSL에서 오렌지/레드 채도를 별도로 -10~15 낮추면 훨씬 자연스러워집니다.`});
+    else tips.push({title:"색감에 변화를 주세요",description:`채도(${satPct}%)와 색상 수(${m.activeHues}개) 모두 평범합니다. 컬러 그레이딩에서 섀도우에 차가운 톤(틸/블루), 하이라이트에 따뜻한 톤(오렌지/골드)을 넣으면 분위기가 확 바뀝니다.`});
+  } else if (scores.color<70) {
+    if (m.avgSat<0.18) tips.push({title:"채도를 약간만 올려보세요",description:`${satPct}%로 살짝 빠져 보입니다. 활기(Vibrance)를 +10~15만 올려도 색감이 살아나면서 자연스러움은 유지됩니다. 채도(Saturation)보다 활기가 피부톤을 보존해 줍니다.`});
+    else if (m.avgSat>0.55) tips.push({title:"채도를 조금 낮춰보세요",description:`${satPct}%로 높은 편입니다. 채도를 -10~15 내리면 더 자연스러워집니다. 특히 하늘이나 식물의 색이 눈으로 본 것보다 진하다면 개별 HSL 채널을 조정하세요.`});
+    else if (m.activeHues<=3) tips.push({title:"색상 다양성을 높여보세요",description:`${m.activeHues}개 색상만 사용 중이에요. 채도는 괜찮지만 단조로운 느낌입니다. 촬영 환경에서 자연스럽게 다른 색이 포함되도록 앵글을 조정하거나, 스플릿토닝으로 세컨드 컬러를 추가해 보세요.`});
+    else if (m.activeHues>=8) tips.push({title:"색상이 너무 많아 산만해요",description:`${m.activeHues}가지 색상이 혼재합니다. 주조색 1~2가지를 정하고 나머지를 HSL에서 채도를 내리거나, 크롭으로 불필요한 색 요소를 제외해 보세요. '적을수록 강하다'가 색감의 핵심입니다.`});
+    else tips.push({title:"색감 미세조정이 필요해요",description:`채도 ${satPct}%, ${m.activeHues}개 색상으로 나쁘지 않지만 더 좋아질 수 있어요. HSL 패널에서 주요 2~3개 색의 색조(Hue)를 미세 조정하면 색 조화가 한층 정교해집니다.`});
+  } else if (scores.color>=85) {
+    tips.push({title:"색감이 뛰어납니다",description:`채도 ${satPct}%에 ${m.activeHues}개 색상이 조화롭게 어우러져 있어요. 색감에 대한 감각이 좋습니다. 이 팔레트로 시리즈 작업을 해보면 일관된 색 아이덴티티를 구축할 수 있어요.`});
+  }
+
+  // ═══════════════════════════════════
+  // SHARPNESS (18 variants)
+  // ═══════════════════════════════════
+  if (scores.sharpness<40) {
+    if (sh<2) tips.push({title:"초점이 완전히 나갔습니다",description:`선명도 ${sh.toFixed(1)}로 심각한 초점 이탈입니다. AF-S(싱글) 모드로 피사체에 정확히 초점을 맞춘 후 셔터를 누르세요. 반셔터로 초점을 잡고 구도를 재구성하는 '포커스 앤 리컴포즈'를 연습해 보세요.`});
+    else tips.push({title:"심한 흔들림이 있어요",description:`선명도 ${sh.toFixed(1)}로 카메라 흔들림이 의심됩니다. 셔터스피드를 1/(초점거리×2) 이상으로 올리세요. 50mm 렌즈라면 최소 1/100초입니다. 손떨림 보정(OIS/IBIS)을 켰는지도 확인하세요.`});
+  } else if (scores.sharpness<55) {
+    if (sh<4) tips.push({title:"초점이 부정확합니다",description:`선명도 ${sh.toFixed(1)}로 소프트한 이미지입니다. AF 포인트를 수동으로 피사체 위에 지정하세요. 자동 영역 AF는 의도치 않은 곳에 초점이 갈 수 있습니다. 눈 AF(Eye-AF)도 효과적입니다.`});
+    else if (sh<6) tips.push({title:"약간의 흔들림이 있어요",description:`선명도 ${sh.toFixed(1)}로 미세한 소프트니스가 있습니다. 셔터스피드를 한 단계 더 높이거나, 연속 촬영 모드로 여러 장 찍어 가장 선명한 것을 고르세요.`});
+    else tips.push({title:"선명도를 개선할 여지가 있어요",description:`선명도 ${sh.toFixed(1)}로 보통 수준입니다. 조리개 f/5.6~f/8이 대부분 렌즈의 '스위트 스팟'입니다. 최대 개방(f/1.4~2.0)이나 최소 조리개(f/16~22)는 회절로 오히려 흐려질 수 있어요.`});
+  } else if (scores.sharpness<70) {
+    if (sh>25) tips.push({title:"노이즈가 선명도를 훼손하고 있어요",description:`선명도 수치(${sh.toFixed(1)})가 높지만 이는 고ISO 노이즈 때문일 수 있습니다. ISO를 가능한 낮추고, 후보정에서 노이즈 리덕션(루미넌스 -30~50)을 적용한 뒤 샤프닝을 다시 잡으세요.`});
+    else if (sh<8) tips.push({title:"선명도를 한 단계 올려보세요",description:`선명도 ${sh.toFixed(1)}로 무난하지만 아쉬운 수준이에요. 후보정에서 언샵 마스크(양 80~120, 반경 0.8~1.2)를 적용해 보세요. 출력용이라면 출력 샤프닝도 별도로 적용하는 게 좋습니다.`});
+    else tips.push({title:"렌즈 최적 조리개를 활용하세요",description:`선명도 ${sh.toFixed(1)}입니다. 렌즈마다 가장 선명한 조리개(보통 f/5.6~8)가 있어요. 최대 개방에서 1~2스톱 조이면 주변부 화질도 크게 개선됩니다.`});
+  } else if (scores.sharpness>=85) {
+    tips.push({title:"선명도가 훌륭합니다",description:`선명도 ${sh.toFixed(1)}로 디테일이 살아있습니다. 정확한 초점과 적절한 셔터스피드, 좋은 렌즈의 조합이에요. 이 선명도를 유지하면서 조리개를 더 개방해 보케를 추가하는 도전도 해볼만 합니다.`});
+  }
+
+  // ═══════════════════════════════════
+  // SUBJECT (18 variants)
+  // ═══════════════════════════════════
+  if (scores.subject<40) {
+    if (sc<1.0) tips.push({title:"피사체가 배경보다 흐려요",description:`분리비 ${sc.toFixed(2)}로 AF가 배경에 맞았을 가능성이 높습니다. 터치 AF로 피사체를 직접 지정하거나, AF-S 모드에서 중앙 포인트로 피사체를 잡은 뒤 리컴포즈하세요.`});
+    else if (cv<0.1) tips.push({title:"어디가 주제인지 모르겠어요",description:`선명도 변화(CV ${cv.toFixed(2)})가 거의 없어 전체가 균일합니다. 피사체에 더 가까이 다가가거나, 조리개를 개방해 배경을 흐리게 만들어 주제를 부각시키세요.`});
+    else tips.push({title:"주제가 불분명합니다",description:"사진에서 '주인공'이 누구인지 한눈에 파악하기 어렵습니다. 'Fill the frame' — 피사체를 화면의 절반 이상 차지하게 가까이 다가가 보세요. 불필요한 요소는 크롭으로 제거하세요."});
+  } else if (scores.subject<55) {
+    if (m.sharpAreaRatio>0.8) tips.push({title:"전체가 골고루 선명해요",description:`프레임의 ${sar}%가 선명합니다. 풍경이라면 좋지만, 특정 주제가 있다면 조리개를 개방(f/2.8~4)해서 배경을 날려주세요. 피사체만 선명하면 시선이 자동으로 모입니다.`});
+    else if (sc<1.15) tips.push({title:"피사체와 배경의 차이가 작아요",description:`분리비 ${sc.toFixed(2)}로 피사체가 배경에 묻혀 있습니다. 물리적으로 피사체-배경 거리를 늘리거나, 사이드 조명을 활용해 피사체만 밝게 만들어 보세요.`});
+    else tips.push({title:"주제 강조를 더 해보세요",description:"피사체가 있지만 시선이 분산됩니다. 피사체 주변의 불필요한 요소를 제거하거나, 로우앵글/하이앵글로 촬영해 피사체를 환경과 분리시켜 보세요."});
+  } else if (scores.subject<70) {
+    if (cv<0.2) tips.push({title:"초점 영역을 좁혀보세요",description:`선명도 변화(CV ${cv.toFixed(2)})가 적어 넓은 범위가 균일하게 선명합니다. 조리개를 1~2스톱 더 개방하면 배경이 자연스럽게 흐려지면서 주제가 부각됩니다.`});
+    else tips.push({title:"주제를 더 명확하게",description:`피사체 분리가 어느 정도 되어 있지만(${sc.toFixed(2)}) 더 강화할 수 있어요. 피사체를 밝은 배경 앞에 놓거나, 색상 대비를 활용하면 시선이 확실히 모입니다.`});
+  } else if (scores.subject>=85) {
+    tips.push({title:"피사체가 매우 명확합니다",description:`분리비 ${sc.toFixed(2)}, 선명도 변화 ${cv.toFixed(2)}로 주제가 한눈에 들어옵니다. 초점 배치와 심도 제어가 잘 되어 있어요. 이 감각으로 다양한 피사체에 도전해 보세요.`});
+  }
+
+  // ═══════════════════════════════════
+  // BOKEH (16 variants)
+  // ═══════════════════════════════════
+  if (scores.bokeh<40) {
+    if (m.sharpAreaRatio>0.85) tips.push({title:"배경 분리가 전혀 없어요",description:`프레임의 ${sar}%가 선명합니다. 모든 것이 균일하게 포커스되어 있어요. 보케를 원한다면 조리개 f/1.8~2.8로 개방하고, 피사체와 2m 이내로 가까이 다가가세요. 배경은 최소 5m 이상 떨어뜨리는 게 핵심입니다.`});
+    else if (sc<1.1) tips.push({title:"깊이감이 부족합니다",description:`피사체-배경 분리비 ${sc.toFixed(2)}로 거의 같은 선명도입니다. 망원 렌즈(85mm+)를 사용하면 같은 조리개에서도 배경 흐림이 훨씬 강해집니다. 초점 거리가 길수록 보케가 커져요.`});
+    else tips.push({title:"심도 분리를 시도해 보세요",description:"배경이 뚜렷하게 보여 피사체와 분리가 안 됩니다. 1) 조리개 최대 개방 2) 피사체에 가까이 3) 배경은 멀리 — 이 세 가지를 동시에 적용하면 크리미한 보케를 얻을 수 있어요."});
+  } else if (scores.bokeh<55) {
+    if (bg>8) tips.push({title:"배경이 너무 선명해요",description:`배경 선명도 ${bg.toFixed(1)}로 배경 디테일이 살아있습니다. 인물/음식 사진이라면 배경이 방해가 될 수 있어요. 조리개를 더 개방하거나, 후보정에서 배경 영역에 가우시안 블러를 적용해 보세요.`});
+    else if (sc<1.3) tips.push({title:"배경 흐림을 강화하세요",description:`분리비 ${sc.toFixed(2)}로 약한 편입니다. 피사체와 배경 사이 물리적 거리를 늘리는 것이 가장 효과적이에요. 피사체를 벽에서 2~3m만 떼어도 배경 흐림이 눈에 띄게 달라집니다.`});
+    else tips.push({title:"보케 품질을 높여보세요",description:`어느 정도 배경 흐림이 있지만(분리비 ${sc.toFixed(2)}) 더 매끄러울 수 있어요. 배경에 점광원(가로등, 조명)이 있으면 아름다운 보케볼이 생깁니다. 조리개 날 수가 많은(9매 이상) 렌즈가 원형 보케에 유리해요.`});
+  } else if (scores.bokeh<70) {
+    if (m.sharpAreaRatio>0.6 && sc<1.5) tips.push({title:"얕은 심도를 더 활용해 보세요",description:`프레임의 ${sar}%가 선명하고 분리비 ${sc.toFixed(2)}입니다. 조리개를 한 스톱 더 개방하면 배경이 확실히 더 흐려집니다. 50mm f/1.8 같은 밝은 단렌즈는 보케 연습에 최적입니다.`});
+    else tips.push({title:"심도 처리를 다듬어보세요",description:`배경 흐림이 있지만 완벽하지 않아요(배경 선명도 ${bg.toFixed(1)}). 후보정에서 배경 영역만 선택해 약간의 블러를 추가하거나, 촬영 시 더 긴 초점거리를 사용해 보세요.`});
+  } else if (scores.bokeh>=85 && sc>2.0) {
+    tips.push({title:"보케가 아름답습니다",description:`분리비 ${sc.toFixed(2)}, 배경 선명도 ${bg.toFixed(1)}로 크리미한 보케가 잘 표현되었습니다. 피사체가 배경에서 확실히 분리되어 시선이 자연스럽게 집중됩니다. 뛰어난 심도 제어 능력이에요.`});
+  }
+
+  // ═══════════════════════════════════
+  // CREATIVITY (16 variants)
+  // ═══════════════════════════════════
+  if (scores.creativity<40) {
+    tips.push({title:"새로운 시도가 필요해요",description:"전반적으로 평범한 시각입니다. 1) 눈높이가 아닌 로우/하이 앵글 2) 역광 실루엣 3) 리플렉션(물, 유리) 4) 프레임 인 프레임(창문, 아치) — 이 중 하나만 시도해도 사진이 확 달라집니다."});
+  } else if (scores.creativity<55) {
+    if (m.lumStd<30 && m.avgSat>0.15 && m.avgSat<0.4) tips.push({title:"조명에 변화를 주세요",description:"평탄한 조명과 평범한 색감의 조합이에요. 사이드라이트(측광)나 백라이트(역광)를 활용하면 극적인 명암이 생깁니다. 골든아워나 블루아워에 촬영하는 것만으로도 분위기가 크게 달라져요."});
+    else if (m.activeHues>=3 && m.activeHues<=5 && m.avgSat>0.2) tips.push({title:"독특한 색감을 시도해 보세요",description:"색감이 무난한 편입니다. 시네마틱 룩(Teal & Orange), 빈티지 필름 룩, 또는 특정 색만 남기는 파셜 디새추레이션을 시도해 보세요. 컬러 그레이딩에서 섀도우/하이라이트에 다른 색조를 넣는 것도 효과적입니다."});
+    else tips.push({title:"창의적 관점을 찾아보세요",description:"기술적으로 문제없지만 '이야기'가 부족합니다. 같은 피사체를 다른 계절/시간대에 찍어보거나, 다중노출·장노출·ICM(의도적 카메라 움직임) 같은 실험적 기법을 시도해 보세요."});
+  } else if (scores.creativity<70) {
+    if (m.lumStd>50 && mb<100) tips.push({title:"무디한 분위기를 더 밀어보세요",description:"어두우면서 대비가 있는 무디한 톤이에요. 여기서 섀도우를 더 내리고 하이라이트만 살리면 드라마틱한 키아로스쿠로(명암 대비 기법) 느낌을 낼 수 있습니다."});
+    else if (mb>170 && m.avgSat<0.2) tips.push({title:"하이키 스타일을 완성해 보세요",description:"밝고 저채도인 에어리한 분위기가 있어요. 노출을 +0.5 더 올리고, 콘트라스트를 약간 낮추면 동화 같은 하이키 포트레이트 스타일을 완성할 수 있습니다."});
+    else tips.push({title:"한 가지 실험을 더해보세요",description:"좋은 기본기 위에 하나의 창의적 요소를 더해보세요. 반영(물/유리), 프레이밍(자연 액자), 텍스처 대비(부드러운 것 + 거친 것), 컬러 팝(단색 배경에 보색 피사체) 중 하나를 시도해 보세요."});
+  } else if (scores.creativity>=85) {
+    tips.push({title:"창의적인 시각이 돋보입니다",description:"조명, 색감, 구도에서 독특한 개성이 느껴집니다. 이 스타일을 시리즈로 발전시켜 보세요. 일관된 톤과 시각으로 10~20장을 모으면 포트폴리오가 됩니다."});
+  }
+
+  // ═══════════════════════════════════
+  // CROSS-CATEGORY COMBOS (12 variants)
+  // ═══════════════════════════════════
+  if (scores.exposure<60 && scores.color<60) tips.push({title:"노출과 색감을 함께 잡으세요",description:`밝기(${mb})와 채도(${satPct}%) 모두 부족합니다. 이 둘은 연결되어 있어요 — 노출이 부족하면 색이 죽습니다. 먼저 노출을 올린 뒤 채도를 조정하세요. 순서가 중요합니다.`});
+  if (scores.subject<60 && scores.composition<60) tips.push({title:"주제와 구도를 동시에 개선하세요",description:"무엇을 찍었는지, 어디에 놓았는지 모두 약합니다. 가장 간단한 방법: 피사체에 3걸음 더 다가간 뒤, 1/3 지점에 배치하세요. 이것만으로 두 점수 모두 크게 오릅니다."});
+  if (scores.sharpness<60 && scores.bokeh<60) tips.push({title:"초점과 심도를 재점검하세요",description:`선명도(${sh.toFixed(1)})와 보케(분리비 ${sc.toFixed(2)}) 모두 아쉽습니다. AF가 원하는 곳에 정확히 맞지 않았을 수 있어요. 터치 AF로 피사체를 직접 지정하고, 조리개를 개방해 보세요.`});
+  if (scores.exposure>=80 && scores.composition>=80 && scores.color<60) tips.push({title:"색감만 보강하면 완벽해요",description:`노출과 구도는 훌륭한데 색감(${satPct}%, ${m.activeHues}색)이 아쉽습니다. HSL 패널에서 주요 색상의 채도를 +10~15 올리거나, 컬러 그레이딩으로 따뜻한/차가운 톤을 추가해 보세요.`});
+  if (scores.color>=80 && scores.sharpness<60) tips.push({title:"색감은 좋지만 선명도가 아쉬워요",description:`풍부한 색감(${satPct}%, ${m.activeHues}색)에 비해 선명도(${sh.toFixed(1)})가 부족합니다. 아무리 색이 좋아도 흐릿하면 아쉬워요. 셔터스피드와 AF를 점검하세요.`});
+  if (scores.bokeh>=80 && scores.subject<60) tips.push({title:"보케는 좋지만 주제가 약해요",description:`배경 흐림(분리비 ${sc.toFixed(2)})은 잘 되어 있는데 정작 피사체(CV ${cv.toFixed(2)})가 명확하지 않아요. 보케에 의존하지 말고, 피사체 자체의 위치·크기·조명을 신경 써보세요.`});
+
+  // ═══ ADDITIONAL EXPOSURE DETAILS ═══
+  if (scores.exposure>=70 && scores.exposure<85) {
+    if (m.clipShadow<0.01 && m.clipHighlight<0.01) tips.push({title:"클리핑 없는 깨끗한 노출",description:`섀도우·하이라이트 모두 클리핑 없이 보존되었습니다. 이 정도 노출 제어는 쉽지 않아요. RAW 후보정 시 톤을 자유롭게 조절할 수 있는 최적의 상태입니다.`});
+    else if (dr>150) tips.push({title:"다이내믹 레인지가 풍부해요",description:`명암 범위 ${dr}으로 넓은 톤을 담고 있습니다. 이 넓은 범위를 활용해 S자 커브 보정을 적용하면 입체감과 깊이가 한층 살아납니다.`});
+  }
+  if (mb>=60 && mb<=80 && m.lumStd>50 && scores.exposure<65) tips.push({title:"로우키 스타일을 다듬어보세요",description:`어두우면서 대비가 있는 로우키 톤이에요. 의도적이라면 멋진 분위기지만, 하이라이트를 살짝(+10~20) 올리면 핵심 디테일이 살아나면서 분위기는 유지됩니다.`});
+
+  // ═══ ADDITIONAL COMPOSITION DETAILS ═══
+  if (scores.composition>=70 && scores.composition<85) {
+    if (bv>1.2 && m.symmetryScore>0.7) tips.push({title:"구도와 균형이 잘 맞아요",description:`${patNm[pat]} 패턴(${bv.toFixed(1)})에 좌우 균형(${(m.symmetryScore*100).toFixed(0)}%)까지 잘 잡혀 있습니다. 여기에 전경 요소를 추가하면 깊이감이 더해져 한 단계 올라갈 수 있어요.`});
+    else if (pat==="trapezoid") tips.push({title:"원근감이 잘 표현되어 있어요",description:"수렴하는 선이 깊이감을 만들어내고 있습니다. 이 원근 효과를 극대화하려면 광각 렌즈(24mm 이하)로 더 가까이 다가가 보세요."});
+  }
+  if (scores.composition>=55 && scores.composition<70 && pat==="center") tips.push({title:"중앙 구도를 발전시키세요",description:"피사체가 중앙에 있어요. 이것 자체는 나쁘지 않지만, 중앙 구도가 강력하려면 1) 강한 대칭 2) 단순한 배경 3) 시선을 사로잡는 피사체 — 이 세 가지 중 하나는 있어야 합니다."});
+
+  // ═══ ADDITIONAL COLOR DETAILS ═══
+  if (scores.color>=70 && scores.color<85) {
+    if (m.activeHues>=4 && m.avgSat>0.2 && m.avgSat<0.5) tips.push({title:"색감의 균형이 좋아요",description:`${m.activeHues}개 색상이 ${satPct}% 채도로 조화롭게 어우러져 있습니다. 여기서 HSL의 색조(Hue)를 미세 조정하면 색 조화가 더 정교해질 수 있어요. 인접색끼리 약간 모아주면 통일감이 생깁니다.`});
+    else if (m.activeHues<=3 && m.avgSat>0.3) tips.push({title:"절제된 색감이 매력적이에요",description:`적은 수의 색상(${m.activeHues}개)에 적당한 채도(${satPct}%)로 미니멀한 색감이에요. 이 절제미를 시리즈로 발전시켜 보세요. 일관된 색 팔레트가 작가의 시그니처가 됩니다.`});
+  }
+  if (scores.color>=55 && scores.color<70 && m.avgSat>0.25 && m.avgSat<0.45 && m.activeHues<=3) tips.push({title:"보색을 활용해 보세요",description:`채도(${satPct}%)는 괜찮지만 색상 수(${m.activeHues}개)가 적어 단조로워요. 현재 색의 보색(반대색) 요소를 찾아 넣어보세요. 파랑 배경에 주황 피사체, 초록 숲에 빨간 열매 같은 보색 대비는 가장 강력한 색감 기법입니다.`});
+
+  // ═══ ADDITIONAL SHARPNESS DETAILS ═══
+  if (scores.sharpness>=70 && scores.sharpness<85) {
+    if (sh>=10 && sh<=20) tips.push({title:"선명도가 좋은 수준이에요",description:`선명도 ${sh.toFixed(1)}로 디테일이 잘 살아있습니다. 웹 공유용이라면 이대로 충분하고, 인쇄용이라면 출력 크기에 맞춘 추가 샤프닝(언샵 마스크: 양 100~150, 반경 0.3~0.5)을 적용하세요.`});
+  }
+  if (scores.sharpness>=55 && scores.sharpness<70 && sh>=6 && sh<9) tips.push({title:"후보정 샤프닝으로 개선할 수 있어요",description:`선명도 ${sh.toFixed(1)}로 촬영 시점에서는 괜찮지만, 후보정에서 디테일(Amount 80~100, Radius 0.8~1.0, Detail 25~35)을 추가하면 눈에 띄게 개선됩니다. 마스킹을 함께 사용하면 배경 노이즈를 피할 수 있어요.`});
+
+  // ═══ ADDITIONAL SUBJECT DETAILS ═══
+  if (scores.subject>=70 && scores.subject<85) {
+    if (sc>1.5 && cv>0.25) tips.push({title:"피사체 표현이 좋아요",description:`분리비 ${sc.toFixed(2)}에 선명도 변화(CV ${cv.toFixed(2)})가 적절합니다. 피사체가 배경에서 잘 부각되고 있어요. 여기서 피사체에 캐치라이트(눈빛 반사)나 림라이트(테두리 빛)를 더하면 한 차원 더 올라갑니다.`});
+  }
+  if (scores.subject>=55 && scores.subject<70 && m.sharpAreaRatio>0.5 && sc<1.4) tips.push({title:"배경을 단순화해 보세요",description:`피사체 분리(${sc.toFixed(2)})가 약한 편이에요. 심도 외에도 방법이 있어요: 1) 깨끗한 단색 배경 앞에서 촬영 2) 카메라 위치를 낮춰서 하늘을 배경으로 3) 후보정에서 배경 밝기를 살짝 내리기.`});
+
+  // ═══ ADDITIONAL BOKEH DETAILS ═══
+  if (scores.bokeh>=55 && scores.bokeh<70) {
+    if (sc>1.3 && bg>4) tips.push({title:"보케 품질을 한 단계 올려보세요",description:`피사체 분리(${sc.toFixed(2)})는 있지만 배경(선명도 ${bg.toFixed(1)})이 아직 뚜렷해요. 배경에 점광원(가로등, 이루미네이션)이 있으면 아름다운 보케볼이 생깁니다. 배경과의 거리를 2배로 늘리는 것만으로도 흐림이 극적으로 변해요.`});
+  }
+  if (scores.bokeh>=70 && scores.bokeh<85 && sc>1.5 && bg<5) tips.push({title:"심도 처리가 잘 되어 있어요",description:`분리비 ${sc.toFixed(2)}, 배경 선명도 ${bg.toFixed(1)}로 피사체가 배경에서 자연스럽게 분리됩니다. 보케 형태가 원형에 가까운지 확인해 보세요 — 원형 보케가 가장 부드러운 인상을 줍니다.`});
+
+  // ═══ ADDITIONAL CREATIVITY DETAILS ═══
+  if (scores.creativity>=55 && scores.creativity<70) {
+    tips.push({title:"한 가지 창의적 시도를 더해보세요",description:"기본기 위에 하나의 실험적 요소를 추가해 보세요: 의도적 모션 블러(ICM), 이중노출, 반영 활용, 실루엣, 극단적 클로즈업, 또는 특이한 색보정. 기술은 충분하니 표현의 폭을 넓혀보세요."});
+  }
+  if (scores.creativity>=70 && scores.creativity<85) {
+    tips.push({title:"개성 있는 시각이에요",description:"자신만의 톤과 분위기가 느껴집니다. 이 스타일을 일관되게 유지하면서 시리즈 작업을 해보세요. 10~20장의 일관된 작품이 모이면 포트폴리오가 되고, SNS에서 인지도를 높일 수 있습니다."});
+  }
+
+  // ═══ ADDITIONAL CROSS-CATEGORY ═══
+  if (scores.exposure>=70 && scores.color>=70 && scores.sharpness>=70 && scores.composition<60) tips.push({title:"기술은 좋은데 구도가 아쉬워요",description:`노출·색감·선명도는 모두 70점 이상인데 구도(${scores.composition}점)가 끌어내리고 있어요. 촬영 전 3초만 멈추고 '시선이 어디로 갈까'를 생각하는 습관을 들이세요.`});
+  if (scores.composition>=70 && scores.subject>=70 && scores.exposure<60) tips.push({title:"구도와 주제는 좋은데 노출이 아쉬워요",description:`프레이밍은 잘 잡았는데 노출(${scores.exposure}점)이 아쉽습니다. 촬영 직후 히스토그램을 확인하는 습관을 들이면 현장에서 바로 보정할 수 있어요.`});
+  if (scores.bokeh>=70 && scores.color>=70 && scores.subject<55) tips.push({title:"분위기는 좋은데 주제가 약해요",description:`보케와 색감으로 분위기는 잘 잡았는데 피사체(${scores.subject}점)가 약합니다. 아름다운 배경 위에 확실한 '주인공'을 세워주세요.`});
+  if (scores.sharpness>=70 && scores.bokeh>=70 && scores.color<55) tips.push({title:"기술적 완성도에 색감을 더하세요",description:`선명도와 심도는 좋은데 색감(${scores.color}점)이 아쉬워요. 같은 수준의 기술력에 풍부한 색감이 더해지면 프로 수준의 사진이 됩니다.`});
+
+  // ═══ FINE-GRAINED CONDITION TIPS (18 more) ═══
+  if (scores.exposure>=60 && scores.exposure<70 && mb>=100 && mb<=120 && dr>=100 && dr<=140) tips.push({title:"노출이 거의 다 왔어요",description:`밝기 ${mb}, 명암 범위 ${dr}으로 나쁘지 않습니다. 밝기를 +10~15만 올리고 콘트라스트를 약간 추가하면 70점대를 넘길 수 있어요. 거의 다 온 노출이니 미세 조정만 하세요.`});
+  if (scores.composition>=60 && scores.composition<70 && bv>1.0 && bv<=1.3) tips.push({title:"구도가 거의 잡혔어요",description:`${patNm[pat]} 패턴(${bv.toFixed(1)})이 보이지만 살짝 약합니다. 같은 장면에서 반 걸음만 이동하면 교차점에 피사체가 더 정확히 놓일 수 있어요. 미세 조정으로 큰 차이를 만들 수 있습니다.`});
+  if (scores.color>=60 && scores.color<70 && m.avgSat>0.2 && m.avgSat<0.4 && m.activeHues>=4) tips.push({title:"색감이 거의 완성이에요",description:`채도(${satPct}%)와 색상 수(${m.activeHues}개) 모두 괜찮습니다. HSL에서 주조색의 색조(Hue)를 ±5도만 미세 조정하면 색 조화가 확 좋아질 수 있어요.`});
+  if (scores.sharpness>=60 && scores.sharpness<70 && sh>=6 && sh<8) tips.push({title:"선명도를 조금만 더",description:`선명도 ${sh.toFixed(1)}로 아깝게 부족합니다. 후보정에서 디테일 슬라이더를 올리거나 언샵마스크를 가볍게 적용하면 충분히 70점대에 올라갈 수 있어요.`});
+  if (scores.subject>=60 && scores.subject<70 && sc>1.2 && sc<1.5) tips.push({title:"피사체를 조금만 더 강조하세요",description:`분리비 ${sc.toFixed(2)}로 주제가 어느 정도 보이지만 더 강해질 수 있어요. 후보정에서 피사체 영역을 살짝 밝히거나(+10~15), 배경을 약간 어둡게(-10~15) 하면 분리감이 커집니다.`});
+  if (scores.bokeh>=55 && scores.bokeh<65 && sc>1.2 && bg>3 && bg<6) tips.push({title:"보케가 살짝 더 필요해요",description:`배경 선명도 ${bg.toFixed(1)}로 약간의 흐림이 있지만 더 부드러울 수 있어요. 망원 렌즈를 사용하거나 피사체-배경 거리를 2배로 늘려보세요. 이것만으로 보케가 극적으로 변합니다.`});
+
+  if (scores.exposure<50 && mb<90 && m.lumStd>40) tips.push({title:"노출 부족이지만 대비는 있어요",description:`어둡지만(${mb}) 대비(σ${m.lumStd.toFixed(0)})는 있어서 로우키 스타일로 발전시킬 수 있습니다. 의도적이라면 하이라이트만 살짝 올리고, 아니라면 전체 노출을 +0.7~1.0 보정하세요.`});
+  if (scores.color<50 && m.avgSat>0.4) tips.push({title:"채도는 높은데 색 점수가 낮아요",description:`채도(${satPct}%)는 충분한데 색상 수(${m.activeHues}개)나 조화가 부족합니다. 과포화된 특정 색을 HSL에서 -10~15 내리고, 채도 편차를 줄이면 점수가 올라갑니다.`});
+  if (scores.subject<50 && sc>1.5) tips.push({title:"분리비는 높은데 주제 점수가 낮아요",description:`피사체-배경 분리(${sc.toFixed(2)})는 괜찮은데 선명도 변화(CV ${cv.toFixed(2)})가 부족합니다. 피사체 자체의 선명도를 높이거나, 위치를 구도의 핵심 포인트(1/3, 황금비)에 맞춰보세요.`});
+  if (scores.bokeh<50 && sc>1.3 && bg<4) tips.push({title:"분리는 있는데 보케 점수가 낮아요",description:`피사체 분리(${sc.toFixed(2)})와 배경 흐림(${bg.toFixed(1)})이 있지만 프레임 전체의 심도 분포가 고르지 않을 수 있어요. 초점 영역이 너무 넓지 않은지 확인하고, 조리개를 1스톱 더 개방해 보세요.`});
+
+  if (scores.exposure>=80 && scores.color>=70 && scores.sharpness>=70 && scores.composition>=70 && scores.subject>=70) tips.push({title:"전반적으로 높은 완성도",description:"모든 항목이 70점 이상으로 균형 잡혀 있습니다. 가장 점수가 낮은 한 가지만 집중 개선하면 전체 인상이 크게 달라질 수 있어요. 강점을 유지하면서 약점만 보강하세요."});
+  if (scores.creativity<50 && scores.exposure>=70 && scores.sharpness>=70) tips.push({title:"기술은 좋으니 창의성을 올려보세요",description:"노출과 선명도는 안정적입니다. 이제는 '어떻게 찍을까'보다 '무엇을/어떤 시각으로 찍을까'에 집중하세요. 같은 피사체를 5가지 다른 방식으로 촬영하는 연습이 효과적입니다."});
+  if (scores.composition>=75 && scores.creativity>=65 && scores.color<60) tips.push({title:"구도와 시각은 좋은데 색이 아쉬워요",description:`프레이밍과 창의적 시각은 있는데 색감(${satPct}%, ${m.activeHues}색)이 뒷받침을 못 하고 있어요. 컬러 그레이딩을 배워보세요 — 같은 구도의 사진이 색감 하나로 완전히 달라집니다.`});
+
+  if (mb>=125 && mb<=135 && m.lumStd>=45 && m.lumStd<=60 && dr>130 && m.clipShadow<0.02 && m.clipHighlight<0.02) tips.push({title:"교과서적인 노출이에요",description:`밝기 ${mb}, 대비 σ${m.lumStd.toFixed(0)}, 다이내믹 레인지 ${dr}, 클리핑 없음 — 모든 노출 지표가 이상적인 범위에 있습니다. 이 노출 감각을 다양한 환경에서도 유지해 보세요.`});
+  if (bv>1.5 && m.symmetryScore>0.85 && sc>1.5 && bg<3) tips.push({title:"구도·균형·심도가 모두 훌륭해요",description:`${patNm[pat]} 구도(${bv.toFixed(1)}), 대칭(${(m.symmetryScore*100).toFixed(0)}%), 피사체 분리(${sc.toFixed(2)})가 모두 높은 수준입니다. 기술적 완성도가 프로 수준이에요.`});
+  if (sh>10 && sc>2.0 && m.avgSat>0.2 && m.avgSat<0.5 && m.activeHues>=4) tips.push({title:"기술적 완성도가 높아요",description:`선명도(${sh.toFixed(1)}), 피사체 분리(${sc.toFixed(2)}), 색감(${satPct}%, ${m.activeHues}색)이 모두 좋은 범위에 있습니다. 이 수준을 일관되게 유지하는 것이 프로와 아마추어의 차이입니다.`});
+  if (scores.creativity>=75 && m.lumStd>50 && (mb<80 || mb>170)) tips.push({title:"독특한 분위기가 돋보여요",description:"극단적인 밝기와 강한 대비가 만든 독특한 분위기가 있습니다. 이런 스타일을 의도적으로 구사한다면 뛰어난 시각적 감각이에요. 시리즈로 발전시켜 보세요."});
+
+  if (scores.creativity>=55 && scores.creativity<60 && m.avgSat>0.2) tips.push({title:"창의성의 문턱에 있어요",description:`색감과 기술적 요소는 갖추고 있습니다. 여기에 하나의 '이야기'만 더하면 됩니다. 왜 이 순간을 찍었는지, 무엇을 전달하고 싶었는지를 사진에 담아보세요. 기술에 의도가 더해지면 창의성 점수가 올라갑니다.`});
+
+  return tips.slice(0, 4);
+}
+
+function generateQuickTips(scores, m) {
+  const pool = [];
+  const mb = Math.round(m.meanBrightness);
+  const sat = (m.avgSat * 100).toFixed(0);
+  const sharp = m.avgSharpness.toFixed(1);
+  const dr = m.dynamicRange;
+  const sc = m.subjectContrast.toFixed(1);
+  const sym = (m.symmetryScore * 100).toFixed(0);
+  const cshadow = (m.clipShadow * 100).toFixed(1);
+  const chighlight = (m.clipHighlight * 100).toFixed(1);
+  const cv = parseFloat(m.sharpCV)||0;
+  const bg = parseFloat(m.bgSharp)||0;
+  const sar = (m.sharpAreaRatio * 100).toFixed(0);
+  const pat = m.compPattern;
+  const patName = {thirds:"삼분법",golden:"황금비율",spiral:"나선형",diagonal:"대각선",center:"중앙집중",trapezoid:"사다리꼴"}[pat]||pat;
+  const bv = parseFloat(m.compBest)||0;
+  const sh = parseFloat(m.avgSharpness)||0;
+
+  // ═══════════════════════════════════════════════
+  // EXPOSURE — 밝기 (50 tips)
+  // ═══════════════════════════════════════════════
+  if (mb<40) pool.push({pri:1,tip:`📸 밝기 ${mb}/255로 극도로 어두워요 — ISO를 3단계 이상 올리거나 삼각대+장노출을 사용하세요`});
+  else if (mb<60) pool.push({pri:1,tip:`📸 밝기 ${mb}/255로 매우 어두워요 — EV +1.5 이상 보정하거나 플래시/조명을 추가하세요`});
+  else if (mb<75) pool.push({pri:1,tip:`📸 밝기 ${mb}/255로 상당히 어두워요 — EV +1.0 보정이 필요합니다`});
+  else if (mb<90) pool.push({pri:2,tip:`📸 밝기 ${mb}/255로 어두운 편이에요 — EV +0.5~0.7 보정으로 밝기를 올려보세요`});
+  else if (mb<100) pool.push({pri:3,tip:`📸 밝기 ${mb}/255로 살짝 어두워요 — EV +0.3 보정이면 충분합니다`});
+  else if (mb>=110 && mb<=140) pool.push({pri:9,tip:`✅ 밝기 ${mb}/255로 이상적인 노출이에요 — 완벽한 밝기 밸런스입니다`});
+  else if (mb>=100 && mb<110) pool.push({pri:7,tip:`📸 밝기 ${mb}/255로 거의 적정이에요 — 아주 살짝만 밝혀도 좋아요`});
+  else if (mb>140 && mb<=155) pool.push({pri:7,tip:`📸 밝기 ${mb}/255로 적정 범위에요 — 약간 밝은 편이지만 괜찮습니다`});
+  else if (mb>155 && mb<=170) pool.push({pri:4,tip:`📸 밝기 ${mb}/255로 약간 밝아요 — EV -0.3~0.5 보정을 고려하세요`});
+  else if (mb>170 && mb<=190) pool.push({pri:3,tip:`📸 밝기 ${mb}/255로 밝은 편이에요 — EV -0.7 보정으로 톤을 살려보세요`});
+  else if (mb>190 && mb<=210) pool.push({pri:2,tip:`📸 밝기 ${mb}/255로 과노출이에요 — EV -1.0 이상 내리세요`});
+  else if (mb>210) pool.push({pri:1,tip:`📸 밝기 ${mb}/255로 심한 과노출이에요 — 조리개를 조이거나 ND 필터를 사용하세요`});
+
+  // 클리핑
+  if (m.clipShadow>0.1) pool.push({pri:1,tip:`🔲 암부 ${cshadow}%가 완전히 뭉개졌어요 — 섀도우 +50 이상 복구가 필요합니다`});
+  else if (m.clipShadow>0.06) pool.push({pri:2,tip:`🔲 암부 ${cshadow}%가 뭉개져 있어요 — 섀도우 +30~50 복구를 시도하세요`});
+  else if (m.clipShadow>0.03) pool.push({pri:3,tip:`🔲 암부 ${cshadow}%가 살짝 뭉개져요 — 섀도우를 +15~25 올려보세요`});
+  else if (m.clipShadow<=0.01) pool.push({pri:8,tip:`✅ 암부 클리핑 ${cshadow}%로 어두운 디테일이 잘 살아있어요`});
+
+  if (m.clipHighlight>0.1) pool.push({pri:1,tip:`💡 하이라이트 ${chighlight}%가 완전히 날아갔어요 — 하이라이트 -60~100 복구 필수`});
+  else if (m.clipHighlight>0.06) pool.push({pri:2,tip:`💡 하이라이트 ${chighlight}%가 날아갔어요 — 하이라이트 -40~60 복구가 필요해요`});
+  else if (m.clipHighlight>0.03) pool.push({pri:3,tip:`💡 하이라이트 ${chighlight}%가 약간 날아갔어요 — 하이라이트를 -20~30 내려보세요`});
+  else if (m.clipHighlight<=0.01) pool.push({pri:8,tip:`✅ 하이라이트 클리핑 ${chighlight}%로 밝은 디테일이 잘 보존되어 있어요`});
+
+  // 다이내믹 레인지
+  if (dr<50) pool.push({pri:1,tip:`🌗 명암 범위 ${dr}으로 극히 좁아요 — HDR 합성이나 브라켓 촬영이 필요합니다`});
+  else if (dr<70) pool.push({pri:2,tip:`🌗 명암 범위 ${dr}으로 좁아요 — RAW 촬영 후 커브 보정으로 톤을 펼쳐보세요`});
+  else if (dr<90) pool.push({pri:3,tip:`🌗 명암 범위 ${dr}으로 약간 좁아요 — 레벨 보정에서 흰점/검은점을 조정해 보세요`});
+  else if (dr>=120 && dr<=200) pool.push({pri:8,tip:`✅ 명암 범위 ${dr}으로 풍부한 톤을 가지고 있어요`});
+  else if (dr>200 && dr<=230) pool.push({pri:6,tip:`🌗 명암 범위 ${dr}으로 넓어요 — 콘트라스트를 약간 올리면 임팩트가 커져요`});
+  else if (dr>230) pool.push({pri:5,tip:`🌗 명암 범위 ${dr}으로 매우 넓어요 — 커브에서 S자 보정을 적용하면 입체감이 살아나요`});
+
+  // 콘트라스트
+  if (m.lumStd<15) pool.push({pri:2,tip:`⚖️ 명암 대비가 거의 없어요(σ${m.lumStd.toFixed(0)}) — 콘트라스트 +30~40 또는 클래리티 +25를 시도하세요`});
+  else if (m.lumStd<25) pool.push({pri:3,tip:`⚖️ 명암 대비가 약해요(σ${m.lumStd.toFixed(0)}) — S자 커브 보정으로 중간톤 대비를 살려보세요`});
+  else if (m.lumStd<35) pool.push({pri:4,tip:`⚖️ 명암 대비가 살짝 부족해요(σ${m.lumStd.toFixed(0)}) — 클래리티 +10~15로 미세 대비를 추가해 보세요`});
+  else if (m.lumStd>=40 && m.lumStd<=70) pool.push({pri:8,tip:`✅ 명암 대비(σ${m.lumStd.toFixed(0)})가 적절해요 — 생동감 있는 톤입니다`});
+  else if (m.lumStd>70 && m.lumStd<=85) pool.push({pri:5,tip:`⚖️ 명암 대비가 강한 편이에요(σ${m.lumStd.toFixed(0)}) — 의도적이라면 멋지고, 아니면 콘트라스트를 -10 낮춰보세요`});
+  else if (m.lumStd>85) pool.push({pri:4,tip:`⚖️ 명암 대비가 매우 강해요(σ${m.lumStd.toFixed(0)}) — 섀도우 디테일이 사라지고 있을 수 있어요, 섀도우를 +20 올려보세요`});
+
+  // 노출 복합
+  if (mb>=90 && mb<=165 && m.clipShadow<0.02 && m.clipHighlight<0.02 && dr>110) pool.push({pri:9,tip:`🏆 노출이 전반적으로 훌륭해요 — 밝기·클리핑·다이내믹레인지 모두 적정입니다`});
+  if (mb<80 && m.lumStd>50) pool.push({pri:5,tip:`🌙 어둡지만 대비가 강한 로우키 스타일이에요 — 의도적이라면 드라마틱한 효과입니다`});
+  if (mb>160 && m.lumStd<30) pool.push({pri:5,tip:`☁️ 밝고 대비가 낮은 하이키 톤이에요 — 동화적/에어리한 분위기를 의도했다면 좋습니다`});
+  if (mb>=80 && mb<=100 && m.lumStd>=40 && m.lumStd<=55) pool.push({pri:6,tip:`🎬 약간 어두우면서 적당한 대비 — 시네마틱 톤과 비슷해요, 틸&오렌지 그레이딩이 잘 어울려요`});
+
+  // ═══════════════════════════════════════════════
+  // COMPOSITION — 구도 (55 tips)
+  // ═══════════════════════════════════════════════
+  if (bv>2.0) pool.push({pri:9,tip:`📐 ${patName} 구도가 매우 강력해요(${bv.toFixed(1)}) — 탁월한 구도 감각입니다`});
+  else if (bv>1.7) pool.push({pri:8,tip:`📐 ${patName} 구도가 잘 잡혔어요(${bv.toFixed(1)}) — 프로급 구도 배치입니다`});
+  else if (bv>1.4) pool.push({pri:7,tip:`📐 ${patName} 구도가 뚜렷해요(${bv.toFixed(1)}) — 좋은 구도 감각이에요`});
+  else if (bv>1.1) pool.push({pri:6,tip:`📐 ${patName} 구도가 감지돼요(${bv.toFixed(1)}) — 피사체를 좀 더 과감하게 배치하면 강화돼요`});
+  else if (bv>0.9) pool.push({pri:5,tip:`📐 ${patName} 구도가 약하게 보여요(${bv.toFixed(1)}) — 의식적으로 강조해 보세요`});
+  else if (bv>0.7) pool.push({pri:4,tip:`📐 구도 패턴이 희미해요(${bv.toFixed(1)}) — 촬영 전 그리드를 켜고 배치를 정해보세요`});
+  else pool.push({pri:2,tip:`📐 뚜렷한 구도 패턴이 없어요(${bv.toFixed(1)}) — 대각선, 프레임 인 프레임, 리딩라인 등을 시도하세요`});
+
+  // 대칭
+  if (m.symmetryScore>0.95) pool.push({pri:7,tip:`🪞 대칭도 ${sym}%로 완벽에 가까워요 — 반영·건축 사진에 이상적인 대칭입니다`});
+  else if (m.symmetryScore>0.88) pool.push({pri:6,tip:`🪞 대칭도 ${sym}%로 매우 높아요 — 의도적 대칭 구도가 잘 잡혔습니다`});
+  else if (m.symmetryScore>0.78) pool.push({pri:7,tip:`🪞 좌우 균형 ${sym}%로 적절해요 — 안정감 있는 구도입니다`});
+  else if (m.symmetryScore>0.65) pool.push({pri:6,tip:`🪞 좌우 균형 ${sym}%로 괜찮아요 — 약간의 비대칭이 자연스러운 역동성을 줍니다`});
+  else if (m.symmetryScore>0.5) pool.push({pri:5,tip:`🪞 좌우 균형 ${sym}%로 살짝 기울어져 있어요 — 수평을 맞추면 안정감이 커져요`});
+  else if (m.symmetryScore>0.35) pool.push({pri:3,tip:`🪞 좌우 균형 ${sym}%로 많이 치우쳐 있어요 — 크롭으로 균형을 잡거나 반대편에 요소를 추가하세요`});
+  else pool.push({pri:2,tip:`🪞 좌우 균형 ${sym}%로 심하게 불균형해요 — 수평 맞추기와 크롭 재조정이 필요합니다`});
+
+  // 패턴별 구체적 팁
+  if (pat==="diagonal" && bv>1.0) pool.push({pri:7,tip:`↗️ 대각선 구도가 역동적이에요 — 움직임이나 방향성이 잘 표현되고 있습니다`});
+  if (pat==="diagonal" && bv<1.0) pool.push({pri:4,tip:`↗️ 대각선 요소가 보이지만 약해요 — 카메라를 살짝 기울이거나 대각선 라인을 더 포함시키세요`});
+  if (pat==="spiral" && bv>1.0) pool.push({pri:7,tip:`🌀 나선형 구도가 시선을 자연스럽게 이끌어요 — 피보나치 감각이 있으시네요`});
+  if (pat==="spiral" && bv<1.0) pool.push({pri:4,tip:`🌀 나선형 흐름이 약해요 — 시선이 바깥에서 안쪽으로 말려들어가도록 요소를 배치해 보세요`});
+  if (pat==="center" && m.symmetryScore>0.8) pool.push({pri:7,tip:`🎯 강한 대칭과 중앙 배치가 조화로워요 — 건축/반영 사진에 완벽한 구도입니다`});
+  if (pat==="center" && m.symmetryScore<0.6) pool.push({pri:4,tip:`🎯 중앙 배치인데 대칭이 약해요 — 중앙 구도는 대칭과 함께 쓸 때 가장 강력합니다`});
+  if (pat==="trapezoid" && bv>0.8) pool.push({pri:6,tip:`🔺 수렴 구도(사다리꼴)가 깊이감을 만들어요 — 원근감이 잘 표현되고 있습니다`});
+  if ((pat==="thirds"||pat==="golden") && bv>1.3) pool.push({pri:7,tip:`📏 ${patName} 교차점에 피사체가 잘 배치되어 있어요 — 클래식하면서 효과적인 구도입니다`});
+
+  // 구도 복합
+  if (bv>1.3 && m.symmetryScore>0.7) pool.push({pri:8,tip:`🏆 구도 패턴과 균형 모두 우수해요 — 안정감과 구조미가 있는 사진입니다`});
+  if (scores.composition>=85) pool.push({pri:9,tip:`🏅 구도 점수가 매우 높아요 — 시선 흐름과 배치가 전문가 수준입니다`});
+
+  // ═══════════════════════════════════════════════
+  // COLOR — 색감 (60 tips)
+  // ═══════════════════════════════════════════════
+  if (m.avgSat<0.03) pool.push({pri:2,tip:`🎨 채도 ${sat}%로 완전 무채색이에요 — 흑백 작품이 아니라면 WB와 색 설정을 확인하세요`});
+  else if (m.avgSat<0.08) pool.push({pri:2,tip:`🎨 채도 ${sat}%로 거의 무채색이에요 — 활기(Vibrance) +25~35를 적용해 보세요`});
+  else if (m.avgSat<0.12) pool.push({pri:3,tip:`🎨 채도 ${sat}%로 낮은 편이에요 — 채도를 +15~20 올리면 색이 살아나요`});
+  else if (m.avgSat<0.18) pool.push({pri:3,tip:`🎨 채도 ${sat}%로 약간 빠져 보여요 — 활기 +10~15면 자연스럽게 개선돼요`});
+  else if (m.avgSat>=0.2 && m.avgSat<=0.35) pool.push({pri:8,tip:`✅ 채도 ${sat}%로 자연스러운 색감이에요 — 과하지 않아서 좋습니다`});
+  else if (m.avgSat>0.35 && m.avgSat<=0.45) pool.push({pri:7,tip:`🎨 채도 ${sat}%로 풍부한 색감이에요 — 선명하면서 자연스럽습니다`});
+  else if (m.avgSat>0.45 && m.avgSat<=0.55) pool.push({pri:6,tip:`🎨 채도 ${sat}%로 높은 편이에요 — 비비드한 스타일이라면 OK, 자연스러움을 원하면 -5~10 내리세요`});
+  else if (m.avgSat>0.55 && m.avgSat<=0.65) pool.push({pri:5,tip:`🎨 채도 ${sat}%로 꽤 높아요 — 피부톤이 있다면 HSL에서 오렌지 채도를 따로 낮춰보세요`});
+  else if (m.avgSat>0.65 && m.avgSat<=0.75) pool.push({pri:4,tip:`🎨 채도 ${sat}%로 과포화에 가까워요 — 채도를 -15~20 내리면 훨씬 자연스러워져요`});
+  else if (m.avgSat>0.75) pool.push({pri:2,tip:`🎨 채도 ${sat}%로 심한 과포화에요 — 채도를 -25~35 내리세요, 색이 번지듯 보일 수 있어요`});
+
+  // 색상 수
+  if (m.activeHues===0) pool.push({pri:2,tip:`🌈 감지된 색상이 없어요 — 완전한 흑백이거나 극저채도 상태입니다`});
+  else if (m.activeHues===1) pool.push({pri:3,tip:`🌈 1가지 색상만 있어요 — 모노크롬 느낌을 살리거나, 보색 요소를 추가해 보세요`});
+  else if (m.activeHues===2) pool.push({pri:4,tip:`🌈 2가지 색상이에요 — 보색 쌍(파랑-주황 등)이라면 강력한 색감, 아니면 한 색을 더 추가해 보세요`});
+  else if (m.activeHues===3) pool.push({pri:5,tip:`🌈 3가지 색상이 사용되었어요 — 삼원색 조합이라면 매력적인 팔레트입니다`});
+  else if (m.activeHues>=4 && m.activeHues<=5) pool.push({pri:7,tip:`🌈 ${m.activeHues}가지 색상이 어우러져요 — 다양하면서도 정리된 느낌의 좋은 색감이에요`});
+  else if (m.activeHues===6) pool.push({pri:8,tip:`🌈 6가지 색상으로 풍부한 팔레트에요 — 색감의 다양성이 돋보입니다`});
+  else if (m.activeHues>=7 && m.activeHues<=8) pool.push({pri:6,tip:`🌈 ${m.activeHues}가지 색상이에요 — 풍부하지만, 주조색 2~3가지에 집중하면 더 정리돼요`});
+  else if (m.activeHues>=9) pool.push({pri:4,tip:`🌈 ${m.activeHues}가지 색상이 혼재해요 — 핵심 색 2~3개만 강조하고 나머지를 HSL에서 채도를 낮춰보세요`});
+
+  // 색 조합
+  if (m.avgSat>0.15 && m.activeHues<=2) pool.push({pri:5,tip:`🎭 절제된 색 팔레트에요 — 미니멀한 색감을 더 밀어보면 독특한 스타일이 됩니다`});
+  if (m.avgSat<0.05 && m.activeHues<=1) pool.push({pri:6,tip:`⚫ 흑백/모노톤 사진이에요 — 콘트라스트와 톤을 다듬으면 클래식한 흑백 작품이 됩니다`});
+  if (m.avgSat>0.3 && m.activeHues>=5) pool.push({pri:7,tip:`🌈 다채롭고 생동감 있는 색감이에요 — 색상의 조화가 잘 어우러지고 있습니다`});
+  if (m.satStd>0.2) pool.push({pri:6,tip:`🎨 채도 변화가 큰 편이에요 — 선명한 부분과 차분한 부분의 대비가 시각적 리듬을 만듭니다`});
+  else if (m.satStd<0.05 && m.avgSat>0.1) pool.push({pri:4,tip:`🎨 채도가 균일해요 — 부분적으로 채도에 변화를 주면 시선을 유도할 수 있어요`});
+
+  // 색감 복합
+  if (scores.color>=85) pool.push({pri:9,tip:`🏆 색감이 전반적으로 훌륭해요 — 채도·다양성·조화 모두 우수합니다`});
+  if (m.avgSat>0.2 && m.avgSat<0.5 && m.activeHues>=4 && m.activeHues<=6) pool.push({pri:8,tip:`✅ 채도와 색상 수 모두 이상적이에요 — 풍부하면서 자연스러운 색감입니다`});
+
+  // ═══════════════════════════════════════════════
+  // SHARPNESS — 선명도 (50 tips)
+  // ═══════════════════════════════════════════════
+  if (sh<1.5) pool.push({pri:1,tip:`🎯 선명도 ${sharp}으로 초점이 완전히 나갔어요 — AF를 피사체에 직접 지정하고 다시 촬영하세요`});
+  else if (sh<2.5) pool.push({pri:1,tip:`🎯 선명도 ${sharp}으로 심한 흔들림이에요 — 셔터스피드를 크게 높이거나 삼각대를 사용하세요`});
+  else if (sh<3.5) pool.push({pri:2,tip:`🎯 선명도 ${sharp}으로 초점이 부정확해요 — AF-S 모드로 반셔터 후 촬영하세요`});
+  else if (sh<4.5) pool.push({pri:2,tip:`🎯 선명도 ${sharp}으로 약간 소프트해요 — 셔터스피드를 1/(초점거리×2) 이상으로 올려보세요`});
+  else if (sh<5.5) pool.push({pri:3,tip:`🎯 선명도 ${sharp}으로 미세하게 흔들렸어요 — 연속 촬영으로 여러 장 찍어 가장 선명한 것을 고르세요`});
+  else if (sh<7) pool.push({pri:4,tip:`🎯 선명도 ${sharp}으로 보통이에요 — f/5.6~8 조리개로 렌즈 최적 화질을 활용해 보세요`});
+  else if (sh<8.5) pool.push({pri:5,tip:`🎯 선명도 ${sharp}으로 괜찮은 수준이에요 — 후보정에서 샤프닝(양 70, 반경 1.0)을 추가하면 더 선명해져요`});
+  else if (sh>=8.5 && sh<=13) pool.push({pri:8,tip:`✅ 선명도 ${sharp}으로 좋아요 — 포커스가 정확하고 디테일이 살아있습니다`});
+  else if (sh>13 && sh<=18) pool.push({pri:7,tip:`🎯 선명도 ${sharp}으로 우수해요 — 매우 선명한 이미지입니다`});
+  else if (sh>18 && sh<=25) pool.push({pri:6,tip:`🎯 선명도 ${sharp}으로 매우 높아요 — 노이즈가 섞이지 않았는지 100% 확대로 확인하세요`});
+  else if (sh>25 && sh<=35) pool.push({pri:4,tip:`🎯 선명도 ${sharp}으로 노이즈가 포함됐을 수 있어요 — ISO를 낮추거나 노이즈 리덕션을 적용하세요`});
+  else if (sh>35) pool.push({pri:3,tip:`🎯 선명도 ${sharp}으로 노이즈가 상당해요 — 루미넌스 NR을 +40~60 적용하고, 디테일 보존에 주의하세요`});
+
+  // 선명도 부가
+  if (sh<5 && scores.sharpness<50) pool.push({pri:2,tip:`📱 흔들림이 자주 생긴다면 손떨림 보정(OIS/IBIS)이 켜져 있는지 확인하세요`});
+  if (sh>=8 && sh<=15 && scores.sharpness>=70) pool.push({pri:8,tip:`🔬 디테일 표현이 훌륭해요 — 질감과 텍스처가 잘 살아있습니다`});
+  if (scores.sharpness>=85) pool.push({pri:9,tip:`🏆 선명도가 전반적으로 탁월해요 — 초점·셔터스피드·렌즈 화질 모두 우수합니다`});
+
+  // ═══════════════════════════════════════════════
+  // SUBJECT — 피사체 (50 tips)
+  // ═══════════════════════════════════════════════
+  if (sc<0.8) pool.push({pri:1,tip:`👁️ 분리비 ${sc}로 피사체가 배경보다 흐려요 — AF가 배경에 잡혔을 가능성이 높아요`});
+  else if (sc<0.95) pool.push({pri:2,tip:`👁️ 분리비 ${sc}로 피사체와 배경이 거의 같은 선명도에요 — 터치 AF로 피사체를 직접 지정하세요`});
+  else if (sc<1.05) pool.push({pri:3,tip:`👁️ 분리비 ${sc}로 피사체 구분이 약해요 — 조리개를 1~2스톱 개방하면 배경이 흐려져 분리돼요`});
+  else if (sc<1.15) pool.push({pri:3,tip:`👁️ 분리비 ${sc}로 피사체가 살짝만 부각돼요 — 피사체에 더 가까이 다가가면 효과가 커져요`});
+  else if (sc>=1.15 && sc<1.3) pool.push({pri:5,tip:`👁️ 분리비 ${sc}로 어느 정도 피사체가 보여요 — 배경 거리를 더 늘리면 확실해져요`});
+  else if (sc>=1.3 && sc<1.6) pool.push({pri:6,tip:`👁️ 분리비 ${sc}로 피사체가 적절히 부각돼요 — 시선이 자연스럽게 피사체로 향합니다`});
+  else if (sc>=1.6 && sc<2.0) pool.push({pri:7,tip:`👁️ 분리비 ${sc}로 피사체가 잘 부각돼요 — 좋은 초점 배치입니다`});
+  else if (sc>=2.0 && sc<3.0) pool.push({pri:8,tip:`👁️ 분리비 ${sc}로 피사체가 뚜렷해요 — 주제가 확실히 눈에 들어옵니다`});
+  else if (sc>=3.0) pool.push({pri:9,tip:`👁️ 분리비 ${sc}로 피사체가 매우 강하게 부각돼요 — 탁월한 주제 표현입니다`});
+
+  // CV (선명도 변화)
+  if (cv<0.08) pool.push({pri:3,tip:`🔍 선명도 변화(CV ${cv.toFixed(2)})가 거의 없어요 — 전체가 균일해서 주제가 안 보여요`});
+  else if (cv<0.15) pool.push({pri:4,tip:`🔍 선명도 변화(CV ${cv.toFixed(2)})가 약해요 — 얕은 심도로 변화를 만들어 보세요`});
+  else if (cv>=0.15 && cv<0.25) pool.push({pri:5,tip:`🔍 선명도 변화(CV ${cv.toFixed(2)})가 적당해요 — 주제와 배경이 어느 정도 구분됩니다`});
+  else if (cv>=0.25 && cv<0.4) pool.push({pri:7,tip:`🔍 선명도 변화(CV ${cv.toFixed(2)})가 좋아요 — 초점 영역이 잘 제한되어 주제가 명확합니다`});
+  else if (cv>=0.4) pool.push({pri:8,tip:`🔍 선명도 변화(CV ${cv.toFixed(2)})가 높아요 — 극적인 초점-배경 분리로 주제가 확실합니다`});
+
+  // 선명 영역 비율
+  if (m.sharpAreaRatio>0.9) pool.push({pri:3,tip:`📷 프레임의 ${sar}%가 선명해요 — 풍경엔 좋지만 인물이면 조리개를 개방하세요`});
+  else if (m.sharpAreaRatio>0.75) pool.push({pri:4,tip:`📷 프레임의 ${sar}%가 선명해요 — 심도가 깊은 편이에요, 주제 부각을 원하면 심도를 얕게 하세요`});
+  else if (m.sharpAreaRatio>0.5) pool.push({pri:6,tip:`📷 프레임의 ${sar}%가 선명해요 — 적절한 심도 배분입니다`});
+  else if (m.sharpAreaRatio>0.25) pool.push({pri:7,tip:`📷 프레임의 ${sar}%만 선명해요 — 피사체에 집중된 좋은 심도 제어입니다`});
+  else if (m.sharpAreaRatio<=0.25) pool.push({pri:7,tip:`📷 프레임의 ${sar}%만 선명한 매우 얕은 심도에요 — 초점이 정확히 원하는 곳에 있는지 확인하세요`});
+
+  if (scores.subject>=85) pool.push({pri:9,tip:`🏆 피사체 표현이 탁월해요 — 분리도·선명도·위치 모두 우수합니다`});
+
+  // ═══════════════════════════════════════════════
+  // BOKEH — 보케/심도 (50 tips)
+  // ═══════════════════════════════════════════════
+  if (scores.bokeh>=80 && sc>2.0 && bg<2.5) pool.push({pri:9,tip:`🔵 크리미한 보케가 아름다워요 — 배경 선명도 ${bg.toFixed(1)}, 분리비 ${sc}로 완벽한 심도 처리입니다`});
+  else if (scores.bokeh>=75 && sc>1.8 && bg<3.5) pool.push({pri:8,tip:`🔵 보케가 잘 표현됐어요 — 배경이 부드럽게 녹아서 피사체가 돋보입니다`});
+  else if (scores.bokeh>=70 && sc>1.5) pool.push({pri:7,tip:`🔵 적절한 배경 흐림이에요(분리비 ${sc}) — 피사체와 배경의 분리가 잘 되어 있습니다`});
+  else if (scores.bokeh>=60 && sc>1.3) pool.push({pri:6,tip:`🔵 배경 흐림이 있지만 더 강해질 수 있어요(분리비 ${sc}) — 조리개를 1스톱 더 개방해 보세요`});
+
+  if (bg<1.0 && sc>2.0) pool.push({pri:8,tip:`🔵 배경 선명도 ${bg.toFixed(1)}로 매우 부드러워요 — 실크 같은 보케입니다`});
+  else if (bg<2.0 && sc>1.5) pool.push({pri:7,tip:`🔵 배경 선명도 ${bg.toFixed(1)}로 부드러운 편이에요 — 잘 흐려진 배경입니다`});
+  else if (bg<3.5) pool.push({pri:6,tip:`🔵 배경 선명도 ${bg.toFixed(1)}로 약간의 흐림이 있어요 — 조리개를 더 개방하면 커져요`});
+  else if (bg<5.5) pool.push({pri:5,tip:`🔵 배경 선명도 ${bg.toFixed(1)}로 배경이 꽤 뚜렷해요 — 피사체-배경 거리를 늘려보세요`});
+  else if (bg<8) pool.push({pri:4,tip:`🔵 배경 선명도 ${bg.toFixed(1)}로 배경이 선명한 편이에요 — 50mm f/1.8 같은 밝은 렌즈가 보케에 효과적이에요`});
+  else if (bg>=8 && sc<1.3) pool.push({pri:3,tip:`🔵 배경 선명도 ${bg.toFixed(1)}로 배경이 매우 선명해요 — 심도 분리가 거의 없는 상태입니다`});
+  else if (bg>=8 && sc>=1.3) pool.push({pri:5,tip:`🔵 배경은 선명하지만(${bg.toFixed(1)}) 피사체 분리는 어느 정도 돼요 — 의도적 딥포커스로 볼 수 있어요`});
+
+  if (m.sharpAreaRatio>0.8 && sc<1.2) pool.push({pri:3,tip:`🔵 프레임 ${sar}%가 선명하고 분리비 ${sc} — 보케가 거의 없어요, 조리개 f/2.8 이하로 개방하세요`});
+  if (m.sharpAreaRatio>0.6 && m.sharpAreaRatio<=0.8 && sc<1.3) pool.push({pri:4,tip:`🔵 넓은 영역(${sar}%)이 선명해요 — 풍경이라면 OK, 인물이라면 심도를 얕게 해보세요`});
+  if (m.sharpAreaRatio<0.2 && sc>2.0) pool.push({pri:7,tip:`🔵 매우 얕은 심도(선명 영역 ${sar}%)로 극적인 보케에요 — 초점 정확도가 핵심입니다`});
+
+  if (scores.bokeh>=85) pool.push({pri:9,tip:`🏆 심도 처리가 전반적으로 탁월해요 — 보케 품질·분리도·배경 처리 모두 우수합니다`});
+
+  // ═══════════════════════════════════════════════
+  // CREATIVITY — 창의성 (55 tips)
+  // ═══════════════════════════════════════════════
+  if (m.lumStd>65 && mb<85) pool.push({pri:6,tip:`🌙 어둡고 대비 강한 무디한 분위기에요 — 로우키·실루엣 스타일을 더 밀어보세요`});
+  if (m.lumStd>55 && mb<100 && mb>=85) pool.push({pri:5,tip:`🌆 어두운 톤에 적당한 대비 — 느와르·시네마틱 분위기가 느껴져요`});
+  if (mb>180 && m.avgSat<0.15) pool.push({pri:6,tip:`☁️ 밝고 저채도인 에어리한 느낌이에요 — 하이키 포트레이트 스타일과 잘 어울려요`});
+  if (mb>160 && mb<=180 && m.avgSat<0.25) pool.push({pri:5,tip:`🌤️ 밝고 부드러운 톤이에요 — 파스텔 계열 색보정을 더하면 감성적인 느낌이 나요`});
+  if (mb>100 && mb<155 && m.avgSat>0.3 && m.avgSat<0.5) pool.push({pri:6,tip:`🎬 시네마틱한 톤이에요 — Teal&Orange 또는 필름 에뮬레이션 프리셋이 잘 어울려요`});
+  if (mb>110 && mb<150 && m.avgSat>=0.2 && m.avgSat<=0.3) pool.push({pri:5,tip:`📷 자연스럽고 차분한 톤이에요 — 다큐멘터리·스트릿 포토 스타일과 비슷합니다`});
+  if (m.activeHues<=2 && m.avgSat>0.2) pool.push({pri:5,tip:`🎭 절제된 컬러 팔레트에요 — 모노크롬 또는 듀오톤 스타일을 시도해 보세요`});
+  if (m.activeHues<=1 && m.avgSat<0.05) pool.push({pri:6,tip:`⚫ 순수 흑백 사진이에요 — 존 시스템(Zone System) 기법으로 톤을 다듬어보면 작품성이 올라가요`});
+  if (m.activeHues>=6 && m.avgSat>0.35) pool.push({pri:6,tip:`🌈 다채로운 컬러가 에너지를 줘요 — 스트릿·축제·마켓 사진에 어울리는 팔레트입니다`});
+  if (m.symmetryScore>0.9 && scores.composition>=70) pool.push({pri:6,tip:`🏛️ 강한 대칭이 건축적 아름다움을 만들어요 — 미니멀/건축 포토그래피 스타일이에요`});
+  if (sc>2.5 && bg<2.0) pool.push({pri:6,tip:`🎭 극적인 피사체-배경 분리에요 — 포트레이트·매크로에 이상적인 심도 처리입니다`});
+  if (m.avgSat>0.4 && m.lumStd>55) pool.push({pri:6,tip:`🔥 높은 채도와 강한 대비의 조합이에요 — 펀치 있고 임팩트 있는 시각적 효과입니다`});
+  if (m.avgSat<0.1 && m.lumStd>60) pool.push({pri:6,tip:`🖤 저채도에 강한 대비 — 클래식 흑백 느낌이에요, 그레인을 추가하면 필름 감성이 나요`});
+  if (mb<70 && m.avgSat>0.3) pool.push({pri:5,tip:`🌃 어둡지만 색감이 살아있어요 — 네온·야경·시네마틱 나이트 스타일이 어울려요`});
+  if (mb>140 && mb<170 && m.lumStd>45 && m.avgSat>0.25) pool.push({pri:7,tip:`☀️ 밝고 활기찬 느낌이에요 — 여행·라이프스타일 사진에 딱 맞는 톤입니다`});
+  if (m.sharpAreaRatio<0.15 && sc>2.5) pool.push({pri:6,tip:`💎 극도로 얕은 심도가 독특한 시각을 만들어요 — 매크로·렌즈베이비 느낌의 창의적 표현이에요`});
+  if (pat==="diagonal" && bv>1.2 && m.lumStd>40) pool.push({pri:6,tip:`⚡ 대각선 구도와 강한 대비가 역동적이에요 — 스포츠·액션 사진 스타일이 느껴집니다`});
+  if (pat==="spiral" && bv>1.0) pool.push({pri:6,tip:`🐚 나선 구도가 시선을 자연스럽게 이끌어요 — 수학적 아름다움이 담긴 구도입니다`});
+
+  // 전체 점수 기반 종합
+  if (scores.creativity>=85) pool.push({pri:9,tip:`🏆 창의성이 돋보이는 사진이에요 — 독특한 시각과 분위기가 있습니다`});
+  if (scores.creativity>=70 && scores.creativity<85) pool.push({pri:7,tip:`✨ 나름의 개성이 있는 사진이에요 — 한 가지 실험적 요소를 더하면 더 특별해져요`});
+  if (scores.creativity<40) pool.push({pri:2,tip:`💡 전체적으로 평범한 시각이에요 — 로우앵글, 역광, 리플렉션 등 한 가지만 시도해도 달라져요`});
+
+  // ═══════════════════════════════════════════════
+  // CROSS-CATEGORY — 복합 (30 tips)
+  // ═══════════════════════════════════════════════
+  const overall = scores.composition*0.25+scores.subject*0.20+scores.exposure*0.15+scores.color*0.15+scores.sharpness*0.10+scores.bokeh*0.10+scores.creativity*0.05;
+  if (overall>=85) pool.push({pri:9,tip:`🏅 전반적으로 완성도가 매우 높은 사진이에요 — 모든 요소가 높은 수준으로 조화됩니다`});
+  if (scores.exposure>=80 && scores.color>=80 && scores.sharpness>=80) pool.push({pri:8,tip:`📸 노출·색감·선명도 삼박자가 모두 좋아요 — 기술적 완성도가 높습니다`});
+  if (scores.composition>=80 && scores.subject>=80) pool.push({pri:8,tip:`🎯 구도와 주제가 모두 강해요 — 시선 유도가 자연스럽고 주제가 명확합니다`});
+  if (scores.bokeh>=80 && scores.subject>=80) pool.push({pri:8,tip:`💫 심도와 주제 처리가 모두 훌륭해요 — 피사체가 배경에서 아름답게 분리됩니다`});
+  if (scores.exposure<50 && scores.sharpness<50) pool.push({pri:1,tip:`⚠️ 노출과 선명도가 모두 부족해요 — 조명을 확보하고 셔터스피드를 올리는 것이 우선입니다`});
+  if (scores.color<50 && scores.creativity<50) pool.push({pri:2,tip:`🎨 색감과 창의성 모두 아쉬워요 — 골든아워 촬영과 새로운 앵글을 동시에 시도해 보세요`});
+  if (scores.subject<50 && scores.bokeh<50) pool.push({pri:2,tip:`👁️ 피사체와 심도 모두 약해요 — 가까이 다가가서 조리개를 개방하면 두 점수 모두 올라가요`});
+  if (scores.composition<50 && scores.creativity<50) pool.push({pri:2,tip:`📐 구도와 창의성 모두 개선이 필요해요 — 같은 장소에서 5가지 다른 앵글을 시도해 보세요`});
+  if (scores.exposure>=80 && scores.composition<50) pool.push({pri:3,tip:`📸 노출은 좋은데 구도가 아쉬워요 — 기술적 감각은 있으니 구도 연습에 집중하세요`});
+  if (scores.sharpness>=80 && scores.subject<50) pool.push({pri:3,tip:`🎯 선명도는 좋은데 주제가 약해요 — 초점은 정확하니, 무엇을 찍을지 더 고민해 보세요`});
+  if (scores.color>=80 && scores.composition<50) pool.push({pri:3,tip:`🎨 색감은 훌륭한데 구도가 아쉬워요 — 좋은 색감 위에 구도를 잡으면 완성도가 크게 올라가요`});
+  if (scores.bokeh>=75 && scores.sharpness<50) pool.push({pri:2,tip:`🔵 보케는 있는데 초점이 나갔어요 — 얕은 심도일수록 정확한 AF가 중요합니다`});
+  if (scores.exposure<60 && scores.color<60) pool.push({pri:2,tip:`📸🎨 노출과 색감이 함께 부족해요 — 먼저 노출을 올린 뒤 색감을 보정하세요, 순서가 중요해요`});
+  if (scores.subject>=80 && scores.composition>=80 && scores.creativity<50) pool.push({pri:4,tip:`📐👁️ 구도와 주제는 잘 잡았는데 창의성이 아쉬워요 — 색보정이나 특수 기법을 시도해 보세요`});
+
+  // ═══ ADDITIONAL EXPOSURE QUICK TIPS ═══
+  if (mb>=80 && mb<90 && dr>100) pool.push({pri:5,tip:`📸 밝기 ${mb}로 약간 어둡지만 다이내믹 레인지(${dr})가 넓어요 — 살짝만 밝히면 풍부한 톤이 살아나요`});
+  if (mb>=145 && mb<=160 && m.lumStd>=35 && m.lumStd<=55) pool.push({pri:7,tip:`📸 밝기 ${mb}에 적당한 대비 — 밝으면서 입체감 있는 좋은 노출이에요`});
+  if (m.clipShadow>0.02 && m.clipShadow<=0.03 && m.clipHighlight<=0.01) pool.push({pri:5,tip:`🔲 암부가 살짝(${cshadow}%) 뭉개졌지만 하이라이트는 완벽해요 — 섀도우만 +10 올려주면 돼요`});
+  if (m.clipHighlight>0.02 && m.clipHighlight<=0.03 && m.clipShadow<=0.01) pool.push({pri:5,tip:`💡 하이라이트가 살짝(${chighlight}%) 날아갔지만 암부는 좋아요 — 하이라이트만 -10 내려주세요`});
+  if (dr>=90 && dr<=120) pool.push({pri:6,tip:`🌗 명암 범위 ${dr}으로 무난해요 — 커브에서 미세하게 S자를 주면 깊이감이 더해져요`});
+  if (m.lumStd>=35 && m.lumStd<40) pool.push({pri:5,tip:`⚖️ 명암 대비(σ${m.lumStd.toFixed(0)})가 약간 부족해요 — 클래리티 +10으로 미세 대비를 추가해 보세요`});
+  if (mb>=120 && mb<=135 && dr>140) pool.push({pri:8,tip:`📸 밝기 ${mb}, 명암 범위 ${dr}으로 이상적인 노출 밸런스에요`});
+  if (mb<100 && dr>150) pool.push({pri:5,tip:`📸 어둡지만 명암 범위(${dr})가 넓어요 — 밝기만 올리면 풍부한 톤이 드러나요`});
+  if (mb>150 && dr<80) pool.push({pri:3,tip:`📸 밝으면서 명암 범위(${dr})가 좁아요 — 하이라이트를 내리고 섀도우를 올려 범위를 넓혀보세요`});
+  if (m.lumStd>=55 && m.lumStd<=65) pool.push({pri:7,tip:`⚖️ 명암 대비(σ${m.lumStd.toFixed(0)})가 적절해요 — 생동감과 깊이가 잘 표현된 콘트라스트입니다`});
+
+  // ═══ ADDITIONAL COMPOSITION QUICK TIPS ═══
+  if (bv>1.0 && bv<=1.4 && pat!=="center") pool.push({pri:6,tip:`📐 ${patName} 구도가 보여요 — 피사체를 교차점에 더 정확히 놓으면 강해져요`});
+  if (m.symmetryScore>=0.6 && m.symmetryScore<0.65) pool.push({pri:5,tip:`🪞 좌우 균형 ${sym}%로 약간 흔들려요 — 수평을 맞추면 바로 안정감이 커져요`});
+  if (pat==="golden" && bv>1.2) pool.push({pri:7,tip:`✨ 황금비율 구도가 잘 잡혔어요 — 가장 자연스러운 시선 흐름입니다`});
+  if (pat==="thirds" && bv>1.5) pool.push({pri:7,tip:`📏 삼분법이 정확하게 적용되었어요 — 교차점에 피사체가 잘 놓여 있습니다`});
+  if (bv>1.8 && m.symmetryScore>0.8) pool.push({pri:9,tip:`🏆 구도 패턴(${bv.toFixed(1)})과 균형(${sym}%) 모두 탁월해요`});
+  if (bv<0.6 && m.symmetryScore>0.8) pool.push({pri:4,tip:`🪞 균형은 좋은데 구도 패턴이 약해요 — 피사체 위치를 1/3 지점이나 대각선에 놓아보세요`});
+  if (bv>1.0 && m.symmetryScore<0.4) pool.push({pri:4,tip:`📐 구도 패턴은 있는데 균형이 무너졌어요 — 크롭으로 좌우 무게를 맞춰보세요`});
+  if (pat==="center" && bv>1.3 && m.symmetryScore>0.85) pool.push({pri:8,tip:`🎯 중앙 구도 + 강한 대칭 — 건축·반영 사진에 이상적인 완벽한 조합이에요`});
+  if (pat==="diagonal" && m.lumStd>50) pool.push({pri:6,tip:`↗️ 대각선 구도에 강한 명암 — 역동적이고 드라마틱한 구성이에요`});
+  if (pat==="trapezoid" && bv>1.0) pool.push({pri:6,tip:`🔺 원근감이 깊이를 만들어요 — 도로·복도·계단 사진에 자주 나타나는 효과적인 구도에요`});
+
+  // ═══ ADDITIONAL COLOR QUICK TIPS ═══
+  if (m.avgSat>=0.18 && m.avgSat<0.2) pool.push({pri:4,tip:`🎨 채도 ${sat}%로 살짝 빠져 보여요 — 활기(Vibrance) +8~12면 자연스럽게 개선돼요`});
+  if (m.avgSat>0.3 && m.avgSat<=0.35 && m.activeHues>=4) pool.push({pri:8,tip:`🎨 적절한 채도(${sat}%)에 다양한 색상(${m.activeHues}개) — 이상적인 색감 밸런스에요`});
+  if (m.activeHues===2 && m.avgSat>0.25) pool.push({pri:5,tip:`🌈 2색 팔레트에요 — 보색 쌍이라면 강렬하고, 인접색이라면 조화로운 느낌이에요`});
+  if (m.activeHues===3 && m.avgSat>0.2) pool.push({pri:6,tip:`🌈 3색 조합이에요 — 삼원색 하모니(triadic)라면 균형 잡힌 풍부한 색감이에요`});
+  if (m.avgSat>0.4 && m.activeHues>=5 && m.activeHues<=6) pool.push({pri:7,tip:`🎨 높은 채도에 다양한 색상 — 에너지 넘치는 비비드한 사진이에요`});
+  if (m.avgSat>0.25 && m.avgSat<0.4 && m.activeHues>=5) pool.push({pri:7,tip:`🎨 중간 채도에 다채로운 색상 — 자연스러우면서 풍부한 좋은 색감이에요`});
+  if (m.avgSat<0.1 && m.activeHues<=2 && m.lumStd>50) pool.push({pri:6,tip:`🖤 저채도·고대비 조합이에요 — 흑백 변환을 하면 클래식한 작품이 될 수 있어요`});
+  if (m.satStd>0.15 && m.satStd<=0.2) pool.push({pri:6,tip:`🎨 채도 변화가 적당해요 — 선명한 부분과 차분한 부분이 자연스럽게 어우러져요`});
+  if (m.satStd>0.25) pool.push({pri:5,tip:`🎨 채도 편차가 큰 편이에요 — 극도로 선명한 부분이 시선을 끌지만, 너무 크면 산만할 수 있어요`});
+  if (m.avgSat>=0.15 && m.avgSat<=0.25 && m.activeHues>=3 && m.activeHues<=5) pool.push({pri:6,tip:`🎨 차분한 채도에 적당한 색상 수 — 다큐멘터리·저널리즘 사진 톤과 비슷해요`});
+
+  // ═══ ADDITIONAL SHARPNESS QUICK TIPS ═══
+  if (sh>=6 && sh<7 && scores.sharpness<65) pool.push({pri:4,tip:`🎯 선명도 ${sharp}으로 아쉬운 수준 — 후보정에서 샤프닝(양 80, 반경 1.0)을 추가하면 개선돼요`});
+  if (sh>=7 && sh<8.5) pool.push({pri:5,tip:`🎯 선명도 ${sharp}으로 괜찮아요 — 출력용이라면 출력 샤프닝을 별도로 적용하세요`});
+  if (sh>=10 && sh<=15) pool.push({pri:8,tip:`🔬 선명도 ${sharp}으로 디테일이 잘 살아있어요 — 텍스처와 질감 표현이 좋습니다`});
+  if (sh<5 && m.lumStd<30) pool.push({pri:2,tip:`🎯 선명도(${sharp})와 대비(σ${m.lumStd.toFixed(0)}) 모두 낮아요 — 조명과 셔터스피드를 동시에 개선하세요`});
+  if (sh>=8 && sh<=12 && scores.sharpness>=70) pool.push({pri:7,tip:`✅ 초점이 정확하고 흔들림이 없어요 — 안정적인 촬영 자세가 느껴집니다`});
+  if (sh>15 && sh<=20 && scores.sharpness>=75) pool.push({pri:7,tip:`🎯 매우 높은 선명도(${sharp})에요 — 렌즈 성능이 잘 발휘되고 있습니다`});
+  if (sh<3 && scores.sharpness<40) pool.push({pri:1,tip:`🚫 초점이 완전히 빗나갔어요 — 촬영 후 바로 확대해서 초점을 확인하는 습관을 들이세요`});
+  if (sh>=5 && sh<6) pool.push({pri:4,tip:`🎯 선명도 ${sharp}으로 중간 수준 — 조리개를 f/8로 조이면 렌즈 최적 화질이 나와요`});
+  if (sh>=3.5 && sh<5 && m.avgSharpness<5) pool.push({pri:3,tip:`🎯 약간 소프트해요(${sharp}) — 연속 촬영으로 3~5장 찍고 가장 선명한 것을 골라보세요`});
+  if (sh>20 && sh<=25) pool.push({pri:5,tip:`🎯 선명도 ${sharp}으로 높은 편 — 노이즈와 구별이 필요해요, 100% 확대로 확인하세요`});
+
+  // ═══ ADDITIONAL SUBJECT QUICK TIPS ═══
+  if (sc>=1.2 && sc<1.3) pool.push({pri:5,tip:`👁️ 분리비 ${sc}로 피사체가 조금 보여요 — 한 걸음 더 가까이 가면 확실해져요`});
+  if (sc>=1.3 && sc<1.4) pool.push({pri:6,tip:`👁️ 분리비 ${sc}로 피사체가 꽤 보여요 — 사이드 조명을 추가하면 더 부각돼요`});
+  if (sc>=1.4 && sc<1.6) pool.push({pri:6,tip:`👁️ 분리비 ${sc}로 피사체가 잘 부각돼요 — 좋은 초점과 심도 배분입니다`});
+  if (cv>=0.2 && cv<0.25) pool.push({pri:6,tip:`🔍 선명도 변화(CV ${cv.toFixed(2)})가 양호해요 — 주제와 배경이 구분되기 시작하는 수준이에요`});
+  if (cv>=0.3 && cv<0.4) pool.push({pri:7,tip:`🔍 선명도 변화(CV ${cv.toFixed(2)})가 좋아요 — 확실한 초점-배경 분리가 느껴집니다`});
+  if (m.sharpAreaRatio>0.3 && m.sharpAreaRatio<=0.5) pool.push({pri:6,tip:`📷 프레임 ${sar}%가 선명 — 중간 심도로 주제와 맥락이 함께 보여요`});
+  if (sc>2.0 && cv>0.3) pool.push({pri:8,tip:`👁️ 높은 분리비(${sc})와 선명도 변화(${cv.toFixed(2)}) — 주제가 매우 명확합니다`});
+  if (sc<1.1 && m.sharpAreaRatio>0.7) pool.push({pri:3,tip:`👁️ 분리비 ${sc}에 선명 영역 ${sar}% — 전체가 균일해서 주제가 안 보여요, 심도를 줄이세요`});
+  if (scores.subject>=75 && scores.subject<85) pool.push({pri:7,tip:`✅ 피사체가 잘 부각되어 있어요 — 시선이 자연스럽게 주제로 향합니다`});
+  if (scores.subject<45 && sc>1.2) pool.push({pri:3,tip:`👁️ 분리비는 있는데 점수가 낮아요 — 선명도 변화(CV ${cv.toFixed(2)})가 부족할 수 있어요`});
+
+  // ═══ ADDITIONAL BOKEH QUICK TIPS ═══
+  if (bg>=2.5 && bg<3.5 && sc>1.5) pool.push({pri:6,tip:`🔵 배경 선명도 ${bg.toFixed(1)}로 약간의 흐림 — 나쁘지 않지만 조리개를 1스톱 더 개방하면 확실해져요`});
+  if (bg>=3.5 && bg<5.5 && sc>1.3) pool.push({pri:5,tip:`🔵 배경 선명도 ${bg.toFixed(1)}로 배경이 꽤 보여요 — 피사체-배경 거리를 늘려보세요`});
+  if (bg>=5.5 && bg<8 && sc<1.3) pool.push({pri:4,tip:`🔵 배경(${bg.toFixed(1)})과 피사체가 비슷한 선명도에요 — 조리개 f/2.8 이하로 개방하세요`});
+  if (sc>1.8 && sc<=2.0 && bg<4) pool.push({pri:7,tip:`🔵 분리비 ${sc}로 좋은 배경 분리에요 — 조금만 더 개방하면 크리미한 보케를 얻을 수 있어요`});
+  if (sc>2.5 && bg<1.5) pool.push({pri:8,tip:`🔵 분리비 ${sc}에 배경 ${bg.toFixed(1)} — 실크처럼 부드러운 보케에요`});
+  if (m.sharpAreaRatio>0.4 && m.sharpAreaRatio<=0.6 && sc>1.3) pool.push({pri:6,tip:`🔵 선명 영역 ${sar}%로 중간 심도 — 피사체와 약간의 맥락을 함께 보여주는 밸런스에요`});
+  if (m.sharpAreaRatio<0.1 && sc>3.0) pool.push({pri:7,tip:`🔵 극도로 얕은 심도(선명 ${sar}%) — 매크로급 보케에요, 초점 정확도가 생명입니다`});
+  if (scores.bokeh>=60 && scores.bokeh<70 && sc>1.3 && sc<1.6) pool.push({pri:5,tip:`🔵 심도 분리가 있지만 약해요(분리비 ${sc}) — 70mm 이상 초점거리를 사용하면 보케가 커져요`});
+  if (scores.bokeh>=70 && scores.bokeh<80) pool.push({pri:7,tip:`✅ 심도 처리가 좋은 수준이에요 — 배경 분리와 피사체 부각이 잘 되어 있습니다`});
+  if (bg<2 && sc>1.8 && m.sharpAreaRatio<0.3) pool.push({pri:8,tip:`🔵 부드러운 배경(${bg.toFixed(1)}), 좋은 분리(${sc}), 좁은 초점 — 포트레이트에 이상적인 심도에요`});
+
+  // ═══ ADDITIONAL CREATIVITY QUICK TIPS ═══
+  if (m.lumStd>45 && m.lumStd<=55 && mb>100 && mb<140) pool.push({pri:6,tip:`🎬 적당한 밝기와 대비 — 내추럴 시네마틱 톤이에요, 필름 에뮬레이션이 잘 맞아요`});
+  if (mb>130 && mb<160 && m.avgSat>0.3 && m.activeHues>=4) pool.push({pri:6,tip:`☀️ 밝고 다채로운 색감 — 여행·음식·라이프스타일 사진에 어울리는 분위기에요`});
+  if (mb<80 && m.avgSat>0.25 && m.activeHues>=3) pool.push({pri:5,tip:`🌃 어두우면서 색감이 있어요 — 네온·야경·도시 야간 스타일이 떠오르는 분위기에요`});
+  if (mb<70 && m.avgSat<0.1 && m.lumStd>45) pool.push({pri:5,tip:`🖤 어두운 고대비 모노톤 — 흑백 변환 후 그레인을 추가하면 필름 누아르 느낌이에요`});
+  if (m.avgSat>0.35 && m.lumStd>60) pool.push({pri:6,tip:`🔥 높은 채도와 강한 대비 — 임팩트 있는 비주얼이에요, 광고·패션 사진 톤과 비슷해요`});
+  if (m.avgSat<0.15 && m.lumStd<25 && mb>110 && mb<160) pool.push({pri:4,tip:`😶 저채도·저대비로 평탄해요 — 의도적이라면 미니멀리즘, 아니라면 대비와 채도를 올려보세요`});
+  if (sc>2.0 && m.avgSat>0.3 && mb>80 && mb<140) pool.push({pri:7,tip:`📸 강한 피사체 분리에 좋은 색감 — 프로페셔널한 느낌의 사진이에요`});
+  if (m.sharpAreaRatio<0.2 && sc>2.5 && m.avgSat>0.2) pool.push({pri:7,tip:`💎 극적 심도 + 색감 — 매크로·포트레이트 전문가의 시각이 느껴져요`});
+  if (m.symmetryScore>0.85 && m.lumStd<35 && mb>120) pool.push({pri:5,tip:`🏛️ 높은 대칭·낮은 대비·밝은 톤 — 미니멀리즘·건축 사진 스타일이에요`});
+  if (m.symmetryScore>0.85 && m.lumStd>55) pool.push({pri:6,tip:`🏛️ 대칭 + 강한 명암 — 인상적인 건축·반영 사진 스타일이에요`});
+  if (scores.creativity>=55 && scores.creativity<70) pool.push({pri:6,tip:`✨ 나름의 분위기가 있어요 — 한 가지 실험적 요소를 더하면 더 특별해질 수 있어요`});
+  if (pat==="spiral" && sc>1.5) pool.push({pri:6,tip:`🐚 나선 구도와 피사체 분리의 조합 — 시선이 자연스럽게 피사체로 말려들어가요`});
+  if (pat==="diagonal" && m.avgSat>0.3) pool.push({pri:5,tip:`↗️ 대각선 구도에 풍부한 색감 — 에너지와 방향성이 느껴지는 역동적인 사진이에요`});
+  if (m.activeHues>=5 && sc>1.8 && scores.creativity>=60) pool.push({pri:7,tip:`🎨👁️ 다채로운 색감과 명확한 피사체 — 시각적으로 풍부하면서 주제가 확실한 사진이에요`});
+  if (mb<90 && m.activeHues<=2 && m.lumStd>50 && scores.creativity>=50) pool.push({pri:5,tip:`🌑 어두운 미니멀 팔레트 — 제한된 색으로 깊은 인상을 주는 스타일이에요`});
+
+  // ═══ ADDITIONAL CROSS-CATEGORY QUICK TIPS ═══
+  if (scores.exposure>=75 && scores.sharpness>=75 && scores.subject>=75) pool.push({pri:8,tip:`📸🎯👁️ 노출·선명도·피사체 삼박자 — 기술적 기본기가 탄탄합니다`});
+  if (scores.color>=75 && scores.creativity>=70) pool.push({pri:8,tip:`🎨✨ 색감과 창의성이 모두 좋아요 — 자신만의 색 아이덴티티가 느껴집니다`});
+  if (scores.composition>=75 && scores.bokeh>=75) pool.push({pri:8,tip:`📐🔵 구도와 심도가 모두 우수 — 프레이밍과 배경 처리가 잘 어우러져요`});
+  if (scores.exposure<55 && scores.sharpness<55 && scores.subject<55) pool.push({pri:1,tip:`⚠️ 노출·선명도·피사체 모두 개선 필요 — 조명 확보와 AF 점검이 시급합니다`});
+  if (scores.color<55 && scores.creativity<55 && scores.composition<55) pool.push({pri:2,tip:`⚠️ 색감·창의성·구도 모두 아쉬워요 — 골든아워에 그리드를 켜고 촬영해 보세요`});
+  if (overall>=90) pool.push({pri:9,tip:`🏆 종합 90점 이상! — 모든 요소가 높은 수준으로 어우러진 훌륭한 사진입니다`});
+  if (overall>=80 && overall<90) pool.push({pri:8,tip:`🏅 종합 80점대 — 완성도 높은 사진이에요, 가장 약한 부분 하나만 보강하면 90점대도 가능해요`});
+  if (overall>=70 && overall<80) pool.push({pri:7,tip:`👍 종합 70점대 — 괜찮은 사진이에요, 약점 2~3가지를 집중 개선하면 크게 올라가요`});
+
+  // ═══ FINE-GRAINED EXPOSURE TIPS (30 more) ═══
+  if (mb>=95 && mb<100) pool.push({pri:4,tip:`📸 밝기 ${mb}로 거의 적정 — +0.2 EV만 올리면 완벽해요`});
+  if (mb>=155 && mb<=165) pool.push({pri:5,tip:`📸 밝기 ${mb}로 약간 밝은 편 — 하이키 느낌이 의도라면 OK`});
+  if (dr>=100 && dr<110) pool.push({pri:6,tip:`🌗 명암 범위 ${dr}으로 보통 — 살짝만 넓히면 풍부한 톤이 나와요`});
+  if (dr>=110 && dr<120) pool.push({pri:7,tip:`🌗 명암 범위 ${dr}으로 괜찮아요 — 충분한 톤 정보를 담고 있어요`});
+  if (dr>=150 && dr<=180) pool.push({pri:8,tip:`🌗 명암 범위 ${dr}으로 풍부해요 — HDR급 톤 범위입니다`});
+  if (dr>180 && dr<=200) pool.push({pri:7,tip:`🌗 명암 범위 ${dr}으로 매우 넓어요 — S자 커브를 약하게 적용하면 임팩트가 커져요`});
+  if (m.lumStd>=25 && m.lumStd<30) pool.push({pri:4,tip:`⚖️ 대비(σ${m.lumStd.toFixed(0)})가 다소 약해요 — 클래리티 +12~18을 시도해 보세요`});
+  if (m.lumStd>=30 && m.lumStd<35) pool.push({pri:5,tip:`⚖️ 대비(σ${m.lumStd.toFixed(0)})가 살짝 부족 — 커브에서 미세한 S자가 효과적이에요`});
+  if (m.lumStd>=65 && m.lumStd<=70) pool.push({pri:7,tip:`⚖️ 대비(σ${m.lumStd.toFixed(0)})가 좋아요 — 입체감 있는 톤이에요`});
+  if (mb<100 && m.clipHighlight<0.01) pool.push({pri:5,tip:`📸 어둡지만 하이라이트가 보존돼 있어요 — 밝기를 올리면 깨끗하게 밝아질 거예요`});
+  if (mb>140 && m.clipShadow<0.01) pool.push({pri:5,tip:`📸 밝지만 암부가 살아있어요 — 밝기를 내려도 디테일이 유지돼요`});
+  if (m.clipShadow>0.04 && m.clipHighlight<0.01) pool.push({pri:4,tip:`🔲💡 암부만 뭉개지고 하이라이트는 OK — 섀도우 복구에 집중하세요`});
+  if (m.clipHighlight>0.04 && m.clipShadow<0.01) pool.push({pri:4,tip:`💡🔲 하이라이트만 날아가고 암부는 OK — 하이라이트 복구에 집중하세요`});
+  if (mb>=100 && mb<=145 && m.lumStd>=40 && m.lumStd<=60 && dr>=120) pool.push({pri:9,tip:`📸 밝기·대비·톤범위 삼박자가 맞아요 — 기술적으로 훌륭한 노출입니다`});
+  if (mb<60 && m.lumStd<20) pool.push({pri:1,tip:`📸 극도로 어둡고 대비도 없어요 — 조명 확보가 최우선입니다`});
+  if (mb>200 && m.lumStd<20) pool.push({pri:1,tip:`📸 극도로 밝고 대비도 없어요 — 화이트아웃 상태, 노출을 크게 내려야 해요`});
+  if (mb>=85 && mb<95 && dr>120) pool.push({pri:5,tip:`📸 밝기 ${mb}로 약간 어둡지만 톤 범위가 넓어요(${dr}) — 밝기만 올리면 완성이에요`});
+  if (mb>=105 && mb<=115 && m.lumStd>=35 && m.lumStd<=50) pool.push({pri:7,tip:`📸 밝기 ${mb}에 적당한 대비 — 안정적이고 편안한 노출이에요`});
+  if (m.clipShadow<=0.005 && m.clipHighlight<=0.005 && dr>130) pool.push({pri:9,tip:`✅ 클리핑 제로! — 완벽한 노출 제어, 후보정에서 모든 톤을 자유롭게 다룰 수 있어요`});
+
+  // ═══ FINE-GRAINED COMPOSITION TIPS (25 more) ═══
+  if (bv>0.8 && bv<=0.9) pool.push({pri:5,tip:`📐 구도 패턴이 약하게 보여요(${bv.toFixed(1)}) — 의식적으로 피사체 위치를 잡으면 강해져요`});
+  if (bv>0.9 && bv<=1.0) pool.push({pri:5,tip:`📐 구도 패턴이 나타나기 시작해요(${bv.toFixed(1)}) — 조금만 더 신경 쓰면 뚜렷해져요`});
+  if (bv>1.4 && bv<=1.7 && pat==="golden") pool.push({pri:7,tip:`✨ 황금비율이 뚜렷해요(${bv.toFixed(1)}) — 자연스러운 시선 흐름이 아름답습니다`});
+  if (bv>1.4 && bv<=1.7 && pat==="thirds") pool.push({pri:7,tip:`📏 삼분법이 잘 적용됐어요(${bv.toFixed(1)}) — 클래식하면서 효과적인 배치입니다`});
+  if (m.symmetryScore>=0.7 && m.symmetryScore<0.78) pool.push({pri:6,tip:`🪞 대칭도 ${sym}%로 적당해요 — 자연스러운 균형감이 있습니다`});
+  if (m.symmetryScore>=0.5 && m.symmetryScore<0.6) pool.push({pri:4,tip:`🪞 대칭도 ${sym}%로 약간 불균형 — 수평 맞추기를 확인해 보세요`});
+  if (bv<0.7 && m.symmetryScore<0.5) pool.push({pri:2,tip:`📐🪞 구도 패턴과 균형 모두 약해요 — 그리드를 켜고 촬영하는 습관을 들이세요`});
+  if (pat==="center" && m.symmetryScore<0.7 && bv<1.0) pool.push({pri:3,tip:`🎯 중앙 배치인데 대칭도 균형도 약해요 — 피사체를 1/3 지점으로 옮기는 게 나을 수 있어요`});
+  if (pat==="trapezoid" && bv<0.8) pool.push({pri:4,tip:`🔺 원근 요소가 보이지만 약해요 — 더 낮은 앵글에서 촬영하면 수렴 효과가 강해져요`});
+  if (scores.composition>=80 && scores.composition<85) pool.push({pri:8,tip:`📐 구도가 매우 좋아요 — 한두 가지만 다듬으면 탁월한 수준이 됩니다`});
+  if (scores.composition>=75 && scores.composition<80) pool.push({pri:7,tip:`📐 구도가 좋은 편이에요 — 전경 요소나 프레이밍을 추가하면 더 깊이감이 생겨요`});
+  if (bv>1.2 && pat!=="center" && m.symmetryScore<0.6) pool.push({pri:5,tip:`📐 구도 패턴은 좋은데 좌우 무게가 불균형 — 크롭이나 반대편 요소 추가로 해결돼요`});
+
+  // ═══ FINE-GRAINED COLOR TIPS (25 more) ═══
+  if (m.avgSat>=0.12 && m.avgSat<0.15) pool.push({pri:4,tip:`🎨 채도 ${sat}%로 조금 더 필요해요 — 활기(Vibrance) +12~18이면 자연스러워요`});
+  if (m.avgSat>0.35 && m.avgSat<=0.4) pool.push({pri:7,tip:`🎨 채도 ${sat}%로 풍부해요 — 자연스러우면서 생동감 있는 좋은 채도에요`});
+  if (m.avgSat>0.4 && m.avgSat<=0.45) pool.push({pri:6,tip:`🎨 채도 ${sat}%로 선명해요 — 풍경 사진에 잘 어울리는 비비드한 톤이에요`});
+  if (m.activeHues===4) pool.push({pri:6,tip:`🌈 4가지 색상이 사용됐어요 — 사각 조화(tetradic) 팔레트일 수 있어요, 색 관계를 확인해 보세요`});
+  if (m.activeHues===5) pool.push({pri:7,tip:`🌈 5가지 색상이에요 — 다양하면서도 산만하지 않은 좋은 색상 수에요`});
+  if (m.avgSat>0.2 && m.avgSat<0.3 && m.activeHues>=3 && m.activeHues<=4) pool.push({pri:6,tip:`🎨 차분한 채도에 적당한 색 수 — 자연스럽고 편안한 색감이에요`});
+  if (m.avgSat>0.3 && m.activeHues<=2) pool.push({pri:5,tip:`🎨 높은 채도에 적은 색상 — 강렬한 미니멀 팔레트에요, 의도적이라면 매력적입니다`});
+  if (m.avgSat<0.15 && m.activeHues>=4) pool.push({pri:4,tip:`🎨 채도는 낮은데 색상은 다양해요 — 파스텔 톤이거나 빛이 부족한 상태일 수 있어요`});
+  if (m.satStd>=0.08 && m.satStd<=0.15) pool.push({pri:7,tip:`🎨 채도 편차가 적절해요 — 자연스러운 채도 변화가 시각적 리듬을 줍니다`});
+  if (scores.color>=80 && scores.color<85) pool.push({pri:8,tip:`🎨 색감이 매우 좋아요 — 채도·다양성·변화 모두 잘 어우러져 있습니다`});
+  if (scores.color>=75 && scores.color<80) pool.push({pri:7,tip:`🎨 색감이 좋은 편이에요 — HSL 미세 조정으로 한 단계 더 올릴 수 있어요`});
+  if (m.avgSat>0.5 && m.activeHues>=6) pool.push({pri:5,tip:`🎨 높은 채도에 많은 색상 — 화려하지만 피로할 수 있어요, 핵심 색에 집중해 보세요`});
+  if (m.avgSat>=0.25 && m.avgSat<=0.35 && m.activeHues>=5 && m.activeHues<=6) pool.push({pri:8,tip:`🎨 이상적인 채도(${sat}%)와 색상 수(${m.activeHues}개) — 교과서적인 좋은 색감이에요`});
+
+  // ═══ FINE-GRAINED SHARPNESS TIPS (20 more) ═══
+  if (sh>=4.5 && sh<5.5) pool.push({pri:4,tip:`🎯 선명도 ${sharp}으로 약간 소프트 — 후보정 샤프닝(양 90, 반경 1.0)을 시도하세요`});
+  if (sh>=5.5 && sh<6) pool.push({pri:4,tip:`🎯 선명도 ${sharp}으로 아쉬운 수준 — 조리개를 f/8로 조이면 개선돼요`});
+  if (sh>=8.5 && sh<10) pool.push({pri:7,tip:`🎯 선명도 ${sharp}으로 양호해요 — 좋은 초점과 안정적인 촬영이에요`});
+  if (sh>=15 && sh<=18) pool.push({pri:7,tip:`🎯 선명도 ${sharp}으로 우수 — 렌즈 성능이 잘 발휘되고 있어요`});
+  if (scores.sharpness>=80 && scores.sharpness<85) pool.push({pri:8,tip:`🎯 선명도가 매우 좋아요 — 정확한 초점과 안정적 촬영의 결과입니다`});
+  if (scores.sharpness>=75 && scores.sharpness<80) pool.push({pri:7,tip:`🎯 선명도가 좋은 편 — 웹/SNS용으로 충분하고, 인쇄용이라면 추가 샤프닝을 고려하세요`});
+  if (sh<4 && mb<80) pool.push({pri:2,tip:`🎯📸 선명도(${sharp})와 밝기(${mb}) 모두 부족 — 어두운 환경에서 ISO를 올려 셔터스피드를 확보하세요`});
+  if (sh>=7 && sh<8.5 && scores.sharpness>=60) pool.push({pri:6,tip:`🎯 선명도 ${sharp}으로 괜찮아요 — 살짝만 샤프닝하면 더 또렷해져요`});
+  if (sh>=12 && sh<=15 && scores.sharpness>=75) pool.push({pri:8,tip:`🔬 선명도 ${sharp}으로 훌륭해요 — 질감과 디테일이 잘 살아있습니다`});
+  if (sh<3 && sc>1.5) pool.push({pri:2,tip:`🎯 분리는 되는데 초점이 나갔어요 — 얕은 심도에서는 정확한 AF가 더 중요합니다`});
+
+  // ═══ FINE-GRAINED SUBJECT TIPS (25 more) ═══
+  if (sc>=1.0 && sc<1.05) pool.push({pri:3,tip:`👁️ 분리비 ${sc}로 피사체와 배경이 거의 같아요 — 심도를 줄여서 차이를 만드세요`});
+  if (sc>=1.05 && sc<1.1) pool.push({pri:4,tip:`👁️ 분리비 ${sc}로 미세한 차이 — 한 걸음 가까이 가면 배가 돼요`});
+  if (sc>=1.1 && sc<1.15) pool.push({pri:4,tip:`👁️ 분리비 ${sc}로 약간의 분리 — 사이드 조명이나 색상 대비를 추가하면 도움돼요`});
+  if (sc>=1.6 && sc<1.8) pool.push({pri:7,tip:`👁️ 분리비 ${sc}로 좋은 분리에요 — 시선이 피사체로 자연스럽게 모입니다`});
+  if (sc>=2.5 && sc<3.0) pool.push({pri:8,tip:`👁️ 분리비 ${sc}로 강한 분리에요 — 피사체가 배경에서 완전히 분리됩니다`});
+  if (cv>=0.15 && cv<0.2) pool.push({pri:5,tip:`🔍 CV ${cv.toFixed(2)}로 약간의 초점 변화 — 심도를 조금 더 얕게 하면 뚜렷해져요`});
+  if (cv>=0.25 && cv<0.3) pool.push({pri:6,tip:`🔍 CV ${cv.toFixed(2)}로 좋은 초점 변화 — 피사체 영역이 잘 구분돼요`});
+  if (cv>0.5) pool.push({pri:8,tip:`🔍 CV ${cv.toFixed(2)}로 매우 높은 변화 — 극적인 초점-배경 분리가 인상적이에요`});
+  if (m.sharpAreaRatio>=0.15 && m.sharpAreaRatio<=0.25) pool.push({pri:7,tip:`📷 선명 영역 ${sar}%로 좁은 초점 — 포트레이트·매크로에 이상적인 심도에요`});
+  if (m.sharpAreaRatio>0.25 && m.sharpAreaRatio<=0.35) pool.push({pri:7,tip:`📷 선명 영역 ${sar}%로 적당히 좁아요 — 주제가 돋보이면서 맥락도 유지돼요`});
+  if (m.sharpAreaRatio>0.35 && m.sharpAreaRatio<=0.45) pool.push({pri:6,tip:`📷 선명 영역 ${sar}%로 중간 심도 — 주제와 환경이 함께 보이는 균형 잡힌 심도에요`});
+  if (m.sharpAreaRatio>0.45 && m.sharpAreaRatio<=0.55) pool.push({pri:5,tip:`📷 선명 영역 ${sar}%로 약간 깊은 심도 — 풍경엔 좋지만 인물이면 좀 더 줄여보세요`});
+  if (m.sharpAreaRatio>0.55 && m.sharpAreaRatio<=0.65) pool.push({pri:5,tip:`📷 선명 영역 ${sar}%로 깊은 심도 — 건축·풍경에 적합한 넓은 초점 범위에요`});
+  if (m.sharpAreaRatio>0.65 && m.sharpAreaRatio<=0.75) pool.push({pri:4,tip:`📷 선명 영역 ${sar}%로 매우 깊은 심도 — 주제를 부각하려면 조리개를 개방하세요`});
+  if (scores.subject>=80 && scores.subject<85) pool.push({pri:8,tip:`👁️ 피사체 표현이 매우 좋아요 — 분리·선명도·위치가 잘 잡혀있어요`});
+
+  // ═══ FINE-GRAINED BOKEH TIPS (25 more) ═══
+  if (bg>=1.0 && bg<1.5 && sc>1.8) pool.push({pri:8,tip:`🔵 배경 ${bg.toFixed(1)}로 매우 부드러워요 — 크리미한 보케가 돋보입니다`});
+  if (bg>=1.5 && bg<2.0 && sc>1.5) pool.push({pri:7,tip:`🔵 배경 ${bg.toFixed(1)}로 부드러운 편 — 좋은 배경 처리에요`});
+  if (bg>=2.0 && bg<2.5 && sc>1.3) pool.push({pri:6,tip:`🔵 배경 ${bg.toFixed(1)}로 약간 흐려요 — 나쁘지 않지만 조리개 1스톱 개방으로 더 좋아져요`});
+  if (sc>3.0 && bg<2.0) pool.push({pri:9,tip:`🔵 분리비 ${sc}에 배경 ${bg.toFixed(1)} — 프로급 보케에요`});
+  if (sc>2.0 && sc<=2.5 && bg<3.0) pool.push({pri:8,tip:`🔵 분리비 ${sc}에 배경 ${bg.toFixed(1)} — 우수한 심도 처리에요`});
+  if (sc>1.5 && sc<=1.8 && bg<4.0) pool.push({pri:6,tip:`🔵 분리비 ${sc}에 배경 ${bg.toFixed(1)} — 괜찮은 심도에요, 조금 더 개방하면 확실해져요`});
+  if (m.sharpAreaRatio<0.15 && sc>2.0 && bg<2.0) pool.push({pri:8,tip:`🔵 극도로 얕은 심도(${sar}%), 강한 분리(${sc}), 부드러운 배경(${bg.toFixed(1)}) — 완벽한 보케에요`});
+  if (m.sharpAreaRatio>=0.2 && m.sharpAreaRatio<0.35 && sc>1.5 && bg<4.0) pool.push({pri:7,tip:`🔵 적절한 심도(선명 ${sar}%)에 좋은 분리(${sc}) — 포트레이트에 이상적이에요`});
+  if (scores.bokeh>=80 && scores.bokeh<85) pool.push({pri:8,tip:`🔵 심도 처리가 매우 우수해요 — 보케 품질과 분리도 모두 높습니다`});
+  if (scores.bokeh>=60 && scores.bokeh<65) pool.push({pri:5,tip:`🔵 심도 분리가 있지만 더 개선 가능 — 망원 렌즈나 가까운 촬영 거리가 핵심이에요`});
+  if (scores.bokeh>=55 && scores.bokeh<60) pool.push({pri:4,tip:`🔵 보케가 약한 편 — 50mm f/1.8 같은 밝은 단렌즈가 보케 연습의 시작점이에요`});
+  if (bg>6 && bg<8 && sc>1.2) pool.push({pri:4,tip:`🔵 배경(${bg.toFixed(1)})이 아직 선명 — 피사체와 배경 사이를 물리적으로 떨어뜨리면 극적으로 바뀌어요`});
+  if (bg>=3.0 && bg<4.0 && sc>1.5 && sc<=1.8) pool.push({pri:6,tip:`🔵 약간의 보케가 있어요(배경 ${bg.toFixed(1)}, 분리 ${sc}) — 나쁘지 않지만 더 부드러워질 수 있어요`});
+
+  // ═══ FINE-GRAINED CREATIVITY TIPS (25 more) ═══
+  if (m.lumStd>35 && m.lumStd<=45 && mb>110 && mb<150) pool.push({pri:5,tip:`🎬 적당한 밝기와 대비로 자연스러운 톤이에요 — 추가 보정 없이도 편안한 느낌이에요`});
+  if (m.lumStd>50 && mb>120 && mb<150 && m.avgSat>0.3) pool.push({pri:6,tip:`🌟 밝고 대비 있고 색감도 풍부 — 에디토리얼/잡지 사진 느낌이에요`});
+  if (m.avgSat>0.25 && m.avgSat<0.35 && m.activeHues>=4 && m.lumStd>40) pool.push({pri:7,tip:`📷 자연광의 느낌이에요 — 채도·대비·색상 수 모두 자연스러운 범위에 있습니다`});
+  if (mb<90 && m.avgSat<0.15 && m.lumStd>35) pool.push({pri:5,tip:`🌑 어둡고 저채도 — 드라마틱한 모노톤 작업에 어울려요`});
+  if (mb>160 && m.avgSat>0.3 && m.lumStd<35) pool.push({pri:5,tip:`🌸 밝고 선명하지만 대비가 낮아요 — 파스텔·봄 느낌이에요`});
+  if (sc>1.8 && cv>0.3 && m.avgSat>0.25) pool.push({pri:7,tip:`🎯 강한 피사체 + 색감 — 프로페셔널한 제품/인물 사진 느낌이에요`});
+  if (m.symmetryScore>0.9 && m.lumStd>50 && mb<100) pool.push({pri:6,tip:`🏛️ 어두운 대칭 — 고딕·드라마틱 건축 사진 스타일이에요`});
+  if (m.symmetryScore>0.85 && m.avgSat<0.1) pool.push({pri:5,tip:`🏛️ 대칭 + 무채색 — 미니멀 아트 사진 스타일이에요`});
+  if (pat==="diagonal" && m.avgSat>0.35 && m.lumStd>45) pool.push({pri:6,tip:`↗️🔥 대각선 + 높은 채도 + 강한 대비 — 에너지가 폭발하는 역동적 사진이에요`});
+  if (pat==="spiral" && m.avgSat>0.2 && sc>1.5) pool.push({pri:7,tip:`🐚✨ 나선 + 색감 + 피사체 분리 — 수학적 아름다움과 감성이 함께 있어요`});
+  if (scores.creativity>=60 && scores.creativity<65) pool.push({pri:5,tip:`✨ 창의성이 보이기 시작해요 — 한두 가지 실험적 요소를 더해보세요`});
+  if (scores.creativity>=65 && scores.creativity<70) pool.push({pri:6,tip:`✨ 창의성이 괜찮아요 — 자신만의 스타일이 형성되고 있어요`});
+  if (scores.creativity>=75 && scores.creativity<80) pool.push({pri:7,tip:`✨ 독특한 시각이 느껴져요 — 이 스타일을 일관되게 발전시켜 보세요`});
+  if (scores.creativity>=80 && scores.creativity<85) pool.push({pri:8,tip:`✨ 창의적인 사진이에요 — 기술과 표현이 조화를 이루고 있습니다`});
+  if (m.avgSat>0.2 && m.avgSat<0.4 && m.lumStd>40 && m.lumStd<60 && m.activeHues>=4 && sc>1.3) pool.push({pri:8,tip:`📸 기술·색감·시각 모두 좋은 밸런스에요 — 종합적으로 완성도가 높습니다`});
+
+  // ═══ ADDITIONAL CROSS-CATEGORY TIPS (30 more) ═══
+  if (scores.exposure>=70 && scores.color>=70 && scores.creativity<55) pool.push({pri:4,tip:`📸🎨 노출과 색감은 좋은데 창의성이 아쉬워요 — 같은 피사체를 다른 앵글로 시도해 보세요`});
+  if (scores.sharpness>=75 && scores.subject>=75 && scores.bokeh<55) pool.push({pri:4,tip:`🎯👁️ 초점과 주제는 좋은데 심도가 아쉬워요 — 조리개를 더 개방해 보세요`});
+  if (scores.composition>=75 && scores.exposure>=75 && scores.subject<55) pool.push({pri:3,tip:`📐📸 구도와 노출은 좋은데 주제가 약해요 — 프레임의 중심에 확실한 '주인공'을 세우세요`});
+  if (scores.bokeh>=70 && scores.creativity>=65 && scores.sharpness<55) pool.push({pri:3,tip:`🔵✨ 심도와 분위기는 좋은데 초점이 아쉬워요 — AF 정확도를 높이세요`});
+  if (scores.color>=75 && scores.bokeh>=70 && scores.composition<55) pool.push({pri:4,tip:`🎨🔵 색감과 보케는 좋은데 구도가 약해요 — 피사체 위치를 잡는 데 더 신경 쓰세요`});
+  if (scores.exposure>=70 && scores.sharpness>=70 && scores.color>=70 && scores.composition>=70) pool.push({pri:8,tip:`✅ 4가지 이상 카테고리가 70점 이상 — 전반적으로 균형 잡힌 좋은 사진이에요`});
+  if (scores.exposure>=60 && scores.sharpness>=60 && scores.color>=60 && scores.composition>=60 && scores.subject>=60 && scores.bokeh>=60) pool.push({pri:7,tip:`✅ 모든 카테고리 60점 이상 — 약점 없이 고른 수준이에요, 강점을 더 키워보세요`});
+  if (overall<50) pool.push({pri:2,tip:`💪 종합 50점 미만 — 기본기(노출·초점·구도)부터 하나씩 잡아가세요, 분명 좋아질 거예요`});
+  if (overall>=50 && overall<60) pool.push({pri:4,tip:`👣 종합 50점대 — 기본기가 잡히고 있어요, 가장 낮은 점수 항목에 집중하세요`});
+  if (overall>=60 && overall<70) pool.push({pri:5,tip:`📈 종합 60점대 — 괜찮은 사진이에요, 2~3가지 약점만 보강하면 크게 달라져요`});
+
+  // ═══ GRANULAR EXPOSURE COMBOS (15 more) ═══
+  if (mb>=88 && mb<95 && m.lumStd>=38 && m.lumStd<45) pool.push({pri:5,tip:`📸 밝기 ${mb}에 대비 σ${m.lumStd.toFixed(0)} — 살짝 어둡고 대비도 약간 부족, EV +0.3 + 클래리티 +10이면 해결돼요`});
+  if (mb>=135 && mb<=145 && m.lumStd>=50 && m.lumStd<=65 && dr>130) pool.push({pri:9,tip:`📸 밝기·대비·레인지 모두 교과서적 — 후보정 없이도 좋은 노출이에요`});
+  if (mb>=100 && mb<110 && m.lumStd>=30 && m.lumStd<40) pool.push({pri:5,tip:`📸 밝기는 OK인데 대비가 부족 — 콘트라스트 +10~15로 살짝 올려주세요`});
+  if (mb>=140 && mb<=155 && m.lumStd>=35 && m.lumStd<=50 && m.clipHighlight<0.02) pool.push({pri:7,tip:`📸 약간 밝지만 하이라이트 보존이 좋아요 — 미세한 밝기 조정만 하면 돼요`});
+  if (mb>=110 && mb<=130 && dr>160 && m.lumStd>=45) pool.push({pri:8,tip:`📸 넓은 톤 범위에 좋은 대비 — 풍부한 디테일이 살아있는 노출이에요`});
+  if (dr>=130 && dr<=150 && m.clipShadow<0.02 && m.clipHighlight<0.02) pool.push({pri:8,tip:`🌗 명암 범위 ${dr}에 클리핑 거의 없음 — 이상적인 톤 분포에요`});
+  if (mb<75 && dr>130) pool.push({pri:4,tip:`📸 어둡지만 톤 범위는 넓어요(${dr}) — 밝기만 올리면 풍부한 사진이 될 거예요`});
+  if (mb>170 && dr>130 && m.clipHighlight<0.03) pool.push({pri:5,tip:`📸 밝지만 하이라이트 보존이 돼요 — 밝기를 살짝 내리면 디테일이 살아나요`});
+  if (m.lumStd>=45 && m.lumStd<=55 && mb>=115 && mb<=140) pool.push({pri:8,tip:`⚖️ 대비(σ${m.lumStd.toFixed(0)})와 밝기(${mb}) 모두 이상적 — 입체감 있는 아름다운 톤이에요`});
+  if (m.lumStd>=60 && m.lumStd<=70 && mb>=90 && mb<=130) pool.push({pri:7,tip:`⚖️ 강한 대비에 적당한 밝기 — 드라마틱하면서 디테일도 살아있어요`});
+  if (m.clipShadow>=0.01 && m.clipShadow<0.02) pool.push({pri:6,tip:`🔲 암부 클리핑 ${cshadow}%로 미미해요 — 거의 문제없는 수준이에요`});
+  if (m.clipHighlight>=0.01 && m.clipHighlight<0.02) pool.push({pri:6,tip:`💡 하이라이트 클리핑 ${chighlight}%로 미미해요 — 크게 신경 안 써도 돼요`});
+  if (dr>=140 && dr<=160) pool.push({pri:7,tip:`🌗 명암 범위 ${dr}으로 좋아요 — 충분한 톤 범위를 확보하고 있어요`});
+  if (mb>=115 && mb<=125) pool.push({pri:7,tip:`📸 밝기 ${mb}로 중립적 노출 — 후보정에서 원하는 방향으로 자유롭게 조정할 수 있어요`});
+  if (mb>=125 && mb<=135 && m.clipShadow<0.01 && m.clipHighlight<0.01) pool.push({pri:8,tip:`📸 밝기 ${mb}에 클리핑 제로 — 완벽에 가까운 노출 제어에요`});
+
+  // ═══ GRANULAR COMPOSITION COMBOS (15 more) ═══
+  if (bv>1.1 && bv<=1.3 && pat==="spiral") pool.push({pri:6,tip:`🐚 나선 구도가 보여요(${bv.toFixed(1)}) — 시선을 안쪽으로 유도하는 요소를 더 강조해 보세요`});
+  if (bv>1.1 && bv<=1.3 && pat==="diagonal") pool.push({pri:6,tip:`↗️ 대각선 구도가 보여요(${bv.toFixed(1)}) — 대각선 요소를 프레임 끝까지 확장하면 강해져요`});
+  if (bv>1.3 && pat==="trapezoid") pool.push({pri:7,tip:`🔺 수렴 구도가 잘 잡혔어요(${bv.toFixed(1)}) — 깊이감과 원근이 효과적으로 표현돼요`});
+  if (bv>1.7 && pat==="center" && m.symmetryScore>0.9) pool.push({pri:9,tip:`🎯🪞 완벽한 중앙 대칭 구도 — 건축·반영 사진의 교과서적인 구도에요`});
+  if (m.symmetryScore>=0.65 && m.symmetryScore<0.7) pool.push({pri:6,tip:`🪞 대칭도 ${sym}%로 나쁘지 않아요 — 수평을 맞추면 바로 안정감이 올라가요`});
+  if (scores.composition>=70 && scores.composition<75) pool.push({pri:7,tip:`📐 구도가 괜찮아요 — 약간의 크롭이나 수평 보정으로 75점대로 올릴 수 있어요`});
+  if (scores.composition>=65 && scores.composition<70) pool.push({pri:6,tip:`📐 구도가 보통 이상이에요 — 전경 요소를 추가하거나 프레이밍을 시도해 보세요`});
+  if (bv>1.5 && m.symmetryScore<0.55) pool.push({pri:5,tip:`📐 구도 패턴은 강한데(${bv.toFixed(1)}) 균형이 불안정 — 크롭으로 균형을 맞춰보세요`});
+  if (pat==="golden" && bv>0.9 && bv<=1.2) pool.push({pri:5,tip:`✨ 황금비율이 약하게 보여요(${bv.toFixed(1)}) — 피사체를 38% 지점에 더 정확히 놓으면 강해져요`});
+  if (pat==="thirds" && bv>0.9 && bv<=1.2) pool.push({pri:5,tip:`📏 삼분법이 약하게 적용돼요(${bv.toFixed(1)}) — 1/3 교차점에 피사체를 정확히 맞춰보세요`});
+  if (bv>1.0 && m.symmetryScore>=0.55 && m.symmetryScore<=0.65) pool.push({pri:5,tip:`📐🪞 구도 패턴은 있고 균형은 중간 — 수평만 맞추면 전체 인상이 좋아져요`});
+  if (bv>1.5 && m.symmetryScore>=0.75 && m.symmetryScore<=0.85) pool.push({pri:8,tip:`📐🪞 구도와 균형 모두 좋아요 — 안정감 있는 프로페셔널한 프레이밍이에요`});
+
+  // ═══ GRANULAR COLOR COMBOS (15 more) ═══
+  if (m.avgSat>=0.22 && m.avgSat<=0.28 && m.activeHues>=4 && m.activeHues<=5) pool.push({pri:7,tip:`🎨 채도 ${sat}%에 ${m.activeHues}색 — 차분하면서 풍부한 자연스러운 색감이에요`});
+  if (m.avgSat>=0.28 && m.avgSat<=0.35 && m.activeHues>=5 && m.activeHues<=7) pool.push({pri:8,tip:`🎨 채도 ${sat}%에 ${m.activeHues}색 — 생동감 있으면서 조화로운 이상적인 색감이에요`});
+  if (m.avgSat>=0.4 && m.avgSat<=0.5 && m.activeHues>=3 && m.activeHues<=5) pool.push({pri:6,tip:`🎨 높은 채도(${sat}%)에 적당한 색 수(${m.activeHues}) — 비비드하지만 정리된 느낌이에요`});
+  if (m.avgSat>=0.15 && m.avgSat<=0.2 && m.activeHues>=5) pool.push({pri:5,tip:`🎨 낮은 채도에 다양한 색상 — 파스텔/소프트 톤이에요, 활기를 +10 올리면 살아나요`});
+  if (scores.color>=65 && scores.color<70) pool.push({pri:6,tip:`🎨 색감이 괜찮은 편 — HSL 미세 조정이나 활기 +5~10으로 70점대 진입 가능해요`});
+  if (scores.color>=70 && scores.color<75) pool.push({pri:7,tip:`🎨 색감이 좋아요 — 자연스러우면서 풍부한 색이에요`});
+  if (m.activeHues>=3 && m.activeHues<=4 && m.avgSat>=0.2 && m.avgSat<=0.35) pool.push({pri:6,tip:`🎨 적당한 채도에 절제된 색 수 — 깔끔하고 정돈된 색감이에요`});
+  if (m.avgSat>=0.08 && m.avgSat<0.12 && m.activeHues>=3) pool.push({pri:4,tip:`🎨 채도가 좀 빠져 있어요(${sat}%) — 색상 수는 있으니 활기를 +15~20 올려보세요`});
+  if (m.avgSat>0.5 && m.activeHues<=3) pool.push({pri:4,tip:`🎨 높은 채도에 적은 색 — 강렬하지만 단조로울 수 있어요, 보색을 추가하거나 채도를 내리세요`});
+  if (m.satStd>=0.1 && m.satStd<0.15 && m.avgSat>0.2) pool.push({pri:6,tip:`🎨 자연스러운 채도 변화에요 — 시각적으로 편안한 리듬이 있습니다`});
+
+  // ═══ GRANULAR SHARPNESS COMBOS (10 more) ═══
+  if (sh>=9 && sh<=10 && scores.sharpness>=70) pool.push({pri:7,tip:`🎯 선명도 ${sharp}으로 양호 — 좋은 초점과 안정적 촬영이에요`});
+  if (sh>=11 && sh<=13 && scores.sharpness>=75) pool.push({pri:8,tip:`🎯 선명도 ${sharp}으로 우수 — 디테일이 살아있는 선명한 이미지에요`});
+  if (sh>=3 && sh<3.5) pool.push({pri:2,tip:`🎯 선명도 ${sharp}으로 소프트 — AF 모드와 셔터스피드를 둘 다 점검하세요`});
+  if (sh>=5 && sh<5.5 && scores.sharpness>=55) pool.push({pri:4,tip:`🎯 선명도 ${sharp}으로 중간 — 조리개를 f/8로 조이고 안정적인 자세로 촬영하세요`});
+  if (sh>=6 && sh<7 && scores.sharpness>=60 && scores.sharpness<70) pool.push({pri:5,tip:`🎯 선명도 ${sharp}으로 나쁘지 않아요 — 후보정 샤프닝을 가볍게 적용하면 돼요`});
+
+  // ═══ GRANULAR SUBJECT COMBOS (10 more) ═══
+  if (sc>=1.15 && sc<1.2 && cv>=0.12 && cv<0.2) pool.push({pri:5,tip:`👁️ 분리비 ${sc}에 CV ${cv.toFixed(2)} — 약간의 분리가 있어요, 심도를 줄이면 강화돼요`});
+  if (sc>=1.4 && sc<1.5 && cv>0.2) pool.push({pri:6,tip:`👁️ 분리비 ${sc}에 CV ${cv.toFixed(2)} — 피사체가 꽤 잘 부각돼요`});
+  if (sc>=1.8 && sc<2.0 && cv>0.3) pool.push({pri:7,tip:`👁️ 분리비 ${sc}에 CV ${cv.toFixed(2)} — 주제가 잘 표현되고 있어요`});
+  if (sc>=2.0 && sc<2.5 && cv>0.35) pool.push({pri:8,tip:`👁️ 분리비 ${sc}에 CV ${cv.toFixed(2)} — 주제 표현이 매우 좋아요`});
+  if (scores.subject>=70 && scores.subject<75) pool.push({pri:7,tip:`👁️ 피사체 표현이 괜찮아요 — 약간의 조명이나 위치 조정으로 더 좋아질 수 있어요`});
+
+  // ═══ GRANULAR BOKEH COMBOS (10 more) ═══
+  if (bg>=2.5 && bg<3.0 && sc>1.5 && sc<=1.8) pool.push({pri:6,tip:`🔵 배경 ${bg.toFixed(1)}에 분리 ${sc} — 약간의 보케가 있어요, 1스톱 개방으로 확실해져요`});
+  if (bg>=4.0 && bg<5.0 && sc>1.3 && sc<=1.5) pool.push({pri:5,tip:`🔵 배경(${bg.toFixed(1)})이 아직 선명 — 피사체-배경 거리를 늘리는 게 가장 효과적이에요`});
+  if (sc>2.0 && sc<=2.5 && bg>=1.5 && bg<2.5) pool.push({pri:7,tip:`🔵 분리비 ${sc}에 배경 ${bg.toFixed(1)} — 좋은 보케에요, 거의 완벽합니다`});
+  if (scores.bokeh>=65 && scores.bokeh<70) pool.push({pri:6,tip:`🔵 심도가 괜찮아요 — 배경 거리를 늘리거나 초점거리를 올리면 70점대로 갈 수 있어요`});
+  if (scores.bokeh>=70 && scores.bokeh<75) pool.push({pri:7,tip:`🔵 심도 처리가 좋아요 — 피사체와 배경의 분리가 잘 되어 있습니다`});
+
+  // Sort by priority (lower = more urgent), take top 12
+  pool.sort((a, b) => a.pri - b.pri);
+  return pool.slice(0, 12).map(p => p.tip);
+}
+
+
+
+/* ═══════════════════════════════════════════
+   EULA COMPONENT
+   ═══════════════════════════════════════════ */
+
+
+
+/* ═══════════════════════════════════════
+   CONSTANTS & HELPERS
+   ═══════════════════════════════════════ */
+const CATEGORIES = [
+  {key:"composition",label:"구도",icon:"◧",desc:"패턴, 균형, 시선 흐름"},
+  {key:"exposure",label:"노출",icon:"◑",desc:"밝기, 하이라이트, 섀도우"},
+  {key:"subject",label:"피사체",icon:"◉",desc:"주제 명확성, 초점"},
+  {key:"bokeh",label:"보케/심도",icon:"○",desc:"배경 흐림, 피사계 심도"},
+  {key:"color",label:"색감",icon:"◈",desc:"채도, 색조화, 다양성"},
+  {key:"sharpness",label:"선명도",icon:"◆",desc:"초점, 디테일, 노이즈"},
+  {key:"creativity",label:"창의성",icon:"✦",desc:"독창성, 분위기"},
+];
+const PATTERN_NAMES = {thirds:"삼분법",golden:"황금비율",spiral:"나선형",diagonal:"대각선",center:"중앙집중",trapezoid:"사다리꼴"};
+const getGrade=s=>s>=95?{grade:"S+",color:"#FFD700"}:s>=90?{grade:"S",color:"#FFD700"}:s>=85?{grade:"A+",color:"#7CFFCB"}:s>=80?{grade:"A",color:"#7CFFCB"}:s>=75?{grade:"B+",color:"#72B8FF"}:s>=70?{grade:"B",color:"#72B8FF"}:s>=60?{grade:"C",color:"#FFB86C"}:s>=50?{grade:"D",color:"#FF7979"}:{grade:"F",color:"#FF5555"};
+const getCatColor=s=>s>=85?"#7CFFCB":s>=70?"#72B8FF":s>=55?"#FFB86C":"#FF7979";
+
+let currentImage = null;
+let currentResult = null;
+let activeTab = "scores";
+
+/* ═══════════════════════════════════════
+   EULA
+   ═══════════════════════════════════════ */
+function updateEulaBtn() {
+  const cbs = document.querySelectorAll('.eula-cb');
+  const all = Array.from(cbs).every(cb => cb.checked);
+  const btn = document.getElementById('btn-accept');
+  btn.disabled = !all;
+  btn.style.opacity = all ? '1' : '0.3';
+  btn.style.cursor = all ? 'pointer' : 'not-allowed';
+}
+function acceptEula() {
+  document.getElementById('eula-modal').classList.add('hidden');
+  document.getElementById('main-app').classList.remove('hidden');
+}
+function declineEula() {
+  if (confirm("사용권 계약에 동의하지 않으면 본 소프트웨어를 사용할 수 없습니다.\n정말로 나가시겠습니까?")) {
+    document.getElementById('eula-modal').classList.add('hidden');
+    document.getElementById('declined-screen').classList.remove('hidden');
+    document.getElementById('declined-screen').style.display = 'flex';
+  }
+}
+function openEulaReview() {
+  const m = document.getElementById('eula-modal');
+  m.classList.remove('hidden');
+  document.getElementById('eula-footer-checks').classList.add('hidden');
+  document.getElementById('eula-footer-review').classList.remove('hidden');
+}
+function closeEulaReview() {
+  document.getElementById('eula-modal').classList.add('hidden');
+  document.getElementById('eula-footer-checks').classList.remove('hidden');
+  document.getElementById('eula-footer-review').classList.add('hidden');
+}
+
+/* ═══════════════════════════════════════
+   FILE HANDLING
+   ═══════════════════════════════════════ */
+const uploadArea = document.getElementById('upload-area');
+const fileInput = document.getElementById('file-input');
+
+uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.classList.add('dragover'); });
+uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+uploadArea.addEventListener('drop', e => { e.preventDefault(); uploadArea.classList.remove('dragover'); handleFile(e.dataTransfer.files[0]); });
+fileInput.addEventListener('change', e => handleFile(e.target.files[0]));
+
+function handleFile(file) {
+  if (!file || !file.type.startsWith('image/')) return;
+  currentResult = null;
+  const reader = new FileReader();
+  reader.onload = e => {
+    currentImage = e.target.result;
+    document.getElementById('preview-img').src = currentImage;
+    document.getElementById('upload-area').classList.add('hidden');
+    document.getElementById('preview-area').classList.remove('hidden');
+    document.getElementById('result-area').classList.add('hidden');
+  };
+  reader.readAsDataURL(file);
+}
+
+function resetApp() {
+  currentImage = null;
+  currentResult = null;
+  activeTab = "scores";
+  document.getElementById('upload-area').classList.remove('hidden');
+  document.getElementById('preview-area').classList.add('hidden');
+  document.getElementById('result-area').classList.add('hidden');
+  document.getElementById('result-area').innerHTML = '';
+  fileInput.value = '';
+}
+
+/* ═══════════════════════════════════════
+   ANALYZE
+   ═══════════════════════════════════════ */
+function startAnalyze() {
+  if (!currentImage) return;
+  document.getElementById('loading-overlay').style.display = 'flex';
+  document.getElementById('btn-analyze').disabled = true;
+  const img = new Image();
+  img.onload = () => {
+    const maxDim = 800;
+    let iw = img.width, ih = img.height;
+    const scale = Math.min(maxDim / Math.max(iw, ih), 1);
+    iw = Math.round(iw * scale); ih = Math.round(ih * scale);
+    const canvas = document.createElement('canvas');
+    canvas.width = iw; canvas.height = ih;
+    canvas.getContext('2d').drawImage(img, 0, 0, iw, ih);
+    setTimeout(() => {
+      try { currentResult = analyzeImage(canvas); renderResults(); }
+      catch(e) { console.error(e); }
+      finally {
+        document.getElementById('loading-overlay').style.display = 'none';
+        document.getElementById('btn-analyze').disabled = false;
+      }
+    }, 100);
+  };
+  img.onerror = () => { document.getElementById('loading-overlay').style.display = 'none'; };
+  img.src = currentImage;
+}
+
+/* ═══════════════════════════════════════
+   COMPOSITION OVERLAY SVG
+   ═══════════════════════════════════════ */
+function buildOverlaySVG(meta) {
+  if (!meta?.compPatterns) return '';
+  const patterns = meta.compPatterns.filter(p => p.score > 0.7).slice(0, 3);
+  const phi = 0.618;
+  const colors = ["rgba(124,255,203,0.7)","rgba(114,184,255,0.7)","rgba(255,184,108,0.7)"];
+  const vw = meta.imgW || 100, vh = meta.imgH || 100;
+  const px = pct => pct / 100 * vw;
+  const py = pct => pct / 100 * vh;
+  const sw = Math.min(vw, vh) * 0.004;
+  const dotR = Math.min(vw, vh) * 0.012;
+  const rectSz = Math.min(vw, vh) * 0.025;
+  const dash = `${sw*4},${sw*3}`;
+
+  let svg = '';
+  const line = (x1,y1,x2,y2,c,op=0.7) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${sw}" stroke-dasharray="${dash}" fill="none" opacity="${op}"/>`;
+  const dot = (cx,cy,c) => `<circle cx="${cx}" cy="${cy}" r="${dotR}" fill="${c}" opacity="0.85"/>`;
+
+  patterns.forEach((p, idx) => {
+    const c = colors[idx % 3];
+    switch (p.name) {
+      case 'thirds':
+        svg += line(px(33.33),0,px(33.33),vh,c) + line(px(66.67),0,px(66.67),vh,c);
+        svg += line(0,py(33.33),vw,py(33.33),c) + line(0,py(66.67),vw,py(66.67),c);
+        svg += dot(px(33.33),py(33.33),c)+dot(px(66.67),py(33.33),c)+dot(px(33.33),py(66.67),c)+dot(px(66.67),py(66.67),c);
+        break;
+      case 'golden': {
+        const a=(1-phi)*100, b=phi*100;
+        svg += line(px(a),0,px(a),vh,c)+line(px(b),0,px(b),vh,c)+line(0,py(a),vw,py(a),c)+line(0,py(b),vw,py(b),c);
+        svg += dot(px(a),py(a),c)+dot(px(b),py(a),c)+dot(px(a),py(b),c)+dot(px(b),py(b),c);
+        break;
+      }
+      case 'spiral': {
+        const gx=phi*100, gy=(1-phi)*100;
+        svg += line(px(gx),0,px(gx),vh,c,0.3)+line(0,py(gy),px(gx),py(gy),c,0.3);
+        svg += `<path d="M ${px(gx)} ${vh} Q ${px(gx)} ${py(gx)}, ${px(50)} ${py(gy)} Q ${px(gy)} ${py(gy)}, ${px(gy)} ${py(50)} Q ${px(gy)} ${py(gx-5)}, ${px(45)} ${py(gx-2)}" stroke="${c}" stroke-width="${sw*1.5}" fill="none" stroke-dasharray="${sw*3},${sw*2}" opacity="0.8"/>`;
+        svg += dot(px(gx),py(gx),c);
+        break;
+      }
+      case 'diagonal':
+        svg += line(0,0,vw,vh,c)+line(vw,0,0,vh,c)+dot(px(50),py(50),c);
+        break;
+      case 'center': {
+        const cr = Math.min(vw,vh)*0.18, cr2 = Math.min(vw,vh)*0.08;
+        svg += `<circle cx="${px(50)}" cy="${py(50)}" r="${cr}" stroke="${c}" stroke-width="${sw}" stroke-dasharray="${dash}" fill="none"/>`;
+        svg += `<circle cx="${px(50)}" cy="${py(50)}" r="${cr2}" stroke="${c}" stroke-width="${sw*.7}" stroke-dasharray="${sw*2},${sw*2}" fill="none" opacity="0.5"/>`;
+        svg += line(px(50),py(36),px(50),py(64),c,0.4)+line(px(36),py(50),px(64),py(50),c,0.4)+dot(px(50),py(50),c);
+        break;
+      }
+      case 'trapezoid':
+        svg += line(px(30),py(12),px(5),py(95),c)+line(px(70),py(12),px(95),py(95),c);
+        svg += line(px(30),py(12),px(70),py(12),c,0.5)+line(px(5),py(95),px(95),py(95),c,0.5)+dot(px(50),py(55),c);
+        break;
+    }
+  });
+
+  // Subject positions - red squares
+  if (meta.subjectPositions) {
+    meta.subjectPositions.forEach(pos => {
+      svg += `<rect x="${px(pos.x)-rectSz/2}" y="${py(pos.y)-rectSz/2}" width="${rectSz}" height="${rectSz}" fill="none" stroke="rgba(255,60,60,0.85)" stroke-width="${sw}"/>`;
+    });
+  }
+
+  // Labels
+  let labels = '';
+  patterns.forEach((p, i) => {
+    labels += `<span style="font-size:10px;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);color:${colors[i%3]};font-weight:600;letter-spacing:.03em;border:1px solid ${colors[i%3].replace('0.7','0.25')};display:block;margin-bottom:4px">${PATTERN_NAMES[p.name]||p.name} ${p.score.toFixed(1)}</span>`;
+  });
+  if (meta.subjectPositions?.length) {
+    labels += `<span style="font-size:10px;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);color:rgba(255,60,60,.9);font-weight:600;letter-spacing:.03em;border:1px solid rgba(255,60,60,.25);display:block">▫ 피사체 검출</span>`;
+  }
+
+  return `<div style="position:absolute;inset:0;pointer-events:none;z-index:2">
+    <svg width="100%" height="100%" viewBox="0 0 ${vw} ${vh}" preserveAspectRatio="none" style="position:absolute;inset:0">${svg}</svg>
+    <div style="position:absolute;top:8px;left:8px;z-index:3">${labels}</div>
+  </div>`;
+}
+
+/* ═══════════════════════════════════════
+   RENDER RESULTS
+   ═══════════════════════════════════════ */
+function renderResults() {
+  const r = currentResult;
+  if (!r) return;
+  const g = getGrade(r.overall);
+  document.getElementById('preview-area').classList.add('hidden');
+  const area = document.getElementById('result-area');
+  area.classList.remove('hidden');
+  activeTab = "scores";
+
+  const pn = PATTERN_NAMES;
+  const tags = [`밝기 ${r.meta.meanBrightness}`,`채도 ${r.meta.avgSaturation}%`,`선명도 ${r.meta.avgSharpness}`,`구도 ${pn[r.meta.compPattern]||r.meta.compPattern}(${r.meta.compBest})`,`심도분리 ${r.meta.subjectContrast}`,`배경흐림 ${r.meta.bgSharp}`,`주제명확도 ${r.meta.sharpCV}`]
+    .map(t => `<span class="tag">${t}</span>`).join('');
+
+  const overlay = buildOverlaySVG(r.meta);
+
+  area.innerHTML = `
+    <div style="position:relative;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);margin-bottom:24px">
+      <img src="${currentImage}" style="width:100%;display:block">
+      ${overlay}
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,10,15,.95) 100%);pointer-events:none"></div>
+      <div style="position:absolute;bottom:16px;left:20px;right:20px;display:flex;align-items:flex-end;justify-content:space-between">
+        <div>
+          <div style="font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px">Overall Score</div>
+          <div style="display:flex;align-items:baseline;gap:6px">
+            <span id="anim-score" style="font-size:42px;font-weight:800;font-family:'Playfair Display',serif;color:${g.color}">0</span>
+            <span style="font-size:14px;color:rgba(255,255,255,.4)">/ 100</span>
+          </div>
+        </div>
+        <div style="font-size:48px;font-weight:800;font-family:'Playfair Display',serif;color:${g.color};line-height:1;animation:gradeIn .6s cubic-bezier(.34,1.56,.64,1);text-shadow:0 0 40px ${g.color}44">${g.grade}</div>
+      </div>
+    </div>
+
+    <div class="card" style="display:flex;gap:20px;align-items:center">
+      <div id="score-ring" style="position:relative;width:140px;height:140px;flex-shrink:0"></div>
+      <div style="flex:1">
+        <p style="font-size:14px;line-height:1.7;color:rgba(255,255,255,.7)">${r.summary}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">${tags}</div>
+      </div>
+    </div>
+
+    <div style="display:flex;margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,.06)">
+      <button class="tab active" data-tab="scores" onclick="switchTab('scores')">📊 세부 점수</button>
+      <button class="tab" data-tab="detailed" onclick="switchTab('detailed')">🔍 구체적 개선</button>
+      <button class="tab" data-tab="quick" onclick="switchTab('quick')">⚡ 퀵 팁</button>
+    </div>
+
+    <div id="tab-scores"></div>
+    <div id="tab-detailed" class="hidden"></div>
+    <div id="tab-quick" class="hidden"></div>
+
+    <button class="btn-analyze-other" onclick="resetApp()">📷 다른 사진 분석하기</button>
+  `;
+
+  // Animate score number
+  animateNumber('anim-score', r.overall, 1200);
+
+  // Score ring
+  renderScoreRing('score-ring', r.overall, g.color, 140, 10);
+
+  // Tab content
+  renderScoresTab(r);
+  renderDetailedTab(r);
+  renderQuickTab(r);
+
+  // Animate mini bars after a tick
+  setTimeout(() => {
+    document.querySelectorAll('.minibar-fill').forEach((el, i) => {
+      setTimeout(() => { el.style.width = el.dataset.target + '%'; }, i * 100 + 200);
+    });
+  }, 50);
+}
+
+function animateNumber(id, target, dur) {
+  const el = document.getElementById(id);
+  const st = performance.now();
+  const go = now => {
+    const p = Math.min((now - st) / dur, 1);
+    el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target);
+    if (p < 1) requestAnimationFrame(go);
+  };
+  requestAnimationFrame(go);
+}
+
+function renderScoreRing(containerId, score, color, size, strokeWidth) {
+  const r = (size - strokeWidth) / 2;
+  const circ = 2 * Math.PI * r;
+  const container = document.getElementById(containerId);
+  container.innerHTML = `
+    <svg width="${size}" height="${size}" style="transform:rotate(-90deg)">
+      <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="${strokeWidth}"/>
+      <circle id="ring-progress" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color}" stroke-width="${strokeWidth}"
+        stroke-dasharray="${circ}" stroke-dashoffset="${circ}" stroke-linecap="round" style="transition:stroke-dashoffset 1.2s cubic-bezier(.22,1,.36,1)"/>
+    </svg>
+    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+      <span id="ring-num" style="font-size:${size*.32}px;font-weight:800;color:#fff;font-family:'Playfair Display',serif;line-height:1">0</span>
+      <span style="font-size:${size*.09}px;color:rgba(255,255,255,.5);letter-spacing:.15em;margin-top:2px">/ 100</span>
+    </div>
+  `;
+  setTimeout(() => {
+    document.getElementById('ring-progress').style.strokeDashoffset = circ - (score / 100) * circ;
+    animateNumber('ring-num', score, 1200);
+  }, 50);
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  ['scores','detailed','quick'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+  });
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tab);
+  });
+}
+
+function renderScoresTab(r) {
+  const el = document.getElementById('tab-scores');
+  el.innerHTML = '<div class="card">' + CATEGORIES.map((cat, i) => {
+    const sc = r[cat.key] || 0, col = getCatColor(sc);
+    return `<div style="margin-bottom:${i<6?14:0}px;animation:fadeUp .4s ease ${i*80}ms both">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:16px;opacity:.7">${cat.icon}</span>
+          <span style="font-size:14px;font-weight:500;color:rgba(255,255,255,.85)">${cat.label}</span>
+          <span style="font-size:11px;color:rgba(255,255,255,.25)">${cat.desc}</span>
+        </div>
+        <span style="font-size:18px;font-weight:700;color:${col};font-family:'Playfair Display',serif">${sc}</span>
+      </div>
+      <div class="minibar-track"><div class="minibar-fill" data-target="${sc}" style="background:${col}"></div></div>
+    </div>`;
+  }).join('') + '</div>';
+}
+
+function renderDetailedTab(r) {
+  const el = document.getElementById('tab-detailed');
+  if (r.detailed_tips && r.detailed_tips.length > 0) {
+    el.innerHTML = r.detailed_tips.map((tip, i) => `
+      <div style="background:rgba(255,255,255,.02);border-radius:14px;border:1px solid rgba(255,255,255,.05);padding:18px;margin-bottom:12px;animation:fadeUp .4s ease ${i*120}ms both">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+          <span style="min-width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,rgba(124,255,203,.15),rgba(74,234,170,.08));color:#7CFFCB;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800">${i+1}</span>
+          <h4 style="font-size:15px;font-weight:700;color:rgba(255,255,255,.9)">${tip.title}</h4>
+        </div>
+        <p style="font-size:13px;line-height:1.75;color:rgba(255,255,255,.55);padding-left:38px">${tip.description}</p>
+      </div>
+    `).join('');
+  } else {
+    el.innerHTML = `<div style="background:rgba(124,255,203,.04);border-radius:16px;border:1px solid rgba(124,255,203,.1);padding:32px 24px;text-align:center;animation:fadeUp .3s ease">
+      <div style="font-size:40px;margin-bottom:12px">🎉</div>
+      <h4 style="font-size:16px;font-weight:700;color:#7CFFCB;margin-bottom:8px">모든 항목이 우수합니다!</h4>
+      <p style="font-size:13px;line-height:1.7;color:rgba(255,255,255,.5)">모든 세부 점수가 70점 이상으로, 구체적으로 개선이 필요한 항목이 없습니다.<br>아래 <strong style="color:rgba(255,255,255,.7)">퀵 팁</strong>에서 현재 사진의 수치 기반 피드백을 확인해 보세요.</p>
+    </div>`;
+  }
+}
+
+function renderQuickTab(r) {
+  const el = document.getElementById('tab-quick');
+  if (!r.quick_tips) return;
+  el.innerHTML = '<div class="card">' + r.quick_tips.map((tip, i) => {
+    const col = i<3?"#7CFFCB":i<6?"#72B8FF":"#FFB86C";
+    const bg = i<3?"rgba(124,255,203,.12)":i<6?"rgba(114,184,255,.12)":"rgba(255,184,108,.12)";
+    return `<div style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:${i%2===0?'rgba(255,255,255,.02)':'transparent'};animation:fadeUp .3s ease ${i*60}ms both">
+      <span style="min-width:20px;height:20px;border-radius:50%;flex-shrink:0;margin-top:1px;background:${bg};color:${col};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700">${i+1}</span>
+      <p style="font-size:13px;line-height:1.6;color:rgba(255,255,255,.65)">${tip}</p>
+    </div>`;
+  }).join('') + '</div>';
+}
+</script>
+</body>
+</html>

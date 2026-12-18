@@ -346,6 +346,15 @@ dialog.setup-modal{width:min(500px,calc(100vw - 24px));max-height:94vh;max-heigh
 @media(min-width:901px) and (max-width:1024px){.top-right #install{padding-inline:11px}.search{width:26%;left:54%}}
 @media(max-width:345px){.topbar .brand img{width:25px}.topbar .brand{font-size:.95rem}.top-right .avatar{margin-inline:1px}.topbar{gap:3px}}
 
+.icon-art{display:grid;place-items:center;background:radial-gradient(ellipse at 22% 18%,var(--art-glow),var(--art-ink) 85%)}
+.icon-art img{position:absolute;height:64%;width:auto;border-radius:23%;box-shadow:0 12px 32px #0003;transition:transform .24s}
+.icon-art:hover img{transform:scale(1.045)}
+.card .inner{position:relative}
+.pwa-update{display:inline-flex;align-self:flex-start;align-items:center;border:0;border-radius:20px;background:#e5e9ff;color:#273991;font-size:12px;font-weight:700;padding:7px 12px;margin-bottom:9px;cursor:pointer}
+.pwa-update[hidden]{display:none!important}
+.list .pwa-update{grid-column:1/-1;justify-self:start;margin:0}
+#setup-offline{font-size:13px;font-weight:600;margin:0 0 15px;line-height:1.5}
+
 
 body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#dde2e6;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #studio-bar{display:flex;gap:10px;align-items:center;padding:9px 15px;border-bottom:1px solid var(--line);background:var(--paper)}
@@ -353,12 +362,14 @@ body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;over
 #studio-bar strong{font-size:1rem}
 #install{margin-left:auto;min-height:36px;padding:0 15px}
 #studio{display:block;border:none;flex:1;width:100%;min-height:0}
-@media(display-mode:standalone){#studio-bar{display:none}}
+#studio-bar[hidden],#studio-bar button[hidden]{display:none!important}
+#studio-bar{flex-wrap:wrap}#prepared{font-size:12px;line-height:1.4}
+@media(max-width:580px){#prepared{order:3;width:100%}#studio-bar{padding:6px 10px;gap:6px}#studio-bar strong{font-size:14px}}
 </style>
 </head>
 <body>
-<header id="studio-bar"><img src="./apple-touch-icon.png" width="33" height="33" alt=""><strong>Analog Soul</strong><button id="install" class="btn primary" aria-label="Analog Soul PWA 설치">PWA 설치</button></header>
-<iframe id="studio" title="Analog Soul DSP 편집기" src="./analog-soul-dsp.html" allow="autoplay; fullscreen" allowfullscreen></iframe>
+<header id="studio-bar"><img src="./apple-touch-icon.png" width="33" height="33" alt=""><strong>Analog Soul</strong><span id="prepared" role="status"></span><button class="btn" hidden id="apply">새 버전 있음</button><button id="install" class="btn primary" aria-label="Analog Soul PWA 설치">PWA 설치</button></header>
+<iframe id="studio" title="Analog Soul 작업 화면"  allow="autoplay; fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
 <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
@@ -392,6 +403,7 @@ const symbols={
 };
 const icon=name=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">'+symbols[name]+'</svg>';
 $$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+const releaseIDs=/*REVISIONS*/{};
 
 const escape=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -410,7 +422,7 @@ function modal(html){
  if(!dlg.open)dlg.showModal();
  dlg.scrollTop=0;
 }
-/* Shared by the Suite and the independent Analog Soul install page. */
+/* Shared by the Suite and the independent app install pages. */
 const isStudio=document.documentElement.hasAttribute('data-studio');
 const suiteLabel='Yeony Pro';
 const liveSuite='https://yeon.pro/';
@@ -463,8 +475,8 @@ function setupTarget(a){
  const name=a?a.name:suiteLabel;
  const current=isStudio||!a;
  const analog=a&&a.id==='analog-soul';
- const base=!a?setupHome:analog?new URL('analog-soul/',setupHome).href:a.url;
- const url=analog?new URL('studio.html',base).href:base;
+ const base=!a?setupHome:new URL(a.id+'/',setupHome).href;
+ const url=a?new URL('studio.html',base).href:base;
  return {name,current,url,manifest:new URL('manifest.webmanifest',base).href,analog};
 }
 function setupMessage(text){
@@ -478,7 +490,7 @@ function nativeReady(t){
   if(installEvent)return true;
  }
  // The bundled DSP manifest on a private site may require a signed-in visit.
- if(!t.current&&t.analog&&location.hostname.endsWith('.chatgpt.site'))return false;
+ if(!t.current&&location.hostname.endsWith('.chatgpt.site'))return false;
  return typeof navigator.install==='function';
 }
 function syncInstallButtons(){
@@ -533,10 +545,11 @@ function installGuide(a=null){
  const t=installTarget;
  chosenDevice=client.device;chosenBrowser=client.browser;
  const mark=a?appLogo(a):'<img src="./yeony.svg" alt="" width="42" height="40">';
- const which=a?(t.analog?'설치 후 아이콘을 누르면 Analog Soul v3.1.19 편집기가 바로 열립니다.':'설치 후 아이콘을 누르면 '+escape(t.name)+' 앱이 바로 열립니다.'):'<b>Yeony Pro Creative Suite</b>만 설치합니다. 여섯 앱은 각 카드의 <b>설치</b>를 눌러 필요한 앱만 따로 추가할 수 있습니다.';
+ const which=a?(t.analog?'설치 후 아이콘을 누르면 Analog Soul v3.1.19 편집기가 바로 열립니다.':'설치 후 아이콘을 누르면 '+escape(t.name)+' 앱이 바로 열립니다.'):'<b>Yeony Pro Creative Suite</b>만 설치합니다. 개별 앱은 각 카드의 <b>설치</b>를 눌러 필요한 앱만 따로 추가할 수 있습니다.';
  const opts=Object.entries(deviceNames).map(([d,n])=>'<option value="'+d+'"'+(chosenDevice===d?' selected':'')+'>'+n+'</option>').join('');
  modal('<div class="setup-head">'+mark+'<div><div class="setup-kicker">PWA 설치 방법</div><h2 id="dialog-title">'+escape(t.name)+' 설치</h2></div></div>'+
   '<p class="setup-which">'+which+'</p>'+
+  '<p id="setup-offline" role="status"></p>'+
   '<div class="setup-choice"><label>기기<span><select id="setup-device">'+opts+'</select>'+icon('down')+'</span></label><label>브라우저<span><select id="setup-browser"></select>'+icon('down')+'</span></label></div>'+
   '<div class="setup-cta"><button type="button" class="btn primary" id="native-install" hidden>'+icon('install')+'지금 설치</button><a id="install-page" class="btn" rel="noopener noreferrer" target="_blank" href="'+escape(t.url)+'" hidden></a></div>'+
   '<p role="status" id="setup-status" tabindex="-1" hidden></p>'+
@@ -544,6 +557,10 @@ function installGuide(a=null){
   '<details class="setup-trouble"><summary>설치 메뉴가 보이지 않나요?'+icon('down')+'</summary><p id="setup-tip"></p><p id="setup-embedded"></p></details>'+
   '<div class="setup-copy"><input class="copybox" aria-label="설치 주소" value="'+escape(t.url)+'" readonly><button type="button" id="copy-install" class="btn">주소 복사</button></div>');
  dlg.classList.add('setup-modal');
+ const line=$('#setup-offline');
+ if(a&&location.protocol!=='file:'){
+   preparePWA(t.url,(text,ready)=>{if(line.isConnected)line.textContent=text},reg=>{if(!isStudio)watchApp(a,reg)});
+ }else if(!a)line.textContent='각 앱은 처음 온라인에서 열고 오프라인 실행 준비 완료를 확인하세요.';
  setupBrowsers();installRoute();
  $('#setup-device').onchange=e=>{
   chosenDevice=e.target.value;
@@ -593,11 +610,93 @@ window.addEventListener('appinstalled',()=>{
 });
 
 
-$('#studio-bar').hidden=standalone();
-$('#install').onclick=()=>installGuide({id:'analog-soul',name:'Analog Soul'});
-if('serviceWorker'in navigator&&location.protocol!=='file:'){
- navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>toast('오프라인 저장을 준비하지 못했습니다. 온라인에서 계속 사용할 수 있습니다.'));
+// Readiness belongs to the selected registration, even inside the Suite.
+async function preparePWA(base,notify,watch=()=>{}){
+ const scope=new URL('./',base).href;
+ const sw=navigator.serviceWorker;
+ if(!sw){notify('이 브라우저에서는 오프라인 저장을 지원하지 않습니다.',false);return}
+ notify('오프라인 실행을 준비하고 있습니다.',false);
+ try{
+  const reg=await sw.register(new URL('sw.js',scope),{scope,updateViaCache:'none'}).catch(()=>sw.getRegistration(scope));
+  if(!reg||reg.scope!==scope)throw Error('scope');
+  watch(reg);
+  const worker=reg.active||reg.installing||reg.waiting;
+  if(!worker)throw Error('worker');
+  if(worker.state!=='activated')await new Promise((resolve,reject)=>{
+   const state=()=>{if(worker.state==='activated'){worker.removeEventListener('statechange',state);resolve()}
+    else if(worker.state==='redundant'){worker.removeEventListener('statechange',state);reject(Error('install'))}};
+   worker.addEventListener('statechange',state);state();
+  });
+  const ch=new MessageChannel();
+  let timeout;
+  function expire(){
+   clearTimeout(timeout);
+   timeout=setTimeout(()=>{ch.port1.close();notify('저장 상태를 확인하지 못했습니다. 연결 후 앱을 다시 열어 주세요.',false)},120000);
+  }
+  ch.port1.onmessage=e=>{
+   const {state,count,total}=e.data;
+   const progress=total?' · 모델 '+count+'/'+total:'';
+   if(state==='models'){notify('앱 저장 완료'+progress+' 저장 중',false);expire();return}
+   clearTimeout(timeout);ch.port1.close();
+   notify(state==='ready'?'오프라인 실행 준비 완료'+progress:
+     '저장 미완료'+progress+' · 연결과 여유 공간을 확인한 뒤 다시 열어 주세요.',state==='ready');
+  };
+  expire();worker.postMessage({type:'PREPARE'},[ch.port2]);
+ }catch{notify('오프라인 저장 미완료 · 연결과 저장 공간을 확인해 주세요.',false)}
 }
+
+const app={id:'analog-soul',name:'Analog Soul'};
+const bar=$('#studio-bar'),note=$('#prepared'),frame=$('#studio');
+let ownReg=null;
+function startEditor(){
+ if(frame.hasAttribute('src'))return;
+ frame.addEventListener('load',()=>{
+  try{
+   if(!frame.contentDocument?.body || frame.contentDocument.URL==='about:blank')return;
+   localStorage.setItem('yeony:opened:'+app.id,JSON.stringify('cd8514559c8379bf'));
+  }catch{}
+ },{once:true});
+ frame.src='./analog-soul-dsp.html'+location.search+location.hash;
+}
+$('#install').onclick=()=>installGuide(app);
+function showUpdate(){
+ const pending=ownReg?.active&&ownReg.waiting;
+ $('#apply').hidden=!pending;
+ $('#install').hidden=standalone();
+ bar.hidden=standalone()&&!pending&&bar.dataset.cached==='yes';
+}
+function connected(reg){
+ if(ownReg===reg)return;
+ ownReg=reg;
+ function observe(){
+   reg.installing?.addEventListener('statechange',showUpdate);
+   showUpdate();
+ }
+ reg.addEventListener('updatefound',observe);observe()
+}
+$('#apply').onclick=()=>{
+ if(!ownReg?.waiting)return;
+ modal('<h2 id="dialog-title">새 버전 있음</h2><p>작업을 저장한 뒤 업데이트하세요. 이 창을 새로고침합니다.</p><button class="btn primary" id="confirm-update">저장 후 업데이트</button>');
+ $('#confirm-update').onclick=()=>{
+  dlg.close();
+  if(!ownReg.waiting)return;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});
+  ownReg.waiting.postMessage({type:'SKIP_WAITING'});
+ }
+};
+function prepareStudio(){
+ preparePWA(location.href,(message,ready)=>{
+  note.textContent=message;
+  bar.dataset.cached=ready?'yes':'no';showUpdate();
+  if(message!=='오프라인 실행을 준비하고 있습니다.')startEditor();
+ },connected);
+}
+if(app.id!=='illustracy'||location.protocol==='file:'||navigator.serviceWorker?.controller?.scriptURL===new URL('./sw.js',location.href).href)startEditor();
+prepareStudio();
+window.addEventListener('online',prepareStudio);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){ownReg?.update().catch(()=>{});showUpdate()}});
+setTimeout(startEditor,12000);
+
 </script>
 </body>
 </html>

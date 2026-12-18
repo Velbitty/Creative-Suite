@@ -1,8 +1,8 @@
 'use strict';
 const prefix = 'yeony-suite-';
-const version = prefix + '0145cd45cb2c';
+const version = prefix + 'b87043a46259';
 const home = new URL('./',self.registration.scope).href;
-const manuals = ["analog-soul/analog-soul-engineering.html","analog-soul/analog-soul-guide.html","analog-soul/analog-soul-internals.html","analog-soul/analog-soul-manual.html","analog-soul/analog-soul-plain.html","manuals/chordity/information.html","manuals/chordity/license.html","manuals/chordity/manual.html","manuals/illustracy/illustracy-help.html","manuals/posity/changelog.html","manuals/posity/information.html","manuals/posty/license.html","manuals/posty/manual.html","manuals/upscaly/help.html","manuals/upscaly/instruction.html","manuals/upscaly/paper.html"];
+const manuals = ["analog-soul/analog-soul-engineering.html","analog-soul/analog-soul-guide.html","analog-soul/analog-soul-internals.html","analog-soul/analog-soul-manual.html","analog-soul/analog-soul-plain.html","analog-soul/pwa-icon-192.png","analog-soul/studio.html","chordity/pwa-icon-192.png","chordity/studio.html","film-filter-studio/manual.html","film-filter-studio/pwa-icon-192.png","film-filter-studio/studio.html","illustracy/pwa-icon-192.png","illustracy/studio.html","img/pwa-icon-192.png","img/studio.html","macguard/howto.html","macguard/pwa-icon-192.png","macguard/studio.html","manuals/chordity/information.html","manuals/chordity/license.html","manuals/chordity/manual.html","manuals/illustracy/illustracy-help.html","manuals/posity/changelog.html","manuals/posity/information.html","manuals/posty/license.html","manuals/posty/manual.html","manuals/upscaly/help.html","manuals/upscaly/instruction.html","manuals/upscaly/paper.html","photo-score/manual.html","photo-score/pwa-icon-192.png","photo-score/studio.html","posity/pwa-icon-192.png","posity/studio.html","posty/pwa-icon-192.png","posty/studio.html","upscaly/pwa-icon-192.png","upscaly/studio.html"];
 const files = [...manuals,'./','./assets/gallery.webp','./yeony.svg','./assets/icon-180.png','./assets/icon-192.png','./assets/icon-512.png','./manifest.webmanifest','./analog-soul/analog-soul-dsp.html'].map(path=>new URL(path,home).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(version);
@@ -25,7 +25,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 })()));
 self.addEventListener('fetch',event=>{
  const request=event.request;
- if(request.method!=='GET')return;
+ if(request.method!=='GET'||request.headers.has('range')||request.headers.has('authorization'))return;
  const url=new URL(request.url);
  if(url.origin!==self.location.origin)return;
  url.search='';url.hash='';

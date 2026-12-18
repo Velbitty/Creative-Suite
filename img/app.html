@@ -1,0 +1,1489 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Velvitty launch screen -->
+<!-- Velvitty UI snapshot -->
+<template id="velvitty-ui-fallback">&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;&lt;base href=&quot;./&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;none&#x27;; connect-src &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https:; img-src &#x27;self&#x27; data: https:; font-src &#x27;self&#x27; data: https:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; form-action &#x27;none&#x27;; base-uri &#x27;self&#x27;&quot;&gt;&lt;style&gt;html{pointer-events:none!important}*{animation-play-state:paused!important;caret-color:transparent!important}&lt;/style&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,viewport-fit=cover&quot;&gt;
+&lt;title&gt;400자 짤 압축기&lt;/title&gt;
+&lt;meta name=&quot;claude:viewport-fit-sides&quot; content=&quot;cover&quot;&gt;
+
+
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&amp;amp;family=JetBrains+Mono:wght@400;600&amp;amp;display=swap&quot;&gt;
+&lt;style&gt;
+body{margin:0}
+/* Layout: one working column — tabs, settings, drop zone, then result cards (original beside the decoded preview) */
+:root {
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --fg: #1b1f27;
+  --muted: #5f6675;
+  --line: #d9dce3;
+  --accent: #c2410c;
+  --accent-fg: #ffffff;
+  --good: #15803d;
+  --warn: #b45309;
+  --field: #f8f9fb;
+  --font-body: &quot;IBM Plex Sans KR&quot;, &quot;Apple SD Gothic Neo&quot;, &quot;Malgun Gothic&quot;, system-ui, sans-serif;
+  --font-mono: &quot;JetBrains Mono&quot;, ui-monospace, &quot;SF Mono&quot;, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=&quot;light&quot;]) {
+    --bg: #14161b; --surface: #1d2027; --fg: #e8eaef; --muted: #9aa1b0; --line: #30343e;
+    --accent: #fb8a4c; --accent-fg: #1a0d05; --good: #4ade80; --warn: #fbbf24; --field: #171a20; color-scheme: dark;
+  }
+}
+:root[data-theme=&quot;dark&quot;] {
+  --bg: #14161b; --surface: #1d2027; --fg: #e8eaef; --muted: #9aa1b0; --line: #30343e;
+  --accent: #fb8a4c; --accent-fg: #1a0d05; --good: #4ade80; --warn: #fbbf24; --field: #171a20; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+.wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+header h1 { font-size: 1.75rem; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+header p { margin: 4px 0 0; color: var(--muted); max-width: 64ch; }
+code { font-family: var(--font-mono); font-size: 0.9em; }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.tabs button {
+  font: inherit; font-weight: 500; border: 0; background: none; color: var(--muted);
+  padding: 8px 14px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.tabs button[aria-selected=&quot;true&quot;] { color: var(--fg); border-bottom-color: var(--accent); font-weight: 700; }
+.tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.panel { display: flex; flex-direction: column; gap: 20px; }
+
+.settings {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 24px;
+}
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.row { display: flex; align-items: center; gap: 10px; }
+input[type=&quot;range&quot;] { flex: 1; accent-color: var(--accent); min-width: 0; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; }
+select, input[type=&quot;number&quot;], input[type=&quot;url&quot;], input[type=&quot;text&quot;] {
+  font: inherit; color: var(--fg); background: var(--field);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; width: 100%; min-width: 0;
+}
+input[type=&quot;url&quot;] { font-family: var(--font-mono); font-size: 0.8125rem; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; align-self: flex-start; }
+.seg button {
+  font: inherit; font-size: 0.875rem; border: 0; background: var(--field); color: var(--muted);
+  padding: 6px 12px; cursor: pointer;
+}
+.seg button[aria-pressed=&quot;true&quot;] { background: var(--accent); color: var(--accent-fg); font-weight: 700; }
+.hint { font-size: 0.8125rem; color: var(--muted); }
+.hint.warn { color: var(--warn); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font: inherit; font-size: 0.8125rem; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--field); color: var(--muted); padding: 2px 10px; cursor: pointer;
+}
+.chip[aria-pressed=&quot;true&quot;] { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+
+.drop {
+  border: 2px dashed var(--line); border-radius: 10px; padding: 28px 16px; text-align: center;
+  background: var(--surface); cursor: pointer; transition: border-color .15s;
+}
+.drop:hover, .drop:focus-visible, .drop.over { border-color: var(--accent); outline: none; }
+.drop strong { display: block; font-size: 1.05rem; }
+.drop span { color: var(--muted); font-size: 0.875rem; }
+
+.list-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.list-head h2 { font-size: 1rem; margin: 0; }
+.list { display: flex; flex-direction: column; gap: 12px; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+}
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pair figure { margin: 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pair figcaption { font-size: 0.75rem; color: var(--muted); }
+.pair img, .pair canvas, .viewer canvas {
+  width: 100%; height: auto; display: block; border-radius: 6px; background: var(--field); max-width: 100%;
+}
+.pair img { aspect-ratio: var(--ar, 4/3); object-fit: cover; }
+.name { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tag {
+  display: inline-block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.05em;
+  border: 1px solid var(--line); color: var(--muted); border-radius: 4px; padding: 0 6px; margin-left: 6px; vertical-align: 2px;
+}
+.stats { font-family: var(--font-mono); font-size: 0.8125rem; font-variant-numeric: tabular-nums; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.stats b { color: var(--fg); font-weight: 600; }
+.stats .ok { color: var(--good); font-weight: 600; }
+textarea {
+  width: 100%; resize: vertical; font-family: var(--font-mono); font-size: 0.8125rem;
+  color: var(--fg); background: var(--field); border: 1px solid var(--line); border-radius: 6px; padding: 8px;
+  word-break: break-all; line-height: 1.45;
+}
+.out { height: 6.5em; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+  font: inherit; font-size: 0.875rem; border-radius: 6px; padding: 6px 12px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--field); color: var(--fg);
+}
+a.btn { display: inline-block; text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 700; }
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible, .seg button:focus-visible, .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn.ghost { background: transparent; color: var(--muted); }
+.busy { opacity: .55; }
+
+.viewer { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.viewer canvas { max-height: 70vh; width: auto; max-width: 100%; margin: 0 auto; }
+.empty { color: var(--muted); text-align: center; padding: 24px 8px; }
+
+/* JPG tab */
+.item {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px; display: grid; grid-template-columns: 112px 1fr; gap: 14px;
+}
+.thumb { width: 112px; height: 112px; object-fit: cover; border-radius: 6px; background: var(--field); }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.item textarea { height: 3.6em; font-size: 0.75rem; color: var(--muted); }
+
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  background: var(--fg); color: var(--bg); padding: 8px 16px; border-radius: 6px; font-size: 0.875rem;
+  opacity: 0; pointer-events: none; transition: opacity .2s; max-width: calc(100% - 32px);
+}
+.toast.show { opacity: 1; }
+
+@media (max-width: 520px) {
+  .item { grid-template-columns: 72px 1fr; }
+  .thumb { width: 72px; height: 72px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+&lt;/style&gt;
+
+&lt;/head&gt;
+&lt;body inert&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+  &lt;header&gt;
+    &lt;h1&gt;400자 짤 압축기&lt;/h1&gt;
+    &lt;p&gt;사진을 댓글 한 줄(400자 안쪽)에 들어가는 글자로 바꿉니다. 받은 사람은 그 글자를 주소창에 붙여넣거나 이 페이지의 &lt;b&gt;보기&lt;/b&gt; 탭에 붙여넣으면 사진을 봅니다. 모든 처리는 브라우저 안에서 끝나고 아무것도 업로드되지 않습니다.&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;nav class=&quot;tabs&quot; role=&quot;tablist&quot; aria-label=&quot;기능&quot;&gt;
+    &lt;button type=&quot;button&quot; role=&quot;tab&quot; id=&quot;tab-make&quot; aria-controls=&quot;panel-make&quot; aria-selected=&quot;true&quot;&gt;만들기&lt;/button&gt;
+    &lt;button type=&quot;button&quot; role=&quot;tab&quot; id=&quot;tab-view&quot; aria-controls=&quot;panel-view&quot; aria-selected=&quot;false&quot;&gt;보기&lt;/button&gt;
+    &lt;button type=&quot;button&quot; role=&quot;tab&quot; id=&quot;tab-jpg&quot; aria-controls=&quot;panel-jpg&quot; aria-selected=&quot;false&quot;&gt;JPG data 링크&lt;/button&gt;
+  &lt;/nav&gt;
+
+  
+  &lt;section class=&quot;panel&quot; id=&quot;panel-make&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab-make&quot;&gt;
+    &lt;div class=&quot;settings&quot;&gt;
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;span class=&quot;label&quot;&gt;코드 글자&lt;/span&gt;
+        &lt;div class=&quot;seg&quot; role=&quot;group&quot; aria-label=&quot;코드 글자&quot;&gt;
+          &lt;button type=&quot;button&quot; data-fmt=&quot;b64&quot; aria-pressed=&quot;true&quot;&gt;영문&lt;/button&gt;
+          &lt;button type=&quot;button&quot; data-fmt=&quot;hangul&quot; aria-pressed=&quot;false&quot;&gt;한글&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;span class=&quot;hint&quot; id=&quot;fmt-hint&quot;&gt;&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label class=&quot;label&quot; for=&quot;limit&quot;&gt;글자 수 제한&lt;/label&gt;
+        &lt;input type=&quot;number&quot; id=&quot;limit&quot; min=&quot;20&quot; max=&quot;5000&quot; step=&quot;10&quot; value=&quot;400&quot;&gt;
+        &lt;div class=&quot;chips&quot; role=&quot;group&quot; aria-label=&quot;자주 쓰는 제한&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;chip&quot; data-len=&quot;400&quot; aria-pressed=&quot;true&quot;&gt;디시 댓글 400&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;chip&quot; data-len=&quot;280&quot; aria-pressed=&quot;false&quot;&gt;트윗 280&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;chip&quot; data-len=&quot;1000&quot; aria-pressed=&quot;false&quot;&gt;1,000&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;field&quot; id=&quot;base-field&quot;&gt;
+        &lt;label class=&quot;label&quot; for=&quot;base&quot;&gt;앞에 붙일 주소&lt;/label&gt;
+        &lt;input type=&quot;text&quot; id=&quot;base&quot; placeholder=&quot;비워 두면 코드만 만듭니다&quot; spellcheck=&quot;false&quot; autocapitalize=&quot;off&quot;&gt;
+        &lt;span class=&quot;hint&quot; id=&quot;base-hint&quot;&gt;&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;drop&quot; id=&quot;drop&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;이미지 파일 선택&quot;&gt;
+      &lt;strong&gt;이미지를 여기에 끌어다 놓거나 클릭해서 고르세요&lt;/strong&gt;
+      &lt;span&gt;여러 장 가능 · Ctrl/⌘+V로 붙여넣기도 됩니다&lt;/span&gt;
+      &lt;input type=&quot;file&quot; id=&quot;file&quot; accept=&quot;image/*&quot; multiple hidden&gt;
+    &lt;/div&gt;
+
+    &lt;section&gt;
+      &lt;div class=&quot;list-head&quot;&gt;
+        &lt;h2 id=&quot;summary&quot;&gt;결과&lt;/h2&gt;
+        &lt;button type=&quot;button&quot; class=&quot;btn ghost&quot; id=&quot;clear&quot;&gt;모두 지우기&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;list&quot; id=&quot;list&quot; style=&quot;margin-top:12px&quot;&gt;&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/section&gt;
+
+  
+  &lt;section class=&quot;panel&quot; id=&quot;panel-view&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab-view&quot; hidden&gt;
+    &lt;div class=&quot;field&quot;&gt;
+      &lt;label class=&quot;label&quot; for=&quot;code-in&quot;&gt;받은 코드나 링크&lt;/label&gt;
+      &lt;textarea id=&quot;code-in&quot; rows=&quot;5&quot; placeholder=&quot;댓글에서 복사한 한글 코드, 영문 코드, 또는 링크 전체를 붙여넣으세요&quot;&gt;&lt;/textarea&gt;
+      &lt;span class=&quot;hint&quot; id=&quot;view-hint&quot;&gt;앞뒤에 다른 글이 섞여 있어도 코드 부분만 찾아 읽습니다.&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;viewer&quot; id=&quot;viewer&quot;&gt;
+      &lt;div class=&quot;empty&quot; id=&quot;view-empty&quot;&gt;코드를 붙여넣으면 여기에 사진이 나타납니다.&lt;/div&gt;
+      &lt;canvas id=&quot;view-canvas&quot; hidden&gt;&lt;/canvas&gt;
+      &lt;div class=&quot;stats&quot; id=&quot;view-stats&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  
+  &lt;section class=&quot;panel&quot; id=&quot;panel-jpg&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab-jpg&quot; hidden&gt;
+    &lt;p class=&quot;hint&quot; style=&quot;margin:0&quot;&gt;글자 수 제한이 큰 곳(유튜브·레딧 1만 자 등)에서는 일반 JPG를 &lt;code&gt;data:&lt;/code&gt; 링크로 바꾸는 쪽이 더 선명합니다. JPG는 파일 머리만 수백 자라서 400자 안에는 들어가지 않습니다.&lt;/p&gt;
+    &lt;div class=&quot;settings&quot;&gt;
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;span class=&quot;label&quot;&gt;압축 방식&lt;/span&gt;
+        &lt;div class=&quot;seg&quot; role=&quot;group&quot; aria-label=&quot;압축 방식&quot;&gt;
+          &lt;button type=&quot;button&quot; id=&quot;mode-quality&quot; aria-pressed=&quot;false&quot;&gt;품질 지정&lt;/button&gt;
+          &lt;button type=&quot;button&quot; id=&quot;mode-target&quot; aria-pressed=&quot;true&quot;&gt;목표 링크 길이&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;field&quot; id=&quot;quality-field&quot; hidden&gt;
+        &lt;label class=&quot;label&quot; for=&quot;quality&quot;&gt;JPG 품질&lt;/label&gt;
+        &lt;div class=&quot;row&quot;&gt;
+          &lt;input type=&quot;range&quot; id=&quot;quality&quot; min=&quot;5&quot; max=&quot;95&quot; step=&quot;5&quot; value=&quot;50&quot;&gt;
+          &lt;span class=&quot;num&quot; id=&quot;quality-out&quot;&gt;50&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;field&quot; id=&quot;target-field&quot;&gt;
+        &lt;label class=&quot;label&quot; for=&quot;target&quot;&gt;목표 링크 길이 (글자 수)&lt;/label&gt;
+        &lt;input type=&quot;number&quot; id=&quot;target&quot; min=&quot;500&quot; max=&quot;5000000&quot; step=&quot;500&quot; value=&quot;9900&quot;&gt;
+        &lt;div class=&quot;chips&quot; role=&quot;group&quot; aria-label=&quot;댓글 글자 수 제한&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;chip jchip&quot; data-len=&quot;9900&quot; aria-pressed=&quot;true&quot;&gt;유튜브·레딧 1만&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;chip jchip&quot; data-len=&quot;2150&quot; aria-pressed=&quot;false&quot;&gt;인스타 2,200&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;chip jchip&quot; data-len=&quot;65000&quot; aria-pressed=&quot;false&quot;&gt;GitHub 65,536&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label class=&quot;label&quot; for=&quot;maxside&quot;&gt;긴 변 최대 크기&lt;/label&gt;
+        &lt;select id=&quot;maxside&quot;&gt;
+          &lt;option value=&quot;0&quot;&gt;원본 크기 유지&lt;/option&gt;
+          &lt;option value=&quot;1920&quot;&gt;1920px&lt;/option&gt;
+          &lt;option value=&quot;1280&quot; selected&gt;1280px&lt;/option&gt;
+          &lt;option value=&quot;800&quot;&gt;800px&lt;/option&gt;
+          &lt;option value=&quot;480&quot;&gt;480px&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;drop&quot; id=&quot;jdrop&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;JPG로 바꿀 이미지 선택&quot;&gt;
+      &lt;strong&gt;JPG 링크로 바꿀 이미지를 끌어다 놓거나 클릭하세요&lt;/strong&gt;
+      &lt;span&gt;여러 장 가능&lt;/span&gt;
+      &lt;input type=&quot;file&quot; id=&quot;jfile&quot; accept=&quot;image/*&quot; multiple hidden&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;list&quot; id=&quot;jlist&quot;&gt;&lt;/div&gt;
+  &lt;/section&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;toast&quot; id=&quot;toast&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+
+
+
+&lt;/body&gt;
+&lt;/html&gt;
+</template>
+<!-- /Velvitty UI snapshot -->
+<script data-velvitty-launch>
+(() => {
+  'use strict';
+  function applyGlassMaterial(glass, brightness, light) {
+    const middleTone = 1 - Math.abs(brightness * 2 - 1);
+    glass.style.setProperty('--glass-alpha', (.055 + .075 * middleTone).toFixed(3));
+    glass.style.setProperty('--glass-rgb', light ? '255 255 255' : '12 12 12');
+    glass.style.setProperty('--glass-shadow-opacity', (.42 - .16 * brightness).toFixed(3));
+  }
+  if (window.top !== window) return;
+
+  const source = document.currentScript.dataset.app;
+  const host = document.createElement('velvitty-launch');
+  const root = host.attachShadow({mode: 'open'});
+  root.innerHTML = "<style>:host{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;align-items:safe center;overflow:auto;box-sizing:border-box;padding:28px;background:var(--app-ui-background,#181818);color:#fff;font:16px/1.7 system-ui,-apple-system,\"Noto Sans KR\",sans-serif;text-align:center;isolation:isolate}\n*{box-sizing:border-box}.app-backdrop{position:fixed;inset:-5px;z-index:0;width:calc(100% + 10px);height:calc(100% + 10px);border:0;pointer-events:none;opacity:.84;filter:none;background:transparent}.scene{position:fixed;inset:0;z-index:1;background:transparent;backdrop-filter:blur(1.8px);-webkit-backdrop-filter:blur(1.8px);pointer-events:none}\n.glass{--lens-radius:32px;position:relative;z-index:2;isolation:isolate;width:min(620px,100%);padding:38px 42px 34px;border:1px solid #ffffff1a;border-radius:var(--lens-radius);background:rgb(var(--glass-rgb,255 255 255)/var(--glass-alpha,.075));backdrop-filter:blur(8.5px);-webkit-backdrop-filter:blur(8.5px);box-shadow:0 36px 88px -22px rgb(0 0 0/var(--glass-shadow-opacity,.34)),0 12px 32px -10px #0000002e,0 2px 8px -3px #0000001a,inset 0 1px 2px #ffffff30,inset 0 -1px 2px #ffffff12;pointer-events:none;filter:none;opacity:1}.lens-clip{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none}.lens-optics{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none;background:transparent;filter:none}.lens-copy{position:absolute;display:block;max-width:none;margin:0;padding:0;border:0;pointer-events:none;opacity:calc(1 - var(--glass-alpha,.075));background:transparent;filter:none}.glass:before{content:\"\";position:absolute;z-index:2;inset:0;padding:1px;border-radius:inherit;pointer-events:none;background:conic-gradient(from 142deg at 50% 50%,transparent 0deg,#ff9d7f88 9deg,#ffd17377 19deg,#a8edc777 29deg,#88dcff88 39deg,#aeb4ff88 49deg,#e0acff77 59deg,transparent 78deg,transparent 175deg,#e0acff66 190deg,#88dcff77 205deg,#a8edc766 217deg,#ffd17366 229deg,#ff9d7f66 241deg,transparent 260deg,transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}.glass:after{content:\"\";position:absolute;z-index:2;inset:-4px -3px -7px;border-radius:calc(var(--lens-radius) + 4px);border:1px solid #ffffff0d;box-shadow:inset 0 -2px 3px #ffffff0d;pointer-events:none}.brand{position:relative;z-index:3;margin:0 0 28px;color:#f4f4f4;font-size:13px;font-weight:500;letter-spacing:.04em;overflow-wrap:anywhere;text-shadow:0 1px 4px #0007}.symbol{position:relative;z-index:3;display:grid;place-items:center;width:72px;height:72px;margin:0 auto 26px;border:1px solid #ffffff35;border-radius:22px;background:linear-gradient(135deg,#ffffff14,#ffffff02);box-shadow:inset 0 1px 1px #ffffff70,inset 0 -2px 2px #ffffff20,0 3px 7px #0002;color:#fff}.symbol svg{width:32px;height:32px}.primary{position:relative;z-index:3;margin:0;font-size:clamp(18px,2.8vw,23px);line-height:1.75;font-weight:600;letter-spacing:-.04em;word-break:keep-all;overflow-wrap:anywhere;text-shadow:0 1px 5px #0008}.secondary{position:relative;z-index:3;margin:20px 0 29px;color:#f1f1f1;font-size:15px;line-height:1.75;word-break:keep-all;text-shadow:0 1px 4px #0007}.retry-note{position:relative;z-index:3;margin:27px 0 0;color:#e5e5e5;font-size:12px;line-height:1.8;word-break:keep-all;letter-spacing:-.02em;text-shadow:0 1px 3px #0006}.retry-surface{position:fixed;inset:0;z-index:5;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent;cursor:pointer;outline:none}.retry-surface:focus-visible~.glass{outline:3px solid #fff;outline-offset:10px}\n@media(max-width:540px){:host{padding:20px}.glass{padding:28px 23px}.brand{margin-bottom:25px}.symbol{width:64px;height:64px;margin-bottom:23px}.secondary{font-size:14px;margin-top:17px;margin-bottom:25px}}\n\n.glass{--lens-ink:#fff;--lens-muted:#ededed}.glass[data-surface=\"light\"]{--lens-ink:#171717;--lens-muted:#444}.glass :is(.brand,.primary,.symbol){color:var(--lens-ink)}.glass :is(.secondary,.retry-note){color:var(--lens-muted)}.glass[data-surface=\"light\"] :is(.brand,.primary,.secondary,.retry-note){text-shadow:none}\n\n[hidden]{display:none!important}\n:host([data-page-visible]){background:transparent}\n.loading-meter{display:grid;grid-template-columns:1fr 3.5em;align-items:center;gap:12px;margin-top:26px}\nprogress{appearance:none;width:100%;height:7px;overflow:hidden;border:0;border-radius:999px;background:#ffffff24;color:#e7edf7}\nprogress::-webkit-progress-bar{background:transparent}\nprogress::-webkit-progress-value{border-radius:inherit;background:currentColor}\nprogress::-moz-progress-bar{border-radius:inherit;background:currentColor}\n.glass[data-surface=\"light\"] progress{background:#1b202222;color:#434b54}\n.percent{font-size:13px;font-variant-numeric:tabular-nums;color:var(--lens-muted);text-align:right}\n</style><iframe class=\"app-backdrop\" title=\"\" sandbox=\"allow-same-origin\" tabindex=\"-1\" inert aria-hidden=\"true\"></iframe>\n<div class=\"scene\" aria-hidden=\"true\"></div>\n<button class=\"retry-surface\" type=\"button\" aria-label=\"연결을 다시 시도하려면 화면을 아무 곳이나 누르세요.\" hidden></button>\n<main class=\"glass\">\n  <p class=\"primary\" role=\"status\">어플리케이션이 실행 중 입니다. 잠시만 기다려 주세요.</p>\n  <p class=\"secondary\" hidden>네트워크 환경을 확인해 주세요.</p>\n  <div class=\"loading-meter\"><progress aria-label=\"앱 실행 진행률\" max=\"100\" value=\"0\">0%</progress><span class=\"percent\" aria-hidden=\"true\">0%</span></div>\n  <p class=\"retry-note\" hidden>연결을 다시 시도하려면 화면을 아무 곳이나 누르세요.</p>\n</main>";
+  document.documentElement.append(host);
+
+  const glass = root.querySelector('.glass');
+  const message = root.querySelector('.primary');
+  const guidance = root.querySelector('.secondary');
+  const retry = root.querySelector('.retry-surface');
+  const hint = root.querySelector('.retry-note');
+  const meter = root.querySelector('.loading-meter');
+  const progress = root.querySelector('progress');
+  const percent = root.querySelector('.percent');
+  const backdrop = root.querySelector('.app-backdrop');
+  const fallback = document.getElementById('velvitty-ui-fallback');
+  if (fallback) backdrop.srcdoc = fallback.content.textContent;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let frame;
+  let ready = false;
+  let offline = false;
+  let startTime;
+  let finishTime;
+  let finishFrom;
+
+  function removeSplash() {
+    window.removeEventListener('offline', showOffline);
+    host.remove();
+  }
+
+  function showOffline() {
+    offline = true;
+    frame?.removeAttribute('src');
+    delete host.dataset.pageVisible;
+    delete glass.dataset.surface;
+    message.textContent = '인터넷 연결 상태가 불안정하여 어플리케이션을 실행할 수 없습니다.';
+    guidance.hidden = false;
+    hint.hidden = false;
+    retry.hidden = false;
+    meter.hidden = true;
+  }
+
+  function showPageBehindGlass(page, snapshot = false) {
+    const bodyStyle = page.defaultView.getComputedStyle(page.body);
+    const bodyColor = bodyStyle.backgroundColor.match(/[\d.]+/g)?.map(Number);
+    const htmlColor = page.defaultView.getComputedStyle(page.documentElement)
+      .backgroundColor.match(/[\d.]+/g)?.map(Number);
+    const color = bodyColor && bodyColor[3] !== 0 ? bodyColor : htmlColor;
+    const ink = bodyStyle.color.match(/[\d.]+/g)?.map(Number) || [0, 0, 0];
+    const light = color && color[3] !== 0
+      ? .2126 * color[0] + .7152 * color[1] + .0722 * color[2] > 140
+      : (ink[0] + ink[1] + ink[2]) / 3 < 140;
+    glass.dataset.surface = light ? 'light' : 'dark';
+    const brightness = color && color[3] !== 0
+      ? (.2126 * color[0] + .7152 * color[1] + .0722 * color[2]) / 255
+      : (light ? 245 : 24) / 255;
+    applyGlassMaterial(glass, brightness, light);
+    if (snapshot) {
+      host.style.setProperty('--app-ui-background', light ? '#f5f5f5' : '#181818');
+    } else {
+      backdrop.hidden = true;
+      host.dataset.pageVisible = '';
+    }
+  }
+
+  async function loadSavedBackdrop() {
+    if (!('caches' in window)) return;
+    const scope = new URL('./', location.href).href;
+    const marker = ':' + encodeURIComponent(scope) + ':';
+    const url = new URL('./pwa-ui.html', scope).href;
+    const names = (await caches.keys()).filter(name => name.startsWith('velvitty-pwa:') && name.includes(marker) && name.endsWith(':shell')).reverse();
+    for (const cacheName of names) {
+      const response = await caches.match(url, {cacheName});
+      if (!response?.ok) continue;
+      const html = await response.text();
+      if (!ready && host.isConnected) backdrop.srcdoc = html;
+      return;
+    }
+  }
+
+  function pageReady(page) {
+    if (offline || ready || !page?.body) return;
+    if (page.querySelector('#connection-message') && page.querySelector('.retry-surface')) {
+      removeSplash();
+      return;
+    }
+    ready = true;
+    showPageBehindGlass(page);
+  }
+
+  function connectFrame() {
+    frame = document.getElementById('application');
+    if (!frame || offline) return;
+    frame.addEventListener('load', function loaded() {
+      const page = frame.contentDocument;
+      if (page?.URL === 'about:blank') return;
+      frame.removeEventListener('load', loaded);
+      if (page) pageReady(page);
+      else if (host.isConnected) showOffline();
+    });
+    frame.src = source + location.search + location.hash;
+  }
+
+  function paintProgress(now) {
+    if (offline || !host.isConnected) return;
+    startTime ??= now;
+    const page = frame?.contentDocument;
+    if (page && page.URL !== 'about:blank' && page.readyState !== 'loading') pageReady(page);
+    if (!host.isConnected) return;
+
+    let value;
+    if (ready) {
+      finishTime ??= now;
+      finishFrom ??= progress.value;
+      const fraction = reducedMotion ? 1 : Math.min((now - finishTime) / 96, 1);
+      value = Math.round(finishFrom + (96 - finishFrom) * fraction);
+    } else {
+      value = Math.round(88 * (1 - Math.exp(-(now - startTime) / 430)));
+    }
+    if (progress.value !== value) {
+      progress.value = value;
+      percent.textContent = value + '%';
+    }
+    if (value === 96) {
+      requestAnimationFrame(() => {
+        if (!offline) removeSplash();
+      });
+    } else {
+      requestAnimationFrame(paintProgress);
+    }
+  }
+
+  retry.addEventListener('click', () => location.reload());
+  backdrop.addEventListener('load', () => {
+    const page = backdrop.contentDocument;
+    if (!ready && page?.body && page.URL !== 'about:blank') showPageBehindGlass(page, true);
+  });
+  loadSavedBackdrop().catch(() => {});
+
+  if (source) {
+    document.addEventListener('DOMContentLoaded', connectFrame, {once: true});
+  } else {
+    document.addEventListener('DOMContentLoaded', () => pageReady(document), {once: true});
+  }
+  requestAnimationFrame(paintProgress);
+})();
+</script>
+<!-- /Velvitty launch screen -->
+<!-- Velvitty PWA -->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script src="./pwa.js" async></script>
+<!-- /Velvitty PWA -->
+<meta name="theme-color" content="#f6f4ef">
+<title>400자 짤 압축기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body{margin:0}
+/* Layout: one working column — tabs, settings, drop zone, then result cards (original beside the decoded preview) */
+:root {
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --fg: #1b1f27;
+  --muted: #5f6675;
+  --line: #d9dce3;
+  --accent: #c2410c;
+  --accent-fg: #ffffff;
+  --good: #15803d;
+  --warn: #b45309;
+  --field: #f8f9fb;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14161b; --surface: #1d2027; --fg: #e8eaef; --muted: #9aa1b0; --line: #30343e;
+    --accent: #fb8a4c; --accent-fg: #1a0d05; --good: #4ade80; --warn: #fbbf24; --field: #171a20; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14161b; --surface: #1d2027; --fg: #e8eaef; --muted: #9aa1b0; --line: #30343e;
+  --accent: #fb8a4c; --accent-fg: #1a0d05; --good: #4ade80; --warn: #fbbf24; --field: #171a20; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+.wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+header h1 { font-size: 1.75rem; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+header p { margin: 4px 0 0; color: var(--muted); max-width: 64ch; }
+code { font-family: var(--font-mono); font-size: 0.9em; }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.tabs button {
+  font: inherit; font-weight: 500; border: 0; background: none; color: var(--muted);
+  padding: 8px 14px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); font-weight: 700; }
+.tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.panel { display: flex; flex-direction: column; gap: 20px; }
+
+.settings {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 24px;
+}
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.row { display: flex; align-items: center; gap: 10px; }
+input[type="range"] { flex: 1; accent-color: var(--accent); min-width: 0; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; }
+select, input[type="number"], input[type="url"], input[type="text"] {
+  font: inherit; color: var(--fg); background: var(--field);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; width: 100%; min-width: 0;
+}
+input[type="url"] { font-family: var(--font-mono); font-size: 0.8125rem; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; align-self: flex-start; }
+.seg button {
+  font: inherit; font-size: 0.875rem; border: 0; background: var(--field); color: var(--muted);
+  padding: 6px 12px; cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); font-weight: 700; }
+.hint { font-size: 0.8125rem; color: var(--muted); }
+.hint.warn { color: var(--warn); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font: inherit; font-size: 0.8125rem; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--field); color: var(--muted); padding: 2px 10px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+
+.drop {
+  border: 2px dashed var(--line); border-radius: 10px; padding: 28px 16px; text-align: center;
+  background: var(--surface); cursor: pointer; transition: border-color .15s;
+}
+.drop:hover, .drop:focus-visible, .drop.over { border-color: var(--accent); outline: none; }
+.drop strong { display: block; font-size: 1.05rem; }
+.drop span { color: var(--muted); font-size: 0.875rem; }
+
+.list-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.list-head h2 { font-size: 1rem; margin: 0; }
+.list { display: flex; flex-direction: column; gap: 12px; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+}
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pair figure { margin: 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pair figcaption { font-size: 0.75rem; color: var(--muted); }
+.pair img, .pair canvas, .viewer canvas {
+  width: 100%; height: auto; display: block; border-radius: 6px; background: var(--field); max-width: 100%;
+}
+.pair img { aspect-ratio: var(--ar, 4/3); object-fit: cover; }
+.name { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tag {
+  display: inline-block; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.05em;
+  border: 1px solid var(--line); color: var(--muted); border-radius: 4px; padding: 0 6px; margin-left: 6px; vertical-align: 2px;
+}
+.stats { font-family: var(--font-mono); font-size: 0.8125rem; font-variant-numeric: tabular-nums; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.stats b { color: var(--fg); font-weight: 600; }
+.stats .ok { color: var(--good); font-weight: 600; }
+textarea {
+  width: 100%; resize: vertical; font-family: var(--font-mono); font-size: 0.8125rem;
+  color: var(--fg); background: var(--field); border: 1px solid var(--line); border-radius: 6px; padding: 8px;
+  word-break: break-all; line-height: 1.45;
+}
+.out { height: 6.5em; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+  font: inherit; font-size: 0.875rem; border-radius: 6px; padding: 6px 12px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--field); color: var(--fg);
+}
+a.btn { display: inline-block; text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 700; }
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible, .seg button:focus-visible, .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn.ghost { background: transparent; color: var(--muted); }
+.busy { opacity: .55; }
+
+.viewer { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.viewer canvas { max-height: 70vh; width: auto; max-width: 100%; margin: 0 auto; }
+.empty { color: var(--muted); text-align: center; padding: 24px 8px; }
+
+/* JPG tab */
+.item {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px; display: grid; grid-template-columns: 112px 1fr; gap: 14px;
+}
+.thumb { width: 112px; height: 112px; object-fit: cover; border-radius: 6px; background: var(--field); }
+.body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.item textarea { height: 3.6em; font-size: 0.75rem; color: var(--muted); }
+
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  background: var(--fg); color: var(--bg); padding: 8px 16px; border-radius: 6px; font-size: 0.875rem;
+  opacity: 0; pointer-events: none; transition: opacity .2s; max-width: calc(100% - 32px);
+}
+.toast.show { opacity: 1; }
+
+@media (max-width: 520px) {
+  .item { grid-template-columns: 72px 1fr; }
+  .thumb { width: 72px; height: 72px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>400자 짤 압축기</h1>
+    <p>사진을 댓글 한 줄(400자 안쪽)에 들어가는 글자로 바꿉니다. 받은 사람은 그 글자를 주소창에 붙여넣거나 이 페이지의 <b>보기</b> 탭에 붙여넣으면 사진을 봅니다. 모든 처리는 브라우저 안에서 끝나고 아무것도 업로드되지 않습니다.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="기능">
+    <button type="button" role="tab" id="tab-make" aria-controls="panel-make" aria-selected="true">만들기</button>
+    <button type="button" role="tab" id="tab-view" aria-controls="panel-view" aria-selected="false">보기</button>
+    <button type="button" role="tab" id="tab-jpg" aria-controls="panel-jpg" aria-selected="false">JPG data 링크</button>
+  </nav>
+
+  <!-- ===== 만들기 ===== -->
+  <section class="panel" id="panel-make" role="tabpanel" aria-labelledby="tab-make">
+    <div class="settings">
+      <div class="field">
+        <span class="label">코드 글자</span>
+        <div class="seg" role="group" aria-label="코드 글자">
+          <button type="button" data-fmt="b64" aria-pressed="true">영문</button>
+          <button type="button" data-fmt="hangul" aria-pressed="false">한글</button>
+        </div>
+        <span class="hint" id="fmt-hint"></span>
+      </div>
+      <div class="field">
+        <label class="label" for="limit">글자 수 제한</label>
+        <input type="number" id="limit" min="20" max="5000" step="10" value="400">
+        <div class="chips" role="group" aria-label="자주 쓰는 제한">
+          <button type="button" class="chip" data-len="400" aria-pressed="true">디시 댓글 400</button>
+          <button type="button" class="chip" data-len="280" aria-pressed="false">트윗 280</button>
+          <button type="button" class="chip" data-len="1000" aria-pressed="false">1,000</button>
+        </div>
+      </div>
+      <div class="field" id="base-field">
+        <label class="label" for="base">앞에 붙일 주소</label>
+        <input type="text" id="base" placeholder="비워 두면 코드만 만듭니다" spellcheck="false" autocapitalize="off">
+        <span class="hint" id="base-hint"></span>
+      </div>
+    </div>
+
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="이미지 파일 선택">
+      <strong>이미지를 여기에 끌어다 놓거나 클릭해서 고르세요</strong>
+      <span>여러 장 가능 · Ctrl/⌘+V로 붙여넣기도 됩니다</span>
+      <input type="file" id="file" accept="image/*" multiple hidden>
+    </div>
+
+    <section>
+      <div class="list-head">
+        <h2 id="summary">결과</h2>
+        <button type="button" class="btn ghost" id="clear">모두 지우기</button>
+      </div>
+      <div class="list" id="list" style="margin-top:12px"></div>
+    </section>
+  </section>
+
+  <!-- ===== 보기 ===== -->
+  <section class="panel" id="panel-view" role="tabpanel" aria-labelledby="tab-view" hidden>
+    <div class="field">
+      <label class="label" for="code-in">받은 코드나 링크</label>
+      <textarea id="code-in" rows="5" placeholder="댓글에서 복사한 한글 코드, 영문 코드, 또는 링크 전체를 붙여넣으세요"></textarea>
+      <span class="hint" id="view-hint">앞뒤에 다른 글이 섞여 있어도 코드 부분만 찾아 읽습니다.</span>
+    </div>
+    <div class="viewer" id="viewer">
+      <div class="empty" id="view-empty">코드를 붙여넣으면 여기에 사진이 나타납니다.</div>
+      <canvas id="view-canvas" hidden></canvas>
+      <div class="stats" id="view-stats"></div>
+    </div>
+  </section>
+
+  <!-- ===== JPG data 링크 ===== -->
+  <section class="panel" id="panel-jpg" role="tabpanel" aria-labelledby="tab-jpg" hidden>
+    <p class="hint" style="margin:0">글자 수 제한이 큰 곳(유튜브·레딧 1만 자 등)에서는 일반 JPG를 <code>data:</code> 링크로 바꾸는 쪽이 더 선명합니다. JPG는 파일 머리만 수백 자라서 400자 안에는 들어가지 않습니다.</p>
+    <div class="settings">
+      <div class="field">
+        <span class="label">압축 방식</span>
+        <div class="seg" role="group" aria-label="압축 방식">
+          <button type="button" id="mode-quality" aria-pressed="false">품질 지정</button>
+          <button type="button" id="mode-target" aria-pressed="true">목표 링크 길이</button>
+        </div>
+      </div>
+      <div class="field" id="quality-field" hidden>
+        <label class="label" for="quality">JPG 품질</label>
+        <div class="row">
+          <input type="range" id="quality" min="5" max="95" step="5" value="50">
+          <span class="num" id="quality-out">50</span>
+        </div>
+      </div>
+      <div class="field" id="target-field">
+        <label class="label" for="target">목표 링크 길이 (글자 수)</label>
+        <input type="number" id="target" min="500" max="5000000" step="500" value="9900">
+        <div class="chips" role="group" aria-label="댓글 글자 수 제한">
+          <button type="button" class="chip jchip" data-len="9900" aria-pressed="true">유튜브·레딧 1만</button>
+          <button type="button" class="chip jchip" data-len="2150" aria-pressed="false">인스타 2,200</button>
+          <button type="button" class="chip jchip" data-len="65000" aria-pressed="false">GitHub 65,536</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label" for="maxside">긴 변 최대 크기</label>
+        <select id="maxside">
+          <option value="0">원본 크기 유지</option>
+          <option value="1920">1920px</option>
+          <option value="1280" selected>1280px</option>
+          <option value="800">800px</option>
+          <option value="480">480px</option>
+        </select>
+      </div>
+    </div>
+    <div class="drop" id="jdrop" tabindex="0" role="button" aria-label="JPG로 바꿀 이미지 선택">
+      <strong>JPG 링크로 바꿀 이미지를 끌어다 놓거나 클릭하세요</strong>
+      <span>여러 장 가능</span>
+      <input type="file" id="jfile" accept="image/*" multiple hidden>
+    </div>
+    <div class="list" id="jlist"></div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Tiny image codec: whole-image DCT in YCbCr, adaptive binary range coder,
+// text output in base64url (6 bits/char) or Hangul syllables (13 bits/char).
+const TinyCodec = (() => {
+  const GRID = 64;            // analysis grid, long side (version 0)
+  const GRIDS = [64, 96, 128, 192, 256, 384, 512]; // version 1: grid grows with the character budget (3-bit index)
+  const MAX_Y = 4095, MAX_C = 1023;   // version 0 coefficient caps
+  const B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+  const HANGUL0 = 0xAC00;
+
+  // ---- range coder (LZMA style, 11-bit probabilities) ----
+  const PBITS = 11, PONE = 1 << PBITS, SHIFT = 4;
+  class Enc {
+    constructor() { this.low = 0; this.range = 0xFFFFFFFF; this.cache = 0; this.cacheSize = 1; this.out = []; }
+    shiftLow() {
+      if (this.low < 0xFF000000 || this.low >= 0x100000000) {
+        const carry = this.low >= 0x100000000 ? 1 : 0;
+        let temp = this.cache;
+        do { this.out.push((temp + carry) & 0xFF); temp = 0xFF; } while (--this.cacheSize !== 0);
+        this.cache = Math.floor(this.low / 0x1000000) & 0xFF;
+      }
+      this.cacheSize++;
+      this.low = (this.low % 0x1000000) * 256;
+    }
+    bit(probs, i, b) {
+      const p = probs[i], bound = (this.range >>> PBITS) * p;
+      if (!b) { this.range = bound; probs[i] = p + ((PONE - p) >> SHIFT); }
+      else { this.low += bound; this.range = (this.range - bound) >>> 0; probs[i] = p - (p >> SHIFT); }
+      while (this.range < 0x1000000) { this.range = (this.range * 256) >>> 0; this.shiftLow(); }
+    }
+    raw(v, n) { for (let k = n - 1; k >= 0; k--) this.bit(FLAT, 0, (v >> k) & 1), FLAT[0] = PONE >> 1; }
+    finish() { for (let i = 0; i < 5; i++) this.shiftLow(); return this.out.slice(1); }
+  }
+  class Dec {
+    constructor(bytes) { this.b = bytes; this.pos = 0; this.range = 0xFFFFFFFF; this.code = 0; for (let i = 0; i < 4; i++) this.code = ((this.code * 256) + this.next()) >>> 0; }
+    next() { return this.pos < this.b.length ? this.b[this.pos++] : (this.pos++, 0); }
+    bit(probs, i) {
+      const p = probs[i], bound = (this.range >>> PBITS) * p;
+      let b;
+      if (this.code < bound) { this.range = bound; probs[i] = p + ((PONE - p) >> SHIFT); b = 0; }
+      else { this.code = (this.code - bound) >>> 0; this.range = (this.range - bound) >>> 0; probs[i] = p - (p >> SHIFT); b = 1; }
+      while (this.range < 0x1000000) { this.range = (this.range * 256) >>> 0; this.code = ((this.code * 256) + this.next()) >>> 0; }
+      return b;
+    }
+    raw(n) { let v = 0; for (let k = 0; k < n; k++) { v = (v << 1) | this.bit(FLAT, 0); FLAT[0] = PONE >> 1; } return v; }
+  }
+  const FLAT = new Uint16Array([PONE >> 1]);
+
+  // ---- geometry & coefficient order ----
+  function grid(aspect, long = GRID) {
+    const r = Math.pow(2, aspect / 16);
+    return r >= 1 ? { W: long, H: Math.max(4, Math.round(long / r)) } : { W: Math.max(4, Math.round(long * r)), H: long };
+  }
+  // Per-version layout: version 0 is the original fixed 64px format, version 1 adds a grid size.
+  function layout(ver, W, H) {
+    if (ver === 0) return { caps: [MAX_Y, MAX_C, MAX_C], nBits: [12, 10, 10], dcBits: [6, 5, 5], scale: 1 };
+    // Coefficients are amplitudes, which shrink as the grid grows; scale the step to match.
+    const all = W * H - 1, nb = Math.ceil(Math.log2(W * H));
+    return { caps: [all, all, all], nBits: [nb, nb, nb], dcBits: [8, 8, 8], scale: GRID / Math.max(W, H) };
+  }
+  function aspectCode(w, h) { return Math.max(-31, Math.min(31, Math.round(Math.log2(w / h) * 16))); }
+  const orderCache = {};
+  function order(W, H) {
+    const key = W + "x" + H;
+    if (orderCache[key]) return orderCache[key];
+    const s = Math.sqrt(W * H), list = [];
+    for (let v = 0; v < H; v++) for (let u = 0; u < W; u++) {
+      if (u === 0 && v === 0) continue;
+      const fu = u * s / W, fv = v * s / H;
+      list.push({ u, v, r: Math.sqrt(fu * fu + fv * fv) });
+    }
+    list.sort((a, b) => a.r - b.r || a.v - b.v || a.u - b.u);
+    return (orderCache[key] = list);
+  }
+
+  // ---- parameters ----
+  const P = { base: 0.0002, growth: 1.06, beta: 0.11, chroma: 1.7, dz: 0.1, shrink: 0 };
+  function stepFor(q, r, ch, scale = 1) { return scale * P.base * Math.pow(P.growth, q) * (1 + P.beta * r) * (ch ? P.chroma : 1); }
+
+  // ---- context model ----
+  const NB = 10; // frequency bands
+  function band(r) { return Math.min(NB - 1, Math.floor(Math.log2(1 + r) * 2.2)); }
+  function newModel() {
+    const m = { z: new Uint16Array(3 * NB * 3), g1: new Uint16Array(3 * NB), g2: new Uint16Array(3 * NB), eg: new Uint16Array(3 * 16), sg: new Uint16Array(3 * 2 * 3) };
+    for (const k in m) m[k].fill(PONE >> 1);
+    return m;
+  }
+  function codeLevels(io, enc, m, ch, levels, ord, n) {
+    // levels[k] for k < n follow ord; ctx uses previous two magnitudes
+    let a = 0, b = 0, ps = 1;
+    for (let k = 0; k < n; k++) {
+      const bd = band(ord[k].r);
+      const nctx = Math.min(2, (a ? 1 : 0) + (b ? 1 : 0));
+      const zi = (ch * NB + bd) * 3 + nctx;
+      let l = enc ? levels[k] : 0;
+      const nz = io.bit(m.z, zi, l !== 0);
+      let mag = 0;
+      if (nz) {
+        const gi = ch * NB + bd;
+        const sgi = (ch * 2 + (ps < 0 ? 1 : 0)) * 3 + Math.min(2, nctx);
+        const neg = io.bit(m.sg, sgi, enc ? l < 0 : 0);
+        const m0 = enc ? Math.abs(l) : 0;
+        if (!io.bit(m.g1, gi, m0 > 1)) mag = 1;
+        else if (!io.bit(m.g2, gi, m0 > 2)) mag = 2;
+        else {
+          // Exp-Golomb order 0 of (m0 - 3), adaptive prefix
+          const v = m0 - 3 + 1;
+          let nb = 0; if (enc) while ((v >> (nb + 1)) > 0) nb++;
+          let p = 0;
+          while (true) { const more = io.bit(m.eg, ch * 16 + Math.min(15, p), enc ? p < nb : 0); if (!more) break; p++; }
+          let val = 1;
+          for (let i = p - 1; i >= 0; i--) val = (val << 1) | io.bit(FLAT, 0, enc ? (v >> i) & 1 : 0, true);
+          mag = val - 1 + 3;
+        }
+        l = neg ? -mag : mag;
+        ps = l;
+        if (!enc) levels[k] = l;
+      }
+      b = a; a = Math.abs(l);
+    }
+  }
+  // adapter so encoder/decoder share codeLevels
+  function encIO(e) { return { bit(pr, i, v, flat) { e.bit(pr, i, v ? 1 : 0); if (pr === FLAT) FLAT[0] = PONE >> 1; return v ? 1 : 0; } }; }
+  function decIO(d) { return { bit(pr, i) { const v = d.bit(pr, i); if (pr === FLAT) FLAT[0] = PONE >> 1; return v; } }; }
+
+  // ---- forward transform ----
+  function analyze(rgba, W, H) {
+    const n = W * H, Y = new Float64Array(n), Cb = new Float64Array(n), Cr = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      const r = rgba[i * 4] / 255, g = rgba[i * 4 + 1] / 255, b = rgba[i * 4 + 2] / 255;
+      Y[i] = 0.299 * r + 0.587 * g + 0.114 * b;
+      Cb[i] = -0.168736 * r - 0.331264 * g + 0.5 * b;
+      Cr[i] = 0.5 * r - 0.418688 * g - 0.081312 * b;
+    }
+    return [Y, Cb, Cr].map((c) => dct(c, W, H));
+  }
+  function cosTable(N, M) { // M samples of N basis functions at grid positions
+    const t = new Float64Array(N * M);
+    for (let u = 0; u < N; u++) for (let x = 0; x < M; x++) {
+      const pos = (x + 0.5) * N / M; // in grid units
+      t[u * M + x] = Math.cos(Math.PI * pos * u / N);
+    }
+    return t;
+  }
+  function dct(c, W, H) {
+    const cx = cosTable(W, W), cy = cosTable(H, H), tmp = new Float64Array(W * H), out = new Float64Array(W * H);
+    for (let y = 0; y < H; y++) for (let u = 0; u < W; u++) { let s = 0; for (let x = 0; x < W; x++) s += c[y * W + x] * cx[u * W + x]; tmp[y * W + u] = s * (u ? 2 : 1) / W; }
+    for (let v = 0; v < H; v++) for (let u = 0; u < W; u++) { let s = 0; for (let y = 0; y < H; y++) s += tmp[y * W + u] * cy[v * H + y]; out[v * W + u] = s * (v ? 2 : 1) / H; }
+    return out;
+  }
+
+  // ---- quantize & bitstream ----
+  function quantize(coefs, W, H, q, caps, scale) {
+    const ord = order(W, H), res = [];
+    for (let ch = 0; ch < 3; ch++) {
+      const max = caps[ch], lv = new Int32Array(max);
+      let last = 0;
+      for (let k = 0; k < Math.min(max, ord.length); k++) {
+        const o = ord[k], x = coefs[ch][o.v * W + o.u], st = stepFor(q, o.r, ch, scale);
+        const a = Math.floor(Math.abs(x) / st + 0.5 - P.dz);
+        if (a > 0) { lv[k] = x < 0 ? -a : a; last = k + 1; }
+      }
+      res.push({ lv, n: last });
+    }
+    return res;
+  }
+  function dcQuant(coefs, bits) {
+    const lv = bits.map((b) => (1 << b) - 1);
+    const y = Math.max(0, Math.min(lv[0], Math.round(coefs[0][0] * lv[0])));
+    const cb = Math.max(0, Math.min(lv[1], Math.round((coefs[1][0] + 0.5) * lv[1])));
+    const cr = Math.max(0, Math.min(lv[2], Math.round((coefs[2][0] + 0.5) * lv[2])));
+    return [y, cb, cr];
+  }
+  // s: { ver, g, aspect, q, dc, ql, W, H }
+  function writeStream(s) {
+    const e = new Enc(), io = encIO(e), m = newModel(), ord = order(s.W, s.H), L = layout(s.ver, s.W, s.H);
+    e.raw(s.ver, 1);
+    if (s.ver === 1) e.raw(s.g, 3);
+    e.raw(s.aspect + 32, 6);
+    e.raw(s.q, 7);
+    for (let ch = 0; ch < 3; ch++) e.raw(s.dc[ch], L.dcBits[ch]);
+    for (let ch = 0; ch < 3; ch++) e.raw(s.ql[ch].n, L.nBits[ch]);
+    for (let ch = 0; ch < 3; ch++) codeLevels(io, true, m, ch, s.ql[ch].lv, ord, s.ql[ch].n);
+    return e.finish();
+  }
+  function readStream(bytes) {
+    const d = new Dec(bytes), io = decIO(d), m = newModel();
+    const ver = d.raw(1);
+    const g = ver === 1 ? d.raw(3) : 0;
+    if (g >= GRIDS.length) throw new Error("corrupt");
+    const aspect = d.raw(6) - 32, q = d.raw(7);
+    const { W, H } = grid(aspect, GRIDS[g]), ord = order(W, H), L = layout(ver, W, H);
+    const dc = L.dcBits.map((b) => d.raw(b));
+    const ns = L.nBits.map((b) => d.raw(b));
+    if (ns.some((n, ch) => n > Math.min(L.caps[ch], ord.length))) throw new Error("corrupt");
+    const ql = ns.map((n, ch) => { const lv = new Int32Array(L.caps[ch]); codeLevels(io, false, m, ch, lv, ord, n); return { lv, n }; });
+    return { ver, g, aspect, q, dc, ql, W, H };
+  }
+
+  // ---- text packing ----
+  function bytesToText(bytes, mode) {
+    const bpc = mode === "hangul" ? 13 : 6;
+    let s = "", acc = 0, nb = 0;
+    const emit = (v) => { s += mode === "hangul" ? String.fromCharCode(HANGUL0 + v) : B64[v]; };
+    for (const b of bytes) {
+      acc = (acc << 8) | b; nb += 8;
+      while (nb >= bpc) { nb -= bpc; emit((acc >> nb) & ((1 << bpc) - 1)); acc &= (1 << nb) - 1; }
+    }
+    if (nb > 0) emit((acc << (bpc - nb)) & ((1 << bpc) - 1));
+    return s;
+  }
+  function textToBytes(s) {
+    const out = []; let acc = 0, nb = 0;
+    for (const ch of s) {
+      const c = ch.charCodeAt(0);
+      let v, bpc;
+      if (c >= HANGUL0 && c < HANGUL0 + 8192) { v = c - HANGUL0; bpc = 13; }
+      else { v = B64.indexOf(ch); bpc = 6; if (v < 0) continue; }
+      acc = (acc * (1 << bpc)) + v; nb += bpc;
+      while (nb >= 8) { nb -= 8; out.push(Math.floor(acc / Math.pow(2, nb)) & 0xFF); acc = acc % Math.pow(2, nb); }
+    }
+    return out;
+  }
+  function sameLevels(a, b) {
+    if (a.ver !== b.ver || a.g !== b.g || a.aspect !== b.aspect || a.q !== b.q || a.dc.join() !== b.dc.join()) return false;
+    for (let ch = 0; ch < 3; ch++) {
+      if (a.ql[ch].n !== b.ql[ch].n) return false;
+      for (let k = 0; k < a.ql[ch].n; k++) if (a.ql[ch].lv[k] !== b.ql[ch].lv[k]) return false;
+    }
+    return true;
+  }
+  function pack(bytes, mode, ref) {
+    // drop trailing characters while the stream still decodes identically (decoder pads with zeros)
+    let t = bytesToText(bytes, mode);
+    while (t.length > 1) {
+      const c = t.slice(0, -1);
+      let ok = false;
+      try { ok = sameLevels(readStream(textToBytes(c)), ref); } catch (_) {}
+      if (!ok) break;
+      t = c;
+    }
+    return t;
+  }
+
+  // ---- public API ----
+  // Finest quantizer whose text fits maxChars, at grid size GRIDS[g].
+  function encodeAt(px, aspect, g, maxChars, mode) {
+    const { W, H } = grid(aspect, GRIDS[g]), ver = g === 0 ? 0 : 1, L = layout(ver, W, H);
+    const coefs = analyze(px, W, H), dc = dcQuant(coefs, L.dcBits);
+    const bpc = mode === "hangul" ? 13 : 6;
+    let best = null, lo = 0, hi = 127;
+    // A budget the grid cannot fill fits at q = 0; check that first to skip the search.
+    const fine = { ver, g, aspect, q: 0, dc, ql: quantize(coefs, W, H, 0, L.caps, L.scale), W, H };
+    const fineBytes = writeStream(fine);
+    if (Math.ceil(fineBytes.length * 8 / bpc) <= maxChars) return { text: pack(fineBytes, mode, fine), q: 0, grid: GRIDS[g] };
+    while (lo <= hi) {
+      const q = (lo + hi) >> 1;
+      const s = { ver, g, aspect, q, dc, ql: quantize(coefs, W, H, q, L.caps, L.scale), W, H };
+      const bytes = writeStream(s);
+      // cheap estimate first, exact pack only when near the limit
+      const text = Math.ceil(bytes.length * 8 / bpc) <= maxChars + 2 ? pack(bytes, mode, s) : null;
+      if (text && text.length <= maxChars) { best = { text, q, grid: GRIDS[g] }; hi = q - 1; }
+      else lo = q + 1;
+    }
+    if (!best) {
+      const s = { ver, g, aspect, q: 127, dc, ql: quantize(coefs, W, H, 127, L.caps, L.scale), W, H };
+      s.ql.forEach((c) => (c.n = 0));
+      best = { text: pack(writeStream(s), mode, s), q: 127, grid: GRIDS[g] };
+    }
+    return best;
+  }
+  // Mean squared error of a code against reference pixels at W x H.
+  function errorAt(text, px, W, H) {
+    const out = render(decode(text), W, H);
+    let se = 0;
+    for (let i = 0; i < W * H * 4; i++) if ((i & 3) !== 3) { const d = out[i] - px[i]; se += d * d; }
+    return se / (W * H * 3);
+  }
+  // source: pixels at the 64px grid, or a function (W, H) => pixels so larger grids can be tried.
+  // While the finest quantizer still fits (q = 0), the budget is larger than the grid can use,
+  // so the next grid size is tried and kept if it is closer to the original.
+  function encode(source, aspect, maxChars, mode, opts = {}) {
+    const get = typeof source === "function" ? source : null;
+    let best = encodeAt(get ? get(...Object.values(grid(aspect))) : source, aspect, 0, maxChars, mode);
+    if (!get) return best;
+    const maxLong = opts.maxLong || Infinity;
+    for (let g = 1; g < GRIDS.length && best.q === 0 && GRIDS[g] <= Math.max(GRID, maxLong); g++) {
+      const { W, H } = grid(aspect, GRIDS[g]), px = get(W, H);
+      const next = encodeAt(px, aspect, g, maxChars, mode);
+      if (errorAt(next.text, px, W, H) >= errorAt(best.text, px, W, H)) break;
+      best = next;
+    }
+    return best;
+  }
+  function decode(text) {
+    const s = readStream(textToBytes(text));
+    const { W, H } = s, ord = order(W, H), L = layout(s.ver, W, H);
+    const dl = L.dcBits.map((b) => (1 << b) - 1);
+    const coefs = [0, 1, 2].map(() => new Float64Array(W * H));
+    coefs[0][0] = s.dc[0] / dl[0]; coefs[1][0] = s.dc[1] / dl[1] - 0.5; coefs[2][0] = s.dc[2] / dl[2] - 0.5;
+    for (let ch = 0; ch < 3; ch++) for (let k = 0; k < s.ql[ch].n; k++) {
+      const l = s.ql[ch].lv[k]; if (!l) continue;
+      const o = ord[k], st = stepFor(s.q, o.r, ch, L.scale);
+      coefs[ch][o.v * W + o.u] = Math.sign(l) * (Math.abs(l) - P.shrink) * st;
+    }
+    return { W, H, coefs, q: s.q, aspect: s.aspect, grid: GRIDS[s.g] };
+  }
+  // Render decoded image at outW x outH by evaluating the cosine series (smooth upscaling).
+  function render(dec, outW, outH) {
+    const { W, H, coefs } = dec;
+    const cx = cosTable(W, outW), cy = cosTable(H, outH);
+    const planes = coefs.map((A) => {
+      // which rows (v) have nonzero coefficients
+      const T = new Float64Array(H * outW), rows = [];
+      for (let v = 0; v < H; v++) {
+        let any = false;
+        for (let u = 0; u < W; u++) { const a = A[v * W + u]; if (!a) continue; any = true; for (let x = 0; x < outW; x++) T[v * outW + x] += a * cx[u * outW + x]; }
+        if (any) rows.push(v);
+      }
+      const P2 = new Float64Array(outW * outH);
+      for (const v of rows) for (let y = 0; y < outH; y++) { const c = cy[v * outH + y]; const o = y * outW, t = v * outW; for (let x = 0; x < outW; x++) P2[o + x] += c * T[t + x]; }
+      return P2;
+    });
+    const out = new Uint8ClampedArray(outW * outH * 4);
+    for (let i = 0; i < outW * outH; i++) {
+      const Y = planes[0][i], Cb = planes[1][i], Cr = planes[2][i];
+      out[i * 4] = (Y + 1.402 * Cr) * 255;
+      out[i * 4 + 1] = (Y - 0.344136 * Cb - 0.714136 * Cr) * 255;
+      out[i * 4 + 2] = (Y + 1.772 * Cb) * 255;
+      out[i * 4 + 3] = 255;
+    }
+    return out;
+  }
+  return { grid, aspectCode, encode, decode, render, P, GRIDS };
+})();
+
+</script>
+<script>
+// Run only on the official site. Local files, localhost and the claude.ai preview stay open for development.
+const HOME = "g.yeon.at";
+const onAllowedHost = (() => {
+  const h = location.hostname;
+  return location.protocol === "file:" || h === HOME || h === "localhost" || h === "127.0.0.1" || /(^|\.)claudeusercontent\.com$/.test(h);
+})();
+if (!onAllowedHost) {
+  // Send the visitor to the official page, keeping any code in the address.
+  const target = "https://" + HOME + "/" + location.search + location.hash;
+  const wrap = document.querySelector(".wrap");
+  wrap.innerHTML = `
+    <header>
+      <h1>400자 짤 압축기</h1>
+      <p>이 페이지는 <b>${HOME}</b>에서만 작동합니다.</p>
+    </header>
+    <p><a class="btn primary" id="go-home"></a></p>`;
+  const a = document.getElementById("go-home");
+  a.href = target;
+  a.textContent = location.search || location.hash ? "g.yeon.at에서 이 사진 보기" : "g.yeon.at으로 가기";
+  throw new Error("400자 짤 압축기: " + HOME + " 밖에서는 작동하지 않습니다.");
+}
+
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} },
+};
+
+// ---------- shared helpers ----------
+let toastTimer;
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+}
+function copy(text, ta) {
+  const done = () => toast(`복사했습니다 (${text.length.toLocaleString()}자)`);
+  const fallback = () => { ta.focus(); ta.select(); toast("선택해 두었습니다. Ctrl/⌘+C로 복사하세요"); };
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch (_) { fallback(); }
+}
+function loadImage(blob) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("이미지를 읽을 수 없습니다"));
+    img.src = URL.createObjectURL(blob);
+  });
+}
+function fmtBytes(n) {
+  if (n < 1024) return n + " B";
+  if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+  return (n / 1024 / 1024).toFixed(2) + " MB";
+}
+function wireDrop(drop, input, onFiles) {
+  drop.onclick = () => input.click();
+  drop.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } };
+  input.onchange = (e) => { onFiles([...e.target.files]); e.target.value = ""; };
+  ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", (e) => onFiles([...e.dataTransfer.files]));
+}
+
+// ---------- tabs ----------
+const tabs = ["make", "view", "jpg"];
+function showTab(name) {
+  for (const t of tabs) {
+    $("tab-" + t).setAttribute("aria-selected", t === name);
+    $("panel-" + t).hidden = t !== name;
+  }
+  store.set("tab", name);
+}
+tabs.forEach((t) => ($("tab-" + t).onclick = () => showTab(t)));
+
+// ---------- 400자 코덱: 만들기 ----------
+// Comment boxes such as DCInside only turn ASCII into links, so ASCII codes are the default.
+const mk = { fmt: store.get("fmt") === "hangul" ? "hangul" : "b64", limit: 400, base: store.get("linkPrefix") ?? defaultBase() };
+const items = [];
+let nextId = 1;
+
+// Links look like https://g.yeon.at/?<code>; the scheme is what makes comment boxes turn them into hyperlinks.
+function defaultBase() {
+  const l = location;
+  if (!/^https?:$/.test(l.protocol) || /claude/.test(l.hostname)) return "https://g.yeon.at/?";
+  return l.origin + l.pathname.replace(/index\.html$/, "") + "?";
+}
+
+// Box-like downscale by repeated halving, then to the codec's analysis grid.
+function toGrid(img, W, H) {
+  let src = img, w = img.naturalWidth, h = img.naturalHeight;
+  const step = (nw, nh) => {
+    const c = document.createElement("canvas");
+    c.width = nw; c.height = nh;
+    const g = c.getContext("2d");
+    g.fillStyle = "#ffffff"; g.fillRect(0, 0, nw, nh);
+    g.imageSmoothingQuality = "high";
+    g.drawImage(src, 0, 0, nw, nh);
+    src = c; return g;
+  };
+  while (w / 2 >= W * 2 && h / 2 >= H * 2) { w = Math.round(w / 2); h = Math.round(h / 2); step(w, h); }
+  return step(W, H).getImageData(0, 0, W, H).data;
+}
+
+function budget() { return Math.max(10, mk.limit - mk.base.length); }
+function codecMode() { return mk.fmt; }
+// GitHub Pages rejects request lines over about 8 KB (414), and a Hangul syllable becomes 9 bytes
+// in the URL. Long codes therefore go after '#', which the browser never sends to the server.
+function shareText(code) {
+  const base = /\?$/.test(mk.base) && encodeURI(mk.base + code).length > 7000 ? mk.base.slice(0, -1) + "#" : mk.base;
+  return base + code;
+}
+
+function drawDecoded(canvas, code, longSide) {
+  const dec = TinyCodec.decode(code);
+  const r = dec.W / dec.H;
+  const w = r >= 1 ? longSide : Math.round(longSide * r);
+  const h = r >= 1 ? Math.round(longSide / r) : longSide;
+  canvas.width = w; canvas.height = h;
+  canvas.getContext("2d").putImageData(new ImageData(TinyCodec.render(dec, w, h), w, h), 0, 0);
+  return dec;
+}
+
+function encodeItem(item) {
+  const { naturalWidth: w, naturalHeight: h } = item.img;
+  const a = TinyCodec.aspectCode(w, h);
+  // Downscaled pixels per grid size; larger grids are only tried when the budget allows.
+  item.px = item.px || {};
+  const source = (W, H) => item.px[W + "x" + H] || (item.px[W + "x" + H] = toGrid(item.img, W, H));
+  const r = TinyCodec.encode(source, a, budget(), codecMode(), { maxLong: Math.max(w, h) });
+  item.result = { code: r.text, q: r.q, grid: r.grid, text: shareText(r.text) };
+}
+
+function renderItem(item) {
+  const el = item.el, r = item.result;
+  drawDecoded(el.querySelector("canvas"), r.code, 480);
+  const len = r.text.length;
+  const fits = len <= mk.limit;
+  el.querySelector(".stats").innerHTML =
+    `<span>원본 ${fmtBytes(item.size)}</span>` +
+    `<span>코드 <b>${r.code.length}자</b></span>` +
+    `<span class="${fits ? "ok" : ""}">전체 ${len}/${mk.limit}자</span>` +
+    `<span>격자 ${r.grid}px</span>` +
+    `<span>압축 단계 ${r.q}</span>`;
+  el.querySelector("textarea").value = r.text;
+}
+
+function buildCard(item) {
+  const el = document.createElement("article");
+  el.className = "card";
+  el.innerHTML = `
+    <div class="name"></div>
+    <div class="pair">
+      <figure><img alt=""><figcaption>원본</figcaption></figure>
+      <figure><canvas aria-label="받는 사람이 보게 될 사진"></canvas><figcaption>받는 사람이 보는 사진</figcaption></figure>
+    </div>
+    <div class="stats"></div>
+    <textarea class="out" readonly aria-label="공유할 코드" id="code-${item.id}"></textarea>
+    <div class="actions">
+      <button type="button" class="btn primary" data-act="copy">복사</button>
+      <button type="button" class="btn" data-act="view">보기 탭에서 확인</button>
+      <button type="button" class="btn ghost" data-act="remove">삭제</button>
+    </div>`;
+  const name = el.querySelector(".name");
+  name.textContent = item.name; name.title = item.name;
+  if (item.sample) { const t = document.createElement("span"); t.className = "tag"; t.textContent = "예시"; name.appendChild(t); }
+  const img = el.querySelector("img");
+  img.src = item.img.src; img.alt = item.name + " 원본";
+  el.querySelector(".pair").style.setProperty("--ar", `${item.img.naturalWidth}/${item.img.naturalHeight}`);
+  el.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-act]");
+    if (!b || !item.result) return;
+    if (b.dataset.act === "remove") { items.splice(items.indexOf(item), 1); el.remove(); updateSummary(); }
+    else if (b.dataset.act === "copy") copy(item.result.text, el.querySelector("textarea"));
+    else { $("code-in").value = item.result.text; showTab("view"); viewCode(); }
+  });
+  item.el = el;
+  return el;
+}
+
+function updateSummary() {
+  $("summary").textContent = items.length ? `${items.length}장` : "결과 없음 — 위에 이미지를 넣어 보세요";
+}
+
+async function addFiles(files, sample = false) {
+  for (const file of files) {
+    if (!file.type.startsWith("image/")) { toast(`${file.name}: 이미지 파일이 아닙니다`); continue; }
+    let img;
+    try { img = await loadImage(file); } catch (e) { toast(`${file.name}: ${e.message}`); continue; }
+    const item = { id: nextId++, name: file.name || "붙여넣은 이미지", size: file.size, img, sample };
+    items.unshift(item);
+    $("list").prepend(buildCard(item));
+    item.el.classList.add("busy");
+    await new Promise((r) => setTimeout(r, 0));
+    encodeItem(item); renderItem(item);
+    item.el.classList.remove("busy");
+    updateSummary();
+  }
+}
+
+let rerunTimer;
+function rerunAll() {
+  clearTimeout(rerunTimer);
+  rerunTimer = setTimeout(async () => {
+    for (const item of items) {
+      item.el.classList.add("busy");
+      await new Promise((r) => setTimeout(r, 0));
+      encodeItem(item); renderItem(item);
+      item.el.classList.remove("busy");
+    }
+  }, 200);
+}
+
+const FMT_HINT = {
+  hangul: "한 글자에 13비트를 담아 같은 글자 수에 영문의 약 2.2배를 싣습니다. 디시 댓글에서는 링크가 되지 않으므로 코드만 보내고 받는 쪽이 보기 탭에 붙여넣게 합니다.",
+  b64: "영문·숫자만 씁니다. 디시 댓글에서도 눌리는 링크가 됩니다.",
+};
+function syncSettings() {
+  document.querySelectorAll("[data-fmt]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.fmt === mk.fmt));
+  $("fmt-hint").textContent = FMT_HINT[mk.fmt];
+  $("base-hint").textContent = mk.base
+    ? `주소가 ${mk.base.length}자를 쓰고, 사진에 ${budget()}자가 남습니다. https://로 시작해야 댓글에서 눌리는 링크가 됩니다.` +
+      (mk.fmt === "hangul" ? " 디시 댓글에서는 한글 코드가 링크로 바뀌지 않으니, 링크로 보내려면 영문을 고르세요." : "")
+    : "코드만 만듭니다. 받은 사람은 보기 탭에 붙여넣습니다.";
+  document.querySelectorAll(".chip[data-len]:not(.jchip)").forEach((c) => c.setAttribute("aria-pressed", Number(c.dataset.len) === mk.limit));
+}
+document.querySelectorAll("[data-fmt]").forEach((b) => (b.onclick = () => { mk.fmt = b.dataset.fmt; store.set("fmt", mk.fmt); syncSettings(); rerunAll(); }));
+$("limit").oninput = (e) => { const v = Number(e.target.value); if (v >= 20) { mk.limit = v; syncSettings(); rerunAll(); } };
+document.querySelectorAll(".chip[data-len]:not(.jchip)").forEach((c) => (c.onclick = () => { mk.limit = Number(c.dataset.len); $("limit").value = mk.limit; syncSettings(); rerunAll(); }));
+$("base").value = mk.base;
+$("base").oninput = (e) => { mk.base = e.target.value.trim(); store.set("linkPrefix", mk.base); syncSettings(); rerunAll(); };
+$("clear").onclick = () => { items.length = 0; $("list").innerHTML = ""; updateSummary(); };
+wireDrop($("drop"), $("file"), (f) => addFiles(f));
+document.addEventListener("paste", (e) => {
+  if (e.target.closest && e.target.closest("textarea, input")) return;
+  const files = [...(e.clipboardData?.items || [])].filter((i) => i.kind === "file" && i.type.startsWith("image/")).map((i) => i.getAsFile()).filter(Boolean);
+  if (!files.length) return;
+  if (!$("panel-jpg").hidden) addJpgFiles(files); else { showTab("make"); addFiles(files); }
+});
+
+// ---------- 400자 코덱: 보기 ----------
+// Pull the code out of whatever was pasted: the longest Hangul run, else the longest URL-safe run after '?' or '#'.
+function extractCode(s) {
+  const longest = (arr) => (arr || []).reduce((a, b) => (b.length > a.length ? b : a), "");
+  const han = longest(s.match(/[가-쯿]+/g));
+  if (han.length >= 4) return han;
+  const h = Math.max(s.lastIndexOf("#"), s.lastIndexOf("?"));
+  return longest((h >= 0 ? s.slice(h + 1) : s).match(/[A-Za-z0-9_-]+/g));
+}
+function viewCode() {
+  const code = extractCode($("code-in").value);
+  const cv = $("view-canvas");
+  if (!code) { cv.hidden = true; $("view-empty").hidden = false; $("view-empty").textContent = "코드를 붙여넣으면 여기에 사진이 나타납니다."; $("view-stats").innerHTML = ""; return; }
+  try {
+    const dec = drawDecoded(cv, code, 960);
+    cv.hidden = false; $("view-empty").hidden = true;
+    $("view-stats").innerHTML = `<span>코드 <b>${code.length}자</b></span><span>${/[가-쯿]/.test(code) ? "한글 코드" : "영문 코드"}</span><span>격자 ${dec.grid}px</span><span>압축 단계 ${dec.q}</span>`;
+  } catch (_) {
+    cv.hidden = true; $("view-empty").hidden = false;
+    $("view-empty").textContent = "이 글자로는 사진을 만들 수 없습니다. 코드가 잘리지 않았는지, 이 페이지에서 만든 코드인지 확인하세요.";
+    $("view-stats").innerHTML = "";
+  }
+}
+$("code-in").oninput = viewCode;
+
+// ---------- JPG data 링크 ----------
+const js = { mode: "target", quality: 0.5, targetLen: 9900, maxSide: 1280 };
+const jitems = [];
+const jcanvas = document.createElement("canvas");
+const jctx = jcanvas.getContext("2d");
+function dataUrlBytes(url) {
+  const b64 = url.slice(url.indexOf(",") + 1);
+  const pad = b64.endsWith("==") ? 2 : b64.endsWith("=") ? 1 : 0;
+  return Math.floor(b64.length * 3 / 4) - pad;
+}
+function jencode(img, scale, q) {
+  const w = Math.max(1, Math.round(img.naturalWidth * scale));
+  const h = Math.max(1, Math.round(img.naturalHeight * scale));
+  jcanvas.width = w; jcanvas.height = h;
+  jctx.fillStyle = "#ffffff"; jctx.fillRect(0, 0, w, h);
+  jctx.imageSmoothingQuality = "high";
+  jctx.drawImage(img, 0, 0, w, h);
+  const url = jcanvas.toDataURL("image/jpeg", q);
+  return { url, bytes: dataUrlBytes(url), w, h, q };
+}
+function jcompress(img) {
+  const long = Math.max(img.naturalWidth, img.naturalHeight);
+  const s0 = js.maxSide && long > js.maxSide ? js.maxSide / long : 1;
+  if (js.mode === "quality") return jencode(img, s0, js.quality);
+  const factors = [1, 0.8, 0.64, 0.5, 0.4, 0.3, 0.22, 0.15, 0.1, 0.06, 0.03];
+  let best = null;
+  for (const f of factors) {
+    let lo = 0.05, hi = 0.92, fit = null;
+    for (let i = 0; i < 7; i++) {
+      const mid = (lo + hi) / 2, r = jencode(img, s0 * f, mid);
+      if (r.url.length <= js.targetLen) { fit = r; lo = mid; } else hi = mid;
+    }
+    if (fit && fit.q >= 0.35) return fit;
+    if (fit && !best) best = fit;
+  }
+  return best || jencode(img, s0 * factors[factors.length - 1], 0.05);
+}
+function jrender(item) {
+  const r = item.result, el = item.el;
+  el.querySelector(".thumb").src = r.url;
+  el.querySelector(".stats").innerHTML =
+    `<span>${fmtBytes(item.size)} → <b>${fmtBytes(r.bytes)}</b></span><span>${r.w}×${r.h}px</span>` +
+    `<span>품질 ${Math.round(r.q * 100)}</span><span>링크 <b>${r.url.length.toLocaleString()}자</b></span>` +
+    (js.mode === "target" && r.url.length > js.targetLen ? `<span>목표보다 김</span>` : "");
+  el.querySelector("textarea").value = r.url;
+}
+function jbuild(item) {
+  const el = document.createElement("article");
+  el.className = "item";
+  el.innerHTML = `<img class="thumb" alt=""><div class="body"><div class="name"></div><div class="stats"></div>
+    <textarea readonly aria-label="data 링크" id="jlink-${item.id}"></textarea>
+    <div class="actions"><button type="button" class="btn primary" data-copy="url">링크 복사</button>
+    <button type="button" class="btn" data-copy="img">&lt;img&gt; 태그 복사</button>
+    <button type="button" class="btn" data-copy="md">마크다운 복사</button>
+    <button type="button" class="btn ghost" data-remove>삭제</button></div></div>`;
+  el.querySelector(".name").textContent = item.name;
+  el.querySelector(".thumb").alt = item.name + " 압축 결과";
+  el.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn || !item.result) return;
+    if (btn.hasAttribute("data-remove")) { jitems.splice(jitems.indexOf(item), 1); el.remove(); return; }
+    const url = item.result.url, alt = item.name.replace(/\.[^.]+$/, "").replace(/["\]\[]/g, "");
+    copy(btn.dataset.copy === "img" ? `<img src="${url}" alt="${alt}">` : btn.dataset.copy === "md" ? `![${alt}](${url})` : url, el.querySelector("textarea"));
+  });
+  item.el = el;
+  return el;
+}
+async function addJpgFiles(files) {
+  for (const file of files) {
+    if (!file.type.startsWith("image/")) continue;
+    let img;
+    try { img = await loadImage(file); } catch (e) { toast(e.message); continue; }
+    const item = { id: nextId++, name: file.name || "붙여넣은 이미지", size: file.size, img };
+    jitems.unshift(item);
+    $("jlist").prepend(jbuild(item));
+    item.el.classList.add("busy");
+    await new Promise((r) => setTimeout(r, 0));
+    item.result = jcompress(img); jrender(item);
+    item.el.classList.remove("busy");
+  }
+}
+let jTimer;
+function jrerun() {
+  clearTimeout(jTimer);
+  jTimer = setTimeout(async () => {
+    for (const item of jitems) { await new Promise((r) => setTimeout(r, 0)); item.result = jcompress(item.img); jrender(item); }
+  }, 250);
+}
+function jsetMode(m) {
+  js.mode = m;
+  $("mode-quality").setAttribute("aria-pressed", m === "quality");
+  $("mode-target").setAttribute("aria-pressed", m === "target");
+  $("quality-field").hidden = m !== "quality";
+  $("target-field").hidden = m !== "target";
+  jrerun();
+}
+$("mode-quality").onclick = () => jsetMode("quality");
+$("mode-target").onclick = () => jsetMode("target");
+$("quality").oninput = (e) => { $("quality-out").textContent = e.target.value; js.quality = e.target.value / 100; jrerun(); };
+$("target").oninput = (e) => { const v = Number(e.target.value); if (v >= 500) { js.targetLen = v; jmark(); jrerun(); } };
+function jmark() { document.querySelectorAll(".jchip").forEach((c) => c.setAttribute("aria-pressed", Number(c.dataset.len) === js.targetLen)); }
+document.querySelectorAll(".jchip").forEach((c) => (c.onclick = () => { js.targetLen = Number(c.dataset.len); $("target").value = c.dataset.len; jmark(); jrerun(); }));
+$("maxside").onchange = (e) => { js.maxSide = Number(e.target.value); jrerun(); };
+wireDrop($("jdrop"), $("jfile"), addJpgFiles);
+
+// ---------- start ----------
+function makeSample() {
+  const c = document.createElement("canvas");
+  c.width = 1200; c.height = 800;
+  const g = c.getContext("2d");
+  const sky = g.createLinearGradient(0, 0, 0, 800);
+  sky.addColorStop(0, "#1e3a8a"); sky.addColorStop(0.55, "#f59e0b"); sky.addColorStop(1, "#7c2d12");
+  g.fillStyle = sky; g.fillRect(0, 0, 1200, 800);
+  g.fillStyle = "#fde68a"; g.beginPath(); g.arc(850, 410, 90, 0, Math.PI * 2); g.fill();
+  ["#3b1d0e", "#26130a", "#140a05"].forEach((col, i) => {
+    g.fillStyle = col; g.beginPath(); g.moveTo(0, 800);
+    for (let x = 0; x <= 1200; x += 20) g.lineTo(x, 525 + i * 80 + Math.sin(x / (90 + i * 35) + i) * (45 - i * 10));
+    g.lineTo(1200, 800); g.fill();
+  });
+  return new Promise((r) => c.toBlob((b) => r(new File([b], "노을-예시.png", { type: "image/png" })), "image/png"));
+}
+
+syncSettings();
+updateSummary();
+// A link like https://g.yeon.at/?<code> (or #<code>) opens straight into the viewer.
+function openFromUrl() {
+  let s = "";
+  try { s = decodeURIComponent((location.search.slice(1) || location.hash.slice(1)).replace(/\+/g, " ")); } catch (_) {}
+  const code = extractCode(s);
+  if (!code) return false;
+  $("code-in").value = code; showTab("view"); viewCode();
+  return true;
+}
+window.addEventListener("hashchange", openFromUrl);
+if (!openFromUrl()) showTab(store.get("tab") === "jpg" ? "jpg" : store.get("tab") === "view" ? "view" : "make");
+makeSample().then((f) => addFiles([f], true));
+</script>
+</body>
+</html>
