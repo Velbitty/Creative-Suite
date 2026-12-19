@@ -1,0 +1,44 @@
+{
+  "illustracy": {
+    "repo": "Illustracy",
+    "commit": "d9f54260cc50b7d62d1b715e3713ce92b1f55cc7",
+    "revision": "d9e27ea23fcfacb2",
+    "entry": "illustracy.html",
+    "sha256": "224ccf4cd286437ef38ff17f9f6081979c9339a74e1512286e0c4fee5c8be33b"
+  },
+  "posity": {
+    "repo": "Scanner",
+    "commit": "2919ea57c56ac6991292e345d2fef47c57bbbd11",
+    "revision": "d25fec88f76a14a4",
+    "entry": "posity.html",
+    "sha256": "17e85d55626a86c3bf71b061ecbed01cd235a0915bc5544bfc27a291d8036775"
+  },
+  "chordity": {
+    "repo": "Chordity",
+    "commit": "a4b30b0f81dc212fb3189100da165c154af15bdb",
+    "revision": "0aa0a681cddf6665",
+    "entry": "chordity.html",
+    "sha256": "a68adca7236119871675b2d426761d6781ae041ee09c63cd088e1740946bb6bd"
+  },
+  "posty": {
+    "repo": "Posty",
+    "commit": "c2631f65094c9182a14925dcad4b035056fca8b1",
+    "revision": "a7e309e5899f1559",
+    "entry": "app.html",
+    "sha256": "fb8e9ceb077abbebf829b80c8e8a869e211c32a8fb241b9bcb3d66bb055b954f"
+  },
+  "analog-soul": {
+    "repo": "efx",
+    "commit": "9d95a8cfc1a0e7abd3ea555331bba2086c14f944",
+    "revision": "cd8514559c8379bf",
+    "entry": "analog-soul-dsp.html",
+    "sha256": "3562c26e069e2dce0b5cadd1eb614d8c398c1c28f60c1737afd2921a63cc55a3"
+  },
+  "upscaly": {
+    "repo": "Upscaly",
+    "commit": "9e1b2e1392051eca00c9f1d1be08597e7774bd51",
+    "revision": "991e0b4e2c6e095e",
+    "entry": "upscaler.html",
+    "sha256": "d362b17976a63a26e9af977901b9193a2f540ddfb729dc87cca3b66b4990bbd7"
+  }
+}
