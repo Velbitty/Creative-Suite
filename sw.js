@@ -1,6 +1,6 @@
 'use strict';
 const prefix = 'yeony-suite-';
-const version = prefix + 'bd4f207cd871';
+const version = prefix + 'dd71a53a2705';
 const home = new URL('./',self.registration.scope).href;
 const manuals = ["analog-soul/analog-soul-engineering.html","analog-soul/analog-soul-guide.html","analog-soul/analog-soul-internals.html","analog-soul/analog-soul-manual.html","analog-soul/analog-soul-plain.html","analog-soul/pro-icon-192.png","analog-soul/reference-icon-192.png","analog-soul/studio.html","chordity/pro-icon-192.png","chordity/reference-icon-192.png","chordity/studio.html","illustracy/pro-icon-192.png","illustracy/reference-icon-192.png","illustracy/studio.html","manuals/chordity/information.html","manuals/chordity/license.html","manuals/chordity/manual.html","manuals/illustracy/illustracy-help.html","manuals/posity/changelog.html","manuals/posity/information.html","manuals/posty/license.html","manuals/posty/manual.html","manuals/upscaly/help.html","manuals/upscaly/instruction.html","manuals/upscaly/paper.html","posity/pro-icon-192.png","posity/reference-icon-192.png","posity/studio.html","posty/pro-icon-192.png","posty/reference-icon-192.png","posty/studio.html","upscaly/pro-icon-192.png","upscaly/reference-icon-192.png","upscaly/studio.html"];
 const files = [...manuals,'./','./assets/gallery.webp','./yeony.svg','./assets/icon-180.png','./assets/icon-192.png','./assets/icon-512.png','./assets/yeony-192.png','./assets/yeony-512.png','./manifest.webmanifest','./analog-soul/analog-soul-dsp.html'].map(path=>new URL(path,home).href);
@@ -17,8 +17,14 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
    await cache.put(url,new Response(response.body,{headers:clean}));
   }else await cache.put(url,response)
  }));
- await self.skipWaiting()
 })()));
+self.addEventListener('message',event=>{
+ if(event.data?.type!=='YEONY_SUITE_APPLY'||event.source?.type!=='window'||!event.source.url)return;
+ const page=new URL(event.source.url);
+ page.search='';page.hash='';
+ if(page.href!==home&&page.href!==home+'index.html')return;
+ event.waitUntil(self.skipWaiting());
+});
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  await Promise.all((await caches.keys()).filter(k=>k.startsWith(prefix)&&k!==version).map(k=>caches.delete(k)));
  await self.clients.claim();
@@ -41,6 +47,10 @@ self.addEventListener('fetch',event=>{
    return cached||fetch(request)
   }
   if(root){
+   if(self.registration.waiting||self.registration.installing){
+    const current=await cache.match(home);
+    if(current)return current;
+   }
    try{
     const response=await fetch(request);
     if(response.ok&&!response.redirected&&response.headers.get('content-type')?.includes('text/html'))await cache.put(home,response.clone()).catch(()=>{});

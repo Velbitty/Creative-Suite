@@ -464,6 +464,21 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 
 @media(prefers-reduced-motion:reduce){#icon-intro *{transition:none!important;animation:none!important}}
 </style>
+<style>
+/* The Suite update controls do not belong to the embedded app pages. */
+#suite-release{display:flex;align-items:center;gap:13px;padding:13px 16px;border:1px solid var(--line);background:linear-gradient(105deg,var(--paper),var(--tint));color:var(--ink);flex-wrap:wrap}
+#suite-release img{flex:none}
+#suite-release strong{flex:1 1 143px;line-height:1.5;font-size:.94rem;font-weight:650}
+#suite-release .btn{min-height:38px;margin-left:auto}
+#suite-check[data-ready]{background:var(--tint);color:var(--selected);font-weight:650}
+#suite-check:disabled,#suite-apply:disabled{cursor:progress;opacity:.72}
+@media(max-width:540px){
+ #suite-release{gap:9px;padding:11px 12px}
+ #suite-release img{display:none}
+ #suite-release .btn{padding-inline:15px;font-size:.85rem}
+ #suite-release strong{font-size:.87rem}
+}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -487,6 +502,7 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 <aside id="sidebar">
 <nav aria-label="내 앱" id="nav"></nav>
 <div class="side-bottom">
+<button type="button" class="nav-item" id="suite-check" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6M4 20v-6h6M4 9a8.4 8.4 0 0 1 14-3l2 4M20 15a8.4 8.4 0 0 1-14 3l-2-4"/></svg><span>업데이트 확인</span></button>
 <button data-action="install" class="nav-item"><i data-icon="install"></i>스위트 설치 방법</button>
 <button data-action="help" class="nav-item"><i data-icon="help"></i>도움말</button>
 <button data-action="settings" class="nav-item"><i data-icon="settings"></i>설정</button>
@@ -494,6 +510,11 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 </div>
 </aside>
 <main><div class="workspace">
+<section class="banner" id="suite-release" aria-label="Yeony Pro 업데이트" hidden>
+ <img src="./yeony.svg" width="36" height="19" alt="">
+ <strong id="suite-release-message" role="status"></strong>
+ <button type="button" class="btn primary" id="suite-apply" aria-label="스위트 업데이트">업데이트</button>
+</section>
 <div class="banner" role="status" hidden id="notice"></div>
 <div class="bar">
 <h1><span id="heading">모든 앱</span><span class="count" id="count">6</span></h1>
@@ -1162,6 +1183,110 @@ async function scanUpdates(force=false){
  }));
 }
 
+// Only the root registration controls the Suite. Each studio owns its worker.
+async function watchSuiteUpdates(){
+ const sw=navigator.serviceWorker;
+ if(!sw||location.protocol==='file:')return;
+ const scope=new URL('./',location.href).href;
+ const script=new URL('sw.js',scope).href;
+ let reg;
+ try{
+  reg=await sw.register(script,{scope,updateViaCache:'none'});
+ }catch{
+  reg=await sw.getRegistration(scope).catch(()=>null);
+ }
+ if(!reg||reg.scope!==scope){
+  toast('오프라인 저장을 준비하지 못했습니다. 온라인에서는 계속 사용할 수 있습니다.');
+  return;
+ }
+ const panel=$('#suite-release'),label=$('#suite-release-message'),apply=$('#suite-apply');
+ const check=$('#suite-check'),caption=$('#suite-check span');
+ let current=sw.controller,request=null,refresh=false,checking=false,done=false,timer;
+ const observed=new WeakSet();
+ const waiting=()=>reg.active && reg.waiting?.scriptURL===script && reg.waiting.state==='installed'?reg.waiting:null;
+ function paint(){
+  const ready=!!waiting()||refresh||!!request;
+  panel.hidden=!ready;
+  label.textContent=request?'스위트를 업데이트하고 있습니다.':refresh?'다른 창에서 스위트를 업데이트했습니다.':ready?'스위트 새 버전이 준비됐습니다.':'';
+  apply.textContent=request?'적용 중…':refresh?'새로고침':'업데이트';
+  apply.setAttribute('aria-label',refresh?'스위트 새로고침':'스위트 업데이트');
+  check.toggleAttribute('data-ready',ready);
+  check.disabled=!!request||checking;
+  apply.disabled=!!request;
+  caption.textContent=request?'적용 중…':refresh?'스위트 새로고침':ready?'스위트 업데이트':checking?'확인 중…':'업데이트 확인';
+ }
+ function stop(){
+  clearTimeout(timer);request=null;paint();
+  toast('업데이트를 적용하지 못했습니다. 다시 확인해 주세요.');
+ }
+ function reload(){
+  if(done)return;
+  done=true;clearTimeout(timer);location.reload();
+ }
+ function observe(){
+  for(const worker of [reg.installing,reg.waiting]){
+   if(!worker||observed.has(worker)||worker.scriptURL!==script)continue;
+   observed.add(worker);
+   worker.addEventListener('statechange',()=>{
+    if(worker===request&&worker.state==='redundant')return stop();
+    if(worker===request&&worker.state==='activated')return reload();
+    paint();
+   });
+  }
+  paint();
+ }
+ function offer(){
+  if(request||done)return;
+  if(refresh)return reload();
+  const worker=waiting();
+  if(!worker){paint();return}
+  modal('<h2 id="dialog-title">스위트 업데이트</h2><p>이 창을 새로고침해 새 버전을 적용합니다. 다른 창과 열어 둔 개별 앱은 그대로 유지됩니다.</p><div class="actions"><button type="button" class="btn" data-action="close">나중에</button><button type="button" class="btn primary" id="suite-confirm">지금 업데이트</button></div>');
+  $('#suite-confirm').onclick=()=>{
+   dlg.close();
+   if(request||done)return;
+   if(refresh)return reload();
+   if(worker!==waiting()){observe();toast('새 버전을 다시 확인해 주세요.');return}
+   request=worker;paint();
+   timer=setTimeout(stop,20000);
+   try{worker.postMessage({type:'YEONY_SUITE_APPLY'})}catch{stop()}
+  };
+ }
+ sw.addEventListener('controllerchange',()=>{
+  const next=sw.controller;
+  if(!next||next.scriptURL!==script||next===current)return;
+  if(request===next)return reload();
+  if(current)refresh=true;
+  current=next;paint();
+ });
+ async function scan(manual=false){
+  observe();
+  if(checking||request||done)return;
+  if(refresh||waiting()){if(manual)offer();return}
+  if(!navigator.onLine){if(manual)toast('인터넷에 연결한 뒤 다시 확인해 주세요.');return}
+  if(!manual&&document.hidden)return;
+  checking=true;paint();
+  try{
+   await reg.update();
+   observe();
+   if(manual){
+    if(waiting()||refresh)offer();
+    else if(reg.installing)toast('새 버전을 준비하고 있습니다.');
+    else toast('스위트가 최신 버전입니다.');
+   }
+  }catch{
+   if(manual)toast('업데이트를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+  }finally{checking=false;paint()}
+ }
+ check.hidden=false;
+ check.onclick=()=>{drawer(false);scan(true)};
+ apply.onclick=offer;
+ reg.addEventListener('updatefound',observe);
+ observe();
+ window.addEventListener('online',()=>scan());
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)scan()});
+ setInterval(()=>scan(),5*60*1000);
+}
+
 const firstChoice=$('#icon-intro');
 let closingChoice=false;
 function finishChoice(mode,save){
@@ -1227,9 +1352,7 @@ document.addEventListener('visibilitychange',()=>scanUpdates());
 setInterval(()=>scanUpdates(),15*60*1000);
 if(document.documentElement.classList.contains('choosing-icons'))presentIcons();else openInstallLink();
 window.addEventListener('hashchange',openInstallLink);
-if('serviceWorker'in navigator && location.protocol!=='file:'){
- navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{toast('오프라인 저장을 준비하지 못했습니다. 온라인에서는 계속 사용할 수 있습니다.')})
-}
+watchSuiteUpdates();
 }
 
 </script>
