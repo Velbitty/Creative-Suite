@@ -467,9 +467,10 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 </style>
 <style>
 /* Keep the full square artwork and focus the symbol inside the home link. */
+.topbar .brand{gap:2px}
 .topbar .brand>img{display:block;flex:none;aspect-ratio:1;object-fit:contain}
 .topbar .brand:focus-visible{outline:none}
-.topbar .brand:focus-visible>img{outline:3px solid var(--selected);outline-offset:2px}
+.topbar .brand:focus-visible>img{outline:2px solid var(--selected);outline-offset:-1px}
 .setup-head>img[src="./yeony.svg"]{height:auto;aspect-ratio:1}
 /* The Suite update controls do not belong to the embedded app pages. */
 #suite-release{display:flex;align-items:center;gap:13px;padding:13px 16px;border:1px solid var(--line);background:linear-gradient(105deg,var(--paper),var(--tint));color:var(--ink);flex-wrap:wrap}
