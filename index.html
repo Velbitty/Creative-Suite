@@ -468,7 +468,9 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 <style>
 /* Keep the full square artwork and focus the symbol inside the home link. */
 .topbar .brand{gap:8.5px}
-#profile-ko{color:var(--sub);font-size:.88rem;white-space:nowrap}
+#profile-ko{color:var(--sub);font-size:.88rem;white-space:nowrap;font-weight:400;font-style:normal}
+#nickname[data-original],#profile-ko[data-kind=original]{font-weight:700;color:var(--ink)}
+#profile-ko[data-kind=estimated]{font-style:italic;font-synthesis:style}
 .topbar .brand>img{display:block;flex:none;aspect-ratio:1;object-fit:contain}
 .topbar .brand:focus-visible{outline:none}
 .topbar .brand:focus-visible>img{outline:2px solid var(--selected);outline-offset:-1px}
@@ -840,7 +842,47 @@ function loadProfile(){
 const prefs={view:'grid',sort:'base',newTab:true,record:true,...loadProfile()};
 const displayName=value=>value.trim()||prefs.defaultName;
 const initialFor=value=>Array.from(displayName(value))[0];
-const koreanName=value=>displayName(value)===prefs.defaultName?profileNames[prefs.defaultName]:'';
+// Alternate spellings are for typed names only. Do not change the random name pool.
+const nameReadings=new Map(Object.entries({
+ Nany:'나니', Nani:'나니', Many:'마니', Mani:'마니', Sara:'사라',
+ Gabby:'가비', Danny:'대니', Sunny:'써니', Sally:'샐리', Julie:'줄리', Amy:'에이미',
+ Hanna:'한나', Jeni:'제니', Yoonah:'윤아', Yoonji:'윤지', Jisu:'지수', Jiu:'지우',
+ Mia:'미아', Lea:'리아', Leah:'리아', Sofia:'소피아', Alice:'앨리스', Bella:'벨라',
+ Mary:'메리', Sophie:'소피', Daisy:'데이지', Stella:'스텔라', Alex:'알렉스',
+ ...profileNames
+}).map(([en,ko])=>[en.toLowerCase(),ko]));
+
+// Read short romanized names locally. Only show a guess when all syllables parse.
+// Indices follow Unicode Hangul composition order (19 initials, 21 vowels, 28 finals).
+const nameInitials={g:0,kk:1,n:2,d:3,tt:4,r:5,l:5,m:6,b:7,v:7,pp:8,s:9,sh:9,ss:10,'':11,j:12,z:12,jj:13,ch:14,k:15,t:16,p:17,f:17,h:18};
+const nameVowels={a:0,ae:1,ya:2,yae:3,eo:4,e:5,yeo:6,ye:7,o:8,wa:9,wae:10,oe:11,yo:12,u:13,wo:14,we:15,wi:16,yu:17,eu:18,ui:19,i:20,ee:20,oo:13,woo:13};
+const nameFinals={'':0,k:1,g:1,n:4,t:7,l:8,m:16,p:17,b:17,ng:21};
+function guessHangul(key){
+ if(!/^[a-z]{3,14}$/.test(key))return '';
+ const alternate=key.replace(/([^aeiou])([iy])$/,(_,c,v)=>c+(v==='y'?'i':'y'));
+ if(nameReadings.has(alternate))return nameReadings.get(alternate);
+ let rest=key.replace(/y$/,'i'),ko='';
+ while(rest&&ko.length<4){
+  const part=/^(ch|sh|kk|tt|pp|ss|jj|[gndrlmbvsjzktpfh])?(yae|yeo|wae|woo|ae|ya|eo|ye|wa|oe|yo|wo|we|wi|yu|eu|ui|ee|oo|[aeiou])/.exec(rest);
+  if(!part)return '';
+  const [,onset='',vowel]=part;
+  rest=rest.slice(onset.length+vowel.length);
+  // Leave an intervocalic consonant to start the next syllable.
+  const final=/^(?:ng(?=y[aeou])|(?:ng|[kgntlmpb])(?![aeiouyw]))/.exec(rest)?.[0]||'';
+  rest=rest.slice(final.length);
+  ko+=String.fromCharCode(0xAC00+(nameInitials[onset]*21+nameVowels[vowel])*28+nameFinals[final]);
+ }
+ return !rest&&ko.length>=2?ko:'';
+}
+function profileReading(value){
+ const input=displayName(value).normalize('NFKC').toLowerCase();
+ if(input===prefs.defaultName.toLowerCase())return {ko:profileNames[prefs.defaultName],kind:'original'};
+ const key=input.replace(/[\s-]+/g,'');
+ if(nameReadings.has(key))return {ko:nameReadings.get(key),kind:'known'};
+ const ko=guessHangul(key);
+ return {ko,kind:ko?'estimated':''};
+}
+const koreanName=value=>profileReading(value).ko;
 const iconStyleOf=options=>options?.iconStyle==='pro'?'pro':'reference';
 prefs.iconStyle=iconStyleOf(prefs);
 if(!Object.hasOwn(sorts,prefs.sort))prefs.sort='base';
@@ -1389,18 +1431,22 @@ const openPortrait=setupPortraitEditor();
 
 function settings(){
  modal('<h2 id="dialog-title">작업실 설정</h2><form id="settings-form">'+
- '<div class="profile-row"><button type="button" class="avatar" id="initial" aria-label="프로필 이미지 편집" aria-haspopup="dialog"></button><input aria-label="표시 이름" maxlength="32" placeholder="'+prefs.defaultName+'" id="nickname" value="'+escape(prefs.name)+'"><span id="profile-ko" hidden></span></div>'+
+ '<div class="profile-row"><button type="button" class="avatar" id="initial" aria-label="프로필 이미지 편집" aria-haspopup="dialog"></button><input aria-label="표시 이름" aria-describedby="profile-ko" maxlength="32" placeholder="'+prefs.defaultName+'" id="nickname" value="'+escape(prefs.name)+'"><span id="profile-ko" lang="ko" role="status" hidden></span></div>'+
  '<div class="portrait-controls"><button type="button" id="portrait-start" aria-haspopup="dialog">'+icon('photo')+'프로필 이미지 만들기</button><button type="button" id="portrait-remove" hidden>이니셜로 변경</button></div>'+
  '<p id="portrait-status" role="status"></p>'+
  iconPicker()+optionCheck('dark','다크 모드',isDark())+optionCheck('newtab','새 탭에서 앱 열기',prefs.newTab)+optionCheck('record','최근 사용 기록 저장',prefs.record)+
  '<button type="button" class="list-line danger" data-action="erase" '+(!Object.keys(historyMap).length?'disabled':'')+'>최근 사용 기록 지우기</button><p class="note">표시 이름과 프로필 이미지, 즐겨찾기, 최근 사용 기록은 이 브라우저에만 저장됩니다.</p><div class="actions"><button type="button" class="btn" data-action="close">취소</button><button class="btn primary">저장</button></div></form>');
- const nickname=$('#nickname'),remove=$('#portrait-remove');
+ const nickname=$('#nickname'),reading=$('#profile-ko'),remove=$('#portrait-remove');
  const preview=()=>{
-  const ko=koreanName(nickname.value);
+  const {ko,kind}=profileReading(nickname.value);
+  nickname.toggleAttribute('data-original',kind==='original');
   drawPortrait($('#initial'),nickname.value);
   remove.hidden=!portraitURL;
-  $('#profile-ko').textContent=ko;
-  $('#profile-ko').hidden=!ko;
+  reading.dataset.kind=kind;
+  reading.title=kind==='estimated'?'추정한 발음':kind==='original'?'처음 받은 이름':'';
+  reading.hidden=!ko;
+  reading.textContent=ko;
+  reading.setAttribute('aria-label',reading.title?ko+' · '+reading.title:ko);
  };
  $('#initial').onclick=$('#portrait-start').onclick=openPortrait;
  remove.onclick=async()=>{
@@ -1437,7 +1483,8 @@ function help(){
    <p class="help-name"><span>처음 받은 이름</span><b>${escape(original)} · ${escape(profileNames[original])}</b></p>
    <p>실명을 입력하거나 새 닉네임을 고민할 필요 없이 바로 작업을 시작할 수 있어요. 처음에 한국어와 영어로 함께 부르기 좋은 이름 ${Object.keys(profileNames).length}쌍 중 하나를 무작위로 골라 드립니다.</p>
    <p>이름은 이 브라우저에서만 쓰는 표시 이름입니다. 다른 사람과 같아도 괜찮고, 그대로 두어도 여섯 앱의 모든 기능을 쓸 수 있어요.</p>
-   <p>바꾸고 싶을 때는 오른쪽 위 프로필에서 이름을 수정하고 <b>저장</b>하세요. 이름 칸을 비우고 저장하면 처음 받은 이름으로 돌아갑니다.</p>${settingsButton}`)}
+   <p>오른쪽 위 프로필에 영문 이름을 입력하면 옆에 한글 발음이 표시됩니다. <b>처음 받은 이름</b>은 굵게, <i>발음을 추정한 이름</i>은 기울여 표시해요.</p>
+   <p>입력한 이름을 쓰려면 <b>저장</b>하세요. 이름 칸을 비우고 저장하면 처음 받은 이름으로 돌아갑니다.</p>${settingsButton}`)}
   ${topic('grid','레퍼런스 아이콘과 프로 아이콘은 어떻게 다른가요?',`
    <p><b>레퍼런스 아이콘 세트</b>는 각 앱 고유의 그림을 보여 줍니다. <b>프로 아이콘 세트</b>는 앱마다 다른 색과 영문 두 글자로 구분합니다. 어떤 세트를 골라도 기능은 같습니다.</p>
    <table class="help-icons"><caption class="sr">여섯 앱의 아이콘 비교</caption><thead><tr><th scope="col">앱</th><th scope="col">레퍼런스</th><th scope="col">프로</th></tr></thead><tbody>${rows}</tbody></table>
