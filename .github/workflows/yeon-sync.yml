@@ -6,7 +6,8 @@ on:
       - '.github/yeon/**'
       - '.github/workflows/yeon-sync.yml'
   schedule:
-    - cron: '3-58/5 * * * *'
+    # Keep the five-minute cadence off the top of the hour.
+    - cron: '3,8,13,18,23,28,33,38,43,48,53,58 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -21,6 +22,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - name: Report scheduler state and recent automatic starts
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/actions/workflows/yeon-sync.yml"
+          state=$(gh api "$api" --jq .state)
+          runs=$(gh api "$api/runs?event=schedule&per_page=6")
+          {
+            printf '### Scheduler · %s · triggered by %s\n\n' "$state" "$GITHUB_EVENT_NAME"
+            printf 'Scheduled runs recorded by GitHub · %s\n\n' "$(jq -r .total_count <<<"$runs")"
+            echo '| Run | Created (UTC) | Started (UTC) | Result |'
+            echo '| --- | --- | --- | --- |'
+            jq -r '.workflow_runs[] | "| [#\(.run_number)](\(.html_url)) | \(.created_at) | \(.run_started_at // "-") | \(.conclusion // .status) |"' <<<"$runs"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: main
