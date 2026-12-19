@@ -417,7 +417,7 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 .intro-tile .cover{transform:rotateY(-180deg);background:url('./assets/gallery.webp') var(--pos) no-repeat;background-size:460% 304%;animation:intro-cover .76s calc(.55s + var(--i)*.09s) cubic-bezier(.26,.78,.3,1) both}
 #icon-intro:not(.ready) .intro-tile>*{animation-play-state:paused}
 .icon-set .pick{
- display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-width:8em;min-height:clamp(36px,calc(var(--tile)*.49),50px);padding:.42em 1.15em;border-radius:999px;font-size:clamp(.925rem,calc(var(--tile)*.18),1.1rem);font-weight:650;line-height:1.35;
+ display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-width:12.5em;min-height:clamp(36px,calc(var(--tile)*.49),50px);padding:.42em .8em;border-radius:999px;font-size:clamp(.875rem,calc(var(--tile)*.18),1.1rem);font-weight:650;line-height:1.35;
  color:var(--selected);background:var(--paper);box-shadow:0 3px 13px #3936751a,0 0 0 1px #7966d324;transition:background .25s,color .25s,transform .25s;
 }
 .pick svg{height:1.18em;width:1.18em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -448,6 +448,17 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 @media(max-height:520px) and (orientation:landscape){
  .icon-stage{--tile:min(9vw,14dvh);--pad:calc(var(--tile)*.34);padding:10px 0}
  .intro-lines{display:none}.intro-mark{width:calc(var(--tile)*.8)}.icon-set{gap:calc(var(--tile)*.22)}
+}
+@media(max-height:520px) and (orientation:portrait){
+ .icon-stage{--tile:clamp(30px,calc(15dvh - 27px),52px);padding-block:10px}
+}
+@media(max-height:400px) and (orientation:landscape), (max-width:550px) and (orientation:landscape){
+ .icon-set{padding-inline:2.6vw}
+ .icon-set .pick{min-width:11.7em;padding-inline:.55em;font-size:.825rem;gap:.33em}
+}
+@media(max-width:400px) and (orientation:landscape){
+ .icon-stage{--tile:10vw;--gap:3vw}
+ .icon-set .pick{font-size:.775rem;min-width:11em}
 }
 @media(prefers-reduced-motion:reduce){.intro-tile .cover{display:none}}
 
@@ -1171,11 +1182,11 @@ function finishChoice(mode,save){
 }
 function presentIcons(){
  const art=(a,mode,i)=>'<span class="intro-tile" style="--i:'+i+';--pos:'+a.pos.replace(/^0%/,'18%').replace(/^100%/,'82%')+'"><span class="cover"></span><img src="'+logoPath(a,mode)+'" alt="" draggable="false"></span>';
- const panel=(mode,name,description)=>'<button type="button" class="icon-set" data-mode="'+mode+'" aria-label="'+name+' 아이콘 선택, '+description+'"><span class="intro-tiles" aria-hidden="true">'+apps.map((a,i)=>art(a,mode,i)).join('')+'</span><span class="pick">'+name+'<svg aria-hidden="true" viewBox="0 0 24 24"><path class="go-path" d="M4 12H20M13 5L20 12L13 19"/><path class="ok-path" d="M4 12L10 18L20 6"/></svg></span></button>';
+ const panel=(mode,name,description)=>'<button type="button" class="icon-set" data-mode="'+mode+'" aria-label="'+name+' 선택, '+description+'"><span class="intro-tiles" aria-hidden="true">'+apps.map((a,i)=>art(a,mode,i)).join('')+'</span><span class="pick">'+name+'<svg aria-hidden="true" viewBox="0 0 24 24"><path class="go-path" d="M4 12H20M13 5L20 12L13 19"/><path class="ok-path" d="M4 12L10 18L20 6"/></svg></span></button>';
  firstChoice.innerHTML='<div class="icon-stage" tabindex="-1" autofocus><img class="intro-mark" src="./yeony.svg" alt="">'+
   '<h2 id="icon-prompt">아이콘 세트를 선택해 주세요</h2>'+
   '<svg aria-hidden="true" class="intro-lines" viewBox="0 0 400 70" preserveAspectRatio="none"><path pathLength="1" d="M200 6V12Q200 35 170 35H27Q0 35 0 63"/><path pathLength="1" d="M200 6V12Q200 35 230 35H373Q400 35 400 63"/><circle cx="0" cy="64" r="3"/><circle cx="400" cy="64" r="3"/></svg>'+
-  '<div class="intro-options">'+panel('reference','레퍼런스','그림으로 앱 구분')+panel('pro','프로','영문 두 글자로 앱 구분')+'</div></div>';
+  '<div class="intro-options">'+panel('reference','레퍼런스 아이콘 세트','그림으로 앱 구분')+panel('pro','프로 아이콘 세트','영문 두 글자로 앱 구분')+'</div></div>';
  firstChoice.addEventListener('cancel',e=>e.preventDefault());
  firstChoice.addEventListener('click',e=>{
   const choice=e.target.closest('[data-mode]');
