@@ -10,6 +10,36 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" href="./pwa-icon-192.png">
 <title>Illustracy</title>
+<script>
+function savedStudioStyle(){
+ try{return JSON.parse(localStorage.getItem('yeony:prefs'))?.iconStyle==='pro'?'pro':'reference'}catch{return 'reference'}
+}
+const studioManifest=document.querySelector('link[rel="manifest"]');
+const studioTouch=document.querySelector('link[rel="apple-touch-icon"]');
+const studioTab=document.querySelector('link[rel="icon"]');
+const referenceTab={href:studioTab.getAttribute('href'),type:studioTab.type};
+const referenceTouch=studioTouch.getAttribute('href');
+function setStudioStyle(style){
+ const pro=style==='pro';
+ document.documentElement.dataset.iconStyle=style;
+ const manifest=pro?'./manifest-pro.webmanifest':'./manifest.webmanifest';
+ if(studioManifest.getAttribute('href')!==manifest)studioManifest.href=manifest;
+ studioTouch.href=pro?'./pro-icon-192.png':referenceTouch;
+ studioTab.type=pro?'image/png':referenceTab.type;
+ studioTab.href=pro?'./pro-icon-192.png':referenceTab.href;
+ const logo=document.querySelector('#studio-bar img');
+ if(logo)logo.src=studioTouch.href;
+}
+{
+ const url=new URL(location.href);
+ const style=url.searchParams.get('yeonyIcons');
+ if(style==='pro'||style==='reference'){
+  url.searchParams.delete('yeonyIcons');
+  try{history.replaceState(history.state,'',url)}catch{}
+  setStudioStyle(style);
+ }else setStudioStyle(savedStudioStyle());
+}
+</script>
 <style>
 
 *{box-sizing:border-box}
@@ -137,6 +167,24 @@ body:has(dialog[open]){overflow:hidden}
 .panel .article{margin:15px 0 20px}
 .panel .app-head{margin-bottom:16px}
 .panel .app-logo{width:50px;height:50px}
+img.reference-logo{background:var(--soft);object-fit:cover;outline:1px solid #80808022;outline-offset:-1px}
+.icon-picker{min-inline-size:0;margin:0;padding:0 0 14px;border:0}
+.icon-picker legend{font-size:.93rem;font-weight:650;padding:0 0 8px}
+.icon-choice{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:.9rem;font-weight:550;line-height:1.4;padding:10px 12px;border:1px solid var(--line-strong);border-radius:12px}
+.icon-choice+.icon-choice{margin-top:7px}
+.icon-choice:hover{background:var(--hover)}
+.icon-choice:has(input:checked){border-color:var(--accent);background:var(--tint);color:var(--selected)}
+.icon-choice:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.icon-choice input{margin:0;accent-color:var(--accent);width:16px;height:16px;flex:none;cursor:pointer}
+.icon-preview{display:flex;gap:5px;margin-left:auto}
+.icon-preview img{border-radius:6px;outline:1px solid #80808026;outline-offset:-1px}
+.icon-picker .note{margin:9px 0 0;line-height:1.5;word-break:keep-all}
+#settings-form .actions{position:sticky;bottom:0;background:var(--paper);padding:12px 0 8px;z-index:1}
+@media(max-width:440px){
+ .icon-choice{display:grid;grid-template-columns:16px 1fr;gap:7px 9px}
+ .icon-preview{grid-column:2;margin:0;gap:clamp(3px,1.7vw,8px)}
+ .icon-preview img{width:min(7vw,26px);height:auto}
+}
 .panel .title{font-size:1.35rem;margin:0}
 .panel .actions{justify-content:flex-end;padding-top:20px;gap:9px;flex-wrap:wrap}
 .panel .actions .btn{min-height:39px}
@@ -415,7 +463,8 @@ function toast(msg){
 
 const dlg=$('#dialog');
 let installEvent=null,toastTimer;
-const appLogo=()=>'<img src="./apple-touch-icon.png" width="44" height="44" alt="">';
+const appLogo=()=>'<img src="'+escape(studioTouch.href)+'" style="border-radius:11px" width="44" height="44" alt="">';
+$('#studio-bar img').src=studioTouch.href;
 function modal(html){
  dlg.innerHTML='<button type="button" aria-label="닫기" class="symbol close">'+icon('close')+'</button><div class="panel">'+html+'</div>';
  dlg.querySelector('.close').onclick=()=>dlg.close();
@@ -476,8 +525,10 @@ function setupTarget(a){
  const current=isStudio||!a;
  const analog=a&&a.id==='analog-soul';
  const base=!a?setupHome:new URL(a.id+'/',setupHome).href;
- const url=a?new URL('studio.html',base).href:base;
- return {name,current,url,manifest:new URL('manifest.webmanifest',base).href,analog};
+ const pro=a&&(isStudio?document.documentElement.dataset.iconStyle==='pro':typeof prefs!=='undefined'&&prefs.iconStyle==='pro');
+ const url=a?new URL(pro?'studio.html?yeonyIcons=pro':'studio.html',base).href:base;
+ const manifest=new URL(pro?'manifest-pro.webmanifest':'manifest.webmanifest',base).href;
+ return {name,current,url,manifest,analog};
 }
 function setupMessage(text){
  const status=$('#setup-status');
@@ -659,6 +710,14 @@ function startEditor(){
  frame.src='./illustracy.html'+location.search+location.hash;
 }
 $('#install').onclick=()=>installGuide(app);
+window.addEventListener('storage',e=>{
+ if(e.key!==null&&e.key!=='yeony:prefs')return;
+ const mode=savedStudioStyle();
+ if(mode===document.documentElement.dataset.iconStyle)return;
+ setStudioStyle(mode);
+ installEvent=null;
+ if(dlg.open&&$('#setup-intro'))installGuide(app);
+});
 function showUpdate(){
  const pending=ownReg?.active&&ownReg.waiting;
  $('#apply').hidden=!pending;

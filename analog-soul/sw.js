@@ -1,8 +1,8 @@
 /* Install bundle. Cache only named application assets, never user requests. */
 'use strict';
-const VERSION = "88663584a86d61c2";
+const VERSION = "50fc85b47a34c60d";
 const APP = "suite-analog-soul";
-const FILES = ["analog-soul-dsp.html","analog-soul-engineering.html","analog-soul-guide.html","analog-soul-internals.html","analog-soul-manual.html","analog-soul-plain.html","apple-touch-icon.png","manifest.webmanifest","pwa-icon-192.png","pwa-icon-512.png","pwa-icon-maskable.png","studio.html"];
+const FILES = ["analog-soul-dsp.html","analog-soul-engineering.html","analog-soul-guide.html","analog-soul-internals.html","analog-soul-manual.html","analog-soul-plain.html","apple-touch-icon.png","manifest-pro.webmanifest","manifest.webmanifest","pro-icon-192.png","pro-icon-512.png","pwa-icon-192.png","pwa-icon-512.png","pwa-icon-maskable.png","studio.html"];
 const MODELS = {};
 const SCOPE = self.registration.scope;
 const PREFIX = 'velvitty-pwa:' + APP + ':' + encodeURIComponent(SCOPE) + ':';

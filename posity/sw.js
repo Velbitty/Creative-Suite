@@ -1,8 +1,8 @@
 /* Install bundle. Cache only named application assets, never user requests. */
 'use strict';
-const VERSION = "60047ab078568482";
+const VERSION = "0365447f1d45f939";
 const APP = "suite-posity";
-const FILES = ["apple-touch-icon.png","information.html","manifest.webmanifest","negative-printer.html","posity.html","pwa-icon-192.png","pwa-icon-512.png","pwa-icon-maskable.png","studio.html"];
+const FILES = ["apple-touch-icon.png","information.html","manifest-pro.webmanifest","manifest.webmanifest","negative-printer.html","posity.html","pro-icon-192.png","pro-icon-512.png","pwa-icon-192.png","pwa-icon-512.png","pwa-icon-maskable.png","studio.html"];
 const MODELS = {};
 const SCOPE = self.registration.scope;
 const PREFIX = 'velvitty-pwa:' + APP + ':' + encodeURIComponent(SCOPE) + ':';

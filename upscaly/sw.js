@@ -1,8 +1,8 @@
 /* Install bundle. Cache only named application assets, never user requests. */
 'use strict';
-const VERSION = "2b7e94798ad00888";
+const VERSION = "ef9c0d76e8c78547";
 const APP = "suite-upscaly";
-const FILES = ["apple-touch-icon.png","help.html","instruction.html","manifest.webmanifest","paper.html","pwa-icon-192.png","pwa-icon-512.png","pwa-icon-maskable.png","studio.html","upscaler.html"];
+const FILES = ["apple-touch-icon.png","help.html","instruction.html","manifest-pro.webmanifest","manifest.webmanifest","paper.html","pro-icon-192.png","pro-icon-512.png","pwa-icon-192.png","pwa-icon-512.png","pwa-icon-maskable.png","studio.html","upscaler.html"];
 const MODELS = {};
 const SCOPE = self.registration.scope;
 const PREFIX = 'velvitty-pwa:' + APP + ':' + encodeURIComponent(SCOPE) + ':';
