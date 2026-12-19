@@ -471,6 +471,14 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 #profile-ko{color:var(--sub);font-size:.88rem;white-space:nowrap;font-weight:400;font-style:normal}
 #nickname[data-original],#profile-ko[data-kind=original]{font-weight:700;color:var(--ink)}
 #profile-ko[data-kind=estimated]{font-style:italic;font-synthesis:style}
+#owner-controls{display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;margin:4px 0 6px 55px;padding:8px 12px;background:var(--soft);color:var(--sub);border-radius:10px;font-size:.85rem;line-height:1.55;word-break:keep-all}
+#owner-controls button{min-height:34px;font-weight:600;color:var(--selected)}
+#owner-controls button:hover{text-decoration:underline}
+#owner-controls #owner-forget{color:var(--sub);font-weight:500}
+#owner-controls button:disabled{opacity:.65;cursor:progress}
+#owner-status[data-state=verified]{color:var(--ink)}
+#nickname[aria-invalid=true]{border-color:var(--selected)}
+@media(max-width:420px){#owner-controls{margin-left:0}}
 .topbar .brand>img{display:block;flex:none;aspect-ratio:1;object-fit:contain}
 .topbar .brand:focus-visible{outline:none}
 .topbar .brand:focus-visible>img{outline:2px solid var(--selected);outline-offset:-1px}
@@ -818,15 +826,90 @@ const profileNames={
  Minsong:'민송', Seorim:'서림', Yunseong:'윤성', Daol:'다올', Yeso:'예소', Seolbin:'설빈', Junyoung:'준영', Hyejun:'혜준',
  Heeji:'희지', Chayun:'차윤', Mir:'미르', Sehwa:'세화', Sihu:'시후', Juno:'준오', Seonjae:'선재', Teo:'태오'
 };
+// Only the exact operator aliases are reserved. Ignore case, padding and invisible format characters.
+function isOwnerName(value){
+ const key=value.normalize('NFKC').replace(/\p{Default_Ignorable_Code_Point}/gu,'').trim().toLowerCase();
+ return /^(?:yeony|yeon|velbitty|belbitty|belvitty|velvitty|mytyl|tyltyl|keysoft)$/.test(key);
+}
+// Only the public verification key ships with the Suite. Never cache the owner's file.
+// An enrollment signs a new, non-exportable browser key, scoped to this origin and purpose.
+const ownerAccess=(()=>{
+ const ownerPublicKey='MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEKMcoIZEZEb5V4AOOb7fYJSs9PGpiSUSVYpYcKIydrt2A8uhCQFBHYDivp4sHOtl40WA3jsZfAXntopxk6SIiew==';
+ const ec={name:'ECDSA',namedCurve:'P-256'},sig={name:'ECDSA',hash:'SHA-256'};
+ const bytes=base64=>Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
+ const decodePublic=raw=>crypto.subtle.importKey('spki',raw,ec,false,['verify']);
+ const certificate=spki=>{
+  const context=new TextEncoder().encode('yeon.pro/owner-v1\0'+location.origin+'\0');
+  return new Uint8Array([...context,...spki]);
+ };
+ function record(value){
+  return new Promise((resolve,reject)=>{
+   const request=indexedDB.open('yeony-suite-owner',1);
+   request.onupgradeneeded=()=>request.result.createObjectStore('proof');
+   request.onerror=()=>reject(request.error);
+   request.onsuccess=()=>{
+    const db=request.result;
+    try{
+     const tx=db.transaction('proof',value===undefined?'readonly':'readwrite');
+     const store=tx.objectStore('proof');
+     const op=value===undefined?store.get('browser'):value===null?store.delete('browser'):store.put(value,'browser');
+     tx.oncomplete=()=>resolve(op.result);
+     tx.onabort=()=>reject(tx.error);
+    }catch(error){reject(error)}
+    finally{db.close()}
+   };
+  });
+ }
+ async function verify(proof){
+  if(!proof||proof.key?.type!=='private'||proof.key.extractable!==false||
+     !(proof.spki instanceof Uint8Array)||proof.spki.length!==91||
+     !(proof.signature instanceof Uint8Array)||proof.signature.length!==64)return false;
+  const root=await decodePublic(bytes(ownerPublicKey));
+  if(!await crypto.subtle.verify(sig,root,proof.signature,certificate(proof.spki)))return false;
+  const challenge=crypto.getRandomValues(new Uint8Array(32));
+  const response=await crypto.subtle.sign(sig,proof.key,challenge);
+  return crypto.subtle.verify(sig,await decodePublic(proof.spki),response,challenge);
+ }
+ let verified=false,revision=0;
+ async function restore(){
+  const id=++revision;
+  let valid=false;
+  try{valid=await verify(await record())}catch{} // Storage unavailable or invalid. Fail closed.
+  if(id===revision)verified=valid;
+  return verified;
+ }
+ async function enroll(file){
+  if(!file||file.size>2048||!file.size)throw Error('Invalid file');
+  const data=JSON.parse(await file.text());
+  if(data?.format!=='yeon.pro/owner-v1'||typeof data.privateKey!=='string')throw Error('Invalid format');
+  const master=await crypto.subtle.importKey('pkcs8',bytes(data.privateKey),ec,false,['sign']);
+  const pair=await crypto.subtle.generateKey(ec,false,['sign','verify']);
+  const spki=new Uint8Array(await crypto.subtle.exportKey('spki',pair.publicKey));
+  const signature=new Uint8Array(await crypto.subtle.sign(sig,master,certificate(spki)));
+  const proof={key:pair.privateKey,spki,signature};
+  if(!await verify(proof))throw Error('Wrong owner');
+  await record(proof);
+  if(!await restore())throw Error('Browser key unavailable');
+  storage.set('owner-change',Date.now());
+ }
+ async function forget(){
+  await record(null);
+  ++revision;verified=false;
+  storage.set('owner-change',Date.now());
+ }
+ return Object.freeze({verified:()=>verified,restore,enroll,forget});
+})();
+const allowedName=name=>!isOwnerName(name)||ownerAccess.verified();
+const checkedName=(name,fallback)=>allowedName(name)?name:fallback;
 function chooseProfileName(){
- const names=Object.keys(profileNames);
+ const names=Object.keys(profileNames).filter(name=>!isOwnerName(name));
  // Discard the incomplete final group so every name has equal odds.
  const limit=65536-(65536%names.length);
  const draw=new Uint16Array(1);
  do{crypto.getRandomValues(draw)}while(draw[0]>=limit);
  return names[draw[0]%names.length];
 }
-const validDefault=name=>typeof name==='string'&&Object.hasOwn(profileNames,name);
+const validDefault=name=>typeof name==='string'&&Object.hasOwn(profileNames,name)&&!isOwnerName(name);
 function loadProfile(){
  const saved=storage.get('prefs',{})||{};
  const assigned=validDefault(saved.defaultName);
@@ -837,7 +920,8 @@ function loadProfile(){
  const result={...saved,defaultName,name};
  // Don't persist a provisional icon style before the first-run choice.
  if(!assigned||name!==saved.name)storage.set('prefs',result);
- return result;
+ // Show the assigned name until this browser proves it owns its enrolled key.
+ return {...result,name:checkedName(name,defaultName)};
 }
 const prefs={view:'grid',sort:'base',newTab:true,record:true,...loadProfile()};
 const displayName=value=>value.trim()||prefs.defaultName;
@@ -892,7 +976,7 @@ const menu=$('#menu'),dlg=$('#dialog'),query=$('#query'),out=$('#apps');
 const escape=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const onPhone=()=>matchMedia('(max-width:700px)').matches;
-const savePrefs=()=>storage.set('prefs',prefs);
+const savePrefs=()=>allowedName(prefs.name)&&storage.set('prefs',prefs);
 const isDark=()=>document.documentElement.dataset.theme==='dark';
 const iconLabel=(button,name,svg)=>{button.innerHTML=icon(svg);button.title=name;button.setAttribute('aria-label',name)};
 function theme(dark,save=true){
@@ -906,6 +990,7 @@ function toast(msg){
  toastTimer=setTimeout(()=>{$('#toast').hidden=true},2300)
 }
 function profile(){
+ if(!allowedName(prefs.name))prefs.name=prefs.defaultName;
  const ko=koreanName(prefs.name);
  const label=prefs.name+(ko?' ('+ko+')':'');
  drawPortrait($('#avatar'),prefs.name);
@@ -1429,15 +1514,48 @@ function setupPortraitEditor(){
 }
 const openPortrait=setupPortraitEditor();
 
+function syncProfileName(saved=storage.get('prefs',{})){
+ const field=$('#dialog[open] #nickname'),untouched=field&&field.value===prefs.name;
+ if(validDefault(saved?.defaultName)&&typeof saved.name==='string'&&saved.name.trim()){
+  prefs.defaultName=saved.defaultName;
+  prefs.name=checkedName(saved.name.trim(),prefs.defaultName);
+ }
+ profile();
+ if(field){
+  if(untouched)field.value=prefs.name;
+  field.placeholder=prefs.defaultName;
+  field.oninput();
+ }
+}
+async function restoreOwner(){
+ await ownerAccess.restore();
+ syncProfileName();
+}
 function settings(){
  modal('<h2 id="dialog-title">작업실 설정</h2><form id="settings-form">'+
- '<div class="profile-row"><button type="button" class="avatar" id="initial" aria-label="프로필 이미지 편집" aria-haspopup="dialog"></button><input aria-label="표시 이름" aria-describedby="profile-ko" maxlength="32" placeholder="'+prefs.defaultName+'" id="nickname" value="'+escape(prefs.name)+'"><span id="profile-ko" lang="ko" role="status" hidden></span></div>'+
+ '<div class="profile-row"><button type="button" class="avatar" id="initial" aria-label="프로필 이미지 편집" aria-haspopup="dialog"></button><input aria-label="표시 이름" aria-describedby="profile-ko owner-status" maxlength="32" placeholder="'+prefs.defaultName+'" id="nickname" value="'+escape(prefs.name)+'"><span id="profile-ko" lang="ko" role="status" hidden></span></div>'+
+ '<div id="owner-controls" hidden><span id="owner-status" role="status"></span><button id="owner-choose" type="button">인증 파일 선택</button><button id="owner-forget" type="button" hidden>이 브라우저 인증 해제</button><input id="owner-file" type="file" accept=".json,application/json" hidden></div>'+
  '<div class="portrait-controls"><button type="button" id="portrait-start" aria-haspopup="dialog">'+icon('photo')+'프로필 이미지 만들기</button><button type="button" id="portrait-remove" hidden>이니셜로 변경</button></div>'+
  '<p id="portrait-status" role="status"></p>'+
  iconPicker()+optionCheck('dark','다크 모드',isDark())+optionCheck('newtab','새 탭에서 앱 열기',prefs.newTab)+optionCheck('record','최근 사용 기록 저장',prefs.record)+
  '<button type="button" class="list-line danger" data-action="erase" '+(!Object.keys(historyMap).length?'disabled':'')+'>최근 사용 기록 지우기</button><p class="note">표시 이름과 프로필 이미지, 즐겨찾기, 최근 사용 기록은 이 브라우저에만 저장됩니다.</p><div class="actions"><button type="button" class="btn" data-action="close">취소</button><button class="btn primary">저장</button></div></form>');
  const nickname=$('#nickname'),reading=$('#profile-ko'),remove=$('#portrait-remove');
+ const form=$('#settings-form'),save=form.querySelector('button.primary');
+ const panel=$('#owner-controls'),status=$('#owner-status'),picker=$('#owner-file');
+ const choose=$('#owner-choose'),forget=$('#owner-forget');
+ let busy=false,problem='';
+ function ownerControls(){
+  const authorized=ownerAccess.verified(),locked=!allowedName(nickname.value);
+  panel.hidden=!locked&&!authorized&&!busy&&!problem;
+  save.disabled=busy||locked;
+  nickname.setAttribute('aria-invalid',String(locked));
+  choose.hidden=authorized;forget.hidden=!authorized;
+  choose.disabled=forget.disabled=busy;
+  status.dataset.state=busy?'busy':problem?'error':authorized?'verified':locked?'locked':'';
+  status.textContent=busy?'확인 중…':problem||(authorized?'운영자 인증 완료':locked?'운영자 전용 이름입니다. 인증 파일은 이 기기에서만 읽습니다.':'');
+ }
  const preview=()=>{
+  problem='';ownerControls();
   const {ko,kind}=profileReading(nickname.value);
   nickname.toggleAttribute('data-original',kind==='original');
   drawPortrait($('#initial'),nickname.value);
@@ -1447,6 +1565,26 @@ function settings(){
   reading.hidden=!ko;
   reading.textContent=ko;
   reading.setAttribute('aria-label',reading.title?ko+' · '+reading.title:ko);
+ };
+ choose.onclick=()=>picker.click();
+ picker.onchange=async()=>{
+  const file=picker.files[0];picker.value='';
+  if(!file||busy||ownerAccess.verified())return;
+  busy=true;problem='';ownerControls();
+  try{await ownerAccess.enroll(file)}
+  catch{problem='인증하지 못했습니다. 파일과 브라우저 저장 권한을 확인해 주세요.'}
+  finally{busy=false;ownerControls()}
+ };
+ forget.onclick=async()=>{
+  if(busy||!confirm('이 브라우저의 인증을 해제할까요? 전용 이름을 쓰고 있다면 처음 받은 이름으로 돌아갑니다.'))return;
+  busy=true;problem='';ownerControls();
+  try{
+   await ownerAccess.forget();
+   if(isOwnerName(prefs.name)){prefs.name=prefs.defaultName;savePrefs()}
+   if(isOwnerName(nickname.value))nickname.value=prefs.name;
+   profile();preview();toast('이 브라우저의 인증을 해제했습니다.');
+  }catch{problem='인증을 해제하지 못했습니다. 브라우저 저장 권한을 확인해 주세요.'}
+  finally{busy=false;ownerControls()}
  };
  $('#initial').onclick=$('#portrait-start').onclick=openPortrait;
  remove.onclick=async()=>{
@@ -1458,9 +1596,18 @@ function settings(){
  };
  nickname.oninput=preview;
  preview();
- $('#settings-form').onsubmit=e=>{
-  e.preventDefault();prefs.name=displayName(nickname.value);prefs.newTab=$('#newtab').checked;prefs.record=$('#record').checked;
-  prefs.iconStyle=iconStyleOf({iconStyle:e.currentTarget.elements.iconStyle.value});
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  const next=displayName(nickname.value);
+  if(busy||!allowedName(next)){ownerControls();return}
+  if(isOwnerName(next)){
+   busy=true;ownerControls();
+   const valid=await ownerAccess.restore();
+   busy=false;ownerControls();
+   if(!valid||!dlg.open||!form.isConnected||displayName(nickname.value)!==next)return;
+  }
+  prefs.name=next;prefs.newTab=$('#newtab').checked;prefs.record=$('#record').checked;
+  prefs.iconStyle=iconStyleOf({iconStyle:form.elements.iconStyle.value});
   theme($('#dark').checked);profile();const saved=savePrefs();render();dlg.close();toast(saved?'설정을 저장했습니다.':'현재 창에 설정을 적용했습니다.')
  }
 }
@@ -1806,16 +1953,10 @@ window.addEventListener('scroll',()=>closeMenu(),{passive:true});
 window.addEventListener('online',connection);window.addEventListener('offline',connection);
 window.addEventListener('storage',e=>{
  if(e.key==='yeony:portrait-change'||e.key===null)restorePortrait();
+ if(e.key==='yeony:owner-change'||e.key===null)restoreOwner();
  if(e.key==='yeony:prefs'||e.key===null){
   const saved=storage.get('prefs',{})||{};
-  if(validDefault(saved.defaultName)&&typeof saved.name==='string'&&saved.name.trim()){
-   const field=$('#nickname');
-   const untouched=field&&field.value===prefs.name;
-   prefs.defaultName=saved.defaultName;
-   prefs.name=saved.name;
-   profile();
-   if(untouched){field.value=prefs.name;field.placeholder=prefs.defaultName;field.oninput()}
-  }
+  syncProfileName(saved);
   if($('#icon-intro').open&&['reference','pro'].includes(saved.iconStyle)){
    finishChoice(saved.iconStyle,false);return;
   }
@@ -2068,7 +2209,8 @@ const params=new URLSearchParams(location.search);
 if(byId(params.get('open'))){
  location.replace(launchTarget(byId(params.get('open'))));
 }else{
-$('#install').hidden=standalone();theme(isDark(),false);profile();restorePortrait();setupNav();connection();
+$('#install').hidden=standalone();theme(isDark(),false);profile();restorePortrait();restoreOwner();setupNav();connection();
+window.addEventListener('pageshow',e=>{if(e.persisted)restoreOwner()});
 const destination=params.get('view');
 if(Object.hasOwn(pages,destination))active=destination;
 render();
