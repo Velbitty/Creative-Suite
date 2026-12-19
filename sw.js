@@ -1,9 +1,9 @@
 'use strict';
 const prefix = 'yeony-suite-';
-const version = prefix + 'f4facda95707';
+const version = prefix + 'bd4f207cd871';
 const home = new URL('./',self.registration.scope).href;
 const manuals = ["analog-soul/analog-soul-engineering.html","analog-soul/analog-soul-guide.html","analog-soul/analog-soul-internals.html","analog-soul/analog-soul-manual.html","analog-soul/analog-soul-plain.html","analog-soul/pro-icon-192.png","analog-soul/reference-icon-192.png","analog-soul/studio.html","chordity/pro-icon-192.png","chordity/reference-icon-192.png","chordity/studio.html","illustracy/pro-icon-192.png","illustracy/reference-icon-192.png","illustracy/studio.html","manuals/chordity/information.html","manuals/chordity/license.html","manuals/chordity/manual.html","manuals/illustracy/illustracy-help.html","manuals/posity/changelog.html","manuals/posity/information.html","manuals/posty/license.html","manuals/posty/manual.html","manuals/upscaly/help.html","manuals/upscaly/instruction.html","manuals/upscaly/paper.html","posity/pro-icon-192.png","posity/reference-icon-192.png","posity/studio.html","posty/pro-icon-192.png","posty/reference-icon-192.png","posty/studio.html","upscaly/pro-icon-192.png","upscaly/reference-icon-192.png","upscaly/studio.html"];
-const files = [...manuals,'./','./assets/gallery.webp','./yeony.svg','./assets/icon-180.png','./assets/icon-192.png','./assets/icon-512.png','./manifest.webmanifest','./analog-soul/analog-soul-dsp.html'].map(path=>new URL(path,home).href);
+const files = [...manuals,'./','./assets/gallery.webp','./yeony.svg','./assets/icon-180.png','./assets/icon-192.png','./assets/icon-512.png','./assets/yeony-192.png','./assets/yeony-512.png','./manifest.webmanifest','./analog-soul/analog-soul-dsp.html'].map(path=>new URL(path,home).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(version);
  await Promise.all(files.map(async url=>{
