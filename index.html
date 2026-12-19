@@ -11,8 +11,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="canonical" href="https://yeon.pro/">
 <link rel="manifest" crossorigin="use-credentials" href="./manifest.webmanifest">
-<link rel="icon" href="./yeony.svg?v=square3" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./assets/icon-180.png?v=square3">
+<link rel="icon" href="./assets/icon-192.png?v=073e7a66" type="image/png" sizes="192x192">
+<link rel="icon" href="./assets/yeony-073e7a66.webp" type="image/webp" sizes="1254x1254">
+<link rel="apple-touch-icon" href="./assets/icon-180.png?v=073e7a66">
 <title>Yeony Pro Creative Suite</title>
 <script>if(new URLSearchParams(location.search).get('open')==='analog-soul')document.documentElement.classList.add('launching');try{if(localStorage.getItem('yeony:theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
 <script>
@@ -465,7 +466,10 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 @media(prefers-reduced-motion:reduce){#icon-intro *{transition:none!important;animation:none!important}}
 </style>
 <style>
-/* Square Suite icon with the wide infinity artwork centered inside. */
+/* Keep the full square artwork and focus the symbol inside the home link. */
+.topbar .brand>img{display:block;flex:none;aspect-ratio:1;object-fit:contain}
+.topbar .brand:focus-visible{outline:none}
+.topbar .brand:focus-visible>img{outline:3px solid var(--selected);outline-offset:2px}
 .setup-head>img[src="./yeony.svg"]{height:auto;aspect-ratio:1}
 /* The Suite update controls do not belong to the embedded app pages. */
 #suite-release{display:flex;align-items:center;gap:13px;padding:13px 16px;border:1px solid var(--line);background:linear-gradient(105deg,var(--paper),var(--tint));color:var(--ink);flex-wrap:wrap}
@@ -485,7 +489,7 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 <body>
 <header class="topbar">
 <button id="drawer" class="symbol menu-btn mobile-only" data-icon="menu" aria-label="메뉴" aria-expanded="false" aria-controls="sidebar"></button>
-<a class="brand" href="./" aria-label="Yeony Pro Creative Suite 홈"><img src="./yeony.svg?v=square3" width="42" height="42" alt=""><span style="letter-spacing:-.035em">Yeony Pro<span class="suffix" style="font-size:.88em;letter-spacing:.014em;margin-left:.36em">Creative Suite</span></span></a>
+<a class="brand" href="./" aria-label="Yeony Pro Creative Suite 홈"><img src="./assets/yeony-073e7a66.webp" width="42" height="42" alt=""><span style="letter-spacing:-.035em">Yeony Pro<span class="suffix" style="font-size:.88em;letter-spacing:.014em;margin-left:.36em">Creative Suite</span></span></a>
 <form class="search" role="search">
 <span data-icon="search"></span>
 <input aria-label="앱 및 기능 검색" placeholder="앱 및 기능 검색" type="search" id="query" autocomplete="off" spellcheck="false">
@@ -513,7 +517,7 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 </aside>
 <main><div class="workspace">
 <section class="banner" id="suite-release" aria-label="Yeony Pro 업데이트" hidden>
- <img src="./yeony.svg" width="36" height="36" alt="">
+ <img src="./assets/yeony-073e7a66.webp" width="36" height="36" alt="">
  <strong id="suite-release-message" role="status"></strong>
  <button type="button" class="btn primary" id="suite-apply" aria-label="스위트 업데이트">업데이트</button>
 </section>
