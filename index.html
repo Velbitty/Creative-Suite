@@ -473,6 +473,66 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 .topbar .brand:focus-visible{outline:none}
 .topbar .brand:focus-visible>img{outline:2px solid var(--selected);outline-offset:-1px}
 .setup-head>img[src="./yeony.svg"]{height:auto;aspect-ratio:1}
+/* The avatar and the editor show the same inscribed circle. */
+.avatar:has(img){background:transparent;box-shadow:none}
+.avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none}
+#settings-form .profile-row{margin-bottom:6px}
+.portrait-controls{display:flex;align-items:center;flex-wrap:wrap;gap:0 16px;margin:0 0 14px 55px}
+.portrait-controls button,#crop-reset,#crop-change{display:inline-flex;align-items:center;gap:6px;color:var(--selected);font-size:.86rem;font-weight:600;min-height:36px}
+.portrait-controls button:hover,#crop-reset:hover,#crop-change:hover{text-decoration:underline}
+.portrait-controls .ico,#crop-change .ico{width:17px;height:17px}
+#portrait-remove{color:var(--sub);font-weight:500}
+#portrait-status:not(:empty){font-size:.82rem;color:var(--sub);margin:-7px 0 12px}
+#portrait-editor{width:min(468px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+#portrait-editor::backdrop{background:#16152573;backdrop-filter:blur(6px)}
+#portrait-editor .panel{padding:23px 26px 22px}
+#portrait-editor h2{margin-bottom:3px}
+#portrait-editor .crop-note{font-size:.875rem;line-height:1.55;margin-bottom:17px}
+.crop-frame{width:min(100%,max(196px,100dvh - 302px));aspect-ratio:1;position:relative;overflow:hidden;isolation:isolate;margin:auto;background:repeating-conic-gradient(var(--paper) 0 25%,var(--line) 25% 50%) 0 0/20px 20px;user-select:none;-webkit-user-select:none;touch-action:none}
+.crop-frame:focus-within,.crop-frame.dragging{outline:3px solid var(--selected);outline-offset:3px}
+#crop-canvas,.crop-guides,#crop-choose{position:absolute;inset:0;width:100%;height:100%}
+#crop-canvas{outline:none;touch-action:none;cursor:grab}
+#crop-canvas:active{cursor:grabbing}
+.crop-guides,.crop-frame::after{pointer-events:none}
+.crop-guides{filter:drop-shadow(0 1px 1px #111322a8)}
+.crop-frame::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px #fff, inset 0 0 0 3px #11132255,0 0 0 500px #1013227d}
+.crop-frame:has(#crop-choose:not([hidden])){background:linear-gradient(140deg,#42567b,#544784 58%,#333452)}
+#crop-choose{display:grid;place-items:center;outline:none}
+#crop-choose span{background:#fff;color:#4430bb;box-shadow:0 4px 18px #1e123f33;min-height:44px}
+#crop-progress{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:max-content;max-width:85%;z-index:1;background:#25203df2;color:white;padding:9px 15px;font-size:.85rem;border-radius:20px;text-align:center}
+#portrait-editor[aria-busy=true] #crop-choose{visibility:hidden}
+#crop-choose:hover span{background:#f3f1ff}
+#crop-tools{display:flex;align-items:center;gap:8px;margin:11px auto 0}
+#crop-tools .symbol{width:34px;height:36px;font-size:1.23rem}
+#crop-zoom{margin:0;min-width:0;width:0;flex:1;height:34px;cursor:pointer;accent-color:var(--accent)}
+#crop-level{min-width:4ch;text-align:right;font-size:.83rem;font-variant-numeric:tabular-nums;color:var(--sub)}
+#crop-reset{margin-left:7px}
+#portrait-editor .actions{padding-top:15px;gap:9px}
+#crop-change{margin-right:auto}
+#portrait-editor button:disabled{opacity:.48;cursor:default}
+#portrait-editor .crop-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px;color:var(--sub);font-size:.8rem;line-height:1.5}
+.crop-meta span{white-space:nowrap;font-variant-numeric:tabular-nums}
+#portrait-editor #crop-error:not(:empty){color:var(--ink);font-size:.85rem;background:var(--soft);padding:7px 10px;margin-top:8px;border-radius:9px}
+@media(max-width:480px),(max-height:680px){
+ #portrait-editor .panel{padding:19px 18px}
+ #portrait-editor .crop-note{margin-bottom:12px;font-size:.82rem}
+ #portrait-editor .actions .btn{padding-inline:14px}
+ #crop-tools{gap:4px}
+ .portrait-controls{margin-left:0;gap:0 13px}
+}
+@media(max-width:355px){
+ #crop-change .ico{display:none}
+ #portrait-editor .actions{gap:6px}
+ #portrait-editor .actions .btn{padding-inline:11px}
+ #portrait-editor h2{font-size:1.12rem}
+ #portrait-editor .crop-meta{font-size:.74rem}
+}
+@media(orientation:landscape) and (max-height:520px) and (min-width:620px){
+ #portrait-editor{width:min(730px,calc(100vw - 24px))}
+ #portrait-editor .panel{display:grid;grid-template-columns:min(46%,max(210px,100dvh - 70px)) 1fr;align-items:center;gap:0 20px}
+ #portrait-editor .panel>*{grid-column:2}
+ #portrait-editor .crop-frame{grid-column:1;grid-row:1/7;width:100%}
+}
 /* The Suite update controls do not belong to the embedded app pages. */
 #suite-release{display:flex;align-items:center;gap:13px;padding:13px 16px;border:1px solid var(--line);background:linear-gradient(105deg,var(--paper),var(--tint));color:var(--ink);flex-wrap:wrap}
 #suite-release img{flex:none}
@@ -542,6 +602,35 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 <div class="menu" id="menu" hidden></div>
 <dialog id="icon-intro" aria-labelledby="icon-prompt"></dialog>
 <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<dialog id="portrait-editor" aria-labelledby="crop-title" aria-describedby="crop-help">
+ <button type="button" class="symbol close" id="crop-close" aria-label="닫기" data-icon="close"></button>
+ <div class="panel">
+  <h2 id="crop-title">프로필 이미지 만들기</h2>
+  <p class="crop-note" id="crop-help">원 안쪽이 프로필에 표시됩니다. 이미지를 끌어 위치를 맞추세요.</p>
+  <div class="crop-frame" id="crop-frame">
+   <canvas id="crop-canvas" width="512" height="512" tabindex="0" hidden aria-label="이미지 위치 조절" aria-describedby="crop-keys"></canvas>
+   <svg class="crop-guides" aria-hidden="true" viewBox="0 0 512 512"><path d="M0 0L512 512M0 512L512 0" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+   <button type="button" id="crop-choose" autofocus><span class="btn"><i data-icon="photo"></i>이미지 선택</span></button>
+   <span id="crop-progress" role="status" hidden></span>
+   <span id="crop-keys" class="sr">방향키로 이미지를 이동하고 더하기와 빼기 키로 확대하거나 축소하세요.</span>
+   <input type="file" id="portrait-file" accept="image/*" hidden aria-label="프로필에 쓸 이미지 선택">
+  </div>
+  <div id="crop-tools" hidden>
+   <button type="button" class="symbol" id="crop-less" aria-label="축소">−</button>
+   <input type="range" id="crop-zoom" min="100" max="500" step="1" value="100" aria-label="이미지 배율">
+   <button type="button" class="symbol" id="crop-more" aria-label="확대">+</button>
+   <output id="crop-level" for="crop-zoom">100%</output>
+   <button type="button" id="crop-reset">초기화</button>
+  </div>
+  <p class="crop-meta"><span>512 × 512 px</span>이 브라우저에만 저장됩니다.</p>
+  <p id="crop-error" role="alert"></p>
+  <div class="actions">
+   <button type="button" id="crop-change" hidden><i data-icon="photo"></i>다른 이미지</button>
+   <button type="button" class="btn" id="crop-cancel">취소</button>
+   <button type="button" class="btn primary" id="crop-create" disabled>확인</button>
+  </div>
+ </div>
+</dialog>
 <dialog id="reader" aria-labelledby="reader-title">
  <header class="reader-head"><div class="reader-brand" id="reader-brand"></div>
  <h2 id="reader-title"></h2><button type="button" class="symbol" id="reader-close" data-icon="close" title="닫기" aria-label="사용 설명서 닫기" autofocus></button></header>
@@ -737,7 +826,7 @@ function toast(msg){
 function profile(){
  const ko=koreanName(prefs.name);
  const label=prefs.name+(ko?' ('+ko+')':'');
- $('#avatar').textContent=initialFor(prefs.name);
+ drawPortrait($('#avatar'),prefs.name);
  $('#avatar').title=label+' · 내 설정';
  $('#avatar').setAttribute('aria-label','내 프로필 설정 · '+label);
 }
@@ -900,16 +989,386 @@ function iconPicker(){
   row('reference','레퍼런스 아이콘')+row('pro','프로 아이콘')+
   '<p class="note">스위트의 여섯 앱과 새로 설치하는 앱에 적용됩니다. 이미 설치한 앱은 기기에 따라 아이콘이 나중에 바뀌거나 다시 설치해야 할 수 있습니다.</p></fieldset>';
 }
+// Only the finished square is persistent. The original stays in the open editor.
+let portraitURL='',portraitRevision=0;
+function drawPortrait(el,name){
+ if(!portraitURL){el.textContent=initialFor(name);return}
+ if(el.firstElementChild?.src===portraitURL)return;
+ const img=new Image();
+ img.alt='';img.draggable=false;img.src=portraitURL;
+ el.replaceChildren(img);
+}
+const pngPrefix='data:image/png;base64,iVBORw0KGgo';
+function paintPortrait(value){
+ portraitURL=typeof value==='string'&&value.startsWith(pngPrefix)?value:'';
+ profile();
+ $('#nickname')?.oninput();
+}
+function portraitStore(value){
+ return new Promise((resolve,reject)=>{
+  const dbRequest=indexedDB.open('yeony-suite-profile',1);
+  dbRequest.onupgradeneeded=()=>dbRequest.result.createObjectStore('pictures');
+  dbRequest.onerror=()=>reject(dbRequest.error);
+  dbRequest.onsuccess=()=>{
+   const db=dbRequest.result;
+   try{
+    const tx=db.transaction('pictures',value===undefined?'readonly':'readwrite');
+    const store=tx.objectStore('pictures');
+    const request=value===undefined?store.get('portrait'):value===null?store.delete('portrait'):store.put(value,'portrait');
+    tx.oncomplete=()=>resolve(request.result);
+    tx.onabort=()=>reject(tx.error);
+   }catch(error){reject(error)}
+   finally{db.close()}
+  };
+ });
+}
+async function restorePortrait(){
+ const revision=++portraitRevision;
+ try{
+  const stored=await portraitStore();
+  if(revision===portraitRevision)paintPortrait(stored);
+ }catch{} // The name and initial still work with browser storage disabled.
+}
+async function savePortrait(dataURL){
+ ++portraitRevision;
+ await portraitStore(dataURL);
+ ++portraitRevision;
+ paintPortrait(dataURL);
+ // Tell other open Suite tabs to re-read the one local record.
+ storage.set('portrait-change',Date.now());
+}
+function portraitStatus(message){
+ const status=$('#portrait-status');
+ if(status&&dlg.open)status.textContent=message;
+ else toast(message);
+}
+// Scale-aware Lanczos-3. Coordinates refer to pixel centers, including the
+// half-pixel offset when resizing an odd dimension. Normalize clipped edge taps.
+function portraitAxis(length,start,span,count){
+ const step=span/count,scale=Math.max(1,step),radius=3*scale;
+ const first=new Int32Array(count),offset=new Uint32Array(count+1);
+ const taps=new Float32Array(count*Math.ceil(2*radius+1));
+ let used=0,max=0;
+ for(let j=0;j<count;j++){
+  const center=start+(j+.5)*step-.5;
+  const left=Math.max(0,Math.ceil(center-radius)),right=Math.min(length-1,Math.floor(center+radius));
+  first[j]=left;offset[j]=used;
+  let sum=0;
+  for(let i=left;i<=right;i++){
+   const t=(i-center)*Math.PI/scale;
+   const weight=t===0?1:3*Math.sin(t)*Math.sin(t/3)/(t*t);
+   taps[used++]=weight;sum+=weight;
+  }
+  max=Math.max(max,used-offset[j]);
+  for(let k=offset[j];k<used;k++)taps[k]/=sum;
+ }
+ offset[count]=used;
+ return {first,offset,taps,max,end:first[count-1]+used-offset[count-1]};
+}
+async function resizePortrait(image,area,width,height,active){
+ const output=document.createElement('canvas');
+ output.width=width;output.height=height;
+ const out=output.getContext('2d',{alpha:true});
+ if(area.w===width&&area.h===height&&Number.isInteger(area.x)&&Number.isInteger(area.y)){
+  out.drawImage(image,area.x,area.y,width,height,0,0,width,height);
+  return output;
+ }
+ const ux=portraitAxis(image.width,area.x,area.w,width),uy=portraitAxis(image.height,area.y,area.h,height);
+ // Only a strip of source pixels and the rows needed for one vertical pass
+ // are live at once. Work in linear sRGB with premultiplied alpha.
+ const start=ux.first[0],columns=ux.end-start,stride=width*4;
+ const temp=document.createElement('canvas');
+ temp.width=columns;temp.height=Math.max(1,Math.min(96,Math.floor(524288/columns),uy.end-uy.first[0]));
+ const ctx=temp.getContext('2d',{willReadFrequently:true});
+ const rgba=out.createImageData(width,height),dst=rgba.data;
+ const row=new Float32Array(columns*4),ring=new Float32Array(uy.max*stride),line=new Float32Array(stride);
+ const linear=new Float32Array(256),srgb=new Uint8ClampedArray(16385);
+ for(let i=0;i<256;i++){
+  const v=i/255;
+  linear[i]=v<=.04045?v/12.92:((v+.055)/1.055)**2.4;
+ }
+ for(let i=0;i<srgb.length;i++){
+  const v=i/16384;
+  srgb[i]=255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055);
+ }
+ const encode=v=>srgb[Math.min(16384,Math.max(0,Math.round(v)))];
+ let next=uy.first[0],pixels,stripEnd=next,cursor=0,last=performance.now();
+ function horizontal(y){
+  if(y===stripEnd){
+   const rows=Math.min(temp.height,uy.end-y);
+   ctx.clearRect(0,0,columns,rows);
+   ctx.drawImage(image,start,y,columns,rows,0,0,columns,rows);
+   pixels=ctx.getImageData(0,0,columns,rows).data;
+   stripEnd+=rows;cursor=0;
+  }
+  for(let k=0;k<row.length;k+=4,cursor+=4){
+   const a=pixels[cursor+3];
+   row[k]=linear[pixels[cursor]]*a;row[k+1]=linear[pixels[cursor+1]]*a;
+   row[k+2]=linear[pixels[cursor+2]]*a;row[k+3]=a;
+  }
+  let pos=y%uy.max*stride;
+  for(let j=0;j<width;j++){
+   let p=(ux.first[j]-start)*4,r=0,g=0,b=0,a=0;
+   for(let k=ux.offset[j];k<ux.offset[j+1];k++,p+=4){
+    const t=ux.taps[k];
+    r+=row[p]*t;g+=row[p+1]*t;b+=row[p+2]*t;a+=row[p+3]*t;
+   }
+   ring[pos++]=r;ring[pos++]=g;ring[pos++]=b;ring[pos++]=a;
+  }
+ }
+ try{
+  for(let j=0;j<height;j++){
+   const end=uy.first[j]+uy.offset[j+1]-uy.offset[j];
+   while(next<end)horizontal(next++);
+   line.fill(0);
+   let sourceY=uy.first[j];
+   for(let k=uy.offset[j];k<uy.offset[j+1];k++,sourceY++){
+    const base=sourceY%uy.max*stride,t=uy.taps[k];
+    for(let p=0;p<stride;p++)line[p]+=ring[base+p]*t;
+   }
+   for(let p=0,index=j*stride;p<stride;p+=4,index+=4){
+    const a=line[p+3];
+    if(a<.5)continue;
+    const f=16384/a;
+    dst[index]=encode(line[p]*f);dst[index+1]=encode(line[p+1]*f);
+    dst[index+2]=encode(line[p+2]*f);dst[index+3]=a;
+   }
+   if(performance.now()-last>12){
+    await new Promise(done=>setTimeout(done,0));
+    if(!active())throw new DOMException('Cancelled','AbortError');
+    last=performance.now();
+   }
+  }
+  out.putImageData(rgba,0,0);
+  return output;
+ }finally{temp.width=temp.height=0}
+}
+async function normalizePortrait(image,active){
+ const w=image.width,h=image.height,short=Math.min(w,h);
+ if(!short)throw Error('Empty image');
+ if(short===512)return image;
+ const width=Math.round(w*512/short),height=Math.round(h*512/short);
+ // For exceptionally long strips, sample only the visible 512px window.
+ if(Math.max(width,height)>8192)return null;
+ return resizePortrait(image,{x:0,y:0,w,h},width,height,active);
+}
+
+function setupPortraitEditor(){
+ const editor=$('#portrait-editor'),frame=$('#crop-frame'),canvas=$('#crop-canvas');
+ const context=canvas.getContext('2d',{alpha:true}),picker=$('#portrait-file'),choose=$('#crop-choose');
+ const change=$('#crop-change'),create=$('#crop-create'),zoom=$('#crop-zoom');
+ const reset=$('#crop-reset'),less=$('#crop-less'),more=$('#crop-more'),error=$('#crop-error');
+ const pointers=new Map();
+ let source=null,normalized=null,side=0,x=0,y=0,request=0,busy=false,writing=false;
+ let paintFrame=0;
+ const progress=$('#crop-progress');
+ const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+ const release=()=>{
+  cancelAnimationFrame(paintFrame);paintFrame=0;
+  if(normalized&&normalized!==source)normalized.width=normalized.height=0;
+  source?.close?.();source=normalized=null;pointers.clear();
+ };
+ function ready(){
+  const active=!!source;
+  canvas.hidden=change.hidden=$('#crop-tools').hidden=!active;
+  choose.hidden=active;
+  create.disabled=!active||busy;
+  change.disabled=choose.disabled=zoom.disabled=reset.disabled=busy;
+  less.disabled=busy||zoom.value===zoom.min;
+  more.disabled=busy||zoom.value===zoom.max;
+  progress.textContent=busy?(writing?'저장 중…':'이미지를 준비하고 있습니다…'):'';
+  progress.hidden=!busy;
+  $('#crop-cancel').disabled=$('#crop-close').disabled=writing;
+  editor.setAttribute('aria-busy',String(busy));
+ }
+ // x, y and side are source pixels. The guides are independent DOM layers.
+ function paint(){
+  paintFrame=0;
+  context.clearRect(0,0,512,512);
+  if(normalized&&side===Math.min(source.width,source.height)){
+   const left=clamp(Math.round(x*512/side),0,normalized.width-512);
+   const top=clamp(Math.round(y*512/side),0,normalized.height-512);
+   context.drawImage(normalized,left,top,512,512,0,0,512,512);
+  }else{
+   context.imageSmoothingQuality='high';
+   context.drawImage(source,x,y,side,side,0,0,512,512);
+  }
+ }
+ function draw(){
+  x=clamp(x,0,source.width-side);
+  y=clamp(y,0,source.height-side);
+  if(!paintFrame)paintFrame=requestAnimationFrame(paint);
+  $('#crop-level').value=zoom.value+'%';
+  zoom.setAttribute('aria-valuetext',zoom.value+'%');
+  less.disabled=zoom.value===zoom.min;
+  more.disabled=zoom.value===zoom.max;
+ }
+ function center(){
+  side=Math.min(source.width,source.height);
+  x=(source.width-side)/2;y=(source.height-side)/2;
+  zoom.value=zoom.min;draw();cancelAnimationFrame(paintFrame);paint();
+ }
+ const middle={x:.5,y:.5};
+ function move(percent,from=middle,to=from){
+  if(!source||busy)return;
+  const level=clamp(percent,100,500);
+  zoom.value=String(Math.round(level));
+  const size=Math.min(source.width,source.height)*100/level;
+  x+=from.x*side-to.x*size;
+  y+=from.y*side-to.y*size;
+  side=size;draw();
+ }
+ function point(e){
+  const r=canvas.getBoundingClientRect();
+  return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};
+ }
+ function gesture(){
+  const [a,b]=pointers.values();
+  if(!b)return {...a,distance:0};
+  return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,distance:Math.hypot(b.x-a.x,b.y-a.y)};
+ }
+ canvas.onpointerdown=e=>{
+  if(e.button!==0||!source||busy||pointers.size>=2)return;
+  canvas.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,point(e));
+ };
+ canvas.onpointermove=e=>{
+  if(!pointers.has(e.pointerId))return;
+  const before=gesture();
+  pointers.set(e.pointerId,point(e));
+  const after=gesture();
+  const scale=before.distance>0?after.distance/before.distance:1;
+  move(Math.min(source.width,source.height)*100/side*scale,before,after);
+ };
+ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>pointers.delete(e.pointerId);
+ canvas.addEventListener('wheel',e=>{
+  if(!source||busy||!e.deltaY)return;
+  e.preventDefault();
+  move(zoom.valueAsNumber-Math.sign(e.deltaY)*10,point(e));
+ },{passive:false});
+ canvas.onkeydown=e=>{
+  if(!source||busy)return;
+  const step=(e.shiftKey?32:4)/512;
+  switch(e.key){
+   case 'ArrowRight':move(zoom.valueAsNumber,middle,{x:.5+step,y:.5});break;
+   case 'ArrowLeft':move(zoom.valueAsNumber,middle,{x:.5-step,y:.5});break;
+   case 'ArrowDown':move(zoom.valueAsNumber,middle,{x:.5,y:.5+step});break;
+   case 'ArrowUp':move(zoom.valueAsNumber,middle,{x:.5,y:.5-step});break;
+   case '+':case '=':move(zoom.valueAsNumber+10);break;
+   case '-':move(zoom.valueAsNumber-10);break;
+   default:return;
+  }
+  e.preventDefault();
+ };
+ zoom.oninput=()=>move(zoom.valueAsNumber);
+ less.onclick=()=>move(zoom.valueAsNumber-10);
+ more.onclick=()=>move(zoom.valueAsNumber+10);
+ reset.onclick=()=>{if(source&&!busy)center()};
+ async function decode(file){
+  if(typeof createImageBitmap==='function'){
+   try{return await createImageBitmap(file,{imageOrientation:'from-image'})}catch{}
+  }
+  // Some devices can show a local photo that createImageBitmap cannot decode.
+  const url=URL.createObjectURL(file),img=new Image();
+  try{
+   img.src=url;await img.decode();
+   if(!img.naturalWidth||!img.naturalHeight)throw Error('Empty image');
+   return img;
+  }finally{URL.revokeObjectURL(url)}
+ }
+ async function load(file){
+  if(!file||!editor.open||writing)return;
+  const token=++request;
+  pointers.clear();busy=true;ready();error.textContent='';
+  try{
+   if(file.type&&!file.type.startsWith('image/'))throw Error('Expected image');
+   const active=()=>token===request&&editor.open;
+   const next=await decode(file);
+   try{
+    if(!active())return;
+    const prepared=await normalizePortrait(next,active);
+    if(!active())return;
+    release();source=next;normalized=prepared;center();
+   }finally{if(next!==source)next.close?.()}
+  }catch{
+   if(token===request)error.textContent='이 이미지를 열 수 없습니다. 다른 이미지를 선택해 주세요.';
+  }finally{
+   if(token===request&&editor.open){
+    busy=false;ready();
+    (source?canvas:choose).focus({preventScroll:true});
+   }
+  }
+ }
+ choose.onclick=change.onclick=()=>picker.click();
+ picker.onchange=()=>{const file=picker.files[0];picker.value='';load(file)};
+ editor.ondragover=e=>{e.preventDefault();frame.classList.add('dragging')};
+ editor.ondragleave=e=>{if(!editor.contains(e.relatedTarget))frame.classList.remove('dragging')};
+ editor.ondrop=e=>{
+  e.preventDefault();frame.classList.remove('dragging');
+  load(e.dataTransfer.files[0]);
+ };
+ function dismiss(){
+  if(writing)return;
+  ++request;release();picker.value='';context.clearRect(0,0,512,512);
+  frame.classList.remove('dragging');
+  editor.close();
+ }
+ $('#crop-close').onclick=$('#crop-cancel').onclick=dismiss;
+ editor.oncancel=e=>{e.preventDefault();dismiss()};
+ create.onclick=async()=>{
+  if(!source||busy)return;
+  writing=busy=true;ready();error.textContent='';
+  try{
+   cancelAnimationFrame(paintFrame);
+   paint();
+   // A user-selected zoom is rendered from the original, never a second
+   // enlargement of the 512px preview. The default view is already final.
+   if(!normalized||side!==Math.min(source.width,source.height)){
+    const fine=await resizePortrait(source,{x,y,w:side,h:side},512,512,()=>true);
+    context.clearRect(0,0,512,512);context.drawImage(fine,0,0);
+    fine.width=fine.height=0;
+   }
+   // Encode the transparent square itself. The CSS guides never enter the PNG.
+   const dataURL=canvas.toDataURL('image/png');
+   if(!dataURL.startsWith(pngPrefix))throw Error('Empty image');
+   await savePortrait(dataURL);
+  }catch{
+   error.textContent='프로필 이미지를 저장하지 못했습니다. 브라우저의 저장 공간과 사이트 데이터 설정을 확인해 주세요.';
+   return;
+  }finally{writing=busy=false;ready()}
+  dismiss();
+  portraitStatus('프로필 이미지를 적용했습니다.');
+ };
+ return ()=>{
+  error.textContent='';busy=false;ready();
+  editor.showModal();editor.scrollTop=0;
+  picker.click();
+ };
+}
+const openPortrait=setupPortraitEditor();
+
 function settings(){
- modal('<h2 id="dialog-title">작업실 설정</h2><form id="settings-form"><label class="profile-row"><span class="avatar" id="initial">'+escape(initialFor(prefs.name))+'</span><input aria-label="표시 이름" maxlength="32" placeholder="'+prefs.defaultName+'" id="nickname" value="'+escape(prefs.name)+'"><span id="profile-ko" hidden></span></label>'+
+ modal('<h2 id="dialog-title">작업실 설정</h2><form id="settings-form">'+
+ '<div class="profile-row"><button type="button" class="avatar" id="initial" aria-label="프로필 이미지 편집" aria-haspopup="dialog"></button><input aria-label="표시 이름" maxlength="32" placeholder="'+prefs.defaultName+'" id="nickname" value="'+escape(prefs.name)+'"><span id="profile-ko" hidden></span></div>'+
+ '<div class="portrait-controls"><button type="button" id="portrait-start" aria-haspopup="dialog">'+icon('photo')+'프로필 이미지 만들기</button><button type="button" id="portrait-remove" hidden>이니셜로 변경</button></div>'+
+ '<p id="portrait-status" role="status"></p>'+
  iconPicker()+optionCheck('dark','다크 모드',isDark())+optionCheck('newtab','새 탭에서 앱 열기',prefs.newTab)+optionCheck('record','최근 사용 기록 저장',prefs.record)+
- '<button type="button" class="list-line danger" data-action="erase" '+(!Object.keys(historyMap).length?'disabled':'')+'>최근 사용 기록 지우기</button><p class="note">표시 이름과 즐겨찾기, 최근 사용 기록은 이 브라우저에만 저장됩니다.</p><div class="actions"><button type="button" class="btn" data-action="close">취소</button><button class="btn primary">저장</button></div></form>');
- const nickname=$('#nickname');
+ '<button type="button" class="list-line danger" data-action="erase" '+(!Object.keys(historyMap).length?'disabled':'')+'>최근 사용 기록 지우기</button><p class="note">표시 이름과 프로필 이미지, 즐겨찾기, 최근 사용 기록은 이 브라우저에만 저장됩니다.</p><div class="actions"><button type="button" class="btn" data-action="close">취소</button><button class="btn primary">저장</button></div></form>');
+ const nickname=$('#nickname'),remove=$('#portrait-remove');
  const preview=()=>{
   const ko=koreanName(nickname.value);
-  $('#initial').textContent=initialFor(nickname.value);
+  drawPortrait($('#initial'),nickname.value);
+  remove.hidden=!portraitURL;
   $('#profile-ko').textContent=ko;
   $('#profile-ko').hidden=!ko;
+ };
+ $('#initial').onclick=$('#portrait-start').onclick=openPortrait;
+ remove.onclick=async()=>{
+  if(!confirm('이 브라우저에서 프로필 이미지를 지우고 이니셜을 표시할까요?'))return;
+  remove.disabled=true;
+  try{await savePortrait(null);portraitStatus('이니셜을 적용했습니다.')}
+  catch{portraitStatus('프로필 이미지를 지우지 못했습니다.')}
+  finally{remove.disabled=false}
  };
  nickname.oninput=preview;
  preview();
@@ -1221,6 +1680,7 @@ window.addEventListener('resize',()=>{closeMenu();if(innerWidth>1024)drawer(fals
 window.addEventListener('scroll',()=>closeMenu(),{passive:true});
 window.addEventListener('online',connection);window.addEventListener('offline',connection);
 window.addEventListener('storage',e=>{
+ if(e.key==='yeony:portrait-change'||e.key===null)restorePortrait();
  if(e.key==='yeony:prefs'||e.key===null){
   const saved=storage.get('prefs',{})||{};
   if(validDefault(saved.defaultName)&&typeof saved.name==='string'&&saved.name.trim()){
@@ -1483,7 +1943,7 @@ const params=new URLSearchParams(location.search);
 if(byId(params.get('open'))){
  location.replace(launchTarget(byId(params.get('open'))));
 }else{
-$('#install').hidden=standalone();theme(isDark(),false);profile();setupNav();connection();
+$('#install').hidden=standalone();theme(isDark(),false);profile();restorePortrait();setupNav();connection();
 const destination=params.get('view');
 if(Object.hasOwn(pages,destination))active=destination;
 render();
