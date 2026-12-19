@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Posty">
 <link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="icon" type="image/png" href="./pwa-icon-192.png">
+<link rel="apple-touch-icon" href="./reference-icon-192.png">
+<link rel="icon" type="image/png" href="./reference-icon-192.png">
 <title>Posty</title>
 <script>
 function savedStudioStyle(){
@@ -17,7 +17,6 @@ function savedStudioStyle(){
 const studioManifest=document.querySelector('link[rel="manifest"]');
 const studioTouch=document.querySelector('link[rel="apple-touch-icon"]');
 const studioTab=document.querySelector('link[rel="icon"]');
-const referenceTab={href:studioTab.getAttribute('href'),type:studioTab.type};
 const referenceTouch=studioTouch.getAttribute('href');
 function setStudioStyle(style){
  const pro=style==='pro';
@@ -25,8 +24,7 @@ function setStudioStyle(style){
  const manifest=pro?'./manifest-pro.webmanifest':'./manifest.webmanifest';
  if(studioManifest.getAttribute('href')!==manifest)studioManifest.href=manifest;
  studioTouch.href=pro?'./pro-icon-192.png':referenceTouch;
- studioTab.type=pro?'image/png':referenceTab.type;
- studioTab.href=pro?'./pro-icon-192.png':referenceTab.href;
+ studioTab.href=studioTouch.href;
  const logo=document.querySelector('#studio-bar img');
  if(logo)logo.src=studioTouch.href;
 }
@@ -167,7 +165,7 @@ body:has(dialog[open]){overflow:hidden}
 .panel .article{margin:15px 0 20px}
 .panel .app-head{margin-bottom:16px}
 .panel .app-logo{width:50px;height:50px}
-img.reference-logo{background:var(--soft);object-fit:cover;outline:1px solid #80808022;outline-offset:-1px}
+img.app-logo.reference-logo{border-radius:24%;background:var(--soft);object-fit:cover;outline:1px solid #80808022;outline-offset:-1px}
 .icon-picker{min-inline-size:0;margin:0;padding:0 0 14px;border:0}
 .icon-picker legend{font-size:.93rem;font-weight:650;padding:0 0 8px}
 .icon-choice{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:.9rem;font-weight:550;line-height:1.4;padding:10px 12px;border:1px solid var(--line-strong);border-radius:12px}
@@ -177,7 +175,7 @@ img.reference-logo{background:var(--soft);object-fit:cover;outline:1px solid #80
 .icon-choice:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .icon-choice input{margin:0;accent-color:var(--accent);width:16px;height:16px;flex:none;cursor:pointer}
 .icon-preview{display:flex;gap:5px;margin-left:auto}
-.icon-preview img{border-radius:6px;outline:1px solid #80808026;outline-offset:-1px}
+.icon-preview img{border-radius:24%;outline:1px solid #80808026;outline-offset:-1px}
 .icon-picker .note{margin:9px 0 0;line-height:1.5;word-break:keep-all}
 #settings-form .actions{position:sticky;bottom:0;background:var(--paper);padding:12px 0 8px;z-index:1}
 @media(max-width:440px){
@@ -407,6 +405,8 @@ dialog.setup-modal{width:min(500px,calc(100vw - 24px));max-height:94vh;max-heigh
 body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#dde2e6;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #studio-bar{display:flex;gap:10px;align-items:center;padding:9px 15px;border-bottom:1px solid var(--line);background:var(--paper)}
 #studio-bar img{border-radius:9px}
+.studio-logo{border-radius:11px}
+html[data-icon-style="reference"] #studio-bar img,html[data-icon-style="reference"] #dialog img.studio-logo{border-radius:24%}
 #studio-bar strong{font-size:1rem}
 #install{margin-left:auto;min-height:36px;padding:0 15px}
 #studio{display:block;border:none;flex:1;width:100%;min-height:0}
@@ -416,7 +416,7 @@ body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;over
 </style>
 </head>
 <body>
-<header id="studio-bar"><img src="./apple-touch-icon.png" width="33" height="33" alt=""><strong>Posty</strong><span id="prepared" role="status"></span><button class="btn" hidden id="apply">새 버전 있음</button><button id="install" class="btn primary" aria-label="Posty PWA 설치">PWA 설치</button></header>
+<header id="studio-bar"><img src="./reference-icon-192.png" width="33" height="33" alt=""><strong>Posty</strong><span id="prepared" role="status"></span><button class="btn" hidden id="apply">새 버전 있음</button><button id="install" class="btn primary" aria-label="Posty PWA 설치">PWA 설치</button></header>
 <iframe id="studio" title="Posty 작업 화면"  allow="autoplay; fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
 <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
 <div id="toast" role="status" hidden></div>
@@ -463,7 +463,7 @@ function toast(msg){
 
 const dlg=$('#dialog');
 let installEvent=null,toastTimer;
-const appLogo=()=>'<img src="'+escape(studioTouch.href)+'" style="border-radius:11px" width="44" height="44" alt="">';
+const appLogo=()=>'<img src="'+escape(studioTouch.href)+'" class="studio-logo" width="44" height="44" alt="">';
 $('#studio-bar img').src=studioTouch.href;
 function modal(html){
  dlg.innerHTML='<button type="button" aria-label="닫기" class="symbol close">'+icon('close')+'</button><div class="panel">'+html+'</div>';

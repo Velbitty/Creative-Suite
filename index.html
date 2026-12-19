@@ -147,7 +147,7 @@ body:has(dialog[open]){overflow:hidden}
 .panel .article{margin:15px 0 20px}
 .panel .app-head{margin-bottom:16px}
 .panel .app-logo{width:50px;height:50px}
-img.reference-logo{background:var(--soft);object-fit:cover;outline:1px solid #80808022;outline-offset:-1px}
+img.app-logo.reference-logo{border-radius:24%;background:var(--soft);object-fit:cover;outline:1px solid #80808022;outline-offset:-1px}
 .icon-picker{min-inline-size:0;margin:0;padding:0 0 14px;border:0}
 .icon-picker legend{font-size:.93rem;font-weight:650;padding:0 0 8px}
 .icon-choice{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:.9rem;font-weight:550;line-height:1.4;padding:10px 12px;border:1px solid var(--line-strong);border-radius:12px}
@@ -157,7 +157,7 @@ img.reference-logo{background:var(--soft);object-fit:cover;outline:1px solid #80
 .icon-choice:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .icon-choice input{margin:0;accent-color:var(--accent);width:16px;height:16px;flex:none;cursor:pointer}
 .icon-preview{display:flex;gap:5px;margin-left:auto}
-.icon-preview img{border-radius:6px;outline:1px solid #80808026;outline-offset:-1px}
+.icon-preview img{border-radius:24%;outline:1px solid #80808026;outline-offset:-1px}
 .icon-picker .note{margin:9px 0 0;line-height:1.5;word-break:keep-all}
 #settings-form .actions{position:sticky;bottom:0;background:var(--paper);padding:12px 0 8px;z-index:1}
 @media(max-width:440px){
@@ -591,8 +591,8 @@ function cardArt(a,modal=false){
  const tag=modal?'div':'button';
  return '<'+tag+' class="art'+(modal?' art-dialog':'')+'" '+(modal?'aria-hidden="true"':'data-detail="'+a.id+'" aria-label="'+a.name+' 자세히 보기"')+'><span class="artbox" style="--pos:'+a.pos+'"></span></'+tag+'>'
 }
-const logoPath=(a,style)=>'./'+a.id+'/'+(style==='pro'?'pro-icon-192.png':'pwa-icon-192.png');
-const appLogo=a=>prefs.iconStyle!=='pro'?'<img class="app-logo reference-logo" alt="" src="'+logoPath(a,'reference')+'">':'<span class="app-logo" aria-hidden="true" style="--tile:'+a.colors[0]+';--tile2:'+a.colors[1]+';--letter:'+a.colors[2]+'">'+a.mark+'</span>';
+const logoPath=(a,style)=>'./'+a.id+'/'+(style==='pro'?'pro-icon-192.png':'reference-icon-192.png');
+const appLogo=a=>prefs.iconStyle!=='pro'?'<img data-app-logo="'+a.id+'" class="app-logo reference-logo" alt="" src="'+logoPath(a,'reference')+'">':'<span data-app-logo="'+a.id+'" class="app-logo" aria-hidden="true" style="--tile:'+a.colors[0]+';--tile2:'+a.colors[1]+';--letter:'+a.colors[2]+'">'+a.mark+'</span>';
 const starLabel=a=>a.name+(fav.has(a.id)?' 즐겨찾기 해제':' 즐겨찾기 추가');
 const starButton=a=>'<button class="symbol star-btn" data-star="'+a.id+'" title="'+starLabel(a)+'" aria-label="'+starLabel(a)+'" aria-pressed="'+fav.has(a.id)+'">'+icon('star')+'</button>';
 const openLink=(a,other=false)=>'<a href="'+launchTarget(a)+'" rel="noopener noreferrer" target="'+((other?!prefs.newTab:prefs.newTab)?'_blank':'_self')+'" data-launch="'+a.id+'" '+(other?'class="option">'+icon('window')+(prefs.newTab?'현재 창에서 열기':'새 탭에서 열기'):'class="btn primary" aria-label="'+a.name+' 열기">열기')+'</a>';
@@ -1062,6 +1062,11 @@ window.addEventListener('storage',e=>{
   const style=iconStyleOf(storage.get('prefs',{}));
   if(style!==prefs.iconStyle){
    prefs.iconStyle=style;render();
+   // Change only the mark, leaving open manuals and dialogs in place.
+   for(const mark of $$('#reader[open] [data-app-logo],#dialog[open] .app-head [data-app-logo]')){
+    const app=byId(mark.dataset.appLogo);
+    if(app)mark.outerHTML=appLogo(app);
+   }
    if(dlg.open&&$('#setup-intro')&&installTarget&&!installTarget.current){
     const selected=apps.find(a=>a.name===installTarget.name);
     if(selected)installGuide(selected);
