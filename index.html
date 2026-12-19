@@ -468,6 +468,7 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 <style>
 /* Keep the full square artwork and focus the symbol inside the home link. */
 .topbar .brand{gap:8.5px}
+#profile-ko{color:var(--sub);font-size:.88rem;white-space:nowrap}
 .topbar .brand>img{display:block;flex:none;aspect-ratio:1;object-fit:contain}
 .topbar .brand:focus-visible{outline:none}
 .topbar .brand:focus-visible>img{outline:2px solid var(--selected);outline-offset:-1px}
@@ -502,7 +503,7 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 <button class="btn" id="install" aria-label="Yeony Pro 설치" title="Yeony Pro Creative Suite만 PWA로 설치"><i data-icon="install"></i><span class="long-install">Yeony Pro 설치</span><span class="short-install">스위트 설치</span></button>
 <div class="divider"></div>
 <button class="symbol" id="theme-btn" aria-label="다크 모드" title="다크 모드"></button>
-<button class="avatar" id="avatar" aria-label="내 프로필 설정">Y</button>
+<button class="avatar" id="avatar" aria-label="내 프로필 설정"></button>
 </div>
 </header>
 <div class="shade"></div>
@@ -596,7 +597,121 @@ const storage={
  get(k,def){try{return JSON.parse(localStorage.getItem('yeony:'+k)??'null')??def}catch{return def}},
  set(k,v){try{localStorage.setItem('yeony:'+k,JSON.stringify(v));return true}catch{return false}}
 };
-const prefs={name:'Yeony',view:'grid',sort:'base',newTab:true,record:true,...storage.get('prefs',{})};
+// First-run suggestions are real given names, without surnames or alternate spellings.
+// Keep both forms together so the same suggestion survives reloads and offline use.
+const profileNames={
+ Hana:'하나', Yuna:'유나', Mina:'미나', Nari:'나리', Lia:'리아', Lina:'리나', Ara:'아라', Jia:'지아',
+ Yumi:'유미', Sena:'세나', Hannah:'한나', Luna:'루나', Dana:'다나', Roa:'로아', Yena:'예나', Sua:'수아',
+ Gina:'지나', Ari:'아리', Narae:'나래', Anna:'안나', Sora:'소라', Haena:'해나', Yerin:'예린', Harin:'하린',
+ Narin:'나린', Chaerin:'채린', Jimin:'지민', Haneul:'하늘', Somi:'소미', Sumi:'수미', Bomi:'보미', Jumi:'주미',
+ Jenna:'제나', Jenny:'제니', Joy:'조이', Jane:'제인', Ellie:'엘리', Ella:'엘라', Lisa:'리사', Sarah:'사라',
+ Ruby:'루비', Ian:'이안', Suji:'수지', Surin:'수린', Yujin:'유진', Yumin:'유민', Somin:'소민', Soyun:'소윤',
+ Seoyun:'서윤', Siyun:'시윤', Hayun:'하윤', Nayun:'나윤', Chaeyun:'채윤', Rayun:'라윤', Dayun:'다윤', Jiyun:'지윤',
+ Seyun:'세윤', Haeyun:'해윤', Suyun:'수윤', Yunji:'윤지', Yunha:'윤하', Yunju:'윤주', Yunchae:'윤채', Yunseo:'윤서',
+ Minseo:'민서', Eunseo:'은서', Yeseo:'예서', Yeonseo:'연서', Jinseo:'진서', Inseo:'인서', Hyeseo:'혜서', Hyunseo:'현서',
+ Seoyeon:'서연', Seohyun:'서현', Seoha:'서하', Seojin:'서진', Seohee:'서희', Seoyul:'서율', Seorin:'서린', Seobin:'서빈',
+ Haeun:'하은', Hayeon:'하연', Hayoung:'하영', Hayul:'하율', Hajin:'하진', Hamin:'하민', Habin:'하빈', Harang:'하랑',
+ Hari:'하리', Haru:'하루', Harim:'하림', Hasom:'하솜', Hyerin:'혜린', Hyeri:'혜리', Hyewon:'혜원', Hyemin:'혜민',
+ Hyejin:'혜진', Hyeju:'혜주', Hyebin:'혜빈', Jiyu:'지유', Jiwoo:'지우', Jian:'지안', Jisoo:'지수', Jiho:'지호',
+ Jihye:'지혜', Jieun:'지은', Jiyul:'지율', Jihyo:'지효', Jihyun:'지현', Jio:'지오', Sieun:'시은', Sia:'시아',
+ Siwoo:'시우', Siyul:'시율', Yejin:'예진', Yesol:'예솔', Yewon:'예원', Yeji:'예지', Yeju:'예주', Yebin:'예빈',
+ Yeri:'예리', Yeseul:'예슬', Daeun:'다은', Dayeon:'다연', Dahyun:'다현', Daon:'다온', Dasom:'다솜', Dahee:'다희',
+ Dawon:'다원', Dahye:'다혜', Dayul:'다율', Dasol:'다솔', Eunha:'은하', Eunchae:'은채', Eunji:'은지', Eunsol:'은솔',
+ Eunbi:'은비', Eunjin:'은진', Eunwoo:'은우', Soeun:'소은', Soyeon:'소연', Soyul:'소율', Sohee:'소희', Sohyun:'소현',
+ Bomin:'보민', Yurim:'유림', Yuju:'유주', Yubin:'유빈', Yuha:'유하', Jua:'주아', Juha:'주하', Juwon:'주원',
+ Juyeon:'주연', Juhee:'주희', Chaewon:'채원', Chaeyeon:'채연', Chaemin:'채민', Chaebin:'채빈', Chaehee:'채희', Chaerim:'채림',
+ Nayeon:'나연', Nahyun:'나현', Naeun:'나은', Nahee:'나희', Nayul:'나율', Narim:'나림', Nara:'나라', Yeonwoo:'연우',
+ Yeonji:'연지', Yeonsoo:'연수', Yeonju:'연주', Gaon:'가온', Gabin:'가빈', Gahee:'가희', Minji:'민지', Minchae:'민채',
+ Minha:'민하', Minsol:'민솔', Minyu:'민유', Soomin:'수민', Soojin:'수진', Soobin:'수빈', Suyeon:'수연', Seyeon:'세연',
+ Sehee:'세희', Sejin:'세진', Seha:'세하', Serim:'세림', Sebin:'세빈', Taerin:'태린', Taeyeon:'태연', Taehee:'태희',
+ Haerin:'해린', Haesol:'해솔', Haewon:'해원', Areum:'아름', Aran:'아란', Raon:'라온', Rahee:'라희', Lua:'루아',
+ Lumi:'루미', Luha:'루하', Rian:'리안', Riwon:'리원', Lynn:'린', Mirae:'미래', Byeol:'별', Saebom:'새봄',
+ Lena:'레나', Laura:'로라', Sharon:'샤론', Jay:'제이', Ina:'이나', Danbi:'단비', Yerim:'예림', Eunsoo:'은수',
+ Hyerim:'혜림', Dajeong:'다정', Eunhye:'은혜', Hyeyun:'혜윤', Gaeul:'가을', Hanbyeol:'한별', Gaeun:'가은', Haein:'해인',
+ Sarang:'사랑', Boram:'보람', Suhyun:'수현', Jaehee:'재희', Eunbin:'은빈', Hyemi:'혜미', Sehyun:'세현', Hani:'하니',
+ Hansol:'한솔', Yunseul:'윤슬', Yedam:'예담', Yeeun:'예은', Ayun:'아윤', Yeona:'연아', Yeoreum:'여름', Seola:'설아',
+ Doyeon:'도연', Gyuri:'규리', Jeongwon:'정원', Hyein:'혜인', Eunbyeol:'은별', Seoa:'서아', Eunjae:'은재', Eunseol:'은설',
+ Yura:'유라', Hyorin:'효린', Yeonhee:'연희', Heewon:'희원', Siha:'시하', Hyuna:'현아', Yoona:'윤아', Jiwon:'지원',
+ Chaeeun:'채은', Seowoo:'서우', Seoyoung:'서영', Chaea:'채아', Seoeun:'서은', Siyeon:'시연', Sihyun:'시현', Minju:'민주',
+ Seeun:'세은', Ahyun:'아현', Yujeong:'유정', Jueun:'주은', Taeri:'태리', Isol:'이솔', Eunyu:'은유', Hyoju:'효주',
+ Dabin:'다빈', Jion:'지온', Yui:'유이', Ajin:'아진', Goeun:'고은', Sol:'솔', Yul:'율', Chaeyoung:'채영',
+ Seol:'설', Seoin:'서인', Dohee:'도희', Jiyoung:'지영', Seungyeon:'승연', Seula:'슬아', Jihu:'지후', Chaehyun:'채현',
+ Serin:'세린', Seowon:'서원', Nayoung:'나영', Dayoung:'다영', Haon:'하온', Jeongyun:'정윤', Yein:'예인', Sojeong:'소정',
+ Seojeong:'서정', Yoon:'윤', Jeongyeon:'정연', Eunyul:'은율', Junhee:'준희', Onyu:'온유', Rael:'라엘', Chaeyul:'채율',
+ Hyoeun:'효은', Ayul:'아율', Sowon:'소원', Hyowon:'효원', Hyunjin:'현진', Minyoung:'민영', Yeowon:'여원', Seyoung:'세영',
+ Yunjin:'윤진', Garam:'가람', Daye:'다예', Jeongeun:'정은', Juhyun:'주현', Hyunju:'현주', Yunsol:'윤솔', Hyomin:'효민',
+ Siwon:'시원', Juyoung:'주영', Jiye:'지예', Roha:'로하', Riha:'리하', Jihee:'지희', Heeju:'희주', Seona:'선아',
+ Wuju:'우주', Hyobin:'효빈', Euna:'은아', Byeolha:'별하', Seonyu:'선유', Siyoung:'시영', Yunhee:'윤희', Rohee:'로희',
+ Seunghee:'승희', Gyurin:'규린', Ruri:'루리', Rayul:'라율', Heejin:'희진', Luda:'루다', Raeun:'라은', Hyojin:'효진',
+ Yuhyun:'유현', Youngseo:'영서', Gyurim:'규림', Seonyul:'선율', Eunyoung:'은영', Heeseo:'희서', Minhee:'민희', Doyun:'도윤',
+ Soye:'소예', Yunseol:'윤설', Seoyu:'서유', Yeoul:'여울', Heesoo:'희수', Hyorim:'효림', Doyoung:'도영', Aram:'아람',
+ Suan:'수안', Seolha:'설하', Iseol:'이설', Heeyeon:'희연', Choa:'초아', Hanbi:'한비', Jin:'진', Yeram:'예람',
+ Hyeyeon:'혜연', Yeyun:'예윤', Eunju:'은주', Haseon:'하선', Nuri:'누리', Sera:'세라', Yebom:'예봄', Jinju:'진주',
+ Siyu:'시유', Jinhee:'진희', Roy:'로이', Minjin:'민진', Yula:'율아', Yehyun:'예현', Yusol:'유솔', Heeyun:'희윤',
+ Minseol:'민설', Chaeyu:'채유', Rowoon:'로운', Taerim:'태림', Saetbyeol:'샛별', Bora:'보라', Juhye:'주혜', Jiseon:'지선',
+ Esther:'에스더', Jaeyun:'재윤', Hyeyoung:'혜영', Songi:'송이', Boyun:'보윤', Yeha:'예하', Seulgi:'슬기', Miju:'미주',
+ Nael:'나엘', Seolhee:'설희', Yeonhu:'연후', Eunho:'은호', Minjae:'민재', Sunwoo:'선우', Seoan:'서안', Taeyun:'태윤',
+ Hangyeol:'한결', Aria:'아리아', Chloe:'클로이', Sophia:'소피아', Olivia:'올리비아', Irene:'아이린', Marie:'마리', Joan:'조안',
+ Noah:'노아', Noelle:'노엘', Eden:'이든', Aerin:'애린', Dani:'다니', Ciel:'시엘', Elle:'엘', Ami:'아미',
+ Yuli:'율리', Louie:'루이', Riel:'리엘', Aeri:'애리', Seri:'세리', Yeondu:'연두', Yeonhwa:'연화', Yunbi:'윤비',
+ Hyeji:'혜지', Chaeri:'채리', Hyori:'효리', Haemin:'해민', Sunmi:'선미', Solbi:'솔비', Soha:'소하', Miyeon:'미연',
+ Miyu:'미유', Yunmi:'윤미', Chaena:'채나', Riho:'리호', Haebom:'해봄', Yera:'예라', Saebyeol:'새별', Somang:'소망',
+ Jinyoung:'진영', Shiho:'시호', Riyun:'리윤', Eunsong:'은송', Dohyun:'도현', Rahyun:'라현', Yulhee:'율희', Dael:'다엘',
+ Yulha:'율하', Jiae:'지애', Seonha:'선하', Hyoin:'효인', Nahye:'나혜', Taeyoung:'태영', Eunhee:'은희', Seoju:'서주',
+ Yeyul:'예율', Juyun:'주윤', Woorim:'우림', Yeseol:'예설', Heesun:'희선', Jaewon:'재원', Songhee:'송희', Jiseo:'지서',
+ Jibin:'지빈', Hanseo:'한서', Heejae:'희재', Hyeyul:'혜율', Hayan:'하얀', Yesom:'예솜', Suhee:'수희', Sewon:'세원',
+ Sunju:'선주', Hyeseong:'혜성', Iseul:'이슬', Yunseon:'윤선', Yunwoo:'윤우', Hyesun:'혜선', Eunseon:'은선', Minhye:'민혜',
+ Yuwon:'유원', Inhye:'인혜', Hyesoo:'혜수', Danhee:'단희', Seulbi:'슬비', Yunbin:'윤빈', Pureum:'푸름', Chowon:'초원',
+ Yehee:'예희', Jinsol:'진솔', Seolhyun:'설현', Solhee:'솔희', Haebin:'해빈', Solbin:'솔빈', Gyuna:'규나', Sunhee:'선희',
+ Haeju:'해주', Jinha:'진하', Shinbi:'신비', Chohee:'초희', Jisol:'지솔', Sohye:'소혜', Wonyoung:'원영', Hyoseo:'효서',
+ Hayu:'하유', Hyoyeon:'효연', Songha:'송하', Haerim:'해림', Heena:'희나', Haeyul:'해율', Gyeoul:'겨울', Chanhee:'찬희',
+ Eunjo:'은조', Juye:'주예', Saena:'새나', Saerom:'새롬', Hanbit:'한빛', Surim:'수림', Eunmi:'은미', Noeul:'노을',
+ Sunhwa:'선화', Solji:'솔지', Dayu:'다유', Jaena:'재나', Haerang:'해랑', Yunjae:'윤재', Yesong:'예송', Eunmin:'은민',
+ Chanmi:'찬미', Haeyeon:'해연', Cheonga:'청아', Hanul:'한울', Haseo:'하서', Hanyul:'한율', Seohye:'서혜', Seyul:'세율',
+ Dabom:'다봄', Yunhye:'윤혜', Seolyun:'설윤', Boreum:'보름', Mihyun:'미현', Misun:'미선', Hyesol:'혜솔', Habom:'하봄',
+ Seollin:'설린', Heeyul:'희율', Solmi:'솔미', Yunbyeol:'윤별', Jaerin:'재린', Jihae:'지해', Eunbit:'은빛', Saeun:'새은',
+ Saebyeok:'새벽', Songeun:'송은', Solha:'솔하', Heeon:'희온', Sorin:'소린', Riyeon:'리연', Ijun:'이준', Yujun:'유준',
+ Junseo:'준서', Seojun:'서준', Minjun:'민준', Yejun:'예준', Hajun:'하준', Haejun:'해준', Yeonjun:'연준', Jaeha:'재하',
+ Taeha:'태하', Taeyul:'태율', Doyul:'도율', Jaeyul:'재율', Jihan:'지한', June:'준', Junwoo:'준우', Woojin:'우진',
+ Hyunwoo:'현우', Suho:'수호', Yunho:'윤호', Junho:'준호', Minho:'민호', Taemin:'태민', Jaemin:'재민', Taeyang:'태양',
+ Yuchan:'유찬', Minwoo:'민우', Woobin:'우빈', Jihoon:'지훈', Jaehyun:'재현', Eunchan:'은찬', Yeonho:'연호', Eunhu:'은후',
+ Seohu:'서후', Minyul:'민율', Hoyun:'호윤', Jiwan:'지완', Ihan:'이한', Logan:'로건', Daniel:'다니엘', Yohan:'요한',
+ Rio:'리오', Leo:'레오', Robin:'로빈', Aaron:'아론', Samuel:'사무엘', Philip:'필립', Luhan:'루한', Maru:'마루',
+ Erin:'에린', Reina:'레이나', Lara:'라라', Lily:'릴리', Elin:'엘린', Grace:'그레이스', Emma:'엠마', Lucy:'루시',
+ Rosie:'로지', Jangmi:'장미', Saerin:'새린', Gabi:'가비', Rosa:'로사', Isla:'아일라', Maria:'마리아', Sana:'사나',
+ Misol:'미솔', Tara:'태라', Dami:'다미', Hagyeong:'하경', Hanui:'하늬', Youngeun:'영은', Chaei:'채이', Gahyun:'가현',
+ Gayeon:'가연', Jaeeun:'재은', Ijin:'이진', Eunseong:'은성', Jeongmin:'정민', Chaeryeong:'채령', Jiun:'지운', Doha:'도하',
+ Yeyoung:'예영', Heejeong:'희정', Hoyeon:'호연', Seungha:'승하', Gyumin:'규민', Jieum:'지음', Yeonjeong:'연정', Saeron:'새론',
+ Sooyoung:'수영', Heeyoung:'희영', Eungyeol:'은결', Hyunchae:'현채', Rayeon:'라연', Yuhwa:'유화', Saea:'새아', Eunhyo:'은효',
+ Yeseong:'예성', Rieun:'리은', Hyoseon:'효선', Daseul:'다슬', Chaeon:'채온', Danwoo:'단우', Haryeong:'하령', Soul:'소울',
+ Minsong:'민송', Seorim:'서림', Yunseong:'윤성', Daol:'다올', Yeso:'예소', Seolbin:'설빈', Junyoung:'준영', Hyejun:'혜준',
+ Heeji:'희지', Chayun:'차윤', Mir:'미르', Sehwa:'세화', Sihu:'시후', Juno:'준오', Seonjae:'선재', Teo:'태오'
+};
+function chooseProfileName(){
+ const names=Object.keys(profileNames);
+ // Discard the incomplete final group so every name has equal odds.
+ const limit=65536-(65536%names.length);
+ const draw=new Uint16Array(1);
+ do{crypto.getRandomValues(draw)}while(draw[0]>=limit);
+ return names[draw[0]%names.length];
+}
+const validDefault=name=>typeof name==='string'&&Object.hasOwn(profileNames,name);
+function loadProfile(){
+ const saved=storage.get('prefs',{})||{};
+ const assigned=validDefault(saved.defaultName);
+ const defaultName=assigned?saved.defaultName:chooseProfileName();
+ const prior=typeof saved.name==='string'?saved.name.trim():'';
+ // Old versions saved Yeony even if the user only picked an icon set.
+ const name=prior && (assigned||prior!=='Yeony')?prior:defaultName;
+ const result={...saved,defaultName,name};
+ // Don't persist a provisional icon style before the first-run choice.
+ if(!assigned||name!==saved.name)storage.set('prefs',result);
+ return result;
+}
+const prefs={view:'grid',sort:'base',newTab:true,record:true,...loadProfile()};
+const displayName=value=>value.trim()||prefs.defaultName;
+const initialFor=value=>Array.from(displayName(value))[0];
+const koreanName=value=>displayName(value)===prefs.defaultName?profileNames[prefs.defaultName]:'';
 const iconStyleOf=options=>options?.iconStyle==='pro'?'pro':'reference';
 prefs.iconStyle=iconStyleOf(prefs);
 if(!Object.hasOwn(sorts,prefs.sort))prefs.sort='base';
@@ -620,8 +735,11 @@ function toast(msg){
  toastTimer=setTimeout(()=>{$('#toast').hidden=true},2300)
 }
 function profile(){
- $('#avatar').textContent=Array.from(prefs.name)[0]||'Y';
- $('#avatar').title=prefs.name+' · 내 설정';
+ const ko=koreanName(prefs.name);
+ const label=prefs.name+(ko?' ('+ko+')':'');
+ $('#avatar').textContent=initialFor(prefs.name);
+ $('#avatar').title=label+' · 내 설정';
+ $('#avatar').setAttribute('aria-label','내 프로필 설정 · '+label);
 }
 function setupNav(){
  $('#nav').innerHTML=Object.entries(pages).map(([id,[label,ic]])=>(id==='art'?'<div class="cat">카테고리</div>':'')+
@@ -783,12 +901,20 @@ function iconPicker(){
   '<p class="note">스위트의 여섯 앱과 새로 설치하는 앱에 적용됩니다. 이미 설치한 앱은 기기에 따라 아이콘이 나중에 바뀌거나 다시 설치해야 할 수 있습니다.</p></fieldset>';
 }
 function settings(){
- modal('<h2 id="dialog-title">작업실 설정</h2><form id="settings-form"><label class="profile-row"><span class="avatar" id="initial">'+escape(Array.from(prefs.name)[0]||'Y')+'</span><input aria-label="표시 이름" maxlength="32" placeholder="표시 이름" id="nickname" value="'+escape(prefs.name)+'"></label>'+
+ modal('<h2 id="dialog-title">작업실 설정</h2><form id="settings-form"><label class="profile-row"><span class="avatar" id="initial">'+escape(initialFor(prefs.name))+'</span><input aria-label="표시 이름" maxlength="32" placeholder="'+prefs.defaultName+'" id="nickname" value="'+escape(prefs.name)+'"><span id="profile-ko" hidden></span></label>'+
  iconPicker()+optionCheck('dark','다크 모드',isDark())+optionCheck('newtab','새 탭에서 앱 열기',prefs.newTab)+optionCheck('record','최근 사용 기록 저장',prefs.record)+
  '<button type="button" class="list-line danger" data-action="erase" '+(!Object.keys(historyMap).length?'disabled':'')+'>최근 사용 기록 지우기</button><p class="note">표시 이름과 즐겨찾기, 최근 사용 기록은 이 브라우저에만 저장됩니다.</p><div class="actions"><button type="button" class="btn" data-action="close">취소</button><button class="btn primary">저장</button></div></form>');
- $('#nickname').oninput=e=>$('#initial').textContent=Array.from(e.target.value.trim())[0]||'Y';
+ const nickname=$('#nickname');
+ const preview=()=>{
+  const ko=koreanName(nickname.value);
+  $('#initial').textContent=initialFor(nickname.value);
+  $('#profile-ko').textContent=ko;
+  $('#profile-ko').hidden=!ko;
+ };
+ nickname.oninput=preview;
+ preview();
  $('#settings-form').onsubmit=e=>{
-  e.preventDefault();prefs.name=$('#nickname').value.trim()||'Yeony';prefs.newTab=$('#newtab').checked;prefs.record=$('#record').checked;
+  e.preventDefault();prefs.name=displayName(nickname.value);prefs.newTab=$('#newtab').checked;prefs.record=$('#record').checked;
   prefs.iconStyle=iconStyleOf({iconStyle:e.currentTarget.elements.iconStyle.value});
   theme($('#dark').checked);profile();const saved=savePrefs();render();dlg.close();toast(saved?'설정을 저장했습니다.':'현재 창에 설정을 적용했습니다.')
  }
@@ -1096,10 +1222,19 @@ window.addEventListener('scroll',()=>closeMenu(),{passive:true});
 window.addEventListener('online',connection);window.addEventListener('offline',connection);
 window.addEventListener('storage',e=>{
  if(e.key==='yeony:prefs'||e.key===null){
-  if($('#icon-intro').open&&['reference','pro'].includes(storage.get('prefs',{})?.iconStyle)){
-   finishChoice(storage.get('prefs',{}).iconStyle,false);return;
+  const saved=storage.get('prefs',{})||{};
+  if(validDefault(saved.defaultName)&&typeof saved.name==='string'&&saved.name.trim()){
+   const field=$('#nickname');
+   const untouched=field&&field.value===prefs.name;
+   prefs.defaultName=saved.defaultName;
+   prefs.name=saved.name;
+   profile();
+   if(untouched){field.value=prefs.name;field.placeholder=prefs.defaultName;field.oninput()}
   }
-  const style=iconStyleOf(storage.get('prefs',{}));
+  if($('#icon-intro').open&&['reference','pro'].includes(saved.iconStyle)){
+   finishChoice(saved.iconStyle,false);return;
+  }
+  const style=iconStyleOf(saved);
   if(style!==prefs.iconStyle){
    prefs.iconStyle=style;render();
    // Change only the mark, leaving open manuals and dialogs in place.
