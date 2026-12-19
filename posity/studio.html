@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Posity">
 <link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="icon" type="image/png" href="./pwa-icon-192.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%231a1a1a'/%3E%3Cg%20fill='%23e7e7e7'%3E%3Crect%20x='4'%20y='2'%20width='4'%20height='4'%20rx='1'/%3E%3Crect%20x='14'%20y='2'%20width='4'%20height='4'%20rx='1'/%3E%3Crect%20x='24'%20y='2'%20width='4'%20height='4'%20rx='1'/%3E%3Crect%20x='4'%20y='26'%20width='4'%20height='4'%20rx='1'/%3E%3Crect%20x='14'%20y='26'%20width='4'%20height='4'%20rx='1'/%3E%3Crect%20x='24'%20y='26'%20width='4'%20height='4'%20rx='1'/%3E%3C/g%3E%3Cpath%20d='M4%208H28L4%2024Z'%20fill='%23d9822b'/%3E%3Cpath%20d='M28%208V24H4Z'%20fill='%237dacc9'/%3E%3C/svg%3E">
 <title>Posity</title>
 <style>
 
@@ -653,7 +653,7 @@ function startEditor(){
  frame.addEventListener('load',()=>{
   try{
    if(!frame.contentDocument?.body || frame.contentDocument.URL==='about:blank')return;
-   localStorage.setItem('yeony:opened:'+app.id,JSON.stringify('5acdb4b64f0e9aeb'));
+   localStorage.setItem('yeony:opened:'+app.id,JSON.stringify('597e251393dcfb58'));
   }catch{}
  },{once:true});
  frame.src='./posity.html'+location.search+location.hash;

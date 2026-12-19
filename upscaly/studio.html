@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Upscaly">
 <link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="icon" type="image/png" href="./pwa-icon-192.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2020%2020%22%3E%3Cstyle%3E.a%7Bfill:%23e0a41c%7D.b%7Bfill:none%3Bstroke:%231b1c1e%3Bstroke-width:1.5%3Bopacity:.75%7D%40media%28prefers-color-scheme:dark%29%7B.a%7Bfill:%23f2c14e%7D.b%7Bstroke:%23e9e9ec%7D%7D%3C/style%3E%3Crect%20class=%22a%22%20x=%221.25%22%20y=%221.25%22%20width=%227.5%22%20height=%227.5%22%20rx=%221.25%22/%3E%3Crect%20class=%22b%22%20x=%227.6%22%20y=%227.6%22%20width=%2211.15%22%20height=%2211.15%22%20rx=%221.75%22/%3E%3C/svg%3E">
 <title>Upscaly</title>
 <style>
 
@@ -653,7 +653,7 @@ function startEditor(){
  frame.addEventListener('load',()=>{
   try{
    if(!frame.contentDocument?.body || frame.contentDocument.URL==='about:blank')return;
-   localStorage.setItem('yeony:opened:'+app.id,JSON.stringify('bfcdba42ce6aa43c'));
+   localStorage.setItem('yeony:opened:'+app.id,JSON.stringify('bc04df8dfea24976'));
   }catch{}
  },{once:true});
  frame.src='./upscaler.html'+location.search+location.hash;

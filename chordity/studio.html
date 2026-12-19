@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Chordity">
 <link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="icon" type="image/png" href="./pwa-icon-192.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2026%2026'%3E%3Cstyle%3E.h%7Bcolor:%23f2f4ef%7D.i%7Bcolor:%231b2433%7D%40media%20%28prefers-color-scheme:dark%29%7B.h%7Bcolor:%2315181d%7D.i%7Bcolor:%23e8ebef%7D%7D%3C/style%3E%3Cg%20class='h'%3E%3Crect%20x='1'%20y='4'%20width='24'%20height='18'%20rx='4'%20fill='none'%20stroke='currentColor'%20stroke-width='4'/%3E%3Cpath%20d='M9%204v18M17%204v18'%20stroke='currentColor'%20stroke-width='3.5'/%3E%3Cpath%20d='M3.5%2017.5l2-5M11.5%2017.5l2-5M19.5%2017.5l2-5'%20stroke='currentColor'%20stroke-width='4.2'%20stroke-linecap='round'/%3E%3C/g%3E%3Cg%20class='i'%3E%3Crect%20x='1'%20y='4'%20width='24'%20height='18'%20rx='4'%20fill='none'%20stroke='currentColor'%20stroke-width='2'/%3E%3Cpath%20d='M9%204v18M17%204v18'%20stroke='currentColor'%20stroke-width='1.5'/%3E%3Cpath%20d='M3.5%2017.5l2-5M11.5%2017.5l2-5M19.5%2017.5l2-5'%20stroke='currentColor'%20stroke-width='2.2'%20stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
 <title>Chordity</title>
 <style>
 
@@ -653,7 +653,7 @@ function startEditor(){
  frame.addEventListener('load',()=>{
   try{
    if(!frame.contentDocument?.body || frame.contentDocument.URL==='about:blank')return;
-   localStorage.setItem('yeony:opened:'+app.id,JSON.stringify('bf5376555b58c810'));
+   localStorage.setItem('yeony:opened:'+app.id,JSON.stringify('ed17692471e93101'));
   }catch{}
  },{once:true});
  frame.src='./chordity.html'+location.search+location.hash;

@@ -1,6 +1,6 @@
 /* Install bundle. Cache only named application assets, never user requests. */
 'use strict';
-const VERSION = "9aa49b8e7a096748";
+const VERSION = "2b7e94798ad00888";
 const APP = "suite-upscaly";
 const FILES = ["apple-touch-icon.png","help.html","instruction.html","manifest.webmanifest","paper.html","pwa-icon-192.png","pwa-icon-512.png","pwa-icon-maskable.png","studio.html","upscaler.html"];
 const MODELS = {};
