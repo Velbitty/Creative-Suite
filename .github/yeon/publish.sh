@@ -21,7 +21,7 @@ if [[ "$target" == "$pages" && "$GITHUB_EVENT_NAME" == schedule ]] && fetch_live
 fi
 config=$(gh api "$api/pages")
 jq -c '{cname,build_type,source,status}' <<<"$config"
-jq -e '.cname=="yeon.pro" and .source.branch=="gh-pages" and .source.path=="/" and .build_type=="legacy"' <<<"$config" >/dev/null
+jq -e '.cname=="yeon.pro" and (.source.branch=="main" or .source.branch=="gh-pages") and .source.path=="/" and .build_type=="legacy"' <<<"$config" >/dev/null
 test "$(gh api "$api/git/ref/heads/main" --jq .object.sha)" = "$base"
 test "$(gh api "$api/git/ref/heads/gh-pages" --jq .object.sha)" = "$pages"
 if [[ "$target" != "$pages" ]]; then
