@@ -7,6 +7,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {Script} from 'node:vm';
 import {verifyOffline} from './offline.mjs';
+import {versionCatalog} from './versions.mjs';
 const apps={
   illustracy:['Illustracy','illustracy.html'],
   posity:['Scanner','posity.html'],
@@ -153,7 +154,12 @@ try{
   state[id]={repo,commit:sha,revision,entry:out,sha256:sha256(selected.get(entry))};
   pending.set(repo,sha);
  }
- if(JSON.stringify(updated)!==JSON.stringify(initial))stageRoot(homepage,initial,updated);
+ // Keep known labels for users who still have an older app cached offline.
+ const previous=JSON.parse(homepage.match(/^const releaseVersions=(.*);$/m)[1]);
+ const catalog=versionCatalog(state,id=>read(id+'/'+apps[id].at(-1)),previous);
+ for(const id of Object.keys(apps))state[id].version=catalog[id][updated[id]];
+ const withVersions=replaceOnce(homepage,'const releaseVersions='+JSON.stringify(previous)+';','const releaseVersions='+JSON.stringify(catalog)+';');
+ if(withVersions!==homepage||JSON.stringify(updated)!==JSON.stringify(initial))stageRoot(withVersions,initial,updated);
  checkHtml('index.html');
  for(const [id,[repo,entry,out=entry]] of Object.entries(apps)){
   const file=id+'/'+out;

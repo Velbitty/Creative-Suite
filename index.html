@@ -670,6 +670,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #portrait-editor .crop-frame{grid-column:1;grid-row:1/7;width:100%}
 }
 /* The Suite update controls do not belong to the embedded app pages. */
+.app-versions{padding:15px 18px 13px;border-radius:14px;background:var(--soft);margin:16px 0}
+.app-versions dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.app-versions dl>div+div{border-left:1px solid var(--line-strong);padding-left:17px}
+.app-versions dt{font-size:.8rem;color:var(--sub);font-weight:550;margin-bottom:4px}
+.app-versions dd{margin:0;font-size:1.06rem;font-weight:680;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.app-versions[data-state=update] [data-version=latest]{color:var(--selected)}
+.app-version-note{display:flex;align-items:center;gap:7px;margin-top:10px;color:var(--sub);font-size:.79rem;line-height:1.5}
+.app-version-note::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--muted)}
+.app-versions[data-state=current] .app-version-note::before{background:#23966a}
+.app-versions[data-state=update] .app-version-note::before{background:var(--selected)}
+@media(max-width:440px){
+ .app-versions{padding:13px 14px}
+ .app-versions dl{grid-template-columns:1fr;gap:7px}
+ .app-versions dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+ .app-versions dl>div+div{border:0;padding:0}
+ .app-versions dt{margin:0;flex:none}
+ .app-versions dd{text-align:right;font-size:.95rem}
+}
 #suite-release{display:flex;align-items:center;gap:13px;padding:13px 16px;border:1px solid var(--line);background:linear-gradient(105deg,var(--paper),var(--tint));color:var(--ink);flex-wrap:wrap}
 #suite-release img{flex:none}
 #suite-release strong{flex:1 1 143px;line-height:1.5;font-size:.94rem;font-weight:650}
@@ -1881,8 +1899,101 @@ function modal(html,art=''){
  if(!dlg.open)dlg.showModal();
  dlg.scrollTop=0
 }
+// Version labels belong to verified app releases. A studio worker has its own
+// cache key, which also changes for shell-only edits and is not the app version.
+const releaseVersions={"illustracy":{"d9e27ea23fcfacb2":"v0.61g;0_1[20]"},"posity":{"d25fec88f76a14a4":"v2.12.0"},"chordity":{"0aa0a681cddf6665":"v1.26.7"},"posty":{"a7e309e5899f1559":"v2.0","1e1c72cf526dc6ed":"v2.2.4"},"analog-soul":{"cd8514559c8379bf":"v3.1.19"},"upscaly":{"991e0b4e2c6e095e":"v1.3.1"}};
+const revisionOK=id=>typeof id==='string'&&/^[0-9a-f]{16}$/.test(id);
+const versionOK=v=>typeof v==='string'&&/^v[0-9][0-9a-zA-Z._;+\[\]-]{0,38}$/.test(v);
+const versionInfo='<section class="app-versions" aria-label="앱 버전" aria-live="polite" aria-atomic="true">'+
+ '<dl><div><dt>현재 버전</dt><dd data-version="current">확인 중…</dd></div>'+
+ '<div><dt>최신 버전</dt><dd data-version="latest">확인 중…</dd></div></dl>'+
+ '<div class="app-version-note">배포 정보 확인 중…</div></section>';
+
+async function currentRelease(a){
+ const opened=storage.get('opened:'+a.id,'');
+ const fallback=()=>revisionOK(opened)?{revision:opened,source:'마지막 실행 기준'}:
+  {revision:a.revision,source:'스위트 제공 버전'};
+ if(location.protocol==='file:'||!navigator.serviceWorker)return fallback();
+ try{
+  const scope=new URL(a.id+'/',setupHome).href;
+  const reg=await navigator.serviceWorker.getRegistration(scope);
+  if(reg?.scope!==scope||!reg.active)return {revision:a.revision,source:'스위트 제공 버전'};
+  watchApp(a,reg);
+  // Activation prunes older shells. During an update the active shell precedes
+  // the candidate in CacheStorage creation order. Never include the root cache.
+  const prefix='velvitty-pwa:suite-'+a.id+':'+encodeURIComponent(scope)+':';
+  const shells=(await caches.keys()).filter(k=>k.startsWith(prefix)&&k.endsWith(':shell'));
+  for(const cacheName of shells){
+   const studio=await caches.match(scope+'studio.html',{cacheName});
+   if(!studio)continue;
+   const revision=(await studio.text()).match(/JSON\.stringify\('([a-f0-9]{16})'\)/)?.[1];
+   if(revision)return {revision,installed:true,source:'이 기기에 저장된 버전'};
+  }
+ }catch{}
+ return fallback();
+}
+async function latestRelease(a,signal){
+ const key='release:'+a.id;
+ const cached=storage.get(key,null);
+ if(navigator.onLine&&location.protocol!=='file:'){
+  try{
+   const res=await fetch(new URL('yeon-release.json',setupHome),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal});
+   if(!res.ok)throw Error('Release unavailable');
+   const item=(await res.json())[a.id];
+   if(item?.repo!==a.repo||!revisionOK(item.revision))throw Error('Unexpected release');
+   const version=item.version||releaseVersions[a.id][item.revision]||'';
+   if(version&&!versionOK(version))throw Error('Invalid label');
+   const row={base:a.revision,revision:item.revision,version};
+   if(!signal.aborted)storage.set(key,row);
+   return {...row,live:true};
+  }catch{}
+ }
+ // Do not revive an outdated offline estimate after the Suite itself updates.
+ if(cached?.base===a.revision&&revisionOK(cached.revision)&&versionOK(cached.version))return cached;
+ return {revision:a.revision,version:releaseVersions[a.id][a.revision]};
+}
+let versionCheck=null;
+function refreshVersions(){
+ const box=dlg.querySelector('.app-versions');
+ if(!dlg.open||!box)return;
+ const a=byId(box.dataset.app);
+ versionCheck?.abort();
+ const controller=new AbortController();
+ versionCheck=controller;
+ const timer=setTimeout(()=>controller.abort(),5000);
+ const current=box.querySelector('[data-version=current]'),latest=box.querySelector('[data-version=latest]');
+ const label=rev=>releaseVersions[a.id][rev]||'빌드 '+rev.slice(0,8);
+ const active=()=>versionCheck===controller&&box.isConnected&&dlg.open;
+ const local=currentRelease(a).then(row=>{
+  if(active()){
+   current.textContent=label(row.revision);
+   if(row.installed){
+    installedRevisions.set(a.id,row.revision);
+    updateCard(a);
+   }
+  }
+  return row;
+ });
+ Promise.all([local,latestRelease(a,controller.signal)]).then(([here,remote])=>{
+  if(!active())return;
+  const same=here.revision===remote.revision;
+  const value=remote.version||label(remote.revision);
+  latest.textContent=value;
+  if(same)current.textContent=value;
+  box.dataset.state=!remote.live?'offline':same?'current':'update';
+  const status=remote.live?(same?'최신 버전과 일치':'새 버전 있음'):
+   (navigator.onLine?'연결 확인 필요':'오프라인')+(remote.base?' · 마지막 확인 기준':' · 배포 당시 기준');
+  box.querySelector('.app-version-note').textContent=here.source+' · '+status;
+ }).finally(()=>clearTimeout(timer));
+}
+dlg.addEventListener('close',()=>{if(!dlg.open){versionCheck?.abort();versionCheck=null}});
+window.addEventListener('online',refreshVersions);
+window.addEventListener('offline',refreshVersions);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshVersions()});
 function showDetails(a){
- modal('<div class="app-head">'+appLogo(a)+'<div><h2 class="title" id="dialog-title">'+a.name+'</h2><span class="subtitle">'+pages[a.category][0]+'</span></div>'+starButton(a)+'</div><p class="article">'+a.info+'</p>'+'<p class="route-note">이 앱을 한 번 열고 오프라인 실행 준비가 완료되면 연결 없이도 다시 열 수 있습니다.</p>'+dspChoices(a,'option')+appInstall(a,true)+'<div class="actions">'+guide(a)+'<button class="btn" data-copy="'+a.id+'">링크 복사</button>'+openLink(a)+'</div>',cardArt(a,true))
+ modal('<div class="app-head">'+appLogo(a)+'<div><h2 class="title" id="dialog-title">'+a.name+'</h2><span class="subtitle">'+pages[a.category][0]+'</span></div>'+starButton(a)+'</div><p class="article">'+a.info+'</p>'+versionInfo+'<p class="route-note">이 앱을 한 번 열고 오프라인 실행 준비가 완료되면 연결 없이도 다시 열 수 있습니다.</p>'+dspChoices(a,'option')+appInstall(a,true)+'<div class="actions">'+guide(a)+'<button class="btn" data-copy="'+a.id+'">링크 복사</button>'+openLink(a)+'</div>',cardArt(a,true));
+ dlg.querySelector('.app-versions').dataset.app=a.id;
+ refreshVersions();
 }
 const optionCheck=(id,title,checked)=>'<label class="check-row">'+title+'<input type="checkbox" id="'+id+'" role="switch" '+(checked?'checked':'')+'></label>';
 function iconPicker(){
@@ -3179,7 +3290,8 @@ window.addEventListener('storage',e=>{
 if(/Mac|iPhone|iPad/.test(navigator.platform))$('#shortcut').textContent='⌘ K';
 
 // Per-app update state. Scope matching prevents touching unrelated workers.
-const seenUpdate=a=>{const previous=storage.get('opened:'+a.id,'');return !!previous&&previous!==a.revision};
+const seenUpdate=a=>{const previous=installedRevisions.get(a.id)||storage.get('opened:'+a.id,'');return !!previous&&previous!==a.revision};
+const installedRevisions=new Map();
 const pendingApps=new Map(), newerOrigins=new Set(), watchedApps=new WeakSet();
 function updateLabel(a){
  if(pendingApps.get(a.id)?.waiting)return '새 버전 있음';
@@ -3199,7 +3311,18 @@ function watchApp(a,reg){
   else pendingApps.delete(a.id);
   updateCard(a);
  };
- function installing(){reg.installing?.addEventListener('statechange',check);check()}
+ function installing(){
+  const worker=reg.installing||reg.waiting;
+  worker?.addEventListener?.('statechange',async()=>{
+   check();
+   if(worker.state!=='activated')return;
+   const row=await currentRelease(a);
+   if(row.installed)installedRevisions.set(a.id,row.revision);
+   updateCard(a);
+   if(dlg.querySelector('.app-versions')?.dataset.app===a.id)refreshVersions();
+  });
+  check();
+ }
  reg.addEventListener('updatefound',installing);
  installing();
 }
@@ -3221,7 +3344,7 @@ function appUpdate(a){
   if(!worker){updateCard(a);return}
   worker.addEventListener('statechange',()=>{
    if(worker.state==='activated'){
-    pendingApps.delete(a.id);storage.set('opened:'+a.id,a.revision);updateCard(a);toast(a.name+' 업데이트 완료 · 앱을 다시 열어 주세요.');
+    pendingApps.delete(a.id);updateCard(a);toast(a.name+' 업데이트 완료 · 앱을 다시 열어 주세요.');
     preparePWA(reg.scope,()=>{});
    }else if(worker.state==='redundant')toast('다시 확인해 주세요.')
   });
@@ -3413,7 +3536,12 @@ window.addEventListener('pageshow',e=>{if(e.persisted)nameGuard.check()});
 const destination=params.get('view');
 if(Object.hasOwn(pages,destination))active=destination;
 render();
-window.addEventListener('storage',e=>{if(e.key?.startsWith('yeony:opened:'))apps.forEach(updateCard)});
+window.addEventListener('storage',e=>{
+ if(e.key?.startsWith('yeony:opened:')){
+  installedRevisions.delete(e.key.slice('yeony:opened:'.length));
+  apps.forEach(updateCard);refreshVersions();
+ }
+});
 scanUpdates(true);
 window.addEventListener('online',()=>scanUpdates(true));
 document.addEventListener('visibilitychange',()=>scanUpdates());
