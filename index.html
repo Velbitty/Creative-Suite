@@ -493,6 +493,13 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 .avatar:has(img){background:transparent;box-shadow:none}
 .avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none}
 #settings-form .profile-row{margin-bottom:6px}
+#guest-number{color:var(--sub);font-size:.86rem;font-variant-numeric:tabular-nums;letter-spacing:.015em;white-space:nowrap}
+@media(max-width:510px){
+ #settings-form .profile-row:has(#guest-number:not([hidden])){display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px 12px}
+ #settings-form .profile-row:has(#guest-number:not([hidden])) #nickname{width:100%;grid-column:2/-1}
+ #settings-form .profile-row:has(#guest-number:not([hidden])) #profile-ko{grid-column:2;white-space:normal;overflow-wrap:anywhere}
+ #guest-number{grid-column:3}
+}
 #profile-ko strong,#master-tag{font-weight:700;text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:.085em;font-style:normal}
 #profile-ko:has(strong){white-space:normal;max-width:47%;overflow-wrap:anywhere}
 #master-controls{display:flex;align-items:center;gap:12px;margin:8px 0 8px 55px;font-size:.9rem}
@@ -1489,14 +1496,34 @@ function showDevMark(name,ko){
 function credentialLabel(){
  return ownerAccess.verified()?'마스터':ownerAccess.slot()?.startsWith('Ops')?'운영 담당자':ownerAccess.slot()?.startsWith('Svc')?'서비스팀':'개발자';
 }
+// Local discriminators are display values. They never grant a role or contact a server.
+const validGuestNumber=value=>typeof value==='string'&&/^\d{5}$/.test(value);
+function drawGuestNumber(previous){
+ const skip=validGuestNumber(previous)?Number(previous):-1;
+ const size=skip<0?100000:99999;
+ const limit=0x100000000-0x100000000%size;
+ const buffer=new Uint32Array(1);
+ do{crypto.getRandomValues(buffer)}while(buffer[0]>=limit);
+ const result=buffer[0]%size;
+ return String(skip>=0&&result>=skip?result+1:result).padStart(5,'0');
+}
+function guestNumberFor(name){
+ return validGuestNumber(prefs.guestNumber)&&aliasKey(prefs.name)===aliasKey(name)?
+  prefs.guestNumber:drawGuestNumber(prefs.guestNumber);
+}
+function guestLabel(name){
+ return ownerAccess.slot()===null&&name===prefs.name&&validGuestNumber(prefs.guestNumber)?'#'+prefs.guestNumber:'';
+}
 function profileLabel(name){
  const ko=koreanName(name);
  const badge=showDevMark(name,ko),mark=badge?' '+badge:'';
- return ko?name+' ('+ko+mark+')':name+mark;
+ const guest=guestLabel(name);
+ return (ko?name+' ('+ko+mark+')':name+mark)+(guest?' '+guest:'');
 }
 const iconStyleOf=options=>options?.iconStyle==='pro'?'pro':'reference';
 // Until the local record has been checked, never paint an untrusted custom name.
 prefs.name=prefs.defaultName;
+prefs.guestNumber=null;
 prefs.iconStyle=iconStyleOf(prefs);
 if(!Object.hasOwn(sorts,prefs.sort))prefs.sort='base';
 const fav=new Set([].concat(storage.get('stars',[])).filter(byId));
@@ -1508,7 +1535,7 @@ const onPhone=()=>matchMedia('(max-width:700px)').matches;
 // A layout change must never authenticate a changed name, or replace a name
 // while another tab is checking it. Only the profile editor commits identities.
 function savePrefs(){
- const {name,defaultName,nameTag,teamAssignment,...settings}=prefs;
+ const {name,defaultName,nameTag,teamAssignment,guestNumber,...settings}=prefs;
  const saved=storage.get('prefs',{});
  return storage.set('prefs',{...saved,...settings});
 }
@@ -2054,6 +2081,7 @@ function syncProfileName(saved){
   prefs.defaultName=saved.defaultName;
   prefs.name=checkedName(saved.name.trim(),prefs.defaultName);
   prefs.teamAssignment=saved.teamAssignment||null;
+  prefs.guestNumber=validGuestNumber(saved.guestNumber)?saved.guestNumber:null;
  }
  profile();
  if(field){
@@ -2066,8 +2094,9 @@ function syncProfileName(saved){
 // Keep the signing key in IndexedDB and the signed fields in a single prefs write.
 const nameGuard=(()=>{
  let queue=Promise.resolve(),last='',current='',pending=0,ready=false,retry=false;
- const identity=p=>JSON.stringify([p?.defaultName,p?.name,p?.nameTag,p?.teamAssignment]);
- const body=p=>new TextEncoder().encode(JSON.stringify(p.teamAssignment?
+ const identity=p=>JSON.stringify([p?.defaultName,p?.name,p?.nameTag,p?.teamAssignment,p?.guestNumber]);
+ const body=p=>new TextEncoder().encode(JSON.stringify(p.guestNumber!=null?
+  ['yeon.pro/name-v3',p.defaultName,p.name,p.guestNumber]:p.teamAssignment?
   ['yeon.pro/name-v2',p.defaultName,p.name,p.teamAssignment]:['yeon.pro/name-v1',p.defaultName,p.name]));
  const validName=n=>typeof n==='string'&&n.length>0&&n.length<=32&&n.trim()===n&&!/[\r\n]/.test(n);
  function serial(action){
@@ -2080,7 +2109,8 @@ const nameGuard=(()=>{
   if(!validName(saved.name)||saved.defaultName!==entry.original||!allowedName(saved.name))return false;
   if(activeTeam()&&(entry.fresh||saved.teamAssignment?.directory!==2||
     saved.teamAssignment.slot!==ownerAccess.slot()||!/^\d{2}$/.test(saved.teamAssignment.number)))return false;
-  if(entry.fresh)return !Object.hasOwn(saved,'nameTag')&&!saved.teamAssignment;
+  if(saved.guestNumber!=null&&(!validGuestNumber(saved.guestNumber)||saved.teamAssignment))return false;
+  if(entry.fresh)return !Object.hasOwn(saved,'nameTag')&&!saved.teamAssignment&&saved.guestNumber==null;
   if(typeof saved.nameTag!=='string'||saved.nameTag.length!==44)return false;
   try{
    const tag=Uint8Array.from(atob(saved.nameTag),c=>c.charCodeAt(0));
@@ -2093,7 +2123,8 @@ const nameGuard=(()=>{
  }
  async function commit(entry,name,settings={},teamAssignment=null){
   if(!validName(name)||!allowedName(name))throw Error('Invalid display name');
-  const fields={defaultName:entry.original,name,teamAssignment};
+  const guestNumber=ownerAccess.slot()===null&&!teamAssignment?guestNumberFor(name):null;
+  const fields={defaultName:entry.original,name,teamAssignment,guestNumber};
   const signature=await crypto.subtle.sign('HMAC',entry.key,body(fields));
   fields.nameTag=btoa(String.fromCharCode(...new Uint8Array(signature)));
   const row={...storage.get('prefs',{}),...settings,...fields};
@@ -2126,8 +2157,9 @@ const nameGuard=(()=>{
    const safe=validName(start.name)&&allowedName(start.name);
    const name=safe&&!force&&(!last||last===identity(start))?start.name:
      (current&&allowedName(current)&&last===identity(start)&&!force?current:chooseProfileName(original,current));
-   const row={...start,defaultName:original,name};
-   if(start.name&&start.name!==name)storage.set('prefs',row);
+   const guestNumber=start.name===name&&validGuestNumber(start.guestNumber)&&!force?start.guestNumber:guestNumberFor(name);
+   const row={...start,defaultName:original,name,guestNumber,teamAssignment:null};
+   if(start.name!==name||start.guestNumber!==guestNumber)storage.set('prefs',row);
    accept(row);last=identity(storage.get('prefs',{}));
    return;
   }
@@ -2136,7 +2168,7 @@ const nameGuard=(()=>{
   if(!force&&await valid(row,entry)){
    // Pre-directory credentials need an explicit selection once. An old badge
    // cannot confer membership, even if its spelling happens to be listed.
-   if(entry.fresh||(!activeTeam()&&row.teamAssignment)){
+   if(entry.fresh||(!activeTeam()&&row.teamAssignment)||(ownerAccess.slot()===null&&row.guestNumber==null)){
     await commit(entry,row.name);
     if(row.teamAssignment)toast('팀원 인증에서 영어 이름을 선택하고 기존 파일로 다시 인증해 주세요.');
    }
@@ -2176,7 +2208,7 @@ const nameGuard=(()=>{
    const entry=await ownerAccess.profileKey(prefs.defaultName).catch(()=>null);
    if(!entry){
     if(staged||ownerAccess.slot()||isOwnerName(name))throw Error('Verification unavailable');
-    const row={...settings,name,defaultName:prefs.defaultName};
+    const row={...settings,name,defaultName:prefs.defaultName,guestNumber:guestNumberFor(name)};
     accept(row);last=identity(storage.get('prefs',{}));
     return false;
    }
@@ -2210,11 +2242,9 @@ const nameGuard=(()=>{
  function forget(){
   return serial(async()=>{
    const row=storage.get('prefs',{});
-   const clear=isOwnerName(row.name)||row.teamAssignment;
-   const entry=clear?await ownerAccess.profileKey(prefs.defaultName):null;
+   const entry=await ownerAccess.profileKey(prefs.defaultName);
    await ownerAccess.forget();
-   if(clear)await commit(entry,isOwnerName(row.name)?entry.original:row.name);
-   else syncProfileName(row);
+   await commit(entry,isOwnerName(row.name)?entry.original:row.name);
   });
  }
  function watch(){
@@ -2240,7 +2270,7 @@ const nameGuard=(()=>{
 })();
 function settings(){
  modal('<h2 id="dialog-title">작업실 설정</h2><form id="settings-form">'+
- '<div class="profile-row"><button type="button" class="avatar" id="initial" aria-label="프로필 이미지 편집" aria-haspopup="dialog"></button><input aria-label="표시 이름" aria-describedby="profile-ko owner-status" maxlength="32" placeholder="'+prefs.defaultName+'" id="nickname" value="'+escape(prefs.name)+'"><span id="profile-ko" lang="ko" role="status" hidden></span></div>'+
+ '<div class="profile-row"><button type="button" class="avatar" id="initial" aria-label="프로필 이미지 편집" aria-haspopup="dialog"></button><input aria-label="표시 이름" aria-describedby="profile-ko guest-number owner-status" maxlength="32" placeholder="'+prefs.defaultName+'" id="nickname" value="'+escape(prefs.name)+'"><span id="profile-ko" lang="ko" role="status" hidden></span><span id="guest-number" hidden></span></div>'+
  '<div id="owner-controls" hidden><span id="owner-status" role="status"></span><button id="owner-choose" type="button">인증 파일 선택</button><button type="button" id="team-start">팀원 인증</button><div id="team-controls" hidden><label for="team-name">팀원 영어 이름 · 300개</label><select id="team-name" aria-describedby="owner-status"><option value="">영어 이름 선택</option></select><button type="button" id="team-choose" disabled>팀원 인증 파일 선택</button></div><button id="owner-forget" type="button" hidden>이 브라우저 인증 해제</button><input id="owner-file" type="file" accept=".json,application/json" hidden></div>'+
  '<label id="master-controls" hidden>역할과 번호<input id="master-tag" placeholder="#Master" maxlength="33" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="owner-status"></label>'+
  '<div class="portrait-controls"><button type="button" id="portrait-start" aria-haspopup="dialog">'+icon('photo')+'프로필 이미지 만들기</button><button type="button" id="portrait-remove" hidden>이니셜로 변경</button></div>'+
@@ -2330,6 +2360,9 @@ function settings(){
   reading.dataset.kind=kind;
   reading.title=alternate?'다른 발음으로 추정했어요':kind==='estimated'?'추정한 발음':kind==='original'?'처음 받은 이름':'';
   const marked=ownerAccess.verified()&&validMark(enteredTag())?enteredTag():teamMode()&&!validSelection()?'':showDevMark(displayName(nickname.value),ko);
+  const guest=form.querySelector('#guest-number');
+  guest.textContent=teamMode()?'':guestLabel(displayName(nickname.value));
+  guest.hidden=!guest.textContent;
   reading.hidden=!ko&&!marked;
   reading.textContent=ko;
   if(marked){
@@ -2434,7 +2467,7 @@ function help(){
   ${topic('pen','사용자 이름을 바꾸지 않아도 좋은 이유',`
    <p class="help-name"><span>처음 받은 이름</span><b>${escape(original)} · ${escape(profileNames[original])}</b></p>
    <p>실명을 입력하거나 새 닉네임을 고민할 필요 없이 바로 작업을 시작할 수 있어요. 처음에 한국어와 영어로 함께 부르기 좋은 이름 ${Object.keys(profileNames).length}쌍 중 하나를 무작위로 골라 드립니다.</p>
-   <p>일반 사용자의 이름은 이 브라우저에 저장됩니다. 이름을 바꾸지 않아도 여섯 앱의 모든 기능을 쓸 수 있어요.</p>
+   <p>일반 사용자는 처음 받은 이름을 쓰거나 마스터 전용 이름을 제외한 닉네임을 직접 입력할 수 있어요. 이 브라우저에서 #00000부터 #99999까지의 번호를 하나 뽑아 저장합니다. 이름을 바꾸면 번호도 다시 뽑아요. 다른 기기와 이름과 번호가 겹칠 수 있습니다.</p>
    <p>오른쪽 위 프로필에 영문 이름을 입력하면 옆에 한글 발음이 표시됩니다. <b>처음 받은 이름</b>은 굵게, <i>발음을 추정한 이름</i>은 기울여 표시해요. 발음이 마스터 전용 이름과 겹치면 입력한 철자는 유지하고 다른 발음을 제안합니다.</p>
    <p>마스터 전용 이름은 띄어쓰기와 영문 대소문자를 구분하지 않습니다. 개발·운영·서비스팀 인증으로는 사용할 수 없습니다.</p>
    <p>팀원은 <b>팀원 인증</b>에서 영어 이름 300개 중 하나를 고르고 인증 파일을 선택한 뒤 저장해 주세요. 이름을 바꿀 때도 목록에서 선택합니다. 처음 인증하거나 이름을 바꿀 때는 인터넷 연결이 필요합니다. 서버는 이름의 해시와 인증 정보를 받아 같은 이름과 역할에서 사용 중인 번호를 제외하고 두 자리를 추첨합니다. 이전 이름으로 돌아가도 다시 추첨합니다. 인증 파일과 이름 원문은 전송하지 않습니다.</p>
