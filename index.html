@@ -958,9 +958,17 @@ const profileNames={
 // The lookup fingerprints are not secrets. Authorization still requires a verified key.
 const ownerLatin=new Map(Object.entries({
  yeony:'여니',yeon:'연',velbitty:'벨비티',belbitty:'벨비티',belvitty:'벨비티',velvitty:'벨비티',
- mytyl:'미틸',tyltyl:'틸틸',keysoft:'키소프트',elbitty:'엘비티',yeonpro:'연 프로',yeonypro:'여니 프로'
+ mytyl:'미틸',tyltyl:'틸틸',keysoft:'키소프트',key:'키',elbitty:'엘비티',yeonpro:'연 프로',yeonypro:'여니 프로'
 }));
+// Compose just the listed pairs. Neither a shared prefix nor a matching
+// pronunciation reserves another spelling.
+const ownerParts={kim:'김',eung:'응',yeon:'연',yeony:'여니'};
+for(const [first,last] of [
+ ['eung','yeon'],['kim','eung'],['kim','yeon'],['kim','yeony'],
+ ['eung','yeony'],['yeon','kim'],['eung','kim'],['yeony','kim']
+])ownerLatin.set(first+last,ownerParts[first]+ownerParts[last]);
 const ownerHangul=new Set([
+ '1q5s8cittwwei','1q5wqvd5628il',
  '12cqjhfadt63b','13z06s8pmd0wr','1iws2ocupwe7f','1qhxz03rs9to3','1qi2fksjk8vpj',
  '1s6paro3fka5l','1ygeycgskonaz','1ygg4fsj2uovz','23c49aykqkbq1','24z055bv482e9',
  '2b6gc9vnu0dl9','2b6sjwm8nri4l','2c9bz7c9izy10','2gewejwor7ra1','2gofc3evrrrkx',
@@ -1620,6 +1628,7 @@ function alternateReading(key,ko){
  const variants=[
   ko==='미틸'?'마이틸':ko,
   ko==='틸틸'?'타일틸':ko,
+  ko.replace(/^김/,'킴'),
   ko.replace('여','예오').replace('연','예온'),
   ko.replace(/틸$/,'틀'),
   ko.replace(/비티$/,'비띠'),
