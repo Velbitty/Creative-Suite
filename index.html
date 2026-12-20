@@ -2497,21 +2497,38 @@ function settings(){
  const cancel=$('#org-cancel'),teamControls=$('#team-controls'),teamSelect=$('#team-name');
  let staged=null;
  const teamMode=()=>!!staged||activeTeam();
- let match=null,rejectedPrefix=false,limited=false,filtered=false,invalidEdit=false,composing=false;
- const phraseInput=()=>!!match&&nickname.value===match.shown&&ownerAccess.slot()===null&&!staged;
- const requesting=()=>!composing&&phraseInput()?match.route:null;
+ let match=null,edit=null,limited=false,filtered=false,invalidEdit=false,composing=false;
+ const phraseInput=()=>!!match&&invalidEdit&&nickname.value===match.shown&&ownerAccess.slot()===null&&!staged;
+ const requesting=()=>!composing&&phraseInput()&&match.direct?match.route:null;
  const editableName=()=>!composing&&!invalidEdit&&allowedName(nickname.value,prefs.name);
  // Spaces and the hidden suffix advance a dialog-local position only.
  // Never put them into the rendered name, profile or registration request.
  function resetInput(){
-  match=null;rejectedPrefix=false;limited=false;filtered=false;invalidEdit=false;
+  match=edit=null;limited=false;filtered=false;invalidEdit=false;
  }
- function applyLimit(append,inputType){
+ // Only a fresh entry or a continuation of a directly typed prefix can
+ // reveal the picker. No existing or pasted text can seed a new match.
+ function beginEdit(e){
+  const {value,selectionStart:start,selectionEnd:end}=nickname;
+  const append=start===value.length&&end===value.length&&value===match?.shown;
+  // An invisible leading space can leave the field looking empty. It is
+  // still part of this attempt until the user clears or replaces the text.
+  const fresh=start===0&&end===value.length&&(value!==''||!invalidEdit);
+  const base=fresh?'':value.normalize('NFC');
+  return {append,base,type:e.inputType,
+   direct:e.isTrusted&&(fresh||(append&&match.direct))};
+ }
+ function applyLimit(e){
   const raw=nickname.value,text=raw.normalize('NFC');
-  const rejected=append&&rejectedPrefix;
+  const inputType=e.inputType;
+  const committed=e.type==='compositionend'&&edit?.composed===text;
+  const single=e.isTrusted&&inputType==='insertText'&&edit?.type===inputType&&
+   text.length===edit.base.length+1&&text.startsWith(edit.base);
+  const direct=!!edit?.direct&&(committed||single||
+   (e.isTrusted&&inputType==='deleteContentBackward'&&edit.type===inputType));
   let typed=text;
-  if(match&&append&&text.startsWith(match.shown)){
-   typed=match.pattern.slice(0,match.position)+text.slice(match.shown.length);
+  if(match&&edit?.append&&text.startsWith(edit.base)){
+   typed=match.pattern.slice(0,match.position)+text.slice(edit.base.length);
   }else if(match&&inputType==='deleteContentBackward'&&text&&match.shown.startsWith(text)){
    // Keep separators preceding a corrected syllable when deleting at the end.
    let end=0;
@@ -2523,22 +2540,21 @@ function settings(){
   if(!raw)return;
   // Accept runs of ASCII spaces at the two word boundaries only. The
   // optional space after a final period must still be a single space.
-  if(!rejected&&typed.includes(' ')&&ownerAccess.slot()===null&&!staged){
+  if(typed.startsWith('조')&&ownerAccess.slot()===null&&!staged){
    typed=typed.replace(/(조직원|인증을) {2,}/g,'$1 ');
    for(const [role,phrase] of Object.entries(orgPhrases)){
     const pattern=phrase+'. ';
     if(!pattern.startsWith(typed))continue;
-    const shown=firstCharacters(nicknameText(typed));
-    match={pattern,position:typed.length,shown,route:typed.length>=phrase.length?role:null};
-    invalidEdit=true;
+    // Track the first word before the first invisible separator, too.
+    invalidEdit=typed.includes(' ');
+    const shown=invalidEdit?firstCharacters(nicknameText(typed)):raw;
+    match={pattern,position:typed.length,shown,direct,route:typed.length>=phrase.length?role:null};
     if(raw!==shown)nickname.value=shown;
     return;
    }
   }
   const entered=nicknameText(raw);
   filtered=entered!==raw;
-  // Discarded leading characters must not turn a malformed command into a match.
-  rejectedPrefix=(filtered||rejected)&&orgHead.startsWith(entered.normalize('NFC'));
   if(!filtered&&fitsNickname(raw))return;
   const shown=firstCharacters(entered);
   const caret=nickname.selectionStart;
@@ -2705,19 +2721,37 @@ function settings(){
  const mask=document.createElement('span');
  mask.id='nickname-mask';mask.hidden=true;mask.setAttribute('aria-hidden','true');
  nickname.after(mask);
- const appending=()=>nickname.selectionStart===nickname.value.length&&nickname.selectionEnd===nickname.value.length;
- let append=null;
- nickname.onbeforeinput=()=>{if(!composing)append=appending()};
- nickname.addEventListener('compositionstart',()=>{
-  append=appending();composing=true;
+ // Let the browser paste ordinary nicknames, but immediately disarm any
+ // pending request, even for a one-character transfer or an invisible space.
+ nickname.onpaste=nickname.ondrop=()=>{
+  if(match)match.direct=false;
+  if(edit)edit.direct=false;
+  choose.hidden=choose.disabled=true;
+ };
+ nickname.onbeforeinput=e=>{
+  if(composing)return;
+  if(!nickname.value&&e.inputType==='deleteContentBackward')resetInput();
+  edit=beginEdit(e);
+ };
+ nickname.addEventListener('compositionstart',e=>{
+  edit=beginEdit(e);composing=true;
   save.disabled=true;choose.hidden=true;
  });
- nickname.addEventListener('compositionend',()=>{
+ nickname.addEventListener('compositionend',e=>{
   composing=false;mask.hidden=true;
-  applyLimit(append);append=null;preview();
+  applyLimit(e);preview();
  });
  nickname.oninput=e=>{
   if(composing||e?.isComposing){
+   // Korean IMEs rewrite a syllable repeatedly. Count the committed text
+   // once, and require native incremental edits throughout the composition.
+   if(edit?.direct&&e){
+    const next=nickname.value.normalize('NFC');
+    const ime=e.inputType==='insertCompositionText'||e.inputType==='insertFromComposition';
+    edit.direct=e.isTrusted&&ime&&next.startsWith(edit.base)&&
+     next.length<=(edit.composed??edit.base).length+1;
+    edit.composed=next;
+   }
    const text=firstCharacters(nicknameText(nickname.value));
    mask.hidden=text===nickname.value;
    if(!mask.hidden){
@@ -2729,10 +2763,7 @@ function settings(){
    }
    return;
   }
-  if(e){
-   applyLimit(append??(e.inputType==='insertText'&&!!e.data&&nickname.value.endsWith(e.data)),e.inputType);
-   append=null;
-  }
+  if(e)applyLimit(e);
   preview();
  };
  masterField.oninput=()=>{dirtyTag=true;preview()};
