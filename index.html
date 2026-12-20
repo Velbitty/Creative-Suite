@@ -493,7 +493,110 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 .avatar:has(img){background:transparent;box-shadow:none}
 .avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none}
 #settings-form .profile-row{margin-bottom:6px}
-#guest-number{color:var(--sub);font-size:.86rem;font-variant-numeric:tabular-nums;letter-spacing:.015em;white-space:nowrap}
+/* JetBrains Mono Medium, subset for guest identifiers.
+Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face{font-family:"Guest Code";font-weight:500;font-style:normal;font-display:swap;src:url(data:font/woff;base64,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) format("woff")}
+#guest-number,.guest-code{font:500 .94rem/1.45 "Guest Code",ui-monospace,"SFMono-Regular",Consolas,monospace;font-variant-numeric:slashed-zero tabular-nums;font-feature-settings:"zero" 1;letter-spacing:.025em;white-space:nowrap;color:var(--ink);direction:ltr;unicode-bidi:isolate}
+#guest-number{user-select:all;background:var(--soft);border-radius:6px;padding:3px 7px}
+#avatar>span{display:grid;place-items:center;width:100%;height:100%;border-radius:inherit}
+#guest-tip{display:none;position:absolute;top:calc(100% - 6px);right:max(13px,env(safe-area-inset-right));max-width:min(365px,calc(100vw - 26px));align-items:center;gap:10px;border-radius:11px;box-shadow:var(--pop);padding:9px 13px;background:var(--paper);color:var(--ink);border:1px solid var(--line);font-size:.91rem;pointer-events:none}
+#guest-tip span{overflow-wrap:anywhere}
+#guest-tip code{color:var(--selected)}
+#avatar:focus-visible+#guest-tip:not([hidden]){display:flex}
+@media(hover:hover){#avatar:hover+#guest-tip:not([hidden]){display:flex}}
 @media(max-width:510px){
  #settings-form .profile-row:has(#guest-number:not([hidden])){display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px 12px}
  #settings-form .profile-row:has(#guest-number:not([hidden])) #nickname{width:100%;grid-column:2/-1}
@@ -637,6 +740,7 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 <div class="divider"></div>
 <button class="symbol" id="theme-btn" aria-label="다크 모드" title="다크 모드"></button>
 <button class="avatar" id="avatar" aria-label="내 프로필 설정"></button>
+<div id="guest-tip" aria-hidden="true" hidden><span></span><code class="guest-code"></code></div>
 </div>
 </header>
 <div class="shade"></div>
@@ -1364,6 +1468,35 @@ const ownerAccess=(()=>{
   await restore();
   if(number!==proof.team)throw Error('Browser key unavailable');
  }
+ // A browser-specific guest key signs only nickname digests. No team or owner file is involved.
+ async function reserveGuest(display){
+  if(!navigator.onLine||number!==null||!aliasKey(display)||!allowedName(display))throw Error('Guest unavailable');
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+  try{
+   let device=await record(undefined,'guest-device-v1');
+   if(!device){
+    const pair=await crypto.subtle.generateKey(ec,false,['sign','verify']);
+    const spki=new Uint8Array(await crypto.subtle.exportKey('spki',pair.publicKey));
+    await record({key:pair.privateKey,spki},'guest-device-v1');
+    device=await record(undefined,'guest-device-v1');
+   }
+   const encode=raw=>btoa(String.fromCharCode(...new Uint8Array(raw)));
+   const hex=raw=>Array.from(raw,b=>b.toString(16).padStart(2,'0')).join('');
+   const utf8=value=>new TextEncoder().encode(value);
+   const name=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',utf8('yeon.pro/display-v1\0'+aliasKey(display)))));
+   const time=Date.now(),nonce=hex(crypto.getRandomValues(new Uint8Array(16)));
+   const payload=utf8(JSON.stringify(['yeon.pro/guest-number-v1',name,time,nonce]));
+   const signature=encode(await crypto.subtle.sign(sig,device.key,payload));
+   const response=await fetch('/api/guest-number',{method:'POST',credentials:'omit',redirect:'error',
+    cache:'no-store',signal:controller.signal,headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({spki:encode(device.spki),name,time,nonce,signature})});
+   if(!response.ok)throw Error();
+   const tag=await response.json();
+   if(number!==null||tag.name!==name||tag.nonce!==nonce||!validGuestNumber(tag.number))throw Error();
+   return tag.number.toLowerCase();
+  }catch{throw Error('Guest unavailable')}
+  finally{clearTimeout(timer)}
+ }
  async function reserve(display,pending=null){
   if(!navigator.onLine||!teamEligible(display)||!validSlot(pending?.team??number))throw Error('Number unavailable');
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
@@ -1388,7 +1521,7 @@ const ownerAccess=(()=>{
   }catch{throw Error('Number unavailable')}
   finally{clearTimeout(timer)}
  }
- return Object.freeze({verified:()=>verified,slot:()=>number,restore,enroll,activate,forget,profileKey,masterLabel,setMasterLabel,reserve});
+ return Object.freeze({verified:()=>verified,slot:()=>number,restore,enroll,activate,forget,profileKey,masterLabel,setMasterLabel,reserve,reserveGuest});
 })();
 // A role label belongs to the verified display, never to the saved nickname.
 const validMark=tag=>/^#[\p{L}\p{N}\p{M}._-]{1,32}$/u.test(tag);
@@ -1496,23 +1629,12 @@ function showDevMark(name,ko){
 function credentialLabel(){
  return ownerAccess.verified()?'마스터':ownerAccess.slot()?.startsWith('Ops')?'운영 담당자':ownerAccess.slot()?.startsWith('Svc')?'서비스팀':'개발자';
 }
-// Local discriminators are display values. They never grant a role or contact a server.
-const validGuestNumber=value=>typeof value==='string'&&/^\d{5}$/.test(value);
-function drawGuestNumber(previous){
- const skip=validGuestNumber(previous)?Number(previous):-1;
- const size=skip<0?100000:99999;
- const limit=0x100000000-0x100000000%size;
- const buffer=new Uint32Array(1);
- do{crypto.getRandomValues(buffer)}while(buffer[0]>=limit);
- const result=buffer[0]%size;
- return String(skip>=0&&result>=skip?result+1:result).padStart(5,'0');
-}
-function guestNumberFor(name){
- return validGuestNumber(prefs.guestNumber)&&aliasKey(prefs.name)===aliasKey(name)?
-  prefs.guestNumber:drawGuestNumber(prefs.guestNumber);
-}
+// Server-confirmed guest tags include the digits AND the optional letters.
+const validGuestNumber=value=>typeof value==='string'&&/^[0-9]{2,4}[A-Za-z]{0,2}$/.test(value);
+const legacyGuestNumber=value=>typeof value==='string'&&/^[0-9]{5}$/.test(value);
+const storedGuestTag=value=>validGuestNumber(value)||legacyGuestNumber(value);
 function guestLabel(name){
- return ownerAccess.slot()===null&&name===prefs.name&&validGuestNumber(prefs.guestNumber)?'#'+prefs.guestNumber:'';
+ return ownerAccess.slot()===null&&name===prefs.name&&storedGuestTag(prefs.guestNumber)?'#'+prefs.guestNumber.toLowerCase():'';
 }
 function profileLabel(name){
  const ko=koreanName(name);
@@ -1553,10 +1675,22 @@ function toast(msg){
 }
 function profile(){
  if(!allowedName(prefs.name))prefs.name=prefs.defaultName;
- const label=profileLabel(prefs.name);
- drawPortrait($('#avatar'),prefs.name);
- $('#avatar').title=label+' · 내 설정';
- $('#avatar').setAttribute('aria-label','내 프로필 설정 · '+label);
+ const label=profileLabel(prefs.name),guest=guestLabel(prefs.name);
+ const avatar=$('#avatar'),tip=$('#guest-tip');
+ drawPortrait(avatar,prefs.name);
+ avatar.title=label+' · 내 설정';
+ avatar.setAttribute('aria-label','내 프로필 설정 · '+label);
+ // The native browser tooltip cannot style the number. Keep its plain-text
+ // equivalent on the button, and show the embedded font on hover and focus.
+ tip.hidden=!guest;
+ tip.querySelector('span').textContent=guest?label.slice(0,-guest.length-1):'';
+ tip.querySelector('code').textContent=guest;
+ if(guest&&!avatar.firstElementChild){
+  const face=document.createElement('span');
+  face.textContent=avatar.textContent;
+  avatar.replaceChildren(face);
+ }
+ if(avatar.firstElementChild)avatar.firstElementChild.toggleAttribute('title',!!guest);
 }
 function setupNav(){
  $('#nav').innerHTML=Object.entries(pages).map(([id,[label,ic]])=>(id==='art'?'<div class="cat">카테고리</div>':'')+
@@ -2081,7 +2215,7 @@ function syncProfileName(saved){
   prefs.defaultName=saved.defaultName;
   prefs.name=checkedName(saved.name.trim(),prefs.defaultName);
   prefs.teamAssignment=saved.teamAssignment||null;
-  prefs.guestNumber=validGuestNumber(saved.guestNumber)?saved.guestNumber:null;
+  prefs.guestNumber=storedGuestTag(saved.guestNumber)?saved.guestNumber.toLowerCase():null;
  }
  profile();
  if(field){
@@ -2095,7 +2229,9 @@ function syncProfileName(saved){
 const nameGuard=(()=>{
  let queue=Promise.resolve(),last='',current='',pending=0,ready=false,retry=false;
  const identity=p=>JSON.stringify([p?.defaultName,p?.name,p?.nameTag,p?.teamAssignment,p?.guestNumber]);
- const body=p=>new TextEncoder().encode(JSON.stringify(p.guestNumber!=null?
+ // Verify old five-digit signatures before replacing the number. Only the suffix is case-insensitive.
+ const body=p=>new TextEncoder().encode(JSON.stringify(validGuestNumber(p.guestNumber)?
+  ['yeon.pro/name-v4',p.defaultName,p.name,p.guestNumber.toLowerCase()]:p.guestNumber!=null?
   ['yeon.pro/name-v3',p.defaultName,p.name,p.guestNumber]:p.teamAssignment?
   ['yeon.pro/name-v2',p.defaultName,p.name,p.teamAssignment]:['yeon.pro/name-v1',p.defaultName,p.name]));
  const validName=n=>typeof n==='string'&&n.length>0&&n.length<=32&&n.trim()===n&&!/[\r\n]/.test(n);
@@ -2109,7 +2245,8 @@ const nameGuard=(()=>{
   if(!validName(saved.name)||saved.defaultName!==entry.original||!allowedName(saved.name))return false;
   if(activeTeam()&&(entry.fresh||saved.teamAssignment?.directory!==2||
     saved.teamAssignment.slot!==ownerAccess.slot()||!/^\d{2}$/.test(saved.teamAssignment.number)))return false;
-  if(saved.guestNumber!=null&&(!validGuestNumber(saved.guestNumber)||saved.teamAssignment))return false;
+  if(saved.guestNumber!=null&&(saved.teamAssignment||
+    (!validGuestNumber(saved.guestNumber)&&!legacyGuestNumber(saved.guestNumber))))return false;
   if(entry.fresh)return !Object.hasOwn(saved,'nameTag')&&!saved.teamAssignment&&saved.guestNumber==null;
   if(typeof saved.nameTag!=='string'||saved.nameTag.length!==44)return false;
   try{
@@ -2121,9 +2258,9 @@ const nameGuard=(()=>{
   last=identity(row);current=row.name;
   syncProfileName(row);
  }
- async function commit(entry,name,settings={},teamAssignment=null){
+ async function commit(entry,name,settings={},teamAssignment=null,guestNumber=null){
   if(!validName(name)||!allowedName(name))throw Error('Invalid display name');
-  const guestNumber=ownerAccess.slot()===null&&!teamAssignment?guestNumberFor(name):null;
+  if(guestNumber!=null&&(!storedGuestTag(guestNumber)||ownerAccess.slot()!==null||teamAssignment))throw Error('Invalid tag');
   const fields={defaultName:entry.original,name,teamAssignment,guestNumber};
   const signature=await crypto.subtle.sign('HMAC',entry.key,body(fields));
   fields.nameTag=btoa(String.fromCharCode(...new Uint8Array(signature)));
@@ -2157,7 +2294,7 @@ const nameGuard=(()=>{
    const safe=validName(start.name)&&allowedName(start.name);
    const name=safe&&!force&&(!last||last===identity(start))?start.name:
      (current&&allowedName(current)&&last===identity(start)&&!force?current:chooseProfileName(original,current));
-   const guestNumber=start.name===name&&validGuestNumber(start.guestNumber)&&!force?start.guestNumber:guestNumberFor(name);
+   const guestNumber=null;
    const row={...start,defaultName:original,name,guestNumber,teamAssignment:null};
    if(start.name!==name||start.guestNumber!==guestNumber)storage.set('prefs',row);
    accept(row);last=identity(storage.get('prefs',{}));
@@ -2168,11 +2305,18 @@ const nameGuard=(()=>{
   if(!force&&await valid(row,entry)){
    // Pre-directory credentials need an explicit selection once. An old badge
    // cannot confer membership, even if its spelling happens to be listed.
-   if(entry.fresh||(!activeTeam()&&row.teamAssignment)||(ownerAccess.slot()===null&&row.guestNumber==null)){
+   if(entry.fresh||(!activeTeam()&&row.teamAssignment)){
     await commit(entry,row.name);
     if(row.teamAssignment)toast('팀원 인증에서 영어 이름을 선택하고 기존 파일로 다시 인증해 주세요.');
+   }else{
+    if(validGuestNumber(row.guestNumber)&&row.guestNumber!==row.guestNumber.toLowerCase()){
+     const latest=storage.get('prefs',{});
+     if(identity(row)!==identity(latest))return;
+     row.guestNumber=row.guestNumber.toLowerCase();
+     storage.set('prefs',{...latest,guestNumber:row.guestNumber});
+    }
+    accept(row);
    }
-   else accept(row);
    return;
   }
   // Ignore a stale read if a different window completed a save in the meantime.
@@ -2185,6 +2329,27 @@ const nameGuard=(()=>{
    '새 이름을 배정했습니다. 팀원 인증에서 영어 이름을 선택해 주세요.':
    '저장된 이름을 확인할 수 없어 새 이름을 배정했습니다.');
  }
+ // First assignments, recovery and legacy migrations are non-blocking.
+ // The last signed label remains visible until the server confirms the replacement.
+ let confirming=false;
+ function pendingGuest(){
+  return ready&&!retry&&!pending&&navigator.onLine&&ownerAccess.slot()===null&&
+   current&&current===prefs.name&&!validGuestNumber(prefs.guestNumber);
+ }
+ function confirmGuest(){
+  if(confirming||!pendingGuest())return;
+  confirming=true;
+  serial(async()=>{
+   if(!pendingGuest())return;
+   const row=storage.get('prefs',{});
+   if(identity(row)!==last||row.name!==current||row.teamAssignment)return;
+   const entry=await ownerAccess.profileKey(prefs.defaultName);
+   if(!await valid(row,entry))return;
+   const number=await ownerAccess.reserveGuest(row.name);
+   if(ownerAccess.slot()!==null||identity(storage.get('prefs',{}))!==identity(row))return;
+   await commit(entry,row.name,{},null,number);
+  }).catch(()=>{}).finally(()=>{confirming=false});
+ }
  function check(force=false){
   pending++;
   return serial(()=>reconcile(force)).catch(()=>{
@@ -2196,6 +2361,7 @@ const nameGuard=(()=>{
     ready=true;
     $('#dialog[open] #nickname')?.oninput();
    }
+   confirmGuest();
   });
  }
  function save(name,settings,tag,staged=null){
@@ -2208,7 +2374,8 @@ const nameGuard=(()=>{
    const entry=await ownerAccess.profileKey(prefs.defaultName).catch(()=>null);
    if(!entry){
     if(staged||ownerAccess.slot()||isOwnerName(name))throw Error('Verification unavailable');
-    const row={...settings,name,defaultName:prefs.defaultName,guestNumber:guestNumberFor(name)};
+    if(name!==prefs.name)throw Error('Guest unavailable');
+    const row={...settings,name,defaultName:prefs.defaultName,guestNumber:null};
     accept(row);last=identity(storage.get('prefs',{}));
     return false;
    }
@@ -2228,6 +2395,18 @@ const nameGuard=(()=>{
      throw error;
     }
    }
+   if(slot===null){
+    const row=storage.get('prefs',{});
+    if(!await valid(row,entry)||row.teamAssignment)throw Error('Verification required');
+    const changed=name!==row.name;
+    let guestNumber=row.guestNumber??null;
+    if(changed||(!validGuestNumber(guestNumber)&&navigator.onLine)){
+     try{guestNumber=await ownerAccess.reserveGuest(name)}
+     catch(error){if(changed)throw error}
+     if(identity(storage.get('prefs',{}))!==identity(row))throw Error('Verification required');
+    }
+    return commit(entry,name,settings,null,guestNumber);
+   }
    if(slot&&!ownerAccess.verified()){
     const row=storage.get('prefs',{});
     if(row.name===name&&row.teamAssignment?.slot===slot&&await valid(row,entry)){
@@ -2245,9 +2424,10 @@ const nameGuard=(()=>{
    const entry=await ownerAccess.profileKey(prefs.defaultName);
    await ownerAccess.forget();
    await commit(entry,isOwnerName(row.name)?entry.original:row.name);
-  });
+  }).finally(confirmGuest);
  }
  function watch(){
+  window.addEventListener('online',confirmGuest);
   const avatar=$('#avatar');
   // A storage event is only delivered to other documents. Check the originating
   // tab on return and while visible, without repeatedly opening IndexedDB.
@@ -2276,7 +2456,7 @@ function settings(){
  '<div class="portrait-controls"><button type="button" id="portrait-start" aria-haspopup="dialog">'+icon('photo')+'프로필 이미지 만들기</button><button type="button" id="portrait-remove" hidden>이니셜로 변경</button></div>'+
  '<p id="portrait-status" role="status"></p>'+
  iconPicker()+optionCheck('dark','다크 모드',isDark())+optionCheck('newtab','새 탭에서 앱 열기',prefs.newTab)+optionCheck('record','최근 사용 기록 저장',prefs.record)+
- '<button type="button" class="list-line danger" data-action="erase" '+(!Object.keys(historyMap).length?'disabled':'')+'>최근 사용 기록 지우기</button><p class="note">표시 이름과 프로필 이미지, 즐겨찾기, 최근 사용 기록은 이 브라우저에만 저장됩니다.</p><div class="actions"><button type="button" class="btn" data-action="close">취소</button><button class="btn primary">저장</button></div></form>');
+ '<button type="button" class="list-line danger" data-action="erase" '+(!Object.keys(historyMap).length?'disabled':'')+'>최근 사용 기록 지우기</button><p class="note">닉네임과 태그 중복 확인에 이름의 해시와 브라우저 인증 정보를 사용합니다. 사진, 즐겨찾기, 최근 사용 기록은 이 브라우저에만 저장됩니다.</p><div class="actions"><button type="button" class="btn" data-action="close">취소</button><button class="btn primary">저장</button></div></form>');
  const nickname=$('#nickname'),reading=$('#profile-ko'),remove=$('#portrait-remove');
  const form=$('#settings-form'),save=form.querySelector('button.primary');
  const panel=$('#owner-controls'),status=$('#owner-status'),picker=$('#owner-file');
@@ -2336,7 +2516,9 @@ function settings(){
    joining?(staged?'저장하면 온라인에서 번호를 배정받고 팀원 인증이 완료됩니다.':'선택한 이름으로 사용할 팀원 인증 파일을 열어 주세요.'):
    manualMark?'역할 표시는 이름과 별도로 붙습니다. 이름만 입력해 주세요.':
    locked?'마스터 전용 이름입니다. 인증 파일은 이 기기에서만 읽습니다.':
-   authorized?credentialLabel()+' 인증 완료'+(ownerAccess.verified()?'':' · 이름을 바꾸려면 인터넷 연결이 필요합니다.'):'');
+   authorized?credentialLabel()+' 인증 완료'+(ownerAccess.verified()?'':' · 이름을 바꾸려면 인터넷 연결이 필요합니다.'):
+   displayName(nickname.value)!==prefs.name?'이름을 바꾸려면 인터넷 연결이 필요합니다. 저장할 때 서버에서 이름과 태그의 중복을 확인합니다.':
+   !validGuestNumber(prefs.guestNumber)?'온라인에서 태그를 확인합니다. 연결 후 저장하면 다시 확인할 수 있습니다.':'');
  }
  const preview=()=>{
   problem='';
@@ -2443,7 +2625,8 @@ function settings(){
    if(dlg.open&&form.isConnected)dlg.close();
    toast(saved?'설정을 저장했습니다.':'현재 창에 설정을 적용했습니다.');
   }catch(error){
-   problem=error.message==='Number unavailable'?'팀원 인증과 이름 변경에는 인터넷 연결이 필요합니다. 연결을 확인한 후 다시 저장해 주세요.':
+   problem=error.message==='Guest unavailable'?'서버에서 닉네임과 태그를 확인하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 저장해 주세요.':
+    error.message==='Number unavailable'?'팀원 인증과 이름 변경에는 인터넷 연결이 필요합니다. 연결을 확인한 후 다시 저장해 주세요.':
     '이름 인증과 브라우저 저장 권한을 확인해 주세요.';
   }
   finally{busy=false;nickname.readOnly=false;ownerControls()}
@@ -2467,7 +2650,9 @@ function help(){
   ${topic('pen','사용자 이름을 바꾸지 않아도 좋은 이유',`
    <p class="help-name"><span>처음 받은 이름</span><b>${escape(original)} · ${escape(profileNames[original])}</b></p>
    <p>실명을 입력하거나 새 닉네임을 고민할 필요 없이 바로 작업을 시작할 수 있어요. 처음에 한국어와 영어로 함께 부르기 좋은 이름 ${Object.keys(profileNames).length}쌍 중 하나를 무작위로 골라 드립니다.</p>
-   <p>일반 사용자는 처음 받은 이름을 쓰거나 마스터 전용 이름을 제외한 닉네임을 직접 입력할 수 있어요. 이 브라우저에서 #00000부터 #99999까지의 번호를 하나 뽑아 저장합니다. 이름을 바꾸면 번호도 다시 뽑아요. 다른 기기와 이름과 번호가 겹칠 수 있습니다.</p>
+   <p>일반 사용자는 처음 받은 이름을 쓰거나 마스터 전용 이름을 제외한 닉네임을 직접 입력할 수 있어요. 태그는 # 뒤에 숫자 2~4자리와 영문 0~2자리를 합친 표시예요. 예를 들면 <code class="guest-code">#07</code>, <code class="guest-code">#023o</code>, <code class="guest-code">#1000ab</code>처럼 표시됩니다.</p>
+   <p>영문은 대소문자를 구분하지 않고 소문자로 표시해요. 숫자 <code class="guest-code">0</code>에는 빗금이 있고, 영문 <code class="guest-code">O</code>와 <code class="guest-code">o</code>에는 없습니다. 처음 태그를 받거나 닉네임을 바꿀 때 서버에서 같은 닉네임과 태그가 겹치지 않게 배정합니다. 닉네임은 공백과 대소문자를 무시하고 비교합니다. 확정한 이름과 태그는 오프라인에서도 쓸 수 있어요.</p>
+   <p>중복 확인에는 닉네임의 해시와 이 브라우저의 공개키 및 서명 정보를 보냅니다. 닉네임 원문과 프로필 사진은 보내지 않습니다.</p>
    <p>오른쪽 위 프로필에 영문 이름을 입력하면 옆에 한글 발음이 표시됩니다. <b>처음 받은 이름</b>은 굵게, <i>발음을 추정한 이름</i>은 기울여 표시해요. 발음이 마스터 전용 이름과 겹치면 입력한 철자는 유지하고 다른 발음을 제안합니다.</p>
    <p>마스터 전용 이름은 띄어쓰기와 영문 대소문자를 구분하지 않습니다. 개발·운영·서비스팀 인증으로는 사용할 수 없습니다.</p>
    <p>팀원은 <b>팀원 인증</b>에서 영어 이름 300개 중 하나를 고르고 인증 파일을 선택한 뒤 저장해 주세요. 이름을 바꿀 때도 목록에서 선택합니다. 처음 인증하거나 이름을 바꿀 때는 인터넷 연결이 필요합니다. 서버는 이름의 해시와 인증 정보를 받아 같은 이름과 역할에서 사용 중인 번호를 제외하고 두 자리를 추첨합니다. 이전 이름으로 돌아가도 다시 추첨합니다. 인증 파일과 이름 원문은 전송하지 않습니다.</p>
