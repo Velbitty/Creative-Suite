@@ -394,10 +394,14 @@ html.choosing-icons body>:not(#icon-intro){visibility:hidden}
 }
 html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#302256;--peach:#44273c;--glass:#222338cb;--rim:#ffffff2e;--wire:#b1a9ff}
 #icon-intro::backdrop{background:var(--wash,#f7f8ff);backdrop-filter:none}
-#icon-intro[open]{display:grid;place-items:center;align-items:safe center}
+#icon-intro[open]{display:grid;grid-template-rows:1fr auto;place-items:center;align-items:safe center}
+#icon-hint{
+ margin:0;padding:0 14px calc(clamp(12px,3dvh,28px) + env(safe-area-inset-bottom));
+ color:var(--sub);font-size:clamp(.8125rem,1.5vw,.9375rem);line-height:1.5;text-align:center;text-wrap:balance
+}
 .icon-stage{
  --tile:clamp(54px,min(9.2vw,12.8dvh),100px);--space:calc(var(--tile)*.22);--gap:calc(var(--tile)*.44);--pad:calc(var(--tile)*.46);
- width:max-content;display:grid;justify-items:center;outline:none;padding:calc(18px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom))
+ width:max-content;display:grid;justify-items:center;outline:none;padding:calc(18px + env(safe-area-inset-top)) 0 18px
 }
 .intro-mark{width:calc(var(--tile)*.86);height:auto;filter:drop-shadow(0 9px 14px #6241fb26);animation:intro-arrive .62s both}
 #icon-prompt{margin:calc(var(--tile)*.19) 0 calc(var(--tile)*.1);max-width:92vw;font-size:clamp(1.15rem,calc(var(--tile)*.29),1.8rem);line-height:1.35;font-weight:700;text-align:center;letter-spacing:-.045em;text-wrap:balance}
@@ -440,18 +444,18 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 @keyframes intro-turn{from{transform:rotateY(180deg) scale(.88)}to{transform:none}}
 @keyframes intro-cover{from{transform:rotateY(0) scale(.88)}to{transform:rotateY(-180deg)}}
 @media(max-width:650px) and (orientation:portrait){
- .icon-stage{--tile:min(20vw,9.8dvh,94px);--pad:calc(var(--tile)*.32);--gap:calc(var(--tile)*.28)}
+ .icon-stage{--tile:min(20vw,9.8dvh,94px,calc((100dvh - 182px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/7.6));--pad:calc(var(--tile)*.32);--gap:calc(var(--tile)*.28)}
  .intro-options{grid-template-columns:1fr;padding-top:calc(var(--tile)*.22)}
  .intro-lines{display:none}
  .intro-mark{width:calc(var(--tile)*.87)}
  .icon-set{gap:calc(var(--tile)*.21);padding-bottom:calc(var(--tile)*.2)}
 }
 @media(max-height:520px) and (orientation:landscape){
- .icon-stage{--tile:min(9vw,14dvh);--pad:calc(var(--tile)*.34);padding:10px 0}
+ .icon-stage{--tile:min(9vw,13dvh);--pad:calc(var(--tile)*.34);padding:10px 0}
  .intro-lines{display:none}.intro-mark{width:calc(var(--tile)*.8)}.icon-set{gap:calc(var(--tile)*.22)}
 }
 @media(max-height:520px) and (orientation:portrait){
- .icon-stage{--tile:clamp(30px,calc(15dvh - 27px),52px);padding-block:10px}
+ .icon-stage{--tile:clamp(26px,calc((100dvh - 162px - env(safe-area-inset-bottom))/7.6),52px);padding-block:10px}
 }
 @media(max-height:400px) and (orientation:landscape), (max-width:550px) and (orientation:landscape){
  .icon-set{padding-inline:2.6vw}
@@ -795,7 +799,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <noscript>앱을 표시하려면 JavaScript를 켜 주세요.</noscript>
 </div></main>
 <div class="menu" id="menu" hidden></div>
-<dialog id="icon-intro" aria-labelledby="icon-prompt"></dialog>
+<dialog id="icon-intro" aria-labelledby="icon-prompt" aria-describedby="icon-hint"></dialog>
 <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
 <dialog id="portrait-editor" aria-labelledby="crop-title" aria-describedby="crop-help">
  <button type="button" class="symbol close" id="crop-close" aria-label="닫기" data-icon="close"></button>
@@ -1617,7 +1621,7 @@ const initialFor=value=>firstCharacters(displayName(value),1);
 const nameReadings=new Map(Object.entries({
  Nany:'나니', Nani:'나니', Many:'마니', Mani:'마니', Sara:'사라',
  Gabby:'가비', Danny:'대니', Sunny:'써니', Sally:'샐리', Julie:'줄리', Amy:'에이미',
- Hanna:'한나', Jeni:'제니', Yoonah:'윤아', Yoonji:'윤지', Jisu:'지수', Jiu:'지우',
+ Hanna:'한나', Hee:'히이', Jeni:'제니', Yoonah:'윤아', Yoonji:'윤지', Jisu:'지수', Jiu:'지우',
  Mia:'미아', Lea:'리아', Leah:'리아', Sofia:'소피아', Alice:'앨리스', Bella:'벨라',
  Mary:'메리', Sophie:'소피', Daisy:'데이지', Stella:'스텔라', Alex:'알렉스',
  ...profileNames
@@ -3501,7 +3505,8 @@ function presentIcons(){
  firstChoice.innerHTML='<div class="icon-stage" tabindex="-1" autofocus><img class="intro-mark" src="./yeony.svg" alt="">'+
   '<h2 id="icon-prompt">아이콘 세트를 선택해 주세요</h2>'+
   '<svg aria-hidden="true" class="intro-lines" viewBox="0 0 400 70" preserveAspectRatio="none"><path pathLength="1" d="M200 6V12Q200 35 170 35H27Q0 35 0 63"/><path pathLength="1" d="M200 6V12Q200 35 230 35H373Q400 35 400 63"/><circle cx="0" cy="64" r="3"/><circle cx="400" cy="64" r="3"/></svg>'+
-  '<div class="intro-options">'+panel('reference','레퍼런스 아이콘 세트','그림으로 앱 구분')+panel('pro','프로 아이콘 세트','영문 두 글자로 앱 구분')+'</div></div>';
+  '<div class="intro-options">'+panel('reference','레퍼런스 아이콘 세트','그림으로 앱 구분')+panel('pro','프로 아이콘 세트','영문 두 글자로 앱 구분')+'</div></div>'+
+  '<p id="icon-hint">아이콘 세트는 나중에 설정에서 변경할 수 있습니다.</p>';
  firstChoice.addEventListener('cancel',e=>e.preventDefault());
  firstChoice.addEventListener('click',e=>{
   const choice=e.target.closest('[data-mode]');
