@@ -689,6 +689,7 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 <div class="toast" role="status" id="toast" hidden></div>
 <script>
 'use strict';
+(()=>{
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const symbols={
@@ -826,10 +827,29 @@ const profileNames={
  Minsong:'민송', Seorim:'서림', Yunseong:'윤성', Daol:'다올', Yeso:'예소', Seolbin:'설빈', Junyoung:'준영', Hyejun:'혜준',
  Heeji:'희지', Chayun:'차윤', Mir:'미르', Sehwa:'세화', Sihu:'시후', Juno:'준오', Seonjae:'선재', Teo:'태오'
 };
-// Only the exact operator aliases are reserved. Ignore case, padding and invisible format characters.
+// Exact aliases only. Keep personal Hangul spellings out of the public text.
+// The lookup fingerprints are not secrets. Authorization still requires a verified key.
+const ownerLatin=new Map(Object.entries({
+ yeony:'여니',yeon:'연',velbitty:'벨비티',belbitty:'벨비티',belvitty:'벨비티',velvitty:'벨비티',
+ mytyl:'미틸',tyltyl:'틸틸',keysoft:'키소프트',elbitty:'엘비티',yeonpro:'연 프로',yeonypro:'여니 프로'
+}));
+const ownerHangul=new Set([
+ '12cqjhfadt63b','13z06s8pmd0wr','1iws2ocupwe7f','1qhxz03rs9to3','1qi2fksjk8vpj',
+ '1s6paro3fka5l','1ygeycgskonaz','1ygg4fsj2uovz','23c49aykqkbq1','24z055bv482e9',
+ '2b6gc9vnu0dl9','2b6sjwm8nri4l','2c9bz7c9izy10','2gewejwor7ra1','2gofc3evrrrkx',
+ '2ofqo0i15sjqn','2ogpscejy63ar','2smsbmug4q06l','30c9zni6emvnx','34c0nkoqadgr9',
+ '3iazsq3qah28l','bkx4cwlcfd8u','i62c5yb3ugjv','kd714q9qrvl1','xsri2gg29orf','yzs5wttxifhx'
+]);
+function aliasKey(value){
+ return value.normalize('NFKC').replace(/[\p{White_Space}\p{Default_Ignorable_Code_Point}]/gu,'').normalize('NFKC').toLowerCase();
+}
 function isOwnerName(value){
- const key=value.normalize('NFKC').replace(/\p{Default_Ignorable_Code_Point}/gu,'').trim().toLowerCase();
- return /^(?:yeony|yeon|velbitty|belbitty|belvitty|velvitty|mytyl|tyltyl|keysoft)$/.test(key);
+ if(typeof value!=='string')return false;
+ const key=aliasKey(value);
+ if(!/^[가-힣]{1,4}$/.test(key))return ownerLatin.has(key);
+ let hash=0xcbf29ce484222325n;
+ for(const ch of key)hash=BigInt.asUintN(64,(hash^BigInt(ch.charCodeAt(0)))*0x100000001b3n);
+ return ownerHangul.has(hash.toString(36));
 }
 // Only the public verification key ships with the Suite. Never cache the owner's file.
 // An enrollment signs a new, non-exportable browser key, scoped to this origin and purpose.
@@ -842,7 +862,7 @@ const ownerAccess=(()=>{
   const context=new TextEncoder().encode('yeon.pro/owner-v1\0'+location.origin+'\0');
   return new Uint8Array([...context,...spki]);
  };
- function record(value){
+ function record(value,slot='browser'){
   return new Promise((resolve,reject)=>{
    const request=indexedDB.open('yeony-suite-owner',1);
    request.onupgradeneeded=()=>request.result.createObjectStore('proof');
@@ -852,7 +872,7 @@ const ownerAccess=(()=>{
     try{
      const tx=db.transaction('proof',value===undefined?'readonly':'readwrite');
      const store=tx.objectStore('proof');
-     const op=value===undefined?store.get('browser'):value===null?store.delete('browser'):store.put(value,'browser');
+     const op=value===undefined?store.get(slot):value===null?store.delete(slot):store.put(value,slot);
      tx.oncomplete=()=>resolve(op.result);
      tx.onabort=()=>reject(tx.error);
     }catch(error){reject(error)}
@@ -873,10 +893,13 @@ const ownerAccess=(()=>{
  let verified=false,revision=0;
  async function restore(){
   const id=++revision;
-  let valid=false;
-  try{valid=await verify(await record())}catch{} // Storage unavailable or invalid. Fail closed.
-  if(id===revision)verified=valid;
-  return verified;
+  let valid=null;
+  try{
+   const proof=await record();
+   valid=await verify(proof).catch(()=>false);
+  }catch{} // Unavailable storage must not erase a valid enrollment.
+  if(id===revision)verified=valid===true;
+  return id===revision?valid:verified;
  }
  async function enroll(file){
   if(!file||file.size>2048||!file.size)throw Error('Invalid file');
@@ -897,19 +920,29 @@ const ownerAccess=(()=>{
   ++revision;verified=false;
   storage.set('owner-change',Date.now());
  }
- return Object.freeze({verified:()=>verified,restore,enroll,forget});
+ // A different key authenticates local profile edits. It cannot grant owner access.
+ async function profileKey(original){
+  let entry=await record(undefined,'profile-v1');
+  if(entry)return {...entry,fresh:false};
+  const key=await crypto.subtle.generateKey({name:'HMAC',hash:'SHA-256'},false,['sign','verify']);
+  await record({key,original},'profile-v1');
+  entry=await record(undefined,'profile-v1');
+  return {...entry,fresh:true};
+ }
+ return Object.freeze({verified:()=>verified,restore,enroll,forget,profileKey});
 })();
 const allowedName=name=>!isOwnerName(name)||ownerAccess.verified();
 const checkedName=(name,fallback)=>allowedName(name)?name:fallback;
-function chooseProfileName(){
- const names=Object.keys(profileNames).filter(name=>!isOwnerName(name));
+const profilePool=Object.keys(profileNames).filter(n=>!isOwnerName(n)&&!isOwnerName(profileNames[n]));
+function chooseProfileName(...exclude){
+ const names=exclude.length?profilePool.filter(n=>!exclude.includes(n)):profilePool;
  // Discard the incomplete final group so every name has equal odds.
  const limit=65536-(65536%names.length);
  const draw=new Uint16Array(1);
  do{crypto.getRandomValues(draw)}while(draw[0]>=limit);
  return names[draw[0]%names.length];
 }
-const validDefault=name=>typeof name==='string'&&Object.hasOwn(profileNames,name)&&!isOwnerName(name);
+const validDefault=name=>typeof name==='string'&&profilePool.includes(name);
 function loadProfile(){
  const saved=storage.get('prefs',{})||{};
  const assigned=validDefault(saved.defaultName);
@@ -919,9 +952,9 @@ function loadProfile(){
  const name=prior && (assigned||prior!=='Yeony')?prior:defaultName;
  const result={...saved,defaultName,name};
  // Don't persist a provisional icon style before the first-run choice.
- if(!assigned||name!==saved.name)storage.set('prefs',result);
+ if(!saved.nameTag&&(!assigned||name!==saved.name))storage.set('prefs',result);
  // Show the assigned name until this browser proves it owns its enrolled key.
- return {...result,name:checkedName(name,defaultName)};
+ return {...result,name:saved.nameTag?defaultName:checkedName(name,defaultName)};
 }
 const prefs={view:'grid',sort:'base',newTab:true,record:true,...loadProfile()};
 const displayName=value=>value.trim()||prefs.defaultName;
@@ -958,16 +991,35 @@ function guessHangul(key){
  }
  return !rest&&ko.length>=2?ko:'';
 }
+// These are display-only alternatives, never substitutes for checking the typed name.
+// Try a different syllable break or a variant consonant before spelling out letters.
+function alternateReading(key,ko){
+ const variants=[
+  ko.replace('여','예오').replace('연','예온'),
+  ko.replace(/틸$/,'틀'),
+  ko.replace(/비티$/,'비띠'),
+  ko.replace(/치/g,'시').replace(/칠/g,'실'),
+  ko.replace(/티/g,'띠'),
+  ko.replace('소프트','쏘프트'),
+  ko.replace(/^키/,'케이')
+ ];
+ for(const candidate of variants)if(candidate!==ko&&!isOwnerName(candidate))return candidate;
+ const letters='에이 비 씨 디 이 에프 지 에이치 아이 제이 케이 엘 엠 엔 오 피 큐 알 에스 티 유 브이 더블유 엑스 와이 지'.split(' ');
+ return [...key].map(ch=>letters[ch.charCodeAt(0)-97]).join('');
+}
 function profileReading(value){
  const input=displayName(value).normalize('NFKC').toLowerCase();
  if(input===prefs.defaultName.toLowerCase())return {ko:profileNames[prefs.defaultName],kind:'original'};
- const key=input.replace(/[\s-]+/g,'');
- if(nameReadings.has(key))return {ko:nameReadings.get(key),kind:'known'};
- const ko=guessHangul(key);
- return {ko,kind:ko?'estimated':''};
+ const key=aliasKey(input).replace(/-/g,'');
+ const known=nameReadings.get(key)||ownerLatin.get(key);
+ const ko=known||guessHangul(key);
+ if(ko&&!allowedName(ko))return {ko:alternateReading(key,ko),kind:'estimated',alternate:true};
+ return {ko,kind:known?'known':ko?'estimated':''};
 }
 const koreanName=value=>profileReading(value).ko;
 const iconStyleOf=options=>options?.iconStyle==='pro'?'pro':'reference';
+// Until the local record has been checked, never paint an untrusted custom name.
+prefs.name=prefs.defaultName;
 prefs.iconStyle=iconStyleOf(prefs);
 if(!Object.hasOwn(sorts,prefs.sort))prefs.sort='base';
 const fav=new Set([].concat(storage.get('stars',[])).filter(byId));
@@ -976,7 +1028,13 @@ const menu=$('#menu'),dlg=$('#dialog'),query=$('#query'),out=$('#apps');
 const escape=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const onPhone=()=>matchMedia('(max-width:700px)').matches;
-const savePrefs=()=>allowedName(prefs.name)&&storage.set('prefs',prefs);
+// A layout change must never authenticate a changed name, or replace a name
+// while another tab is checking it. Only the profile editor commits identities.
+function savePrefs(){
+ const {name,defaultName,nameTag,...settings}=prefs;
+ const saved=storage.get('prefs',{});
+ return storage.set('prefs',{...saved,...settings});
+}
 const isDark=()=>document.documentElement.dataset.theme==='dark';
 const iconLabel=(button,name,svg)=>{button.innerHTML=icon(svg);button.title=name;button.setAttribute('aria-label',name)};
 function theme(dark,save=true){
@@ -1514,7 +1572,7 @@ function setupPortraitEditor(){
 }
 const openPortrait=setupPortraitEditor();
 
-function syncProfileName(saved=storage.get('prefs',{})){
+function syncProfileName(saved){
  const field=$('#dialog[open] #nickname'),untouched=field&&field.value===prefs.name;
  if(validDefault(saved?.defaultName)&&typeof saved.name==='string'&&saved.name.trim()){
   prefs.defaultName=saved.defaultName;
@@ -1527,10 +1585,143 @@ function syncProfileName(saved=storage.get('prefs',{})){
   field.oninput();
  }
 }
-async function restoreOwner(){
- await ownerAccess.restore();
- syncProfileName();
-}
+// Compare exact stored spellings. Alias normalization is only for permissions.
+// Keep the signing key in IndexedDB and the signed fields in a single prefs write.
+const nameGuard=(()=>{
+ let queue=Promise.resolve(),last='',current='',pending=0,ready=false,retry=false;
+ const identity=p=>JSON.stringify([p?.defaultName,p?.name,p?.nameTag]);
+ const body=p=>new TextEncoder().encode(JSON.stringify(['yeon.pro/name-v1',p.defaultName,p.name]));
+ const validName=n=>typeof n==='string'&&n.length>0&&n.length<=32&&n.trim()===n&&!/[\r\n]/.test(n);
+ function serial(action){
+  const run=()=>navigator.locks?navigator.locks.request('yeony-profile-v1',action):action();
+  const task=queue.then(run);
+  queue=task.catch(()=>{});
+  return task;
+ }
+ async function valid(saved,entry){
+  if(!validName(saved.name)||saved.defaultName!==entry.original||!allowedName(saved.name))return false;
+  if(entry.fresh)return !Object.hasOwn(saved,'nameTag');
+  if(typeof saved.nameTag!=='string'||saved.nameTag.length!==44)return false;
+  try{
+   const tag=Uint8Array.from(atob(saved.nameTag),c=>c.charCodeAt(0));
+   return await crypto.subtle.verify('HMAC',entry.key,tag,body(saved));
+  }catch{return false}
+ }
+ function accept(row){
+  last=identity(row);current=row.name;
+  syncProfileName(row);
+ }
+ async function commit(entry,name,settings={}){
+  if(!validName(name)||!allowedName(name))throw Error('Invalid display name');
+  const fields={defaultName:entry.original,name};
+  const signature=await crypto.subtle.sign('HMAC',entry.key,body(fields));
+  fields.nameTag=btoa(String.fromCharCode(...new Uint8Array(signature)));
+  const row={...storage.get('prefs',{}),...settings,...fields};
+  const saved=storage.set('prefs',row);
+  accept(row);
+  if(!saved)last=identity(storage.get('prefs',{}));
+  return saved;
+ }
+ async function reconcile(force=false){
+  const owner=await ownerAccess.restore();
+  const start=storage.get('prefs',{});
+  const original=validDefault(start.defaultName)?start.defaultName:prefs.defaultName;
+  if(owner===null&&isOwnerName(start.name)){
+   retry=true;
+   accept({defaultName:original,name:original});
+   return;
+  }
+  let entry;
+  try{
+   entry=await ownerAccess.profileKey(original);
+   if(!validDefault(entry.original))throw Error('Missing original');
+  }catch{
+   // No persistent key store. Keep verified profiles intact for a later retry.
+   if(start.nameTag){
+    retry=true;
+    accept({defaultName:original,name:original});
+    return;
+   }
+   retry=false;
+   const safe=validName(start.name)&&allowedName(start.name);
+   const name=safe&&!force&&(!last||last===identity(start))?start.name:
+     (current&&allowedName(current)&&last===identity(start)&&!force?current:chooseProfileName(original,current));
+   const row={...start,defaultName:original,name};
+   if(start.name&&start.name!==name)storage.set('prefs',row);
+   accept(row);last=identity(storage.get('prefs',{}));
+   return;
+  }
+  retry=false;
+  const row=storage.get('prefs',{});
+  if(!force&&await valid(row,entry)){
+   if(entry.fresh)await commit(entry,row.name);
+   else accept(row);
+   return;
+  }
+  // Ignore a stale read if a different window completed a save in the meantime.
+  if(identity(row)!==identity(storage.get('prefs',{})))return;
+  const replacement=chooseProfileName(entry.original,row.name,current);
+  await commit(entry,replacement);
+  toast('저장된 이름을 확인할 수 없어 새 이름을 배정했습니다.');
+ }
+ function check(force=false){
+  pending++;
+  return serial(()=>reconcile(force)).catch(()=>{
+   retry=true;
+   syncProfileName({name:prefs.defaultName,defaultName:prefs.defaultName});
+  }).finally(()=>{
+   pending--;
+   if(!ready&&!pending){
+    ready=true;
+    $('#dialog[open] #nickname')?.oninput();
+   }
+  });
+ }
+ function save(name,settings){
+  return serial(async()=>{
+   if(isOwnerName(name)&&!await ownerAccess.restore())throw Error('Verification required');
+   const entry=await ownerAccess.profileKey(prefs.defaultName).catch(()=>null);
+   if(!entry){
+    if(isOwnerName(name))throw Error('Verification unavailable');
+    const row={...settings,name,defaultName:prefs.defaultName};
+    accept(row);last=identity(storage.get('prefs',{}));
+    return false;
+   }
+   return commit(entry,name,settings);
+  });
+ }
+ function forget(){
+  return serial(async()=>{
+   const row=storage.get('prefs',{});
+   if(isOwnerName(row.name)){
+    const entry=await ownerAccess.profileKey(prefs.defaultName);
+    await commit(entry,entry.original);
+   }
+   await ownerAccess.forget();
+   syncProfileName(storage.get('prefs',{}));
+  });
+ }
+ function watch(){
+  const avatar=$('#avatar');
+  // A storage event is only delivered to other documents. Check the originating
+  // tab on return and while visible, without repeatedly opening IndexedDB.
+  const inspect=()=>{
+   if(!pending&&!document.hidden&&!retry&&last&&identity(storage.get('prefs',{}))!==last)check();
+  };
+  setInterval(inspect,1500);
+  const resume=()=>retry&&!document.hidden&&!pending?check():inspect();
+  window.addEventListener('focus',resume);
+  document.addEventListener('visibilitychange',resume);
+  new MutationObserver(()=>{
+   if(!current||pending)return;
+   const ko=koreanName(current),label=current+(ko?' ('+ko+')':'');
+   if(avatar.title!==label+' · 내 설정'||avatar.getAttribute('aria-label')!=='내 프로필 설정 · '+label||
+      (!portraitURL&&avatar.textContent!==initialFor(current)))check(true);
+  }).observe(avatar,{attributes:true,attributeFilter:['title','aria-label'],childList:true,characterData:true,subtree:true});
+  check();
+ }
+ return {check,save,forget,watch,ready:()=>ready&&!retry,unavailable:()=>retry};
+})();
 function settings(){
  modal('<h2 id="dialog-title">작업실 설정</h2><form id="settings-form">'+
  '<div class="profile-row"><button type="button" class="avatar" id="initial" aria-label="프로필 이미지 편집" aria-haspopup="dialog"></button><input aria-label="표시 이름" aria-describedby="profile-ko owner-status" maxlength="32" placeholder="'+prefs.defaultName+'" id="nickname" value="'+escape(prefs.name)+'"><span id="profile-ko" lang="ko" role="status" hidden></span></div>'+
@@ -1546,22 +1737,24 @@ function settings(){
  let busy=false,problem='';
  function ownerControls(){
   const authorized=ownerAccess.verified(),locked=!allowedName(nickname.value);
-  panel.hidden=!locked&&!authorized&&!busy&&!problem;
-  save.disabled=busy||locked;
+  const checking=!nameGuard.ready();
+  panel.hidden=!checking&&!locked&&!authorized&&!busy&&!problem;
+  save.disabled=busy||locked||checking;
   nickname.setAttribute('aria-invalid',String(locked));
-  choose.hidden=authorized;forget.hidden=!authorized;
-  choose.disabled=forget.disabled=busy;
-  status.dataset.state=busy?'busy':problem?'error':authorized?'verified':locked?'locked':'';
-  status.textContent=busy?'확인 중…':problem||(authorized?'운영자 인증 완료':locked?'운영자 전용 이름입니다. 인증 파일은 이 기기에서만 읽습니다.':'');
+  choose.hidden=authorized||checking;forget.hidden=!authorized||checking;
+  choose.disabled=forget.disabled=busy||checking;
+  status.dataset.state=nameGuard.unavailable()?'error':busy||checking?'busy':problem?'error':authorized?'verified':locked?'locked':'';
+  status.textContent=nameGuard.unavailable()?'저장된 이름을 확인할 수 없습니다. 브라우저의 사이트 데이터 권한을 확인한 후 다시 열어 주세요.':
+   busy||checking?'확인 중…':problem||(authorized?'운영자 인증 완료':locked?'운영자 전용 이름입니다. 인증 파일은 이 기기에서만 읽습니다.':'');
  }
  const preview=()=>{
   problem='';ownerControls();
-  const {ko,kind}=profileReading(nickname.value);
+  const {ko,kind,alternate}=profileReading(nickname.value);
   nickname.toggleAttribute('data-original',kind==='original');
   drawPortrait($('#initial'),nickname.value);
   remove.hidden=!portraitURL;
   reading.dataset.kind=kind;
-  reading.title=kind==='estimated'?'추정한 발음':kind==='original'?'처음 받은 이름':'';
+  reading.title=alternate?'다른 발음으로 추정했어요':kind==='estimated'?'추정한 발음':kind==='original'?'처음 받은 이름':'';
   reading.hidden=!ko;
   reading.textContent=ko;
   reading.setAttribute('aria-label',reading.title?ko+' · '+reading.title:ko);
@@ -1571,7 +1764,7 @@ function settings(){
   const file=picker.files[0];picker.value='';
   if(!file||busy||ownerAccess.verified())return;
   busy=true;problem='';ownerControls();
-  try{await ownerAccess.enroll(file)}
+  try{await ownerAccess.enroll(file);profile();preview()}
   catch{problem='인증하지 못했습니다. 파일과 브라우저 저장 권한을 확인해 주세요.'}
   finally{busy=false;ownerControls()}
  };
@@ -1579,8 +1772,7 @@ function settings(){
   if(busy||!confirm('이 브라우저의 인증을 해제할까요? 전용 이름을 쓰고 있다면 처음 받은 이름으로 돌아갑니다.'))return;
   busy=true;problem='';ownerControls();
   try{
-   await ownerAccess.forget();
-   if(isOwnerName(prefs.name)){prefs.name=prefs.defaultName;savePrefs()}
+   await nameGuard.forget();
    if(isOwnerName(nickname.value))nickname.value=prefs.name;
    profile();preview();toast('이 브라우저의 인증을 해제했습니다.');
   }catch{problem='인증을 해제하지 못했습니다. 브라우저 저장 권한을 확인해 주세요.'}
@@ -1599,16 +1791,19 @@ function settings(){
  form.onsubmit=async e=>{
   e.preventDefault();
   const next=displayName(nickname.value);
-  if(busy||!allowedName(next)){ownerControls();return}
-  if(isOwnerName(next)){
-   busy=true;ownerControls();
-   const valid=await ownerAccess.restore();
-   busy=false;ownerControls();
-   if(!valid||!dlg.open||!form.isConnected||displayName(nickname.value)!==next)return;
-  }
-  prefs.name=next;prefs.newTab=$('#newtab').checked;prefs.record=$('#record').checked;
-  prefs.iconStyle=iconStyleOf({iconStyle:form.elements.iconStyle.value});
-  theme($('#dark').checked);profile();const saved=savePrefs();render();dlg.close();toast(saved?'설정을 저장했습니다.':'현재 창에 설정을 적용했습니다.')
+  if(busy||!nameGuard.ready()||!allowedName(next)){ownerControls();return}
+  const options={newTab:$('#newtab').checked,record:$('#record').checked,
+   iconStyle:iconStyleOf({iconStyle:form.elements.iconStyle.value})};
+  const dark=$('#dark').checked;
+  busy=true;nickname.readOnly=true;ownerControls();
+  try{
+   const saved=await nameGuard.save(next,options);
+   Object.assign(prefs,options);
+   theme(dark);render();
+   if(dlg.open&&form.isConnected)dlg.close();
+   toast(saved?'설정을 저장했습니다.':'현재 창에 설정을 적용했습니다.');
+  }catch{problem='이름 인증과 브라우저 저장 권한을 확인해 주세요.'}
+  finally{busy=false;nickname.readOnly=false;ownerControls()}
  }
 }
 function help(){
@@ -1630,7 +1825,7 @@ function help(){
    <p class="help-name"><span>처음 받은 이름</span><b>${escape(original)} · ${escape(profileNames[original])}</b></p>
    <p>실명을 입력하거나 새 닉네임을 고민할 필요 없이 바로 작업을 시작할 수 있어요. 처음에 한국어와 영어로 함께 부르기 좋은 이름 ${Object.keys(profileNames).length}쌍 중 하나를 무작위로 골라 드립니다.</p>
    <p>이름은 이 브라우저에서만 쓰는 표시 이름입니다. 다른 사람과 같아도 괜찮고, 그대로 두어도 여섯 앱의 모든 기능을 쓸 수 있어요.</p>
-   <p>오른쪽 위 프로필에 영문 이름을 입력하면 옆에 한글 발음이 표시됩니다. <b>처음 받은 이름</b>은 굵게, <i>발음을 추정한 이름</i>은 기울여 표시해요.</p>
+   <p>오른쪽 위 프로필에 영문 이름을 입력하면 옆에 한글 발음이 표시됩니다. <b>처음 받은 이름</b>은 굵게, <i>발음을 추정한 이름</i>은 기울여 표시해요. 발음이 운영자 전용 이름과 겹치면 입력한 철자는 유지하고 다른 발음을 제안합니다.</p>
    <p>입력한 이름을 쓰려면 <b>저장</b>하세요. 이름 칸을 비우고 저장하면 처음 받은 이름으로 돌아갑니다.</p>${settingsButton}`)}
   ${topic('grid','레퍼런스 아이콘과 프로 아이콘은 어떻게 다른가요?',`
    <p><b>레퍼런스 아이콘 세트</b>는 각 앱 고유의 그림을 보여 줍니다. <b>프로 아이콘 세트</b>는 앱마다 다른 색과 영문 두 글자로 구분합니다. 어떤 세트를 골라도 기능은 같습니다.</p>
@@ -1953,10 +2148,10 @@ window.addEventListener('scroll',()=>closeMenu(),{passive:true});
 window.addEventListener('online',connection);window.addEventListener('offline',connection);
 window.addEventListener('storage',e=>{
  if(e.key==='yeony:portrait-change'||e.key===null)restorePortrait();
- if(e.key==='yeony:owner-change'||e.key===null)restoreOwner();
+ if(e.key==='yeony:owner-change'||e.key===null)nameGuard.check();
  if(e.key==='yeony:prefs'||e.key===null){
   const saved=storage.get('prefs',{})||{};
-  syncProfileName(saved);
+  nameGuard.check();
   if($('#icon-intro').open&&['reference','pro'].includes(saved.iconStyle)){
    finishChoice(saved.iconStyle,false);return;
   }
@@ -2209,8 +2404,8 @@ const params=new URLSearchParams(location.search);
 if(byId(params.get('open'))){
  location.replace(launchTarget(byId(params.get('open'))));
 }else{
-$('#install').hidden=standalone();theme(isDark(),false);profile();restorePortrait();restoreOwner();setupNav();connection();
-window.addEventListener('pageshow',e=>{if(e.persisted)restoreOwner()});
+$('#install').hidden=standalone();theme(isDark(),false);profile();restorePortrait();nameGuard.watch();setupNav();connection();
+window.addEventListener('pageshow',e=>{if(e.persisted)nameGuard.check()});
 const destination=params.get('view');
 if(Object.hasOwn(pages,destination))active=destination;
 render();
@@ -2223,6 +2418,7 @@ if(document.documentElement.classList.contains('choosing-icons'))presentIcons();
 window.addEventListener('hashchange',openInstallLink);
 watchSuiteUpdates();
 }
+})();
 
 </script>
 </body></html>
