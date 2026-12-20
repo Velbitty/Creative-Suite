@@ -954,7 +954,7 @@ const profileNames={
  Minsong:'민송', Seorim:'서림', Yunseong:'윤성', Daol:'다올', Yeso:'예소', Seolbin:'설빈', Junyoung:'준영', Hyejun:'혜준',
  Heeji:'희지', Chayun:'차윤', Mir:'미르', Sehwa:'세화', Sihu:'시후', Juno:'준오', Seonjae:'선재', Teo:'태오'
 };
-// Exact aliases only. Keep personal Hangul spellings out of the public text.
+// Match whole aliases only. Keep personal Hangul spellings out of the public text.
 // The lookup fingerprints are not secrets. Authorization still requires a verified key.
 const ownerLatin=new Map(Object.entries({
  yeony:'여니',yeon:'연',velbitty:'벨비티',belbitty:'벨비티',belvitty:'벨비티',velvitty:'벨비티',
@@ -967,6 +967,12 @@ for(const [first,last] of [
  ['eung','yeon'],['kim','eung'],['kim','yeon'],['kim','yeony'],
  ['eung','yeony'],['yeon','kim'],['eung','kim'],['yeony','kim']
 ])ownerLatin.set(first+last,ownerParts[first]+ownerParts[last]);
+// Fold only for Master alias lookup, never for guest IDs, team choices or tags.
+// Input has already gone through aliasKey, so uppercase I and L are i and l.
+function masterLatinKey(key){
+ return key.replace(/[il1]/g,'l').replace(/0/g,'o').replace(/5/g,'s').replace(/8/g,'b').replace(/2/g,'z');
+}
+const masterReadings=new Map([...ownerLatin].map(([k,ko])=>[masterLatinKey(k),ko]));
 const ownerHangul=new Set([
  '1q5s8cittwwei','1q5wqvd5628il',
  '12cqjhfadt63b','13z06s8pmd0wr','1iws2ocupwe7f','1qhxz03rs9to3','1qi2fksjk8vpj',
@@ -981,7 +987,7 @@ function aliasKey(value){
 function isOwnerName(value){
  if(typeof value!=='string')return false;
  const key=aliasKey(value);
- if(!/^[가-힣]{1,4}$/.test(key))return ownerLatin.has(key);
+ if(!/^[가-힣]{1,4}$/.test(key))return masterReadings.has(masterLatinKey(key));
  let hash=0xcbf29ce484222325n;
  for(const ch of key)hash=BigInt.asUintN(64,(hash^BigInt(ch.charCodeAt(0)))*0x100000001b3n);
  return ownerHangul.has(hash.toString(36));
@@ -1646,7 +1652,7 @@ function profileReading(value){
  const input=displayName(value).normalize('NFKC').toLowerCase();
  if(input===prefs.defaultName.toLowerCase())return {ko:profileNames[prefs.defaultName],kind:'original'};
  const key=aliasKey(input).replace(/-/g,'');
- const known=nameReadings.get(key)||ownerLatin.get(key);
+ const known=nameReadings.get(key)||masterReadings.get(masterLatinKey(key));
  const ko=known||guessHangul(key);
  if(ko&&isOwnerName(ko)&&!ownerAccess.verified())return {ko:alternateReading(key,ko),kind:'estimated',alternate:true};
  return {ko,kind:known?'known':ko?'estimated':''};
