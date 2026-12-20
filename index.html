@@ -995,6 +995,7 @@ function guessHangul(key){
 // Try a different syllable break or a variant consonant before spelling out letters.
 function alternateReading(key,ko){
  const variants=[
+  ko==='미틸'?'마이틸':ko,
   ko.replace('여','예오').replace('연','예온'),
   ko.replace(/틸$/,'틀'),
   ko.replace(/비티$/,'비띠'),
