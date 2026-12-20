@@ -473,15 +473,14 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 #profile-ko[data-kind=estimated]{font-style:italic;font-synthesis:style}
 #owner-controls{display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;margin:4px 0 6px 55px;padding:8px 12px;background:var(--soft);color:var(--sub);border-radius:10px;font-size:.85rem;line-height:1.55;word-break:keep-all}
 #owner-controls button{min-height:34px;font-weight:600;color:var(--selected)}
-#owner-controls button:hover{text-decoration:underline}
-#owner-controls #owner-forget{color:var(--sub);font-weight:500}
+#owner-controls button:enabled:hover{text-decoration:underline}
+#owner-controls #owner-forget,#owner-controls #org-cancel{color:var(--sub);font-weight:500}
 #owner-controls button:disabled{opacity:.65;cursor:progress}
 #owner-status[data-state=verified]{color:var(--ink)}
 #team-controls{flex:1 0 100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin:4px 0}
 #team-controls label{font-weight:600;color:var(--ink)}
 #team-name{width:100%;min-width:0;border-radius:8px;padding:9px 10px;color:var(--ink);font-size:1rem;border:1px solid var(--line-strong);background:var(--paper)}
-#team-choose{justify-self:start}
-#owner-controls #team-choose:disabled{cursor:default}
+#owner-controls #owner-choose:disabled{cursor:default}
 #nickname[readonly]{cursor:default}
 #nickname[aria-invalid=true]{border-color:var(--selected)}
 @media(max-width:420px){#owner-controls{margin-left:0}}
@@ -1413,13 +1412,13 @@ const ownerAccess=(()=>{
   }
   return id===revision&&valid===null?null:verified;
  }
- async function enroll(file,selected=null){
+ // The signed proof establishes the role. The file name and current nickname
+ // are never used to pick the verification key.
+ async function enroll(file){
   if(!file||file.size>2048||!file.size)throw Error('Invalid file');
   const data=JSON.parse(await file.text());
   const role=data?.format==='yeon.pro/developer-v1'?'Dev':data?.format==='yeon.pro/operations-v1'?'Ops':data?.format==='yeon.pro/service-v1'?'Svc':'';
   if(typeof data?.privateKey!=='string'||(!role&&data.format!=='yeon.pro/owner-v1'))throw Error('Invalid format');
-  if(role&&!teamEligible(selected))throw Error('Team selection required');
-  if(!role&&selected!==null)throw Error('Team key required');
   const slot=role?role+data.number:undefined;
   if(role&&(typeof data.number!=='string'||!validSlot(slot)))throw Error('Invalid assignment');
   const master=await crypto.subtle.importKey('pkcs8',bytes(data.privateKey),ec,false,['sign']);
@@ -1429,8 +1428,10 @@ const ownerAccess=(()=>{
   const proof={key:pair.privateKey,spki,signature};
   if(role){proof.team=slot;proof.directory=2}
   if(!await verify(proof))throw Error('Invalid credential');
-  // A team certificate stays in this dialog until Save succeeds online.
+  // A valid team proof only opens the directory. Activation still requires
+  // an eligible name and the corresponding online assignment.
   if(role)return proof;
+  if(number!==null)throw Error('Already enrolled');
   await record(proof);
   await restore();
   if(!verified)throw Error('Browser key unavailable');
@@ -1462,8 +1463,9 @@ const ownerAccess=(()=>{
   custom=next;
   storage.set('owner-change',Date.now());
  }
- async function activate(proof,assignment){
-  if(number!==null||proof.team!==assignment.slot||!await verify(proof))throw Error('Invalid team enrollment');
+ async function activate(proof,assignment,name){
+  if(number!==null||!teamEligible(name)||!validSlot(proof?.team)||proof.team!==assignment?.slot||
+    assignment.directory!==2||!/^\d{2}$/.test(assignment.number)||!await verify(proof))throw Error('Invalid team enrollment');
   await record(proof);
   await restore();
   if(number!==proof.team)throw Error('Browser key unavailable');
@@ -1528,7 +1530,10 @@ const validMark=tag=>/^#[\p{L}\p{N}\p{M}._-]{1,32}$/u.test(tag);
 const hasDevMark=name=>typeof name==='string'&&/#[\p{L}\p{N}._-]/u.test(aliasKey(name));
 // Only a verified Master credential grants access to reserved aliases.
 const activeTeam=()=>ownerAccess.slot()!==null&&!ownerAccess.verified();
-const allowedName=name=>!hasDevMark(name)&&(activeTeam()?teamEligible(name):!isOwnerName(name)||ownerAccess.verified());
+// This phrase only reveals the picker. It never authenticates a user.
+const orgRequest=value=>typeof value==='string'&&/^조직원인증을시작합니다\.?$/.test(
+ value.replace(/[\p{White_Space}\u200b\ufeff]/gu,'').normalize('NFC'));
+const allowedName=name=>typeof name==='string'&&name.trim().length<=32&&!orgRequest(name)&&!hasDevMark(name)&&(activeTeam()?teamEligible(name):!isOwnerName(name)||ownerAccess.verified());
 const checkedName=(name,fallback)=>allowedName(name)?name:fallback;
 const profilePool=Object.keys(profileNames).filter(n=>!isOwnerName(n)&&!isOwnerName(profileNames[n]));
 function chooseProfileName(...exclude){
@@ -2307,7 +2312,7 @@ const nameGuard=(()=>{
    // cannot confer membership, even if its spelling happens to be listed.
    if(entry.fresh||(!activeTeam()&&row.teamAssignment)){
     await commit(entry,row.name);
-    if(row.teamAssignment)toast('팀원 인증에서 영어 이름을 선택하고 기존 파일로 다시 인증해 주세요.');
+    if(row.teamAssignment)toast('조직원 인증에서 기존 파일을 열고 영어 이름을 선택해 주세요.');
    }else{
     if(validGuestNumber(row.guestNumber)&&row.guestNumber!==row.guestNumber.toLowerCase()){
      const latest=storage.get('prefs',{});
@@ -2326,7 +2331,7 @@ const nameGuard=(()=>{
   const replacement=chooseProfileName(entry.original,row.name,current);
   await commit(entry,replacement);
   toast(needsSelection?
-   '새 이름을 배정했습니다. 팀원 인증에서 영어 이름을 선택해 주세요.':
+   '새 이름을 배정했습니다. 조직원 인증에서 기존 파일을 열고 영어 이름을 선택해 주세요.':
    '저장된 이름을 확인할 수 없어 새 이름을 배정했습니다.');
  }
  // First assignments, recovery and legacy migrations are non-blocking.
@@ -2385,7 +2390,7 @@ const nameGuard=(()=>{
     const assignment=await ownerAccess.reserve(name,staged);
     const beforeRow=storage.get('prefs',{});
     try{
-     await ownerAccess.activate(staged,assignment);
+     await ownerAccess.activate(staged,assignment,name);
      if(!await commit(entry,name,settings,assignment))throw Error('Storage unavailable');
      storage.set('owner-change',Date.now());
      return true;
@@ -2450,8 +2455,12 @@ const nameGuard=(()=>{
 })();
 function settings(){
  modal('<h2 id="dialog-title">작업실 설정</h2><form id="settings-form">'+
- '<div class="profile-row"><button type="button" class="avatar" id="initial" aria-label="프로필 이미지 편집" aria-haspopup="dialog"></button><input aria-label="표시 이름" aria-describedby="profile-ko guest-number owner-status" maxlength="32" placeholder="'+prefs.defaultName+'" id="nickname" value="'+escape(prefs.name)+'"><span id="profile-ko" lang="ko" role="status" hidden></span><span id="guest-number" hidden></span></div>'+
- '<div id="owner-controls" hidden><span id="owner-status" role="status"></span><button id="owner-choose" type="button">인증 파일 선택</button><button type="button" id="team-start">팀원 인증</button><div id="team-controls" hidden><label for="team-name">팀원 영어 이름 · 300개</label><select id="team-name" aria-describedby="owner-status"><option value="">영어 이름 선택</option></select><button type="button" id="team-choose" disabled>팀원 인증 파일 선택</button></div><button id="owner-forget" type="button" hidden>이 브라우저 인증 해제</button><input id="owner-file" type="file" accept=".json,application/json" hidden></div>'+
+ '<div class="profile-row"><button type="button" class="avatar" id="initial" aria-label="프로필 이미지 편집" aria-haspopup="dialog"></button><input aria-label="표시 이름" aria-describedby="profile-ko guest-number owner-status" placeholder="'+prefs.defaultName+'" id="nickname" value="'+escape(prefs.name)+'"><span id="profile-ko" lang="ko" role="status" hidden></span><span id="guest-number" hidden></span></div>'+
+ '<div id="owner-controls" hidden><span id="owner-status" role="status"></span>'+
+ '<button id="owner-choose" type="button" aria-describedby="owner-status" hidden disabled>조직원 인증</button>'+
+ '<button id="org-cancel" type="button" hidden>인증 취소</button>'+
+ '<div id="team-controls" hidden><label for="team-name">팀원 영어 이름 · 300개</label><select id="team-name" aria-describedby="owner-status"><option value="">영어 이름 선택</option></select></div>'+
+ '<button id="owner-forget" type="button" hidden>이 브라우저 인증 해제</button><input id="owner-file" type="file" accept=".json,application/json" hidden></div>'+
  '<label id="master-controls" hidden>역할과 번호<input id="master-tag" placeholder="#Master" maxlength="33" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="owner-status"></label>'+
  '<div class="portrait-controls"><button type="button" id="portrait-start" aria-haspopup="dialog">'+icon('photo')+'프로필 이미지 만들기</button><button type="button" id="portrait-remove" hidden>이니셜로 변경</button></div>'+
  '<p id="portrait-status" role="status"></p>'+
@@ -2462,9 +2471,10 @@ function settings(){
  const panel=$('#owner-controls'),status=$('#owner-status'),picker=$('#owner-file');
  const choose=$('#owner-choose'),forget=$('#owner-forget');
  const masterField=$('#master-tag'),masterControls=$('#master-controls');
- const teamStart=$('#team-start'),teamControls=$('#team-controls'),teamSelect=$('#team-name'),teamChoose=$('#team-choose');
- let joining=false,staged=null,priorName='';
- const teamMode=()=>joining||activeTeam();
+ const cancel=$('#org-cancel'),teamControls=$('#team-controls'),teamSelect=$('#team-name');
+ let staged=null;
+ const teamMode=()=>!!staged||activeTeam();
+ const requesting=()=>ownerAccess.slot()===null&&!staged&&orgRequest(nickname.value);
  const validSelection=()=>teamEligible(teamSelect.value)&&nickname.value===teamSelect.value;
  function fillTeamOptions(){
   if(teamSelect.options.length>1)return;
@@ -2489,40 +2499,39 @@ function settings(){
   const authorized=ownerAccess.slot()!==null,manualMark=hasDevMark(nickname.value);
   const checking=!nameGuard.ready();
   const team=teamMode(),missing=team&&!validSelection(),locked=missing||!allowedName(nickname.value);
-  panel.hidden=false;
+  const request=requesting();
   const badTag=ownerAccess.verified()&&!validMark(enteredTag());
   masterControls.hidden=!ownerAccess.verified();
   masterField.disabled=busy||checking||masterControls.hidden;
   masterField.setAttribute('aria-invalid',String(badTag));
-  save.disabled=busy||locked||checking||badTag||(joining&&!staged);
+  save.disabled=busy||locked||checking||badTag;
   nickname.readOnly=busy||team;
-  nickname.setAttribute('aria-invalid',String(locked&&!missing));
-  choose.hidden=authorized||checking||manualMark||joining;
-  choose.textContent='마스터 인증';
+  nickname.setAttribute('aria-invalid',String(locked&&!missing&&!request));
+  choose.hidden=!request;
   forget.hidden=!authorized||checking;
-  teamStart.hidden=authorized||checking;
-  teamStart.textContent=joining?'팀원 인증 취소':'팀원 인증';
-  teamStart.setAttribute('aria-expanded',String(team));
+  cancel.hidden=!staged;
   teamControls.hidden=!team;
   teamSelect.disabled=busy||checking||!team;
-  teamChoose.hidden=!joining;
-  teamChoose.textContent=staged?'인증 파일 다시 선택':'팀원 인증 파일 선택';
-  teamChoose.disabled=!joining||missing||busy||checking;
-  choose.disabled=forget.disabled=teamStart.disabled=busy||checking;
-  status.dataset.state=nameGuard.unavailable()?'error':busy||checking?'busy':problem?'error':authorized?'verified':staged?'pending':locked?'locked':'';
+  cancel.disabled=forget.disabled=busy||checking;
+  choose.disabled=busy||checking||choose.hidden;
+  status.dataset.state=nameGuard.unavailable()?'error':busy||checking?'busy':problem?'error':authorized?'verified':staged?'pending':request?'request':locked?'locked':'';
   status.textContent=nameGuard.unavailable()?'저장된 이름을 확인할 수 없습니다. 브라우저의 사이트 데이터 권한을 확인한 후 다시 열어 주세요.':
    busy||checking?'확인 중…':problem||(badTag?'# 뒤에 글자, 숫자, 점, 밑줄 또는 하이픈을 입력해 주세요.':
    missing?'목록에서 영어 이름을 선택해 주세요.':
-   joining?(staged?'저장하면 온라인에서 번호를 배정받고 팀원 인증이 완료됩니다.':'선택한 이름으로 사용할 팀원 인증 파일을 열어 주세요.'):
+   staged?'온라인에서 저장하면 번호가 배정되고 조직원 인증이 완료됩니다.':
    manualMark?'역할 표시는 이름과 별도로 붙습니다. 이름만 입력해 주세요.':
-   locked?'마스터 전용 이름입니다. 인증 파일은 이 기기에서만 읽습니다.':
-   authorized?credentialLabel()+' 인증 완료'+(ownerAccess.verified()?'':' · 이름을 바꾸려면 인터넷 연결이 필요합니다.'):
+   request?'인증 파일은 이 기기에서만 읽습니다.':
+   orgRequest(nickname.value)?'인증 문구는 닉네임으로 저장할 수 없습니다.':
+   nickname.value.trim().length>32?'닉네임은 32자까지 입력할 수 있습니다.':
+   locked?'마스터 전용 이름입니다.':
+   authorized?'조직원 인증 완료 · '+credentialLabel()+(ownerAccess.verified()?'':' · 이름을 바꾸려면 인터넷 연결이 필요합니다.'):
    displayName(nickname.value)!==prefs.name?'이름을 바꾸려면 인터넷 연결이 필요합니다. 저장할 때 서버에서 이름과 태그의 중복을 확인합니다.':
    !validGuestNumber(prefs.guestNumber)?'온라인에서 태그를 확인합니다. 연결 후 저장하면 다시 확인할 수 있습니다.':'');
+  panel.hidden=!status.textContent&&!request&&!team&&!authorized;
  }
  const preview=()=>{
   problem='';
-  if(ownerAccess.slot()!==null){joining=false;staged=null}
+  if(ownerAccess.slot()!==null)staged=null;
   if(teamMode()){
    fillTeamOptions();
    if(activeTeam()&&nickname.value===prefs.name)teamSelect.value=prefs.name;
@@ -2537,7 +2546,7 @@ function settings(){
   }
   ownerControls();
   nickname.toggleAttribute('data-original',kind==='original');
-  drawPortrait($('#initial'),nickname.value);
+  drawPortrait($('#initial'),requesting()?prefs.name:nickname.value);
   remove.hidden=!portraitURL;
   reading.dataset.kind=kind;
   reading.title=alternate?'다른 발음으로 추정했어요':kind==='estimated'?'추정한 발음':kind==='original'?'처음 받은 이름':'';
@@ -2555,37 +2564,42 @@ function settings(){
   }
   reading.setAttribute('aria-label',[ko,marked?marked+' 인증된 '+credentialLabel():'',reading.title].filter(Boolean).join(' · '));
  };
- teamStart.onclick=()=>{
-  if(busy||!nameGuard.ready()||ownerAccess.slot()!==null)return;
-  joining=!joining;staged=null;
-  if(joining){
-   priorName=nickname.value;nickname.value='';teamSelect.value='';
-  }else nickname.value=priorName;
-  preview();
-  (joining?teamSelect:nickname).focus();
+ cancel.onclick=()=>{
+  if(busy||!staged)return;
+  staged=null;teamSelect.value='';
+  nickname.value=prefs.name;
+  preview();nickname.focus();
  };
  teamSelect.onchange=()=>{
   if(busy||!teamMode())return;
   nickname.value=teamEligible(teamSelect.value)?teamSelect.value:'';
   preview();
  };
- choose.onclick=()=>picker.click();
- teamChoose.onclick=()=>{if(joining&&validSelection())picker.click()};
+ const canChoose=()=>dlg.open&&form.isConnected&&!busy&&nameGuard.ready()&&requesting();
+ choose.onclick=()=>{if(canChoose())picker.click()};
+ picker.oncancel=()=>{
+  if(!canChoose())return;
+  nickname.value=prefs.name;
+  preview();nickname.focus();
+ };
  picker.onchange=async()=>{
   const file=picker.files[0];picker.value='';
-  if(!file||busy||!nameGuard.ready()||ownerAccess.slot()!==null)return;
-  staged=null;
-  if(joining&&!validSelection()){problem='팀원 영어 이름을 먼저 선택해 주세요.';ownerControls();return}
+  if(!file||!canChoose())return;
   busy=true;problem='';ownerControls();
   try{
-   staged=await ownerAccess.enroll(file,joining?teamSelect.value:null);
-   if(!joining)profile();
+   const proof=await ownerAccess.enroll(file);
+   if(!proof)profile();
+   if(!dlg.open||!form.isConnected)return;
+   if(proof){
+    staged=proof;teamSelect.value='';nickname.value='';
+   }else nickname.value=prefs.name;
    preview();
-  }catch(error){
-   problem=error.message==='Team selection required'?'팀원 인증을 누르고 영어 이름을 선택한 뒤 파일을 열어 주세요.':
-    error.message==='Team key required'?'개발·운영·서비스팀 인증 파일을 선택해 주세요.':
-    '인증하지 못했습니다. 파일과 브라우저 저장 권한을 확인해 주세요.';
-  }finally{busy=false;ownerControls()}
+  }catch{
+   problem='조직원 인증 파일과 브라우저 저장 권한을 확인해 주세요.';
+  }finally{
+   busy=false;ownerControls();
+   if(dlg.open&&form.isConnected&&!problem)(staged?teamSelect:nickname).focus();
+  }
  };
  forget.onclick=async()=>{
   if(busy||!confirm('이 브라우저의 인증을 해제할까요? 전용 이름을 쓰고 있다면 처음 받은 이름으로 돌아갑니다.'))return;
@@ -2610,7 +2624,7 @@ function settings(){
  preview();
  form.onsubmit=async e=>{
   e.preventDefault();
-  if(teamMode()&&(!validSelection()||joining&&!staged)){ownerControls();return}
+  if(teamMode()&&!validSelection()){ownerControls();return}
   const next=teamMode()?teamSelect.value:displayName(nickname.value);
   const tag=ownerAccess.verified()?enteredTag():null;
   if(busy||!nameGuard.ready()||!allowedName(next)||(tag!==null&&!validMark(tag))){ownerControls();return}
@@ -2619,14 +2633,14 @@ function settings(){
   const dark=$('#dark').checked;
   busy=true;nickname.readOnly=true;ownerControls();
   try{
-   const saved=await nameGuard.save(next,options,tag,joining?staged:null);
+   const saved=await nameGuard.save(next,options,tag,staged);
    Object.assign(prefs,options);
    theme(dark);render();
    if(dlg.open&&form.isConnected)dlg.close();
    toast(saved?'설정을 저장했습니다.':'현재 창에 설정을 적용했습니다.');
   }catch(error){
    problem=error.message==='Guest unavailable'?'서버에서 닉네임과 태그를 확인하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 저장해 주세요.':
-    error.message==='Number unavailable'?'팀원 인증과 이름 변경에는 인터넷 연결이 필요합니다. 연결을 확인한 후 다시 저장해 주세요.':
+    error.message==='Number unavailable'?'팀원이 처음 인증하거나 이름을 바꾸려면 인터넷 연결이 필요합니다. 연결 후 다시 저장해 주세요.':
     '이름 인증과 브라우저 저장 권한을 확인해 주세요.';
   }
   finally{busy=false;nickname.readOnly=false;ownerControls()}
@@ -2654,8 +2668,8 @@ function help(){
    <p>영문은 대소문자를 구분하지 않고 소문자로 표시해요. 숫자 <code class="guest-code">0</code>에는 빗금이 있고, 영문 <code class="guest-code">O</code>와 <code class="guest-code">o</code>에는 없습니다. 처음 태그를 받거나 닉네임을 바꿀 때 서버에서 같은 닉네임과 태그가 겹치지 않게 배정합니다. 닉네임은 공백과 대소문자를 무시하고 비교합니다. 확정한 이름과 태그는 오프라인에서도 쓸 수 있어요.</p>
    <p>중복 확인에는 닉네임의 해시와 이 브라우저의 공개키 및 서명 정보를 보냅니다. 닉네임 원문과 프로필 사진은 보내지 않습니다.</p>
    <p>오른쪽 위 프로필에 영문 이름을 입력하면 옆에 한글 발음이 표시됩니다. <b>처음 받은 이름</b>은 굵게, <i>발음을 추정한 이름</i>은 기울여 표시해요. 발음이 마스터 전용 이름과 겹치면 입력한 철자는 유지하고 다른 발음을 제안합니다.</p>
-   <p>마스터 전용 이름은 띄어쓰기와 영문 대소문자를 구분하지 않습니다. 개발·운영·서비스팀 인증으로는 사용할 수 없습니다.</p>
-   <p>팀원은 <b>팀원 인증</b>에서 영어 이름 300개 중 하나를 고르고 인증 파일을 선택한 뒤 저장해 주세요. 이름을 바꿀 때도 목록에서 선택합니다. 처음 인증하거나 이름을 바꿀 때는 인터넷 연결이 필요합니다. 서버는 이름의 해시와 인증 정보를 받아 같은 이름과 역할에서 사용 중인 번호를 제외하고 두 자리를 추첨합니다. 이전 이름으로 돌아가도 다시 추첨합니다. 인증 파일과 이름 원문은 전송하지 않습니다.</p>
+   <p>마스터 전용 이름은 띄어쓰기와 영문 대소문자를 구분하지 않습니다. 개발·운영·서비스팀은 이 이름을 사용할 수 없습니다.</p>
+   <p>팀원용 파일을 열면 영어 이름 300개 중 하나를 선택해 저장할 수 있습니다. 이름을 바꿀 때도 목록에서 선택합니다. 처음 인증하거나 이름을 바꿀 때는 인터넷 연결이 필요합니다. 서버는 이름의 해시와 인증 정보를 받아 같은 이름과 역할에서 사용 중인 번호를 제외하고 두 자리를 추첨합니다. 이전 이름으로 돌아가도 다시 추첨합니다. 인증 파일과 이름 원문은 전송하지 않습니다.</p>
    <p>입력한 이름을 쓰려면 <b>저장</b>하세요. 이름 칸을 비우고 저장하면 처음 받은 이름으로 돌아갑니다.</p>${settingsButton}`)}
   ${topic('grid','레퍼런스 아이콘과 프로 아이콘은 어떻게 다른가요?',`
    <p><b>레퍼런스 아이콘 세트</b>는 각 앱 고유의 그림을 보여 줍니다. <b>프로 아이콘 세트</b>는 앱마다 다른 색과 영문 두 글자로 구분합니다. 어떤 세트를 골라도 기능은 같습니다.</p>
