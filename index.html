@@ -477,6 +477,12 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 #owner-controls #owner-forget{color:var(--sub);font-weight:500}
 #owner-controls button:disabled{opacity:.65;cursor:progress}
 #owner-status[data-state=verified]{color:var(--ink)}
+#team-controls{flex:1 0 100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin:4px 0}
+#team-controls label{font-weight:600;color:var(--ink)}
+#team-name{width:100%;min-width:0;border-radius:8px;padding:9px 10px;color:var(--ink);font-size:1rem;border:1px solid var(--line-strong);background:var(--paper)}
+#team-choose{justify-self:start}
+#owner-controls #team-choose:disabled{cursor:default}
+#nickname[readonly]{cursor:default}
 #nickname[aria-invalid=true]{border-color:var(--selected)}
 @media(max-width:420px){#owner-controls{margin-left:0}}
 .topbar .brand>img{display:block;flex:none;aspect-ratio:1;object-fit:contain}
@@ -861,6 +867,78 @@ function isOwnerName(value){
  for(const ch of key)hash=BigInt.asUintN(64,(hash^BigInt(ch.charCodeAt(0)))*0x100000001b3n);
  return ownerHangul.has(hash.toString(36));
 }
+// English-Names-300 is a separate, explicit team selection. It never feeds the guest lottery.
+const teamCatalog=Object.freeze({
+ 여성:Object.freeze({
+  Alice:'앨리스', Alicia:'알리샤', Allison:'앨리슨', Amanda:'아만다', Amber:'앰버',
+  Amelia:'아멜리아', Amy:'에이미', Andrea:'안드레아', Angelina:'앤젤리나', Anna:'안나',
+  April:'에이프릴', Aria:'아리아', Ariana:'아리아나', Ashley:'애슐리', Audrey:'오드리',
+  Ava:'에이바', Bella:'벨라', Beth:'베스', Bianca:'비앙카', Bonnie:'보니',
+  Bridget:'브리짓', Brooke:'브룩', Caitlin:'케이틀린', Carly:'칼리', Catherine:'캐서린',
+  Chelsea:'첼시', Chloe:'클로이', Cindy:'신디', Claire:'클레어', Clara:'클라라',
+  Daisy:'데이지', Diana:'다이애나', Eden:'에덴', Elena:'엘레나', Ella:'엘라',
+  Ellie:'엘리', Emily:'에밀리', Emma:'엠마', Erica:'에리카', Erin:'에린',
+  Evelyn:'에블린', Faith:'페이스', Fiona:'피오나', Grace:'그레이스', Hailey:'헤일리',
+  Hannah:'한나', Hazel:'헤이즐', Holly:'홀리', Irene:'아이린', Iris:'아이리스',
+  Isabel:'이사벨', Ivy:'아이비', Jade:'제이드', Jane:'제인', Jasmine:'재스민',
+  Jenna:'제나', Jennifer:'제니퍼', Jenny:'제니', Jessica:'제시카', Joy:'조이',
+  Julia:'줄리아', Julie:'줄리', Kate:'케이트', Katie:'케이티', Kayla:'케일라',
+  Kelly:'켈리', Kiara:'키아라', Kylie:'카일리', Lara:'라라', Laura:'로라',
+  Lauren:'로렌', Leah:'리아', Lena:'레나', Lillian:'릴리언', Lily:'릴리',
+  Lindsay:'린지', Lisa:'리사', Lucy:'루시', Luna:'루나', Lydia:'리디아',
+  Madison:'매디슨', Maggie:'매기', Maria:'마리아', Marissa:'마리사', Maya:'마야',
+  Megan:'메건', Melanie:'멜라니', Melissa:'멜리사', Michelle:'미셸', Mila:'밀라',
+  Miranda:'미란다', Monica:'모니카', Naomi:'나오미', Natalie:'나탈리', Nicole:'니콜',
+  Nina:'니나', Nora:'노라', Olivia:'올리비아', Paige:'페이지', Rachel:'레이첼',
+  Rebecca:'리베카', Rose:'로즈', Ruby:'루비', Sabrina:'사브리나', Sally:'샐리',
+  Sarah:'세라', Selena:'셀레나', Shannon:'섀넌', Sienna:'시에나', Sierra:'시에라',
+  Stella:'스텔라', Summer:'서머', Tiffany:'티파니', Valerie:'밸러리', Vanessa:'버네사',
+  Victoria:'빅토리아', Violet:'바이올렛', Vivian:'비비안', Wendy:'웬디', Whitney:'휘트니',
+ }),
+ 남성:Object.freeze({
+  Aaron:'에런', Adam:'애덤', Adrian:'에이드리언', Aiden:'에이든', Alan:'앨런',
+  Alex:'알렉스', Andrew:'앤드루', Andy:'앤디', Anthony:'앤서니', Austin:'오스틴',
+  Ben:'벤', Blake:'블레이크', Brady:'브레이디', Brandon:'브랜던', Brendan:'브렌던',
+  Brian:'브라이언', Bruce:'브루스', Caleb:'케일럽', Calvin:'캘빈', Cameron:'캐머런',
+  Carter:'카터', Charles:'찰스', Chase:'체이스', Chris:'크리스', Cody:'코디',
+  Colin:'콜린', Colton:'콜턴', Connor:'코너', Daniel:'다니엘', David:'데이비드',
+  Dean:'딘', Derek:'데릭', Devin:'데빈', Dominic:'도미닉', Drew:'드루',
+  Dylan:'딜런', Eddie:'에디', Edward:'에드워드', Eric:'에릭', Ethan:'이든',
+  Evan:'에반', Felix:'펠릭스', Finn:'핀', Frank:'프랭크', Gabriel:'게이브리얼',
+  Gavin:'개빈', George:'조지', Hayden:'헤이든', Henry:'헨리', Hugo:'휴고',
+  Ian:'이안', Isaac:'아이작', Jack:'잭', Jackson:'잭슨', Jacob:'제이컵',
+  Jake:'제이크', James:'제임스', Jared:'재러드', Jason:'제이슨', Jay:'제이',
+  Jeff:'제프', Jeremy:'제러미', Joel:'조엘', Joseph:'조셉', Joshua:'조슈아',
+  Jude:'주드', Julian:'줄리언', Justin:'저스틴', Kevin:'케빈', Kyle:'카일',
+  Landon:'랜던', Leo:'레오', Leon:'레온', Levi:'리바이', Liam:'리암',
+  Logan:'로건', Louis:'루이', Lucas:'루카스', Luke:'루크', Marcus:'마커스',
+  Mark:'마크', Martin:'마틴', Mason:'메이슨', Matthew:'매튜', Max:'맥스',
+  Michael:'마이클', Miles:'마일스', Milo:'마일로', Nathan:'네이선', Neil:'닐',
+  Noah:'노아', Oliver:'올리버', Oscar:'오스카', Parker:'파커', Patrick:'패트릭',
+  Paul:'폴', Ray:'레이', Richard:'리처드', Robert:'로버트', Russell:'러셀',
+  Ryan:'라이언', Samuel:'새뮤얼', Scott:'스콧', Sean:'숀', Shane:'셰인',
+  Simon:'사이먼', Spencer:'스펜서', Steve:'스티브', Teddy:'테디', Theo:'테오',
+  Thomas:'토머스', Todd:'토드', Tom:'톰', Tony:'토니', Tyler:'타일러',
+  Victor:'빅터', Vincent:'빈센트', Wesley:'웨슬리', William:'윌리엄', Zachary:'재커리',
+ }),
+ 중성:Object.freeze({
+  Addison:'애디슨', Angel:'엔젤', Ari:'아리', Ariel:'에리얼', Ashton:'애슈턴',
+  August:'어거스트', Avery:'에이버리', Bailey:'베일리', Blair:'블레어', Casey:'케이시',
+  Chandler:'챈들러', Charlie:'찰리', Dakota:'다코타', Dallas:'댈러스', Darian:'대리언',
+  Dominique:'도미니크', Emerson:'에머슨', Emery:'에머리', Frankie:'프랭키', Harley:'할리',
+  Harper:'하퍼', Haven:'헤이븐', Jackie:'재키', Jamie:'제이미', Jayden:'제이든',
+  Jaylin:'제일린', Jean:'진', Jensen:'젠슨', Jessie:'제시', Jordan:'조던',
+  Justice:'저스티스', Kai:'카이', Kayden:'케이든', Kendall:'켄달', Kerry:'케리',
+  London:'런던', Lynn:'린', Marion:'매리언', Micah:'마이카', Noel:'노엘',
+  Paris:'패리스', Peyton:'페이턴', Phoenix:'피닉스', Presley:'프레슬리', Quinn:'퀸',
+  Reese:'리스', Remy:'레미', Riley:'라일리', Robin:'로빈', Rowan:'로언',
+  Sage:'세이지', Shay:'셰이', Sidney:'시드니', Sky:'스카이', Skyler:'스카일러',
+  Stevie:'스티비', Sunny:'써니', Taylor:'테일러', Teagan:'티건', Tracy:'트레이시',
+ }),
+});
+const teamDirectory=Object.freeze(Object.assign(Object.create(null),...Object.values(teamCatalog)));
+const teamReading=name=>typeof name==='string'?teamDirectory[name]||'':'';
+const teamEligible=name=>!!teamReading(name)&&!isOwnerName(name)&&!isOwnerName(teamReading(name));
 // Only the public verification key ships with the Suite. Never cache the owner's file.
 // An enrollment signs a new, non-exportable browser key, scoped to this origin and purpose.
 const ownerAccess=(()=>{
@@ -1201,7 +1279,7 @@ const ownerAccess=(()=>{
      !(proof.spki instanceof Uint8Array)||proof.spki.length!==91||
      !(proof.signature instanceof Uint8Array)||proof.signature.length!==64)return false;
   const slot=proof.team;
-  if(slot!==undefined&&!validSlot(slot))return false;
+  if(slot!==undefined&&(!validSlot(slot)||proof.directory!==2))return false;
   const root=await decodePublic(bytes(slot===undefined?ownerPublicKey:teamKeys[slot]));
   if(!await crypto.subtle.verify(sig,root,proof.signature,certificate(proof.spki,slot)))return false;
   const challenge=crypto.getRandomValues(new Uint8Array(32));
@@ -1224,11 +1302,13 @@ const ownerAccess=(()=>{
   }
   return id===revision&&valid===null?null:verified;
  }
- async function enroll(file){
+ async function enroll(file,selected=null){
   if(!file||file.size>2048||!file.size)throw Error('Invalid file');
   const data=JSON.parse(await file.text());
   const role=data?.format==='yeon.pro/developer-v1'?'Dev':data?.format==='yeon.pro/operations-v1'?'Ops':data?.format==='yeon.pro/service-v1'?'Svc':'';
   if(typeof data?.privateKey!=='string'||(!role&&data.format!=='yeon.pro/owner-v1'))throw Error('Invalid format');
+  if(role&&!teamEligible(selected))throw Error('Team selection required');
+  if(!role&&selected!==null)throw Error('Team key required');
   const slot=role?role+data.number:undefined;
   if(role&&(typeof data.number!=='string'||!validSlot(slot)))throw Error('Invalid assignment');
   const master=await crypto.subtle.importKey('pkcs8',bytes(data.privateKey),ec,false,['sign']);
@@ -1236,11 +1316,13 @@ const ownerAccess=(()=>{
   const spki=new Uint8Array(await crypto.subtle.exportKey('spki',pair.publicKey));
   const signature=new Uint8Array(await crypto.subtle.sign(sig,master,certificate(spki,slot)));
   const proof={key:pair.privateKey,spki,signature};
-  if(role)proof.team=slot;
+  if(role){proof.team=slot;proof.directory=2}
   if(!await verify(proof))throw Error('Invalid credential');
+  // A team certificate stays in this dialog until Save succeeds online.
+  if(role)return proof;
   await record(proof);
   await restore();
-  if(number!==(slot??ownerSlot))throw Error('Browser key unavailable');
+  if(!verified)throw Error('Browser key unavailable');
   storage.set('owner-change',Date.now());
  }
  async function forget(){
@@ -1269,16 +1351,23 @@ const ownerAccess=(()=>{
   custom=next;
   storage.set('owner-change',Date.now());
  }
- async function reserve(display){
-  if(!navigator.onLine||!validSlot(number))throw Error('Number unavailable');
+ async function activate(proof,assignment){
+  if(number!==null||proof.team!==assignment.slot||!await verify(proof))throw Error('Invalid team enrollment');
+  await record(proof);
+  await restore();
+  if(number!==proof.team)throw Error('Browser key unavailable');
+ }
+ async function reserve(display,pending=null){
+  if(!navigator.onLine||!teamEligible(display)||!validSlot(pending?.team??number))throw Error('Number unavailable');
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
   try{
-   const proof=await record(),slot=proof.team;
-   if(slot!==number||!await verify(proof))throw Error();
+   const proof=pending||await record(),slot=proof.team;
+   const expected=pending?null:slot;
+   if(expected!==number||!await verify(proof))throw Error();
    const hex=raw=>Array.from(raw,b=>b.toString(16).padStart(2,'0')).join('');
    const encode=raw=>btoa(String.fromCharCode(...new Uint8Array(raw)));
    const utf8=text=>new TextEncoder().encode(text);
-   const name=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',utf8('yeon.pro/display-v1\0'+display))));
+   const name=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',utf8('yeon.pro/team-name-v2\0'+display.toLowerCase()))));
    const time=Date.now(),nonce=hex(crypto.getRandomValues(new Uint8Array(16)));
    const payload=utf8(JSON.stringify(['yeon.pro/team-number-v1',slot,name,time,nonce]));
    const signature=encode(await crypto.subtle.sign(sig,proof.key,payload));
@@ -1287,20 +1376,19 @@ const ownerAccess=(()=>{
     body:JSON.stringify({slot,spki:encode(proof.spki),certificate:encode(proof.signature),name,time,nonce,signature})});
    if(!response.ok)throw Error();
    const result=await response.json();
-   if(slot!==number||typeof result.number!=='string'||!/^\d{2}$/.test(result.number))throw Error();
-   return {slot,number:result.number};
+   if(expected!==number||typeof result.number!=='string'||!/^\d{2}$/.test(result.number))throw Error();
+   return {slot,number:result.number,directory:2};
   }catch{throw Error('Number unavailable')}
   finally{clearTimeout(timer)}
  }
- return Object.freeze({verified:()=>verified,slot:()=>number,restore,enroll,forget,profileKey,masterLabel,setMasterLabel,reserve});
+ return Object.freeze({verified:()=>verified,slot:()=>number,restore,enroll,activate,forget,profileKey,masterLabel,setMasterLabel,reserve});
 })();
 // A role label belongs to the verified display, never to the saved nickname.
-const teamNames=new Set(['yeonypro','yeonpro','여니프로','연프로','연이프로','keysoft','키소프트','키']);
-const isTeamName=name=>typeof name==='string'&&teamNames.has(aliasKey(name));
 const validMark=tag=>/^#[\p{L}\p{N}\p{M}._-]{1,32}$/u.test(tag);
 const hasDevMark=name=>typeof name==='string'&&/#[\p{L}\p{N}._-]/u.test(aliasKey(name));
-const allowedName=name=>!hasDevMark(name)&&(!isOwnerName(name)||ownerAccess.verified()||
- (ownerAccess.slot()!==null&&isTeamName(name)));
+// Only a verified Master credential grants access to reserved aliases.
+const activeTeam=()=>ownerAccess.slot()!==null&&!ownerAccess.verified();
+const allowedName=name=>!hasDevMark(name)&&(activeTeam()?teamEligible(name):!isOwnerName(name)||ownerAccess.verified());
 const checkedName=(name,fallback)=>allowedName(name)?name:fallback;
 const profilePool=Object.keys(profileNames).filter(n=>!isOwnerName(n)&&!isOwnerName(profileNames[n]));
 function chooseProfileName(...exclude){
@@ -1379,6 +1467,7 @@ function alternateReading(key,ko){
  return [...key].map(ch=>letters[ch.charCodeAt(0)-97]).join('');
 }
 function profileReading(value){
+ if(activeTeam()&&teamEligible(value))return {ko:teamReading(value),kind:'known'};
  const input=displayName(value).normalize('NFKC').toLowerCase();
  if(input===prefs.defaultName.toLowerCase())return {ko:profileNames[prefs.defaultName],kind:'original'};
  const key=aliasKey(input).replace(/-/g,'');
@@ -1393,12 +1482,12 @@ const koreanName=value=>profileReading(value).ko;
 function showDevMark(name,ko){
  if(ownerAccess.verified())return ownerAccess.masterLabel(aliasKey(ko||name));
  const assignment=prefs.teamAssignment;
- if(name!==prefs.name||!assignment||ownerAccess.slot()!==assignment.slot||
+ if(!teamEligible(name)||name!==prefs.name||assignment?.directory!==2||ownerAccess.slot()!==assignment.slot||
     !/^(Dev|Ops|Svc)\d{2}$/.test(assignment.slot)||!/^\d{2}$/.test(assignment.number))return '';
  return '#'+assignment.slot.slice(0,3)+assignment.number;
 }
 function credentialLabel(){
- return ownerAccess.verified()?'운영자':ownerAccess.slot()?.startsWith('Ops')?'운영 담당자':ownerAccess.slot()?.startsWith('Svc')?'서비스팀':'개발자';
+ return ownerAccess.verified()?'마스터':ownerAccess.slot()?.startsWith('Ops')?'운영 담당자':ownerAccess.slot()?.startsWith('Svc')?'서비스팀':'개발자';
 }
 function profileLabel(name){
  const ko=koreanName(name);
@@ -1989,7 +2078,9 @@ const nameGuard=(()=>{
  }
  async function valid(saved,entry){
   if(!validName(saved.name)||saved.defaultName!==entry.original||!allowedName(saved.name))return false;
-  if(entry.fresh)return !Object.hasOwn(saved,'nameTag');
+  if(activeTeam()&&(entry.fresh||saved.teamAssignment?.directory!==2||
+    saved.teamAssignment.slot!==ownerAccess.slot()||!/^\d{2}$/.test(saved.teamAssignment.number)))return false;
+  if(entry.fresh)return !Object.hasOwn(saved,'nameTag')&&!saved.teamAssignment;
   if(typeof saved.nameTag!=='string'||saved.nameTag.length!==44)return false;
   try{
    const tag=Uint8Array.from(atob(saved.nameTag),c=>c.charCodeAt(0));
@@ -2015,7 +2106,7 @@ const nameGuard=(()=>{
   const owner=await ownerAccess.restore();
   const start=storage.get('prefs',{});
   const original=validDefault(start.defaultName)?start.defaultName:prefs.defaultName;
-  if(owner===null&&isOwnerName(start.name)){
+  if(owner===null&&(isOwnerName(start.name)||start.teamAssignment)){
    retry=true;
    accept({defaultName:original,name:original});
    return;
@@ -2043,15 +2134,24 @@ const nameGuard=(()=>{
   retry=false;
   const row=storage.get('prefs',{});
   if(!force&&await valid(row,entry)){
-   if(entry.fresh)await commit(entry,row.name);
+   // Pre-directory credentials need an explicit selection once. An old badge
+   // cannot confer membership, even if its spelling happens to be listed.
+   if(entry.fresh||(!activeTeam()&&row.teamAssignment)){
+    await commit(entry,row.name);
+    if(row.teamAssignment)toast('팀원 인증에서 영어 이름을 선택하고 기존 파일로 다시 인증해 주세요.');
+   }
    else accept(row);
    return;
   }
   // Ignore a stale read if a different window completed a save in the meantime.
   if(identity(row)!==identity(storage.get('prefs',{})))return;
+  const needsSelection=activeTeam()||!!row.teamAssignment;
+  if(activeTeam())await ownerAccess.forget();
   const replacement=chooseProfileName(entry.original,row.name,current);
   await commit(entry,replacement);
-  toast('저장된 이름을 확인할 수 없어 새 이름을 배정했습니다.');
+  toast(needsSelection?
+   '새 이름을 배정했습니다. 팀원 인증에서 영어 이름을 선택해 주세요.':
+   '저장된 이름을 확인할 수 없어 새 이름을 배정했습니다.');
  }
  function check(force=false){
   pending++;
@@ -2066,27 +2166,42 @@ const nameGuard=(()=>{
    }
   });
  }
- function save(name,settings,tag){
+ function save(name,settings,tag,staged=null){
   return serial(async()=>{
    const before=ownerAccess.slot();
    await ownerAccess.restore();
-   if(before!==ownerAccess.slot()||!allowedName(name))throw Error('Verification required');
+   if(before!==ownerAccess.slot()||!allowedName(name)||
+      (staged&&(before!==null||!teamEligible(name))))throw Error('Verification required');
    if(tag!==null)await ownerAccess.setMasterLabel(aliasKey(koreanName(name)||name),tag);
    const entry=await ownerAccess.profileKey(prefs.defaultName).catch(()=>null);
    if(!entry){
-    if(ownerAccess.slot()||isOwnerName(name))throw Error('Verification unavailable');
+    if(staged||ownerAccess.slot()||isOwnerName(name))throw Error('Verification unavailable');
     const row={...settings,name,defaultName:prefs.defaultName};
     accept(row);last=identity(storage.get('prefs',{}));
     return false;
    }
    const slot=ownerAccess.slot();
    let assignment=null;
+   if(staged){
+    const assignment=await ownerAccess.reserve(name,staged);
+    const beforeRow=storage.get('prefs',{});
+    try{
+     await ownerAccess.activate(staged,assignment);
+     if(!await commit(entry,name,settings,assignment))throw Error('Storage unavailable');
+     storage.set('owner-change',Date.now());
+     return true;
+    }catch(error){
+     if(ownerAccess.slot()===staged.team)await ownerAccess.forget();
+     accept(beforeRow);
+     throw error;
+    }
+   }
    if(slot&&!ownerAccess.verified()){
     const row=storage.get('prefs',{});
     if(row.name===name&&row.teamAssignment?.slot===slot&&await valid(row,entry)){
      assignment=row.teamAssignment;
     }else{
-     assignment=await ownerAccess.reserve(aliasKey(koreanName(name)||name));
+     assignment=await ownerAccess.reserve(name);
     }
    }
    return commit(entry,name,settings,assignment);
@@ -2095,12 +2210,11 @@ const nameGuard=(()=>{
  function forget(){
   return serial(async()=>{
    const row=storage.get('prefs',{});
-   if(isOwnerName(row.name)){
-    const entry=await ownerAccess.profileKey(prefs.defaultName);
-    await commit(entry,entry.original);
-   }
+   const clear=isOwnerName(row.name)||row.teamAssignment;
+   const entry=clear?await ownerAccess.profileKey(prefs.defaultName):null;
    await ownerAccess.forget();
-   syncProfileName(storage.get('prefs',{}));
+   if(clear)await commit(entry,isOwnerName(row.name)?entry.original:row.name);
+   else syncProfileName(row);
   });
  }
  function watch(){
@@ -2127,7 +2241,7 @@ const nameGuard=(()=>{
 function settings(){
  modal('<h2 id="dialog-title">작업실 설정</h2><form id="settings-form">'+
  '<div class="profile-row"><button type="button" class="avatar" id="initial" aria-label="프로필 이미지 편집" aria-haspopup="dialog"></button><input aria-label="표시 이름" aria-describedby="profile-ko owner-status" maxlength="32" placeholder="'+prefs.defaultName+'" id="nickname" value="'+escape(prefs.name)+'"><span id="profile-ko" lang="ko" role="status" hidden></span></div>'+
- '<div id="owner-controls" hidden><span id="owner-status" role="status"></span><button id="owner-choose" type="button">인증 파일 선택</button><button id="owner-forget" type="button" hidden>이 브라우저 인증 해제</button><input id="owner-file" type="file" accept=".json,application/json" hidden></div>'+
+ '<div id="owner-controls" hidden><span id="owner-status" role="status"></span><button id="owner-choose" type="button">인증 파일 선택</button><button type="button" id="team-start">팀원 인증</button><div id="team-controls" hidden><label for="team-name">팀원 영어 이름 · 300개</label><select id="team-name" aria-describedby="owner-status"><option value="">영어 이름 선택</option></select><button type="button" id="team-choose" disabled>팀원 인증 파일 선택</button></div><button id="owner-forget" type="button" hidden>이 브라우저 인증 해제</button><input id="owner-file" type="file" accept=".json,application/json" hidden></div>'+
  '<label id="master-controls" hidden>역할과 번호<input id="master-tag" placeholder="#Master" maxlength="33" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="owner-status"></label>'+
  '<div class="portrait-controls"><button type="button" id="portrait-start" aria-haspopup="dialog">'+icon('photo')+'프로필 이미지 만들기</button><button type="button" id="portrait-remove" hidden>이니셜로 변경</button></div>'+
  '<p id="portrait-status" role="status"></p>'+
@@ -2138,6 +2252,23 @@ function settings(){
  const panel=$('#owner-controls'),status=$('#owner-status'),picker=$('#owner-file');
  const choose=$('#owner-choose'),forget=$('#owner-forget');
  const masterField=$('#master-tag'),masterControls=$('#master-controls');
+ const teamStart=$('#team-start'),teamControls=$('#team-controls'),teamSelect=$('#team-name'),teamChoose=$('#team-choose');
+ let joining=false,staged=null,priorName='';
+ const teamMode=()=>joining||activeTeam();
+ const validSelection=()=>teamEligible(teamSelect.value)&&nickname.value===teamSelect.value;
+ function fillTeamOptions(){
+  if(teamSelect.options.length>1)return;
+  for(const [label,names] of Object.entries(teamCatalog)){
+   const group=document.createElement('optgroup');
+   group.label=label+' · '+Object.keys(names).length;
+   for(const [en,ko] of Object.entries(names)){
+    const option=document.createElement('option');
+    option.value=en;option.textContent=en+' · '+ko;
+    group.append(option);
+   }
+   teamSelect.append(group);
+  }
+ }
  let lastKey=null,dirtyTag=false;
  function enteredTag(){
   const text=masterField.value.trim().normalize('NFKC')||'#Master';
@@ -2145,29 +2276,47 @@ function settings(){
  }
  let busy=false,problem='';
  function ownerControls(){
-  const authorized=ownerAccess.slot()!==null,locked=!allowedName(nickname.value),manualMark=hasDevMark(nickname.value);
+  const authorized=ownerAccess.slot()!==null,manualMark=hasDevMark(nickname.value);
   const checking=!nameGuard.ready();
+  const team=teamMode(),missing=team&&!validSelection(),locked=missing||!allowedName(nickname.value);
   panel.hidden=false;
   const badTag=ownerAccess.verified()&&!validMark(enteredTag());
   masterControls.hidden=!ownerAccess.verified();
   masterField.disabled=busy||checking||masterControls.hidden;
   masterField.setAttribute('aria-invalid',String(badTag));
-  save.disabled=busy||locked||checking||badTag;
-  nickname.setAttribute('aria-invalid',String(locked));
-  choose.hidden=authorized||checking||manualMark;forget.hidden=!authorized||checking;
-  choose.textContent=locked?'인증 파일 선택':'개발·운영·서비스팀 인증';
-  choose.disabled=forget.disabled=busy||checking;
-  status.dataset.state=nameGuard.unavailable()?'error':busy||checking?'busy':problem?'error':authorized?'verified':locked?'locked':'';
+  save.disabled=busy||locked||checking||badTag||(joining&&!staged);
+  nickname.readOnly=busy||team;
+  nickname.setAttribute('aria-invalid',String(locked&&!missing));
+  choose.hidden=authorized||checking||manualMark||joining;
+  choose.textContent='마스터 인증';
+  forget.hidden=!authorized||checking;
+  teamStart.hidden=authorized||checking;
+  teamStart.textContent=joining?'팀원 인증 취소':'팀원 인증';
+  teamStart.setAttribute('aria-expanded',String(team));
+  teamControls.hidden=!team;
+  teamSelect.disabled=busy||checking||!team;
+  teamChoose.hidden=!joining;
+  teamChoose.textContent=staged?'인증 파일 다시 선택':'팀원 인증 파일 선택';
+  teamChoose.disabled=!joining||missing||busy||checking;
+  choose.disabled=forget.disabled=teamStart.disabled=busy||checking;
+  status.dataset.state=nameGuard.unavailable()?'error':busy||checking?'busy':problem?'error':authorized?'verified':staged?'pending':locked?'locked':'';
   status.textContent=nameGuard.unavailable()?'저장된 이름을 확인할 수 없습니다. 브라우저의 사이트 데이터 권한을 확인한 후 다시 열어 주세요.':
    busy||checking?'확인 중…':problem||(badTag?'# 뒤에 글자, 숫자, 점, 밑줄 또는 하이픈을 입력해 주세요.':
+   missing?'목록에서 영어 이름을 선택해 주세요.':
+   joining?(staged?'저장하면 온라인에서 번호를 배정받고 팀원 인증이 완료됩니다.':'선택한 이름으로 사용할 팀원 인증 파일을 열어 주세요.'):
    manualMark?'역할 표시는 이름과 별도로 붙습니다. 이름만 입력해 주세요.':
-   locked&&isTeamName(nickname.value)?'개발·운영·서비스팀 또는 운영자 인증이 필요한 이름입니다.':
-   locked?'운영자 전용 이름입니다. '+(authorized?'팀원 인증으로는 사용할 수 없습니다.':'인증 파일은 이 기기에서만 읽습니다.'):
-   authorized?credentialLabel()+' 인증 완료'+(ownerAccess.verified()?'':' · 최초 번호 배정과 이름 변경은 온라인에서만 가능합니다.'):'');
+   locked?'마스터 전용 이름입니다. 인증 파일은 이 기기에서만 읽습니다.':
+   authorized?credentialLabel()+' 인증 완료'+(ownerAccess.verified()?'':' · 이름을 바꾸려면 인터넷 연결이 필요합니다.'):'');
  }
  const preview=()=>{
   problem='';
-  const {ko,kind,alternate}=profileReading(nickname.value);
+  if(ownerAccess.slot()!==null){joining=false;staged=null}
+  if(teamMode()){
+   fillTeamOptions();
+   if(activeTeam()&&nickname.value===prefs.name)teamSelect.value=prefs.name;
+  }
+  const {ko,kind,alternate}=teamMode()?
+   {ko:teamReading(nickname.value),kind:'known'}:profileReading(nickname.value);
   const key=aliasKey(ko||displayName(nickname.value));
   if(!ownerAccess.verified()){
    lastKey=null;dirtyTag=false;masterField.value='';
@@ -2180,7 +2329,7 @@ function settings(){
   remove.hidden=!portraitURL;
   reading.dataset.kind=kind;
   reading.title=alternate?'다른 발음으로 추정했어요':kind==='estimated'?'추정한 발음':kind==='original'?'처음 받은 이름':'';
-  const marked=ownerAccess.verified()&&validMark(enteredTag())?enteredTag():showDevMark(displayName(nickname.value),ko);
+  const marked=ownerAccess.verified()&&validMark(enteredTag())?enteredTag():teamMode()&&!validSelection()?'':showDevMark(displayName(nickname.value),ko);
   reading.hidden=!ko&&!marked;
   reading.textContent=ko;
   if(marked){
@@ -2191,14 +2340,37 @@ function settings(){
   }
   reading.setAttribute('aria-label',[ko,marked?marked+' 인증된 '+credentialLabel():'',reading.title].filter(Boolean).join(' · '));
  };
+ teamStart.onclick=()=>{
+  if(busy||!nameGuard.ready()||ownerAccess.slot()!==null)return;
+  joining=!joining;staged=null;
+  if(joining){
+   priorName=nickname.value;nickname.value='';teamSelect.value='';
+  }else nickname.value=priorName;
+  preview();
+  (joining?teamSelect:nickname).focus();
+ };
+ teamSelect.onchange=()=>{
+  if(busy||!teamMode())return;
+  nickname.value=teamEligible(teamSelect.value)?teamSelect.value:'';
+  preview();
+ };
  choose.onclick=()=>picker.click();
+ teamChoose.onclick=()=>{if(joining&&validSelection())picker.click()};
  picker.onchange=async()=>{
   const file=picker.files[0];picker.value='';
-  if(!file||busy||ownerAccess.slot()!==null)return;
+  if(!file||busy||!nameGuard.ready()||ownerAccess.slot()!==null)return;
+  staged=null;
+  if(joining&&!validSelection()){problem='팀원 영어 이름을 먼저 선택해 주세요.';ownerControls();return}
   busy=true;problem='';ownerControls();
-  try{await ownerAccess.enroll(file);profile();preview()}
-  catch{problem='인증하지 못했습니다. 파일과 브라우저 저장 권한을 확인해 주세요.'}
-  finally{busy=false;ownerControls()}
+  try{
+   staged=await ownerAccess.enroll(file,joining?teamSelect.value:null);
+   if(!joining)profile();
+   preview();
+  }catch(error){
+   problem=error.message==='Team selection required'?'팀원 인증을 누르고 영어 이름을 선택한 뒤 파일을 열어 주세요.':
+    error.message==='Team key required'?'개발·운영·서비스팀 인증 파일을 선택해 주세요.':
+    '인증하지 못했습니다. 파일과 브라우저 저장 권한을 확인해 주세요.';
+  }finally{busy=false;ownerControls()}
  };
  forget.onclick=async()=>{
   if(busy||!confirm('이 브라우저의 인증을 해제할까요? 전용 이름을 쓰고 있다면 처음 받은 이름으로 돌아갑니다.'))return;
@@ -2223,7 +2395,8 @@ function settings(){
  preview();
  form.onsubmit=async e=>{
   e.preventDefault();
-  const next=displayName(nickname.value);
+  if(teamMode()&&(!validSelection()||joining&&!staged)){ownerControls();return}
+  const next=teamMode()?teamSelect.value:displayName(nickname.value);
   const tag=ownerAccess.verified()?enteredTag():null;
   if(busy||!nameGuard.ready()||!allowedName(next)||(tag!==null&&!validMark(tag))){ownerControls();return}
   const options={newTab:$('#newtab').checked,record:$('#record').checked,
@@ -2231,13 +2404,13 @@ function settings(){
   const dark=$('#dark').checked;
   busy=true;nickname.readOnly=true;ownerControls();
   try{
-   const saved=await nameGuard.save(next,options,tag);
+   const saved=await nameGuard.save(next,options,tag,joining?staged:null);
    Object.assign(prefs,options);
    theme(dark);render();
    if(dlg.open&&form.isConnected)dlg.close();
    toast(saved?'설정을 저장했습니다.':'현재 창에 설정을 적용했습니다.');
   }catch(error){
-   problem=error.message==='Number unavailable'?'팀원 이름을 변경하려면 온라인 번호 확인이 필요합니다. 연결을 확인한 후 다시 저장해 주세요.':
+   problem=error.message==='Number unavailable'?'팀원 인증과 이름 변경에는 인터넷 연결이 필요합니다. 연결을 확인한 후 다시 저장해 주세요.':
     '이름 인증과 브라우저 저장 권한을 확인해 주세요.';
   }
   finally{busy=false;nickname.readOnly=false;ownerControls()}
@@ -2262,8 +2435,9 @@ function help(){
    <p class="help-name"><span>처음 받은 이름</span><b>${escape(original)} · ${escape(profileNames[original])}</b></p>
    <p>실명을 입력하거나 새 닉네임을 고민할 필요 없이 바로 작업을 시작할 수 있어요. 처음에 한국어와 영어로 함께 부르기 좋은 이름 ${Object.keys(profileNames).length}쌍 중 하나를 무작위로 골라 드립니다.</p>
    <p>일반 사용자의 이름은 이 브라우저에 저장됩니다. 이름을 바꾸지 않아도 여섯 앱의 모든 기능을 쓸 수 있어요.</p>
-   <p>오른쪽 위 프로필에 영문 이름을 입력하면 옆에 한글 발음이 표시됩니다. <b>처음 받은 이름</b>은 굵게, <i>발음을 추정한 이름</i>은 기울여 표시해요. 발음이 운영자 전용 이름과 겹치면 입력한 철자는 유지하고 다른 발음을 제안합니다.</p>
-   <p>인증된 팀원은 처음 번호를 받거나 이름을 바꿀 때 인터넷 연결이 필요합니다. 서버는 이름의 해시와 인증 정보를 받아 같은 이름과 역할에서 사용 중인 번호를 제외하고 두 자리를 추첨합니다. 이전 이름으로 돌아가도 다시 추첨합니다. 인증 파일과 이름 원문은 전송하지 않습니다.</p>
+   <p>오른쪽 위 프로필에 영문 이름을 입력하면 옆에 한글 발음이 표시됩니다. <b>처음 받은 이름</b>은 굵게, <i>발음을 추정한 이름</i>은 기울여 표시해요. 발음이 마스터 전용 이름과 겹치면 입력한 철자는 유지하고 다른 발음을 제안합니다.</p>
+   <p>마스터 전용 이름은 띄어쓰기와 영문 대소문자를 구분하지 않습니다. 개발·운영·서비스팀 인증으로는 사용할 수 없습니다.</p>
+   <p>팀원은 <b>팀원 인증</b>에서 영어 이름 300개 중 하나를 고르고 인증 파일을 선택한 뒤 저장해 주세요. 이름을 바꿀 때도 목록에서 선택합니다. 처음 인증하거나 이름을 바꿀 때는 인터넷 연결이 필요합니다. 서버는 이름의 해시와 인증 정보를 받아 같은 이름과 역할에서 사용 중인 번호를 제외하고 두 자리를 추첨합니다. 이전 이름으로 돌아가도 다시 추첨합니다. 인증 파일과 이름 원문은 전송하지 않습니다.</p>
    <p>입력한 이름을 쓰려면 <b>저장</b>하세요. 이름 칸을 비우고 저장하면 처음 받은 이름으로 돌아갑니다.</p>${settingsButton}`)}
   ${topic('grid','레퍼런스 아이콘과 프로 아이콘은 어떻게 다른가요?',`
    <p><b>레퍼런스 아이콘 세트</b>는 각 앱 고유의 그림을 보여 줍니다. <b>프로 아이콘 세트</b>는 앱마다 다른 색과 영문 두 글자로 구분합니다. 어떤 세트를 골라도 기능은 같습니다.</p>
