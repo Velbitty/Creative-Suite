@@ -1544,10 +1544,15 @@ function firstCharacters(value,limit=nicknameLimit){
  return value;
 }
 const fitsNickname=value=>firstCharacters(value)===value;
+// Letters can carry accents or vowel marks. Reject standalone marks, invisible
+// format characters, symbols and punctuation, including full-width variants.
+const nicknameText=value=>(value.replace(/\p{Default_Ignorable_Code_Point}/gu,'')
+ .match(/\p{L}[\p{Mn}\p{Mc}]*|\p{Nd}| /gu)||[]).join('');
 // These literals reveal the picker only. They grant no credential or role.
 const orgHead='조직원 인증을 시작',orgTails={all:'합니다. ',masterOnly:'합시다. '};
 const allowedName=(name,previous=null)=>typeof name==='string'&&
- (fitsNickname(name.trim())||(name===previous&&name.length<=32))&&
+ (name===previous?(name.length<=32||fitsNickname(name)):
+  fitsNickname(name.trim())&&nicknameText(name)===name)&&
  !hasDevMark(name)&&(activeTeam()?teamEligible(name):!isOwnerName(name)||ownerAccess.verified());
 const checkedName=(name,fallback)=>allowedName(name,name)?name:fallback;
 const profilePool=Object.keys(profileNames).filter(n=>!isOwnerName(n)&&!isOwnerName(profileNames[n]));
@@ -2491,22 +2496,29 @@ function settings(){
  const cancel=$('#org-cancel'),teamControls=$('#team-controls'),teamSelect=$('#team-name');
  let staged=null;
  const teamMode=()=>!!staged||activeTeam();
- let progress=0,route=null,limited=false,invalidEdit=false,composing=false;
+ let progress=0,route=null,limited=false,filtered=false,invalidEdit=false,composing=false;
  const atHead=()=>nickname.value.normalize('NFC')===orgHead;
  const requesting=()=>!composing&&ownerAccess.slot()===null&&!staged&&atHead()&&progress>=3?route:null;
  const editableName=()=>!composing&&!invalidEdit&&allowedName(nickname.value,prefs.name);
  // Keep only a match position for the part beyond the ten visible characters.
  // An edit anywhere else resets it. Do not store, preview or send that suffix.
  function resetInput(){
-  progress=0;route=null;limited=false;invalidEdit=false;
+  progress=0;route=null;limited=false;filtered=false;invalidEdit=false;
  }
  function applyLimit(append){
   const raw=nickname.value,previous=append?progress:0;
   const prefix=previous>0?orgTails[route].slice(0,previous):'';
   resetInput();
-  if(fitsNickname(raw))return;
-  const entered=raw.trim(),shown=firstCharacters(entered);
+  const clean=nicknameText(raw);
+  filtered=clean!==raw;
+  if(!filtered&&fitsNickname(raw))return;
+  const entered=fitsNickname(clean)?clean:clean.trim(),shown=firstCharacters(entered);
+  const caret=nickname.selectionStart;
   nickname.value=shown;
+  if(caret!==null&&caret<raw.length){
+   const pos=Math.min(shown.length,nicknameText(raw.slice(0,caret)).length);
+   nickname.setSelectionRange(pos,pos);
+  }
   limited=shown!==entered;
   if(atHead()&&!teamMode()&&!ownerAccess.verified()){
    const text=raw.normalize('NFC');
@@ -2516,9 +2528,9 @@ function settings(){
    }
    progress=route?tail.length:-1;
    invalidEdit=true;
-  }else if(limited){
-   // Never turn a protected spelling or a pasted role badge into a different name.
-   invalidEdit=isOwnerName(entered)||hasDevMark(entered);
+  }else{
+   // A rejected badge or an all-symbol paste must not silently rename the profile.
+   invalidEdit=hasDevMark(raw)||(!shown.trim()&&filtered)||(limited&&isOwnerName(entered));
   }
  }
  const validSelection=()=>teamEligible(teamSelect.value)&&nickname.value===teamSelect.value;
@@ -2567,6 +2579,7 @@ function settings(){
    staged?'온라인에서 저장하면 번호가 배정되고 조직원 인증이 완료됩니다.':
    request?'인증 파일은 이 기기에서만 읽습니다.':
    composing?'':
+   filtered?'특수문자는 사용할 수 없습니다. 글자, 숫자, 공백만 입력해 주세요.':
    limited||(!fitsNickname(nickname.value.trim())&&nickname.value!==prefs.name)?'닉네임은 10자까지 입력할 수 있습니다.':
    manualMark?'역할 표시는 이름과 별도로 붙습니다. 이름만 입력해 주세요.':
    locked?'마스터 전용 이름입니다.':
@@ -2578,7 +2591,7 @@ function settings(){
  const preview=()=>{
   problem='';
   if(ownerAccess.slot()!==null)staged=null;
-  if(teamMode()||nickname.value===prefs.name&&!atHead())resetInput();
+  if(teamMode())resetInput();
   if(teamMode()){
    fillTeamOptions();
    if(activeTeam()&&nickname.value===prefs.name)teamSelect.value=prefs.name;
@@ -2687,7 +2700,7 @@ function settings(){
  });
  nickname.oninput=e=>{
   if(composing||e?.isComposing){
-   const text=firstCharacters(nickname.value);
+   const text=firstCharacters(nicknameText(nickname.value));
    mask.hidden=text===nickname.value;
    if(!mask.hidden){
     mask.textContent=text;
@@ -2748,7 +2761,7 @@ function help(){
   ${topic('pen','사용자 이름을 바꾸지 않아도 좋은 이유',`
    <p class="help-name"><span>처음 받은 이름</span><b>${escape(original)} · ${escape(profileNames[original])}</b></p>
    <p>실명을 입력하거나 새 닉네임을 고민할 필요 없이 바로 작업을 시작할 수 있어요. 처음에 한국어와 영어로 함께 부르기 좋은 이름 ${Object.keys(profileNames).length}쌍 중 하나를 무작위로 골라 드립니다.</p>
-   <p>일반 사용자는 처음 받은 이름을 쓰거나 마스터 전용 이름을 제외한 닉네임을 직접 입력할 수 있어요. 닉네임은 중간 공백을 포함해 10자까지 쓸 수 있고, 앞뒤 공백은 저장할 때 제외합니다. 태그는 글자 수에 포함되지 않아요. 태그는 # 뒤에 숫자 2~4자리와 영문 0~2자리를 합친 표시예요. 예를 들면 <code class="guest-code">#07</code>, <code class="guest-code">#023o</code>, <code class="guest-code">#1000ab</code>처럼 표시됩니다.</p>
+   <p>일반 사용자는 처음 받은 이름을 쓰거나 마스터 전용 이름을 제외한 닉네임을 직접 입력할 수 있어요. 닉네임에는 글자, 숫자, 공백을 합쳐 10자까지 입력할 수 있어요. 특수문자와 이모지는 사용할 수 없어요. 앞뒤 공백과 태그는 글자 수에 포함되지 않습니다. 태그는 # 뒤에 숫자 2~4자리와 영문 0~2자리를 합친 표시예요. 예를 들면 <code class="guest-code">#07</code>, <code class="guest-code">#023o</code>, <code class="guest-code">#1000ab</code>처럼 표시됩니다.</p>
    <p>영문은 대소문자를 구분하지 않고 소문자로 표시해요. 숫자 <code class="guest-code">0</code>에는 빗금이 있고, 영문 <code class="guest-code">O</code>와 <code class="guest-code">o</code>에는 없습니다. 처음 태그를 받거나 닉네임을 바꿀 때 서버에서 같은 닉네임과 태그가 겹치지 않게 배정합니다. 닉네임은 공백과 대소문자를 무시하고 비교합니다. 확정한 이름과 태그는 오프라인에서도 쓸 수 있어요.</p>
    <p>중복 확인에는 닉네임의 해시와 이 브라우저의 공개키 및 서명 정보를 보냅니다. 닉네임 원문과 프로필 사진은 보내지 않습니다.</p>
    <p>오른쪽 위 프로필에 영문 이름을 입력하면 옆에 한글 발음이 표시됩니다. <b>처음 받은 이름</b>은 굵게, <i>발음을 추정한 이름</i>은 기울여 표시해요. 발음이 마스터 전용 이름과 겹치면 입력한 철자는 유지하고 다른 발음을 제안합니다.</p>
