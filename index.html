@@ -1558,10 +1558,9 @@ function firstCharacters(value,limit=nicknameLimit){
  return value;
 }
 const fitsNickname=value=>firstCharacters(value)===value;
-// Letters can carry accents or vowel marks. Reject standalone marks, invisible
-// whitespace, format characters, symbols and punctuation.
-const nicknameText=value=>(value.replace(/\p{Default_Ignorable_Code_Point}/gu,'')
- .match(/\p{L}[\p{Mn}\p{Mc}]*|\p{Nd}/gu)||[]).join('');
+// Use the same allowlist for editing and saving. Keep modern Hangul syllables,
+// keyboard jamo and decomposed Hangul, excluding invisible Hangul fillers.
+const nicknameText=value=>value.replace(/[^A-Za-z0-9가-힣ㄱ-ㅎㅏ-ㅣ\u1100-\u1112\u1161-\u1175\u11A8-\u11C2_.-]/gu,'');
 // These literals reveal the picker only. They grant no credential or role.
 const orgHead='조직원 인증을 시작';
 const orgPhrases={all:orgHead+'합니다',masterOnly:orgHead+'합시다'};
@@ -2628,7 +2627,7 @@ function settings(){
    staged?'온라인에서 저장하면 번호가 배정되고 조직원 인증이 완료됩니다.':
    request?'인증 파일은 이 기기에서만 읽습니다.':
    composing||phraseInput()?'':
-   filtered?'공백과 특수문자는 사용할 수 없습니다. 글자와 숫자만 입력해 주세요.':
+   filtered?'한글, 영문, 숫자(0~9), 밑줄(_), 하이픈(-), 마침표(.)만 입력할 수 있습니다. 공백은 사용할 수 없습니다.':
    limited||(!fitsNickname(nickname.value.trim())&&nickname.value!==prefs.name)?'닉네임은 10자까지 입력할 수 있습니다.':
    manualMark?'역할 표시는 이름과 별도로 붙습니다. 이름만 입력해 주세요.':
    locked?'마스터 전용 이름입니다.':
@@ -2825,7 +2824,7 @@ function help(){
   ${topic('pen','사용자 이름을 바꾸지 않아도 좋은 이유',`
    <p class="help-name"><span>처음 받은 이름</span><b>${escape(original)} · ${escape(profileNames[original])}</b></p>
    <p>실명을 입력하거나 새 닉네임을 고민할 필요 없이 바로 작업을 시작할 수 있어요. 처음에 한국어와 영어로 함께 부르기 좋은 이름 ${Object.keys(profileNames).length}쌍 중 하나를 무작위로 골라 드립니다.</p>
-   <p>일반 사용자는 처음 받은 이름을 쓰거나 마스터 전용 이름을 제외한 닉네임을 직접 입력할 수 있어요. 닉네임에는 글자와 숫자를 합쳐 10자까지 입력할 수 있어요. 공백, 특수문자, 이모지는 사용할 수 없어요. 태그는 글자 수에 포함되지 않습니다. 태그는 # 뒤에 숫자 2~4자리와 영문 0~2자리를 합친 표시예요. 예를 들면 <code class="guest-code">#07</code>, <code class="guest-code">#023o</code>, <code class="guest-code">#1000ab</code>처럼 표시됩니다.</p>
+   <p>일반 사용자는 처음 받은 이름을 쓰거나 마스터 전용 이름을 제외한 닉네임을 직접 입력할 수 있어요. 닉네임은 한글, 영문(A~Z, a~z), 숫자(0~9), 밑줄(_), 하이픈(-), 마침표(.)를 조합해 10자까지 입력할 수 있어요. 공백은 사용할 수 없어요. 태그는 글자 수에 포함되지 않습니다. 태그는 # 뒤에 숫자 2~4자리와 영문 0~2자리를 합친 표시예요. 예를 들면 <code class="guest-code">#07</code>, <code class="guest-code">#023o</code>, <code class="guest-code">#1000ab</code>처럼 표시됩니다.</p>
    <p>영문은 대소문자를 구분하지 않고 소문자로 표시해요. 숫자 <code class="guest-code">0</code>에는 빗금이 있고, 영문 <code class="guest-code">O</code>와 <code class="guest-code">o</code>에는 없습니다. 처음 태그를 받거나 닉네임을 바꿀 때 서버에서 같은 닉네임과 태그가 겹치지 않게 배정합니다. 이름을 비교할 때는 영문 대소문자와 기존 닉네임의 공백을 무시합니다. 확정한 이름과 태그는 오프라인에서도 쓸 수 있어요.</p>
    <p>중복 확인에는 닉네임의 해시와 이 브라우저의 공개키 및 서명 정보를 보냅니다. 닉네임 원문과 프로필 사진은 보내지 않습니다.</p>
    <p>오른쪽 위 프로필에 영문 이름을 입력하면 옆에 한글 발음이 표시됩니다. <b>처음 받은 이름</b>은 굵게, <i>발음을 추정한 이름</i>은 기울여 표시해요. 발음이 마스터 전용 이름과 겹치면 입력한 철자는 유지하고 다른 발음을 제안합니다.</p>
