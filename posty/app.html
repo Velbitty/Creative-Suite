@@ -172,7 +172,29 @@
   const words = (ko, en) => english() ? en : ko;
   let installEvent = null;
   let registration = null;
-  let reloading = false;
+function requestSavedUpdate(reg,button,report,complete){
+  if(button.disabled)return;
+  const worker=reg?.waiting;
+  if(!worker){report('대기 중인 업데이트가 없습니다.');return}
+  const channel=new MessageChannel(),old=button.textContent;
+  button.disabled=true;button.textContent='작업 저장 중…';
+  let finished=false;
+  function finish(ok,reason){
+    if(finished)return;
+    finished=true;clearTimeout(timer);channel.port1.close();
+    worker.removeEventListener('statechange',changed);
+    button.disabled=false;button.textContent=old;
+    if(ok)complete();
+    else report('업데이트 보류 · '+(reason||'저장 완료를 확인할 수 없습니다. 작업창을 그대로 두고 다시 시도해 주세요.'));
+  }
+  const timer=setTimeout(()=>finish(false),70000);
+  const changed=()=>{if(worker.state==='redundant')finish(false,'새 버전을 다시 확인해 주세요.')};
+  worker.addEventListener('statechange',changed);
+  channel.port1.onmessage=event=>finish(event.data?.ok,event.data?.message);
+  channel.port1.onmessageerror=()=>finish(false);
+  try{worker.postMessage({type:'YEONY_SAVE_AND_APPLY'},[channel.port2])}catch{finish(false)}
+}
+  let updateNote="";
   let ready = false, detail='';
   let pending = false;
   function changed(reg) {
@@ -377,11 +399,11 @@ function preparePWA(base,notify,watch=()=>{},suite=false){
     $('update').textContent = words('저장 후 업데이트', 'Update after saving');
     $('close').textContent = words('닫기', 'Close');
     $('message').textContent = registration?.waiting
-      ? words('새 버전이 준비되었습니다. 작업을 저장한 뒤 업데이트해 주세요. 화면이 새로고침됩니다.', 'A new version is ready. Save your work before updating; the page will reload.')
+      ? words('열린 작업을 이 기기에 저장하고 업데이트합니다. 저장에 실패하면 업데이트를 보류합니다.', 'Your work will be saved on this device before updating. If saving fails, the update will wait.')
       : installEvent
         ? words('이 도구를 독립된 앱 창에서 열 수 있습니다.', 'Open this tool in its own app window.')
         : words('브라우저 메뉴의 앱 설치 또는 홈 화면에 추가를 이용해 주세요. iPhone·iPad에서는 공유 메뉴에서 홈 화면에 추가를 선택할 수 있습니다.', 'Use Install app or Add to Home Screen in your browser menu. On iPhone and iPad, use Share, then Add to Home Screen.');
-    $('status').textContent = pending ? words('업데이트 준비 완료','Update ready') : detail;
+    $('status').textContent = updateNote || (pending ? words('업데이트 준비 완료','Update ready') : detail);
   }
   function close() { $('panel').hidden = true; $('open').setAttribute('aria-expanded', 'false'); $('open').focus(); }
   $('open').addEventListener('click', () => { const open = $('panel').hidden; $('panel').hidden = !open; $('open').setAttribute('aria-expanded', String(open)); if(open) $('close').focus(); });
@@ -394,8 +416,13 @@ function preparePWA(base,notify,watch=()=>{},suite=false){
     try { await event.prompt(); await event.userChoice; } catch (_) { /* Menu installation remains available. */ }
     draw();
   });
-  $('update').addEventListener('click', () => { if (registration?.waiting) { reloading = true; registration.waiting.postMessage({type: 'SKIP_WAITING'}); } });
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloading) { reloading = false; location.reload(); } });
+  $('update').addEventListener('click', () => {
+    updateNote='';draw();
+    requestSavedUpdate(registration,$('update'),text=>{updateNote=text;draw()},()=>{
+      updateNote='작업 저장 완료 · 업데이트 적용 중';draw();
+      if(document.querySelector('iframe#application,iframe[allowfullscreen]')===null&&!window.__yeonyWork)location.reload();
+    });
+  });
   window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); installEvent = event; draw(); });
   window.addEventListener('appinstalled', () => { installEvent = null; $('panel').hidden = true; draw(); });
   window.addEventListener('online', draw);
@@ -410,7 +437,7 @@ function preparePWA(base,notify,watch=()=>{},suite=false){
     document.body.append(host);draw();prepare();
     setInterval(()=>{if(!document.hidden&&registration)updatePWA(registration).catch(()=>{})},5*60*1000);
     window.addEventListener('online',prepare);
-    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloading)prepare()});
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{prepare()});
   }
   if(document.readyState!=='loading')start();else document.addEventListener('DOMContentLoaded',start,{once:true});
 })();
@@ -16394,6 +16421,119 @@ function showHome(){
 home();
 if(failed)toast('자동 저장 상태를 확인해 주세요. 원고를 파일로 내보낼 수 있습니다.')
 }
+(()=>{
+let importing=0,composing=false,edits=0;
+const watchLoad=fn=>async function(...args){
+importing++;
+try{return await fn.apply(this,args)}finally{importing--}
+};
+appendPlan=watchLoad(appendPlan);
+$('file').onchange=watchLoad($('file').onchange);
+document.addEventListener('compositionstart',()=>{composing=true},true);
+document.addEventListener('compositionend',()=>{composing=false},true);
+document.addEventListener('input',()=>{edits++},true);
+const boot=showHome;
+let initialized;
+const ready=new Promise(resolve=>{initialized=resolve});
+showHome=()=>{boot();initialized()};
+const unavailable=()=>Error('Posty에서 저장한 내용을 확인하지 못했습니다. 저장 공간과 원고를 확인해 주세요.');
+function ensureIdle(){
+if(importing||composing||$('busy').open)throw Error('Posty에서 입력, 파일 읽기 또는 집필을 마친 뒤 다시 시도해 주세요.');
+if(dlg.open||$('reviewDialog').open)throw Error('Posty에서 열려 있는 대화상자의 작업을 마치고 닫아 주세요.');
+if($('localModel244')?.files.length)throw Error('선택한 로컬 모델은 저장되지 않습니다. 모델 선택을 해제한 뒤 다시 시도해 주세요.');
+if(mode==='home'&&!readMultiplier())throw Error('Posty에서 집필 배수를 확인해 주세요.');
+}
+async function settled(){
+for(let n=0;writingKeys.size;n++){
+if(n>=5)throw unavailable();
+await Promise.all([...writingKeys.values()].map(tx=>new Promise((resolve,reject)=>{
+tx.addEventListener('complete',resolve,{once:true});
+tx.addEventListener('abort',()=>reject(unavailable()),{once:true});
+})));
+}
+}
+async function stored(key){
+let archived;
+if(manuscriptDB){
+archived=await new Promise((resolve,reject)=>{
+const tx=manuscriptDB.transaction('drafts','readonly');
+const req=tx.objectStore('drafts').get(key);
+tx.oncomplete=()=>resolve(req.result);
+tx.onabort=()=>reject(unavailable());
+});
+}else if(archiveKeys.has(key))throw unavailable();
+let local;
+try{local=localStorage.getItem(storageKey+key)}catch{if(!archived&&!manuscriptDB)throw unavailable()}
+const stamp=key==='prefs'?'savedAt':'updated';
+if(!archived||local&&JSON.parse(local)[stamp]>JSON.parse(archived)[stamp])return local;
+return archived;
+}
+window.__yeonyWork={
+async capture(){
+await ready;
+ensureIdle();
+const book=current,view=mode,mark=edits;
+await settled();
+if(view==='shelf'){
+if(failed||pendingErrors.size||timer)throw unavailable();
+return null;
+}
+if(view==='home'&&!edits&&!timer&&!failed&&!pendingErrors.size&&!backupPlot&&
+['plot','scenePlan','title','lead'].every(k=>!$(k).value))return null;
+const key=book?'book.'+book.id:'prefs',stamp=book?'updated':'savedAt';
+const old=await stored(key);
+ensureIdle();
+if(mark!==edits||book!==current||view!==mode||writingKeys.size)throw unavailable();
+if([...pendingErrors].some(k=>k!==key))throw unavailable();
+const disk=old?JSON.parse(old)[stamp]:undefined;
+const own=book?book.updated:state.savedAt;
+if(disk!==own&&(!pendingErrors.has(key)||disk>own)){
+clearTimeout(timer);timer=null;
+throw Error('다른 창에서 Posty 원고나 설정이 변경되었습니다. 내용을 비교한 뒤 다시 시도해 주세요.');
+}
+if(book){
+ch().name=$('ctitle').value;
+const lines=parsePaper($('body'));
+if(JSON.stringify(ch().lines)!==JSON.stringify(lines))ch().lines=lines;
+}else{
+for(const k of ['plot','scenePlan','title','lead','pov','profile','ending','detail'])draft[k]=$(k).value;
+draft.length=+$('length').value;
+draft.multiplier=readMultiplier();
+}
+clearTimeout(timer);timer=null;
+save(book);
+const {books,...prefs}=state;
+const expected=JSON.stringify(book||prefs);
+await settled();
+const saved=await stored(key);
+ensureIdle();
+if(saved!==expected&&saved===old&&mark===edits&&book===current&&mode===view){
+(book||state)[stamp]=own;
+failedSave(key);
+}
+if(failed||pendingErrors.size||writingKeys.size||timer||mark!==edits||book!==current||mode!==view||saved!==expected)throw unavailable();
+if(book)return {view,id:book.id,index:book.index,updated:book.updated};
+return {view,savedAt:state.savedAt,backupPlot,details:!$('details').hidden,plan:$('expPlan').open};
+},
+async restore(data){
+if(!data)return;
+await ready;
+if(edits||mode!=='home'||importing||timer||dlg.open||$('busy').open)throw unavailable();
+if(data.view==='edit'){
+const book=state.books.find(b=>b.id===data.id&&!b.trash);
+if(!book||book.updated<data.updated)throw unavailable();
+edit(book);
+}else if(data.view==='home'&&state.savedAt===data.savedAt){
+backupPlot=data.backupPlot||'';
+$('plot').value=draft.plot;
+$('scenePlan').value=draft.scenePlan;
+count();planCount();
+if(data.details&&$('details').hidden)action('details',document.querySelector('[data-cmd="details"]'));
+$('expPlan').open=!!data.plan;
+}else throw unavailable();
+}
+};
+})();
 if('indexedDB' in window)restoreArchive().then(showHome);else showHome();
 function authorityStyle245(){
 if(typeof document==='undefined'||!document.head||document.getElementById('authorityStyle245'))return;
@@ -16955,5 +17095,173 @@ finally{busy=false}
 }
 })();
 </script>
+
+<!-- YEONY-WORK:1 -->
+<script>
+;(()=>{
+  'use strict';
+  if(!('serviceWorker' in navigator)||window.__yeonySaveBridge)return;
+  window.__yeonySaveBridge=true;
+  const app='posty', pointer='yeony:resume:'+app+':'+location.pathname;
+  const database='yeony-update-work-v1';
+  const failed='작업을 안전하게 저장하지 못했습니다. 브라우저 저장 공간과 접근 권한을 확인해 주세요.';
+  const verify=ok=>{if(!ok)throw Error(failed)};
+  const db=()=>new Promise((resolve,reject)=>{
+    const r=indexedDB.open(database,1);
+    r.onupgradeneeded=()=>r.result.createObjectStore('work');
+    r.onerror=r.onblocked=()=>reject(Error(failed));
+    r.onsuccess=()=>resolve(r.result);
+  });
+  async function storage(action,key,value){
+    const store=await db();
+    try{return await new Promise((resolve,reject)=>{
+      const mode=action==='get'?'readonly':'readwrite';
+      const tx=store.transaction('work',mode,action==='get'?{}:{durability:'strict'});
+      const table=tx.objectStore('work');
+      const request=action==='put'?table.put(value,key):table[action](key);
+      tx.oncomplete=()=>resolve(request.result);
+      tx.onabort=()=>reject(Error(failed));
+    })}finally{store.close()}
+  }
+  function bytesEqual(a,b){
+    verify(a.byteLength===b.byteLength);
+    for(let i=0;i<a.byteLength;i++)if(a[i]!==b[i])throw Error(failed);
+  }
+  async function verifyCopy(a,b,seen=new Map()){
+    if(Object.is(a,b))return;
+    verify(a&&b&&typeof a==='object'&&typeof b==='object'&&Object.prototype.toString.call(a)===Object.prototype.toString.call(b));
+    if(seen.has(a))return verify(seen.get(a)===b);
+    seen.set(a,b);
+    if(a instanceof Blob){
+      verify(a.size===b.size && a.type===b.type);
+      for(let i=0;i<a.size;i+=1048576){
+        const parts=await Promise.all([a,b].map(x=>x.slice(i,i+1048576).arrayBuffer()));
+        bytesEqual(new Uint8Array(parts[0]),new Uint8Array(parts[1]));
+      }
+    }else if(ArrayBuffer.isView(a)){
+      bytesEqual(new Uint8Array(a.buffer,a.byteOffset,a.byteLength),new Uint8Array(b.buffer,b.byteOffset,b.byteLength));
+    }else if(a instanceof ArrayBuffer)bytesEqual(new Uint8Array(a),new Uint8Array(b));
+    else if(a instanceof ImageData){verify(a.width===b.width&&a.height===b.height);await verifyCopy(a.data,b.data,seen)}
+    else if(a instanceof Map||a instanceof Set)await verifyCopy([...a],[...b],seen);
+    else if(a instanceof Date)verify(a.getTime()===b.getTime());
+    else{
+      const keys=Object.keys(a);
+      verify(keys.length===Object.keys(b).length);
+      for(const k of keys){verify(Object.hasOwn(b,k));await verifyCopy(a[k],b[k],seen)}
+    }
+  }
+  let active=null,restoring=false,notice=null,previous=false;
+  const lock=text=>{
+    previous=document.body.inert;
+    document.body.inert=true;
+    notice=document.createElement('div');
+    notice.setAttribute('role','status');notice.textContent=text;
+    notice.style.cssText='position:fixed;z-index:2147483647;inset:0;display:grid;place-items:center;padding:2rem;text-align:center;background:#111827b8;color:white;font:600 16px/1.6 system-ui;pointer-events:auto';
+    document.documentElement.append(notice);
+  };
+  function unlock(){
+    if(!notice)return;
+    notice.remove();notice=null;
+    document.body.inert=previous;
+  }
+  const show=message=>{
+    const box=document.createElement('div');
+    box.setAttribute('role','alert');box.textContent=message;
+    box.style.cssText='position:fixed;z-index:2147483647;bottom:16px;left:50%;transform:translateX(-50%);padding:14px 18px;border-radius:14px;background:#192130;color:white;max-width:84vw;font:14px/1.55 system-ui';
+    document.body.append(box);setTimeout(()=>box.remove(),12000);
+  };
+  async function resume(key){
+    restoring=true;lock('업데이트 전 작업을 복원하고 있습니다.');
+    try{
+      const record=await storage('get',key);
+      verify(record?.app===app&&record.key===key&&record.schema===1);
+      await window.__yeonyWork.restore(record.data);
+      if(sessionStorage.getItem(pointer)===key)sessionStorage.removeItem(pointer);
+      await storage('delete',key).catch(()=>{});
+      show('업데이트 전 작업을 복원했습니다.');
+    }catch{
+      show('작업을 복원하지 못했습니다. 저장본은 유지됩니다. 새 작업을 시작하기 전에 같은 창에서 다시 열어 주세요.');
+    }finally{restoring=false;unlock()}
+  }
+  const cancel=session=>{
+    if(active!==session)return;
+    active=null;clearTimeout(session.timer);
+    session.worker.removeEventListener('statechange',session.changed);
+    try{window.__yeonyWork?.disarm?.()}catch{}
+    try{if(sessionStorage.getItem(pointer)===session.key)sessionStorage.removeItem(pointer)}catch{}
+    if(session.key)storage('delete',session.key).catch(()=>{});
+    unlock();
+  };
+  async function begin(message,worker){
+    if(active||restoring||!window.__yeonyWork)throw Error('작업 준비가 끝난 후 다시 시도해 주세요.');
+    if(sessionStorage.getItem(pointer))throw Error('이전 저장본의 복원을 먼저 완료해 주세요.');
+    const session=active={job:message.job,worker};
+    session.changed=()=>{
+      if(active!==session)return;
+      if(worker.state==='redundant')return cancel(session);
+      if(worker.state!=='activated'||!session.armed)return;
+      clearTimeout(session.timer);
+      try{if(window.parent!==window && parent.location.origin===location.origin &&
+          /\/(?:index\.html|studio\.html)?$/.test(parent.location.pathname))return parent.location.reload()}catch{}
+      location.reload();
+    };
+    worker.addEventListener('statechange',session.changed);
+    session.timer=setTimeout(()=>cancel(session),Math.max(1,message.until-Date.now()+12000));
+    lock('현재 작업을 이 기기에 저장하고 있습니다.');
+    const data=await window.__yeonyWork.capture();
+    verify(session===active);
+    if(data!==null){
+      verify(data!==undefined);
+      const key=session.key=app+':'+message.job+':'+crypto.randomUUID();
+      const record={app,key,schema:1,data};
+      await storage('put',key,record);
+      if(session!==active){await storage('delete',key);throw Error(failed)}
+      await verifyCopy(record,await storage('get',key));
+      verify(session===active);
+      sessionStorage.setItem(pointer,key);
+      verify(sessionStorage.getItem(pointer)===key);
+    }
+    session.saved=true;
+  }
+  // Registration lookup is asynchronous. A different editor may already have
+  // cancelled the operation by the time it completes.
+  const pending=new Set();
+  navigator.serviceWorker.addEventListener('message',async event=>{
+    const m=event.data,port=event.ports[0],worker=event.source;
+    if(m?.type!=='YEONY_SAVE_WORK'||!worker?.scriptURL||!m.job)return;
+    if(m.phase==='cancel'){
+      for(const op of pending)if(op.job===m.job&&op.worker===worker)op.cancelled=true;
+      if(active?.job===m.job&&active.worker===worker)cancel(active);
+      return;
+    }
+    if(!port)return;
+    const op={job:m.job,worker};
+    pending.add(op);
+    try{
+      const reg=await navigator.serviceWorker.getRegistration(location.href);
+      verify(!op.cancelled&&worker===reg?.waiting&&Number.isFinite(m.until)&&m.until>Date.now());
+      if(m.phase==='save')await begin(m,worker);
+      else if(m.phase==='arm'){
+        const session=active;
+        verify(session?.job===m.job&&session.worker===worker&&session.saved);
+        if(session.key)verify(sessionStorage.getItem(pointer)===session.key);
+        await window.__yeonyWork.arm?.();
+        verify(session===active);
+        session.armed=true;
+      }else throw Error(failed);
+      port.postMessage({ok:true});
+    }catch(error){
+      if(active?.job===m.job&&active.worker===worker)cancel(active);
+      port.postMessage({ok:false,message:error?.name==='Error'?String(error.message).slice(0,140):failed});
+    }finally{pending.delete(op)}
+  });
+  try{
+    const key=sessionStorage.getItem(pointer);
+    if(key)resume(key);
+  }catch{}
+})();
+
+</script>
+<!-- /YEONY-WORK -->
 </body>
 </html>

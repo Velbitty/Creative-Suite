@@ -17,34 +17,34 @@
   },
   "chordity": {
     "repo": "Chordity",
-    "commit": "9cc4f723fd4af1815b37a3b666785eeba1a1095d",
-    "revision": "b29f9f2005b90697",
+    "commit": "86fd1598316ecf00118a7acbc7121453c6255045",
+    "revision": "5810342fee8aebe2",
     "entry": "chordity.html",
-    "sha256": "a68adca7236119871675b2d426761d6781ae041ee09c63cd088e1740946bb6bd",
+    "sha256": "7416f69c6cf94e20da3a32276a56b95cf5f19fd74b5ec1b6ea58a8f3560e9acd",
     "version": "v1.26.7"
   },
   "posty": {
     "repo": "Posty",
-    "commit": "e39764300f703d542d1c9c452cc287ce4c11cef2",
-    "revision": "d9582186a01c87d5",
+    "commit": "60e01214c9536dd6f2ae8ea21c174be01724c6cb",
+    "revision": "5f4cd449c9cf136f",
     "entry": "app.html",
-    "sha256": "36dbcb097598904dfa049e51711ef3b3586e0cce629c7f0c09df168d67d3d30d",
+    "sha256": "8806ecc513eb54dfdb59ee73f666e79a36953c8ec724eaba980ce37188e4548f",
     "version": "v2.6.1"
   },
   "analog-soul": {
     "repo": "efx",
-    "commit": "da1f4441dd53e096f981ec6cfdae38695ddd4031",
-    "revision": "ca65592320dcd9ab",
+    "commit": "c1935c429dac595cf51d38d8237c2c309dac46c1",
+    "revision": "3ea4997571f2ea02",
     "entry": "analog-soul-dsp.html",
-    "sha256": "3562c26e069e2dce0b5cadd1eb614d8c398c1c28f60c1737afd2921a63cc55a3",
-    "version": "v3.1.19"
+    "sha256": "e15ad4c655e85162d25401b9cdb655d0336f0112cd022b1329d04c67db85ad1a",
+    "version": "v3.1"
   },
   "upscaly": {
     "repo": "Upscaly",
-    "commit": "0ab513801b7952979bbca5bfa8bd31a6a8d70cc4",
-    "revision": "7d38e9dc27082ca7",
+    "commit": "955f665e6f9053e98e62aa48c9fa14c8ed226c22",
+    "revision": "3f5bca4ba4629609",
     "entry": "upscaler.html",
-    "sha256": "d362b17976a63a26e9af977901b9193a2f540ddfb729dc87cca3b66b4990bbd7",
+    "sha256": "94fd67cdc8e591947e5844a67dda01fe5d280457a95d0f5cd54950009c4c83c1",
     "version": "v1.3.1"
   }
 }

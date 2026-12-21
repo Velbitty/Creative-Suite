@@ -13284,8 +13284,228 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Synth;
   document.addEventListener('visibilitychange', () => { if (player.playing) { player.schedule(); wake.get(); } });
 
   if (!AC) showError('이 브라우저는 Web Audio API를 지원하지 않아 사용할 수 없습니다.');
+  // Preserve the last successful input even after the file picker is cleared.
+  (() => {
+    const openAudio = loadFile;
+    let source = null;
+    loadFile = async function (file) {
+      const previous = S.buffer;
+      const opening = openAudio(file), token = loadToken;
+      await opening;
+      if (token === loadToken && S.buffer && S.buffer !== previous) source = { file, buffer: S.buffer };
+    };
+    window.__yeonyWork = {
+      async capture() {
+        if (!$('busy').hidden || S.scrub != null) throw Error('음악 분석이나 구간 이동이 끝난 뒤 다시 시도해 주세요.');
+        if (!S.buffer) return null;
+        if (!source || source.buffer !== S.buffer || !S.A || !S.TL || !S.set || $('app').hidden)
+          throw Error('현재 곡과 코드 차트를 확인할 수 없어 업데이트를 보류했습니다.');
+        const { file } = source, token = loadToken;
+        const settings = JSON.stringify({ chart: S.set, controls: prefs });
+        // Copy bytes now, so later restoration never depends on a file handle or path.
+        let audio;
+        try { audio = await readFile(file); }
+        catch { throw Error('원본 오디오를 읽지 못해 작업을 저장하지 못했습니다.'); }
+        if (!audio.byteLength || audio.byteLength !== file.size || token !== loadToken ||
+            S.scrub != null || settings !== JSON.stringify({ chart: S.set, controls: prefs }))
+          throw Error('저장 중 곡이나 설정이 변경되었습니다. 다시 시도해 주세요.');
+        return { v: 1, name: file.name, type: file.type, audio, ...JSON.parse(settings),
+          position: clamp(player.pos(), 0, player.dur()) };
+      },
+      async restore(data) {
+        if (S.buffer || !$('busy').hidden) throw Error('사용 중인 곡을 덮어쓸 수 없습니다.');
+        if (data?.v !== 1 || !data.audio?.byteLength || !Array.isArray(data.chart?.ops) ||
+            !data.controls || !Number.isFinite(data.position) || typeof data.name !== 'string')
+          throw Error('저장된 음악 작업을 확인할 수 없습니다.');
+        const file = new File([data.audio], data.name, { type: data.type });
+        // Apply this tab's controls before creating the audio graph. Keep global preferences intact.
+        const previous = { ...prefs };
+        for (const key of Object.keys(prefs)) {
+          if (key !== 'theme' && typeof data.controls[key] === typeof prefs[key]) prefs[key] = data.controls[key];
+        }
+        await loadFile(file);
+        if (source?.file !== file || !S.buffer || !S.TL || $('app').hidden) {
+          if (!S.buffer) Object.assign(prefs, previous);
+          throw Error('저장된 곡을 다시 분석하지 못했습니다. 복구본을 유지합니다.');
+        }
+        S.set = { ...Engine.defaultSettings(), ...data.chart };
+        syncControls();
+        rebuild();
+        player.seek(data.position);
+      }
+    };
+  })();
+
   requestAnimationFrame(frame);
 })();
 </script>
+
+<!-- YEONY-WORK:1 -->
+<script>
+;(()=>{
+  'use strict';
+  if(!('serviceWorker' in navigator)||window.__yeonySaveBridge)return;
+  window.__yeonySaveBridge=true;
+  const app='chordity', pointer='yeony:resume:'+app+':'+location.pathname;
+  const database='yeony-update-work-v1';
+  const failed='작업을 안전하게 저장하지 못했습니다. 브라우저 저장 공간과 접근 권한을 확인해 주세요.';
+  const verify=ok=>{if(!ok)throw Error(failed)};
+  const db=()=>new Promise((resolve,reject)=>{
+    const r=indexedDB.open(database,1);
+    r.onupgradeneeded=()=>r.result.createObjectStore('work');
+    r.onerror=r.onblocked=()=>reject(Error(failed));
+    r.onsuccess=()=>resolve(r.result);
+  });
+  async function storage(action,key,value){
+    const store=await db();
+    try{return await new Promise((resolve,reject)=>{
+      const mode=action==='get'?'readonly':'readwrite';
+      const tx=store.transaction('work',mode,action==='get'?{}:{durability:'strict'});
+      const table=tx.objectStore('work');
+      const request=action==='put'?table.put(value,key):table[action](key);
+      tx.oncomplete=()=>resolve(request.result);
+      tx.onabort=()=>reject(Error(failed));
+    })}finally{store.close()}
+  }
+  function bytesEqual(a,b){
+    verify(a.byteLength===b.byteLength);
+    for(let i=0;i<a.byteLength;i++)if(a[i]!==b[i])throw Error(failed);
+  }
+  async function verifyCopy(a,b,seen=new Map()){
+    if(Object.is(a,b))return;
+    verify(a&&b&&typeof a==='object'&&typeof b==='object'&&Object.prototype.toString.call(a)===Object.prototype.toString.call(b));
+    if(seen.has(a))return verify(seen.get(a)===b);
+    seen.set(a,b);
+    if(a instanceof Blob){
+      verify(a.size===b.size && a.type===b.type);
+      for(let i=0;i<a.size;i+=1048576){
+        const parts=await Promise.all([a,b].map(x=>x.slice(i,i+1048576).arrayBuffer()));
+        bytesEqual(new Uint8Array(parts[0]),new Uint8Array(parts[1]));
+      }
+    }else if(ArrayBuffer.isView(a)){
+      bytesEqual(new Uint8Array(a.buffer,a.byteOffset,a.byteLength),new Uint8Array(b.buffer,b.byteOffset,b.byteLength));
+    }else if(a instanceof ArrayBuffer)bytesEqual(new Uint8Array(a),new Uint8Array(b));
+    else if(a instanceof ImageData){verify(a.width===b.width&&a.height===b.height);await verifyCopy(a.data,b.data,seen)}
+    else if(a instanceof Map||a instanceof Set)await verifyCopy([...a],[...b],seen);
+    else if(a instanceof Date)verify(a.getTime()===b.getTime());
+    else{
+      const keys=Object.keys(a);
+      verify(keys.length===Object.keys(b).length);
+      for(const k of keys){verify(Object.hasOwn(b,k));await verifyCopy(a[k],b[k],seen)}
+    }
+  }
+  let active=null,restoring=false,notice=null,previous=false;
+  const lock=text=>{
+    previous=document.body.inert;
+    document.body.inert=true;
+    notice=document.createElement('div');
+    notice.setAttribute('role','status');notice.textContent=text;
+    notice.style.cssText='position:fixed;z-index:2147483647;inset:0;display:grid;place-items:center;padding:2rem;text-align:center;background:#111827b8;color:white;font:600 16px/1.6 system-ui;pointer-events:auto';
+    document.documentElement.append(notice);
+  };
+  function unlock(){
+    if(!notice)return;
+    notice.remove();notice=null;
+    document.body.inert=previous;
+  }
+  const show=message=>{
+    const box=document.createElement('div');
+    box.setAttribute('role','alert');box.textContent=message;
+    box.style.cssText='position:fixed;z-index:2147483647;bottom:16px;left:50%;transform:translateX(-50%);padding:14px 18px;border-radius:14px;background:#192130;color:white;max-width:84vw;font:14px/1.55 system-ui';
+    document.body.append(box);setTimeout(()=>box.remove(),12000);
+  };
+  async function resume(key){
+    restoring=true;lock('업데이트 전 작업을 복원하고 있습니다.');
+    try{
+      const record=await storage('get',key);
+      verify(record?.app===app&&record.key===key&&record.schema===1);
+      await window.__yeonyWork.restore(record.data);
+      if(sessionStorage.getItem(pointer)===key)sessionStorage.removeItem(pointer);
+      await storage('delete',key).catch(()=>{});
+      show('업데이트 전 작업을 복원했습니다.');
+    }catch{
+      show('작업을 복원하지 못했습니다. 저장본은 유지됩니다. 새 작업을 시작하기 전에 같은 창에서 다시 열어 주세요.');
+    }finally{restoring=false;unlock()}
+  }
+  const cancel=session=>{
+    if(active!==session)return;
+    active=null;clearTimeout(session.timer);
+    session.worker.removeEventListener('statechange',session.changed);
+    try{window.__yeonyWork?.disarm?.()}catch{}
+    try{if(sessionStorage.getItem(pointer)===session.key)sessionStorage.removeItem(pointer)}catch{}
+    if(session.key)storage('delete',session.key).catch(()=>{});
+    unlock();
+  };
+  async function begin(message,worker){
+    if(active||restoring||!window.__yeonyWork)throw Error('작업 준비가 끝난 후 다시 시도해 주세요.');
+    if(sessionStorage.getItem(pointer))throw Error('이전 저장본의 복원을 먼저 완료해 주세요.');
+    const session=active={job:message.job,worker};
+    session.changed=()=>{
+      if(active!==session)return;
+      if(worker.state==='redundant')return cancel(session);
+      if(worker.state!=='activated'||!session.armed)return;
+      clearTimeout(session.timer);
+      try{if(window.parent!==window && parent.location.origin===location.origin &&
+          /\/(?:index\.html|studio\.html)?$/.test(parent.location.pathname))return parent.location.reload()}catch{}
+      location.reload();
+    };
+    worker.addEventListener('statechange',session.changed);
+    session.timer=setTimeout(()=>cancel(session),Math.max(1,message.until-Date.now()+12000));
+    lock('현재 작업을 이 기기에 저장하고 있습니다.');
+    const data=await window.__yeonyWork.capture();
+    verify(session===active);
+    if(data!==null){
+      verify(data!==undefined);
+      const key=session.key=app+':'+message.job+':'+crypto.randomUUID();
+      const record={app,key,schema:1,data};
+      await storage('put',key,record);
+      if(session!==active){await storage('delete',key);throw Error(failed)}
+      await verifyCopy(record,await storage('get',key));
+      verify(session===active);
+      sessionStorage.setItem(pointer,key);
+      verify(sessionStorage.getItem(pointer)===key);
+    }
+    session.saved=true;
+  }
+  // Registration lookup is asynchronous. A different editor may already have
+  // cancelled the operation by the time it completes.
+  const pending=new Set();
+  navigator.serviceWorker.addEventListener('message',async event=>{
+    const m=event.data,port=event.ports[0],worker=event.source;
+    if(m?.type!=='YEONY_SAVE_WORK'||!worker?.scriptURL||!m.job)return;
+    if(m.phase==='cancel'){
+      for(const op of pending)if(op.job===m.job&&op.worker===worker)op.cancelled=true;
+      if(active?.job===m.job&&active.worker===worker)cancel(active);
+      return;
+    }
+    if(!port)return;
+    const op={job:m.job,worker};
+    pending.add(op);
+    try{
+      const reg=await navigator.serviceWorker.getRegistration(location.href);
+      verify(!op.cancelled&&worker===reg?.waiting&&Number.isFinite(m.until)&&m.until>Date.now());
+      if(m.phase==='save')await begin(m,worker);
+      else if(m.phase==='arm'){
+        const session=active;
+        verify(session?.job===m.job&&session.worker===worker&&session.saved);
+        if(session.key)verify(sessionStorage.getItem(pointer)===session.key);
+        await window.__yeonyWork.arm?.();
+        verify(session===active);
+        session.armed=true;
+      }else throw Error(failed);
+      port.postMessage({ok:true});
+    }catch(error){
+      if(active?.job===m.job&&active.worker===worker)cancel(active);
+      port.postMessage({ok:false,message:error?.name==='Error'?String(error.message).slice(0,140):failed});
+    }finally{pending.delete(op)}
+  });
+  try{
+    const key=sessionStorage.getItem(pointer);
+    if(key)resume(key);
+  }catch{}
+})();
+
+</script>
+<!-- /YEONY-WORK -->
 </body>
 </html>

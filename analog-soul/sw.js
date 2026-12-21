@@ -1,6 +1,6 @@
 /* Install bundle. Cache only named application assets, never user requests. */
 'use strict';
-const VERSION = "3619f561c50212de";
+const VERSION = "fb5813e19bb91312";
 const APP = "suite-analog-soul";
 const FILES = ["analog-soul-dsp.html","analog-soul-engineering.html","analog-soul-guide.html","analog-soul-internals.html","analog-soul-manual.html","analog-soul-plain.html","apple-touch-icon.png","manifest-pro.webmanifest","manifest.webmanifest","pro-icon-192.png","pro-icon-512.png","pwa-icon-192.png","pwa-icon-512.png","pwa-icon-maskable.png","reference-icon-192.png","reference-icon-512.png","studio.html"];
 const MODELS = {};
@@ -13,7 +13,7 @@ const shellURLs = [...files.keys()];
 const entry = files.has(asset('index.html')) ? 'index.html' : 'studio.html';
 const models = new Map(Object.entries(MODELS).map(([file,meta])=>[asset(file),meta]));
 // Embedded at build time. Only cache the declared static URLs for this scope.
-const ESTIMATES = {"analog-soul-dsp.html":1159599,"analog-soul-engineering.html":691643,"analog-soul-guide.html":647844,"analog-soul-internals.html":895940,"analog-soul-manual.html":897904,"analog-soul-plain.html":598140,"apple-touch-icon.png":4883,"manifest-pro.webmanifest":745,"manifest.webmanifest":763,"pro-icon-192.png":11165,"pro-icon-512.png":54785,"pwa-icon-192.png":5565,"pwa-icon-512.png":19330,"pwa-icon-maskable.png":15942,"reference-icon-192.png":2440,"reference-icon-512.png":7233,"studio.html":55388};
+const ESTIMATES = {"analog-soul-dsp.html":1175324,"analog-soul-engineering.html":691643,"analog-soul-guide.html":647844,"analog-soul-internals.html":895940,"analog-soul-manual.html":897904,"analog-soul-plain.html":598140,"apple-touch-icon.png":4883,"manifest-pro.webmanifest":745,"manifest.webmanifest":763,"pro-icon-192.png":11165,"pro-icon-512.png":54785,"pwa-icon-192.png":5565,"pwa-icon-512.png":19330,"pwa-icon-maskable.png":15942,"reference-icon-192.png":2440,"reference-icon-512.png":7233,"studio.html":55388};
 const MiB = 1024 * 1024;
 const isFull = e => e?.name === 'QuotaExceededError' || e?.code === 'space';
 function spaceError(required, free) {
