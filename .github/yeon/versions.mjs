@@ -1,8 +1,12 @@
 // Build-time only. Parse release labels as data, never execute upstream code.
 // These pre-catalog revisions either omit the label or show only the major line.
 const prior={
- posty:{a7e309e5899f1559:'v2.0','1e1c72cf526dc6ed':'v2.2.4'},
- 'analog-soul':{cd8514559c8379bf:'v3.1.19'}
+ "illustracy":{"d9e27ea23fcfacb2":"v0.61g;0_1[20]"},
+ "posity":{"d25fec88f76a14a4":"v2.12.0"},
+ "chordity":{"0aa0a681cddf6665":"v1.26.7"},
+ "posty":{"a7e309e5899f1559":"v2.0","1e1c72cf526dc6ed":"v2.2.4","0d539e074fad945f":"v2.4.12"},
+ "analog-soul":{"cd8514559c8379bf":"v3.1.19","ca65592320dcd9ab":"v3.1.19"},
+ "upscaly":{"991e0b4e2c6e095e":"v1.3.1"}
 };
 export function versionFor(id,revision,html){
  const pinned=prior[id]?.[revision];
