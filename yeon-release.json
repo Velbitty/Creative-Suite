@@ -1,48 +1,48 @@
 {
   "illustracy": {
     "repo": "Illustracy",
-    "commit": "d9f54260cc50b7d62d1b715e3713ce92b1f55cc7",
-    "revision": "d9e27ea23fcfacb2",
+    "commit": "908816dcf8b3068918dbdf9ca0ecd170ec824872",
+    "revision": "5553a586d0d34fac",
     "entry": "illustracy.html",
     "sha256": "224ccf4cd286437ef38ff17f9f6081979c9339a74e1512286e0c4fee5c8be33b",
     "version": "v0.61g;0_1[20]"
   },
   "posity": {
     "repo": "Scanner",
-    "commit": "2919ea57c56ac6991292e345d2fef47c57bbbd11",
-    "revision": "d25fec88f76a14a4",
+    "commit": "7721d4e9a38111c2e63235ddfcae234b891d07ac",
+    "revision": "81d15976022b55f0",
     "entry": "posity.html",
     "sha256": "17e85d55626a86c3bf71b061ecbed01cd235a0915bc5544bfc27a291d8036775",
     "version": "v2.12.0"
   },
   "chordity": {
     "repo": "Chordity",
-    "commit": "a4b30b0f81dc212fb3189100da165c154af15bdb",
-    "revision": "0aa0a681cddf6665",
+    "commit": "9cc4f723fd4af1815b37a3b666785eeba1a1095d",
+    "revision": "b29f9f2005b90697",
     "entry": "chordity.html",
     "sha256": "a68adca7236119871675b2d426761d6781ae041ee09c63cd088e1740946bb6bd",
     "version": "v1.26.7"
   },
   "posty": {
     "repo": "Posty",
-    "commit": "095bdfb14ebaa242f0b5e03f45d071b054d0cd95",
-    "revision": "0d539e074fad945f",
+    "commit": "d044ef963877cb45fdd91e44e86669387a5a4717",
+    "revision": "b10dee75922beee4",
     "entry": "app.html",
-    "sha256": "8115d111a92ac50bc36423ecb4666cee522c9d4ede5ae44fae258f3b8aaa4dd9",
+    "sha256": "f9ce35335b7eea61a8c423b3ecfed2c2998c2e0da78091778e20eff1b0f08dee",
     "version": "v2.4.12"
   },
   "analog-soul": {
     "repo": "efx",
-    "commit": "9d95a8cfc1a0e7abd3ea555331bba2086c14f944",
-    "revision": "cd8514559c8379bf",
+    "commit": "da1f4441dd53e096f981ec6cfdae38695ddd4031",
+    "revision": "ca65592320dcd9ab",
     "entry": "analog-soul-dsp.html",
     "sha256": "3562c26e069e2dce0b5cadd1eb614d8c398c1c28f60c1737afd2921a63cc55a3",
     "version": "v3.1.19"
   },
   "upscaly": {
     "repo": "Upscaly",
-    "commit": "9e1b2e1392051eca00c9f1d1be08597e7774bd51",
-    "revision": "991e0b4e2c6e095e",
+    "commit": "0ab513801b7952979bbca5bfa8bd31a6a8d70cc4",
+    "revision": "7d38e9dc27082ca7",
     "entry": "upscaler.html",
     "sha256": "d362b17976a63a26e9af977901b9193a2f540ddfb729dc87cca3b66b4990bbd7",
     "version": "v1.3.1"
