@@ -270,10 +270,10 @@ footer .inline{font-size:16px}
  .tabs button[aria-selected=true] small{color:var(--blue)}
  .tabs button::after{pointer-events:none;inset:6px 6px auto auto;width:16px;height:16px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8 2.6 2.6L12 5.3' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transform:scale(0)}
  .tabs button:focus-visible{outline-offset:2px}
- .tabs button:active,.turns button:active{background:#dce2ff;border-color:var(--blue)}
+ :is(.tabs,.turns) button:is(:active,[data-pressed]){transition-duration:.06s;background:#dce2ff;border-color:var(--blue)}
  .turns{gap:7px}
  .turns button{width:44px;height:44px;font-size:18px}
- @media(prefers-reduced-motion:no-preference){.tabs button:active,.turns button:active{transform:scale(.96)}}
+ @media(prefers-reduced-motion:no-preference){:is(.tabs,.turns) button:is(:active,[data-pressed]){transform:scale(.96)}}
 }
 @media screen and (max-width:619px){
  .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -770,6 +770,15 @@ function select(i,focus=false,sync=true){
  if(focus)tabs[index].focus({preventScroll:true});
  info(tabs[index].getAttribute('aria-label'));
 }
+// Some touch browsers delay :active. Show the press immediately, but let
+// the native click handle selection so a scroll never switches tabs.
+$$('.tabs button,.turns button').forEach(button=>{
+ const release=()=>button.removeAttribute('data-pressed');
+ button.addEventListener('pointerdown',e=>{
+  if(e.isPrimary&&e.pointerType==='touch')button.setAttribute('data-pressed','');
+ });
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(name,release);
+});
 tabs.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
 $('#prev').onclick=()=>select(index-1);
 $('#next').onclick=()=>select(index+1);
