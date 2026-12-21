@@ -75,7 +75,10 @@ function checkRelease(load,repo,sha,required){
     const data=load(file);
     assert.equal(data.length,meta.bytes);
     assert.equal(sha256(data),meta.sha256);
-    pinned[file]={sha256:meta.sha256,bytes:meta.bytes,url:'https://raw.githubusercontent.com/Velbitty/Illustracy/'+sha+'/'+file};
+    const step=2*1024*1024;
+    const parts=Array.from({length:Math.ceil(data.length/step)},(_,i)=>sha256(data.subarray(i*step,(i+1)*step)));
+    if(meta.parts)assert.deepEqual(parts,meta.parts);
+    pinned[file]={sha256:meta.sha256,bytes:meta.bytes,url:'https://raw.githubusercontent.com/Velbitty/Illustracy/'+sha+'/'+file,parts};
   }
   return {revision,selected,pinned};
 }
@@ -93,11 +96,16 @@ function write(file,content){
   assert(fs.lstatSync(file).isFile(),file);
   if(!bytes(file).equals(Buffer.from(content)))fs.writeFileSync(file,content);
 }
+function updateEstimates(worker,dir){
+  const previous=line(worker,'ESTIMATES');
+  const next=Object.fromEntries(Object.keys(previous).map(f=>[f,fs.statSync(dir+(f||'index.html')).size]));
+  return replaceOnce(worker,'const ESTIMATES = '+JSON.stringify(previous)+';','const ESTIMATES = '+JSON.stringify(next)+';');
+}
 function stage(id,revision,old,models){
   const dir=id+'/';
   const studio=read(dir+'studio.html');
   write(dir+'studio.html',replaceOnce(studio,"JSON.stringify('"+old+"')","JSON.stringify('"+revision+"')"));
-  let worker=read(dir+'sw.js');
+  let worker=updateEstimates(read(dir+'sw.js'),dir);
   if(id==='illustracy'){
     const before=JSON.stringify(line(worker,'MODELS'));
     worker=replaceOnce(worker,'const MODELS = '+before+';','const MODELS = '+JSON.stringify(models)+';');
@@ -110,7 +118,7 @@ function stage(id,revision,old,models){
 function stageRoot(html,initial,next){
   const output=replaceOnce(html,'const releaseIDs='+JSON.stringify(initial)+';','const releaseIDs='+JSON.stringify(next)+';');
   write('index.html',output);
-  const base=read('sw.js').replace(/const version = prefix \+ '[0-9a-f]+';/,"const version = prefix + 'VERSION';");
+  const base=updateEstimates(read('sw.js'),'').replace(/const version = prefix \+ '[0-9a-f]+';/,"const version = prefix + 'VERSION';");
   const hash=digest().update(output);
   for(const f of ['manifest.webmanifest','assets/gallery.webp','analog-soul/analog-soul-dsp.html',...line(base,'manuals')]){
     hash.update(f).update(bytes(f));

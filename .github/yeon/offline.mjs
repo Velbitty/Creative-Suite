@@ -19,7 +19,7 @@ export async function verifyOffline(id,entry){
     return new Response(file(url));
   };
   const worker=fs.readFileSync(dir+'sw.js','utf8');
-  vm.runInNewContext(worker,{self,fetch,caches,URL,Response,Headers},{timeout:2000});
+  vm.runInNewContext(worker,{AbortController,setTimeout,clearTimeout,self,fetch,caches,URL,Response,Headers},{timeout:2000});
   let task;
   for(const type of ['install','activate']){
     handlers[type]({waitUntil:p=>task=p});await task;

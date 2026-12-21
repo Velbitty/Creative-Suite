@@ -1,7 +1,7 @@
 // Build-time only. Parse release labels as data, never execute upstream code.
 // These pre-catalog revisions either omit the label or show only the major line.
 const prior={
- posty:{a7e309e5899f1559:'v2.0'},
+ posty:{a7e309e5899f1559:'v2.0','1e1c72cf526dc6ed':'v2.2.4'},
  'analog-soul':{cd8514559c8379bf:'v3.1.19'}
 };
 export function versionFor(id,revision,html){
