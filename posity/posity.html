@@ -5525,5 +5525,291 @@ function reportError(err) {
 addEventListener('error', e => { if (/ResizeObserver loop/.test(e.message || '')) return; if (e.error || e.message) reportError(e.error || e.message); });
 addEventListener('unhandledrejection', e => { if (e.reason !== THUMB_STOP) reportError(e.reason); });
 </script>
+
+<!-- YEONY-WORK:1 -->
+<script>
+// Posity keeps original scans and non-destructive edits separately. Recreate previews with the editor.
+(() => {
+  'use strict';
+  if (window.__yeonyWork) return;
+  const fail = message => { throw new Error(message); };
+  if (!Array.isArray(frames) || typeof openFrame !== 'function' || typeof snapS !== 'function')
+    fail('Posity 편집기가 아직 준비되지 않았습니다.');
+
+  let imports = 0, pending;
+  const readEntries = filesFromEntries;
+  filesFromEntries = async function (...args) {
+    imports++;
+    try { return await readEntries.apply(this, args); }
+    finally { imports--; }
+  };
+  const changing = () => busy || imports || drag || levelLine || sliderLive || tiltPend || tiltRun ||
+    tiltRaf || viewImg || (cur && tiltVal(+sliders.angle.inp.value) !== cur.geo.angle);
+  const stamp = () => JSON.stringify([frames.map(f => [ownS(f.s),f.savedKey]), aiOn, clip,
+    $('#fmt').value, $('#jq').value, $('#ratio').value, frames.indexOf(cur?.fr)]);
+  const unchanged = () => pending && !changing() && frames.length === pending.files.length &&
+    frames.every((f, i) => f.file === pending.files[i]) && stamp() === pending.stamp;
+  // Keep temporary acknowledgment out of both the snapshot and the editor's export history.
+  const acknowledgments = new Map();
+  function disarm() {
+    for (const [fr, item] of acknowledgments) {
+      if (fr.savedKey !== item.key) continue;
+      if (item.old === undefined) delete fr.savedKey;
+      else fr.savedKey = item.old;
+    }
+    acknowledgments.clear();
+    window.removeEventListener('beforeunload', disarm);
+    pending = null;
+  }
+
+  window.__yeonyWork = {
+    async capture() {
+      disarm();
+      if (changing()) fail('Posity에서 파일 처리 또는 조작이 끝난 후 다시 시도해 주세요.');
+      if (frames.length && (!cur || !frames.includes(cur.fr))) fail('Posity에서 현재 프레임을 열 수 없습니다.');
+      const list = frames.map(fr => {
+        const file = fr.file;
+        if (!file?.size || !file.name) fail('Posity 원본 파일을 읽을 수 없습니다.');
+        const editedNow = fr.hb && !sameS(fr.hb, fr.s);
+        const undo = editedNow ? [...(fr.undo || []), fr.hb].slice(-HIST_MAX) : fr.undo || [];
+        return {
+          blob: file.slice(0, file.size, file.type), name: file.name, modified: file.lastModified, size: file.size,
+          s: snapS(fr.s), undo: snapS(undo), redo: editedNow ? [] : snapS(fr.redo || []),
+          savedKey: fr.savedKey, enc: fr.enc, selected: sel.has(fr)
+        };
+      });
+      pending = { files:frames.map(fr => fr.file), stamp:stamp() };
+      if (!list.length && !clip) return null;
+      return {
+        v:1, list, current:frames.indexOf(cur?.fr), anchor:frames.indexOf(selAnchor),
+        clip:snapS(clip), aiOn, fmt:$('#fmt').value, jq:$('#jq').value, ratio:$('#ratio').value,
+        tool, loupeOn, loupePt, panels:$$('details.sec').map(el => el.open),
+        curves:Object.keys(ENC_CURVES).map(id => ({id, label:ENC_LABEL[id], table:ENC_CURVES[id]}))
+      };
+    },
+    arm() {
+      if (!unchanged()) fail('Posity 작업이 변경되었습니다. 다시 저장해 주세요.');
+      if (cur) histCommit();
+      memFlush();
+      for (const fr of frames) {
+        if (!edited(fr) || savedOk(fr)) continue;
+        const key = thumbKey(fr);
+        acknowledgments.set(fr, { old: fr.savedKey, key });
+        fr.savedKey = key;
+      }
+      window.addEventListener('beforeunload', disarm, {once:true});
+    },
+    disarm,
+    async restore(data) {
+      if (frames.length || clip || changing()) fail('Posity의 열린 작업을 덮어쓸 수 없습니다.');
+      if (data?.v !== 1 || !Array.isArray(data.list) || (data.list.length && !data.list[data.current]))
+        fail('Posity 작업 사본을 확인할 수 없습니다.');
+      const restored = data.list.map(f => {
+        if (!f.blob?.size || f.blob.size !== f.size || !f.name || !f.s || !Array.isArray(f.undo) || !Array.isArray(f.redo))
+          fail('Posity 원본 또는 편집 기록을 확인할 수 없습니다.');
+        const file = new File([f.blob], f.name, {type:f.blob.type, lastModified:f.modified});
+        return { file, name:f.name, s:snapS(f.s), hb:snapS(f.s), undo:snapS(f.undo), redo:snapS(f.redo),
+          enc:f.enc, savedKey:f.savedKey, thumb:null };
+      });
+      for (const {id, label, table} of data.curves) {
+        if (!/^crv:[a-f0-9]{8}$/.test(id) || table?.length !== 65536)
+          fail('Posity 색상 곡선을 확인할 수 없습니다.');
+        ENC_CURVES[id] = table;
+        ENC_LABEL[id] = label;
+        encOpt(id);
+        const option = [...$('#selInput').options].find(o => o.value === id);
+        option.textContent = encName(id);
+        option.disabled = false;
+      }
+      aiOn = $('#aiOn').checked = data.aiOn;
+      $('#fmt').value = data.fmt;
+      $('#jq').value = data.jq;
+      syncFmt(); syncAi();
+      $$('details.sec').forEach((el, i) => { if (i < data.panels.length) el.open = data.panels[i]; });
+      clip = snapS(data.clip);
+      restored.forEach((fr,i) => { frames.push(fr); if (data.list[i].selected) sel.add(fr); });
+      selAnchor = frames[data.anchor] || null;
+      updateStrip(); syncEditUI();
+      if (frames.length) {
+        await openFrame(data.current);
+        if (!cur || cur.fr !== frames[data.current] || !cur.outImg) fail('Posity 작업 중이던 프레임을 복원하지 못했습니다.');
+        if (!saveOff) $('#btnExportAll').disabled = false;
+        // setTool may refit a crop. Reapply its ratio after restoring the tool.
+        $('#ratio').value = 'free';
+        if (data.tool !== 'none') setTool(data.tool);
+        loupePt = data.loupePt;
+        setLoupe(data.loupeOn);
+        queueThumbs();
+      }
+      $('#ratio').value = data.ratio;
+    }
+  };
+})();
+
+;(()=>{
+  'use strict';
+  if(!('serviceWorker' in navigator)||window.__yeonySaveBridge)return;
+  window.__yeonySaveBridge=true;
+  const app='posity', pointer='yeony:resume:'+app+':'+location.pathname;
+  const database='yeony-update-work-v1';
+  const failed='작업을 안전하게 저장하지 못했습니다. 브라우저 저장 공간과 접근 권한을 확인해 주세요.';
+  const verify=ok=>{if(!ok)throw Error(failed)};
+  const db=()=>new Promise((resolve,reject)=>{
+    const r=indexedDB.open(database,1);
+    r.onupgradeneeded=()=>r.result.createObjectStore('work');
+    r.onerror=r.onblocked=()=>reject(Error(failed));
+    r.onsuccess=()=>resolve(r.result);
+  });
+  async function storage(action,key,value){
+    const store=await db();
+    try{return await new Promise((resolve,reject)=>{
+      const mode=action==='get'?'readonly':'readwrite';
+      const tx=store.transaction('work',mode,action==='get'?{}:{durability:'strict'});
+      const table=tx.objectStore('work');
+      const request=action==='put'?table.put(value,key):table[action](key);
+      tx.oncomplete=()=>resolve(request.result);
+      tx.onabort=()=>reject(Error(failed));
+    })}finally{store.close()}
+  }
+  function bytesEqual(a,b){
+    verify(a.byteLength===b.byteLength);
+    for(let i=0;i<a.byteLength;i++)if(a[i]!==b[i])throw Error(failed);
+  }
+  async function verifyCopy(a,b,seen=new Map()){
+    if(Object.is(a,b))return;
+    verify(a&&b&&typeof a==='object'&&typeof b==='object'&&Object.prototype.toString.call(a)===Object.prototype.toString.call(b));
+    if(seen.has(a))return verify(seen.get(a)===b);
+    seen.set(a,b);
+    if(a instanceof Blob){
+      verify(a.size===b.size && a.type===b.type);
+      for(let i=0;i<a.size;i+=1048576){
+        const parts=await Promise.all([a,b].map(x=>x.slice(i,i+1048576).arrayBuffer()));
+        bytesEqual(new Uint8Array(parts[0]),new Uint8Array(parts[1]));
+      }
+    }else if(ArrayBuffer.isView(a)){
+      bytesEqual(new Uint8Array(a.buffer,a.byteOffset,a.byteLength),new Uint8Array(b.buffer,b.byteOffset,b.byteLength));
+    }else if(a instanceof ArrayBuffer)bytesEqual(new Uint8Array(a),new Uint8Array(b));
+    else if(a instanceof ImageData){verify(a.width===b.width&&a.height===b.height);await verifyCopy(a.data,b.data,seen)}
+    else if(a instanceof Map||a instanceof Set)await verifyCopy([...a],[...b],seen);
+    else if(a instanceof Date)verify(a.getTime()===b.getTime());
+    else{
+      const keys=Object.keys(a);
+      verify(keys.length===Object.keys(b).length);
+      for(const k of keys){verify(Object.hasOwn(b,k));await verifyCopy(a[k],b[k],seen)}
+    }
+  }
+  let active=null,restoring=false,notice=null,previous=false;
+  const lock=text=>{
+    previous=document.body.inert;
+    document.body.inert=true;
+    notice=document.createElement('div');
+    notice.setAttribute('role','status');notice.textContent=text;
+    notice.style.cssText='position:fixed;z-index:2147483647;inset:0;display:grid;place-items:center;padding:2rem;text-align:center;background:#111827b8;color:white;font:600 16px/1.6 system-ui;pointer-events:auto';
+    document.documentElement.append(notice);
+  };
+  function unlock(){
+    if(!notice)return;
+    notice.remove();notice=null;
+    document.body.inert=previous;
+  }
+  const show=message=>{
+    const box=document.createElement('div');
+    box.setAttribute('role','alert');box.textContent=message;
+    box.style.cssText='position:fixed;z-index:2147483647;bottom:16px;left:50%;transform:translateX(-50%);padding:14px 18px;border-radius:14px;background:#192130;color:white;max-width:84vw;font:14px/1.55 system-ui';
+    document.body.append(box);setTimeout(()=>box.remove(),12000);
+  };
+  async function resume(key){
+    restoring=true;lock('업데이트 전 작업을 복원하고 있습니다.');
+    try{
+      const record=await storage('get',key);
+      verify(record?.app===app&&record.key===key&&record.schema===1);
+      await window.__yeonyWork.restore(record.data);
+      if(sessionStorage.getItem(pointer)===key)sessionStorage.removeItem(pointer);
+      await storage('delete',key).catch(()=>{});
+      show('업데이트 전 작업을 복원했습니다.');
+    }catch{
+      show('작업을 복원하지 못했습니다. 저장본은 유지됩니다. 새 작업을 시작하기 전에 같은 창에서 다시 열어 주세요.');
+    }finally{restoring=false;unlock()}
+  }
+  const cancel=session=>{
+    if(active!==session)return;
+    active=null;clearTimeout(session.timer);
+    session.worker.removeEventListener('statechange',session.changed);
+    try{window.__yeonyWork?.disarm?.()}catch{}
+    try{if(sessionStorage.getItem(pointer)===session.key)sessionStorage.removeItem(pointer)}catch{}
+    if(session.key)storage('delete',session.key).catch(()=>{});
+    unlock();
+  };
+  async function begin(message,worker){
+    if(active||restoring||!window.__yeonyWork)throw Error('작업 준비가 끝난 후 다시 시도해 주세요.');
+    if(sessionStorage.getItem(pointer))throw Error('이전 저장본의 복원을 먼저 완료해 주세요.');
+    const session=active={job:message.job,worker};
+    session.changed=()=>{
+      if(active!==session)return;
+      if(worker.state==='redundant')return cancel(session);
+      if(worker.state!=='activated'||!session.armed)return;
+      clearTimeout(session.timer);
+      try{if(window.parent!==window && parent.location.origin===location.origin &&
+          /\/(?:index\.html|studio\.html)?$/.test(parent.location.pathname))return parent.location.reload()}catch{}
+      location.reload();
+    };
+    worker.addEventListener('statechange',session.changed);
+    session.timer=setTimeout(()=>cancel(session),Math.max(1,message.until-Date.now()+12000));
+    lock('현재 작업을 이 기기에 저장하고 있습니다.');
+    const data=await window.__yeonyWork.capture();
+    verify(session===active);
+    if(data!==null){
+      verify(data!==undefined);
+      const key=session.key=app+':'+message.job+':'+crypto.randomUUID();
+      const record={app,key,schema:1,data};
+      await storage('put',key,record);
+      if(session!==active){await storage('delete',key);throw Error(failed)}
+      await verifyCopy(record,await storage('get',key));
+      verify(session===active);
+      sessionStorage.setItem(pointer,key);
+      verify(sessionStorage.getItem(pointer)===key);
+    }
+    session.saved=true;
+  }
+  // Registration lookup is asynchronous. A different editor may already have
+  // cancelled the operation by the time it completes.
+  const pending=new Set();
+  navigator.serviceWorker.addEventListener('message',async event=>{
+    const m=event.data,port=event.ports[0],worker=event.source;
+    if(m?.type!=='YEONY_SAVE_WORK'||!worker?.scriptURL||!m.job)return;
+    if(m.phase==='cancel'){
+      for(const op of pending)if(op.job===m.job&&op.worker===worker)op.cancelled=true;
+      if(active?.job===m.job&&active.worker===worker)cancel(active);
+      return;
+    }
+    if(!port)return;
+    const op={job:m.job,worker};
+    pending.add(op);
+    try{
+      const reg=await navigator.serviceWorker.getRegistration(location.href);
+      verify(!op.cancelled&&worker===reg?.waiting&&Number.isFinite(m.until)&&m.until>Date.now());
+      if(m.phase==='save')await begin(m,worker);
+      else if(m.phase==='arm'){
+        const session=active;
+        verify(session?.job===m.job&&session.worker===worker&&session.saved);
+        if(session.key)verify(sessionStorage.getItem(pointer)===session.key);
+        await window.__yeonyWork.arm?.();
+        verify(session===active);
+        session.armed=true;
+      }else throw Error(failed);
+      port.postMessage({ok:true});
+    }catch(error){
+      if(active?.job===m.job&&active.worker===worker)cancel(active);
+      port.postMessage({ok:false,message:error?.name==='Error'?String(error.message).slice(0,140):failed});
+    }finally{pending.delete(op)}
+  });
+  try{
+    const key=sessionStorage.getItem(pointer);
+    if(key)resume(key);
+  }catch{}
+})();
+
+</script>
+<!-- /YEONY-WORK -->
 </body>
 </html>
