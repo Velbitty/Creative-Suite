@@ -41,10 +41,10 @@
   },
   "upscaly": {
     "repo": "Upscaly",
-    "commit": "33b23ba4469cbf3b2b5e7a20b39a47f86c28c8dd",
-    "revision": "c6c1a9a4357aa840",
+    "commit": "b116e138f5ebde36328025fcd1603847df5ac75b",
+    "revision": "332e5a43e70a1b88",
     "entry": "upscaler.html",
-    "sha256": "e4039fd322e42503a6225a187b8eab588f4f2da74ffdf8ef082efa2ac560e906",
-    "version": "v1.4.1"
+    "sha256": "0a45aed3e5fe5704b07fe2730585ac7d617768d8f39195d22cd363ce664c1432",
+    "version": "v1.4.2"
   }
 }
