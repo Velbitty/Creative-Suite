@@ -291,6 +291,8 @@ select { min-height: 34px; border-radius: 8px; border: 1px solid var(--rule); ba
 #chart.gm.dm .bar .dm { top: 72px; height: 18px; }
 .dm b { position: absolute; bottom: 1px; margin-left: 6.5px; transform: translateX(-50%); font: 400 16px/16px "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans", "Noto Sans Math", "Noto Sans Symbols 2", "Noto Sans Symbols", var(--ui-font); color: var(--pencil); white-space: nowrap; }
 .bar.cur .dm b { color: var(--ink); }
+/* 1.27.1 새 드럼 기호: 그림(가림판)으로 그려 글꼴이 달라도 크기가 같고, 색은 글자색 그대로. 글자는 읽기·복사용으로 두고 보이지 않게 */
+.dm b.sg { width: 16px; height: 16px; overflow: hidden; text-indent: 32px; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
 /* 1.26.2 드럼 줄 진행: 형광펜 같은 연보라 띠가 마디 처음부터 재생 위치까지 차오름(코드 상자의 주황 채움처럼). 기호는 그 위에 */
 .dm .dhl { position: absolute; left: -6px; top: -2px; bottom: -3px; width: 0; max-width: calc(100% + 12px); background: var(--dfocus); border-radius: 6px; }
 /* 1.26.2 가장 최근에 친 드럼 기호 확대: 코드 이름(.chord.zoom)과 같은 때·빠르기(0.1초에 커지고 0.7초에 줄어듦), 아래 가운데 축 */
@@ -423,7 +425,7 @@ body > main { flex: 1 0 auto; }
   <div class="brand">
     <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="4" width="24" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 4v18M17 4v18" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 17.5l2-5M11.5 17.5l2-5M19.5 17.5l2-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     <span>Chordity</span>
-    <span class="ver" title="Chordity 버전 1.27.0">v1.27.0</span>
+    <span class="ver" title="Chordity 버전 1.27.1">v1.27.1</span>
   </div>
   <a class="helpbtn" href="information.html" target="_blank" rel="noopener" aria-label="도움말" title="도움말"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.8 8.6a4.3 4.3 0 0 1 8.4 1.2c0 2.9-4.2 3.4-4.2 6"/><path d="M12 20h.01"/></svg></a>
   <div class="tseg" id="themeSeg" role="radiogroup" aria-label="테마">
@@ -16329,8 +16331,49 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Synth;
   //  DRUM_MARK false면 1.26.0과 같음(칸을 만들지 않고 마디 높이 그대로)
   const DRUM_MARK = true;
   const DM_TOM = new Set(['tomH', 'tomM', 'tomL']), DM_SN = new Set(['snare', 'side']), DM_HC = new Set(['hhc', 'hhp', 'ride', 'bell']);
+  // 1.27.1 새 기호(사용자: "하이햇 클로즈드는 - 오픈은 = 스네어는 ○ … 킥은 □ … 라이드는 x 크래쉬는 * 합쳐서", 이어서 "△ 하이탐 ◁미드탐 ▽로우탐", "하이햇 페달 밟는 동작만 하는건 :"): 몸통(킥 ○, 스네어 □, 탐 △ ◁ ▽: 킥 ○는 1.26.1부터 쓰던 그대로) 안에 심벌(닫힌 하이햇 −, 열린 하이햇 =, 페달만 밟은 하이햇 :, 라이드 ×, 크래시 ＊)을 넣어 겹침.
+  //  몸통이 겹치면 스네어, 킥, 탐 차례로 바깥에서 안으로(□ 안에 ○, ○ 안에 △). 심벌이 둘이면 크래시, 라이드, 열린, 닫힌, 페달 차례로 하나. 글꼴마다 크기와 모양이 달라 그림(SVG)으로 그리고 색은 글자색을 따름(가림판).
+  //  DRUM_SIGN2 false면 1.26.1의 글자 기호
+  const DRUM_SIGN2 = typeof window === 'undefined' || !window.__chordityDrumSignOff;
+  const DM_TXT = { k: '○', kc: '⊖', ko: '⊜', kr: '⊗', kx: '⊛', s: '□', sc: '⊟', so: '⌸', sr: '⊠', sx: '⧆', ks: '▣', h: '△', m: '◁', l: '▽', c: '−', o: '=', p: ':', r: '×', x: '*' };
+  function drumSign(ks) {
+    const has = k => ks.has(k), any = set => [...ks].some(k => set.has(k)), K = has('kick');
+    const t = has('tomH') ? 'h' : has('tomM') ? 'm' : has('tomL') ? 'l' : '', S1 = any(DM_SN);
+    const c = t && (K || S1) ? '' :                       // 세모가 안쪽이면 심벌 자리는 너무 작아 뺌
+      has('crash') ? 'x' : has('ride') || has('bell') ? 'r' : has('hho') ? 'o' : has('hhc') ? 'c' : has('hhp') ? 'p' : '';
+    return (K ? 'k' : '') + (S1 ? 's' : '') + t + c;
+  }
+  // 기호 이름(몸통 + 심벌) → 20 × 20 그림. 심벌은 몸통 안에서 작게, 홀로면 크게
+  function drumSignSvg(g) {
+    const K = g.includes('k'), S1 = g.includes('s'), t = (/[hml]/.exec(g) || [''])[0], c = /[coprx]$/.test(g) ? g.slice(-1) : '', n = v => +v.toFixed(2);
+    const q = t ? 2.9 : K && S1 ? 3 : K || S1 ? 4.4 : 6.6;
+    let ox = 0, oy = 0;                                    // 세모의 무게 중심(안의 심벌 자리)
+    const ln = (x0, y0, x1, y1) => `M${n(10 + ox + x0)} ${n(10 + oy + y0)}L${n(10 + ox + x1)} ${n(10 + oy + y1)}`;
+    let p = '', star = '';                               // 별은 획이 셋이라 몸통 안에서는 가늘게(작은 크기에서 뭉치지 않게)
+    if (S1) p += 'M2.6 2.6H17.4V17.4H2.6Z';
+    if (K) { const r = S1 ? 5.4 : 7.9; p += `M${10 - r} 10a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`; }
+    if (t) {
+      const R = K && S1 ? 3.6 : K ? 5.4 : S1 ? 5.6 : 9.2, a0 = t === 'h' ? -90 : t === 'm' ? 180 : 90, d = K ? 0 : R / 4, w = a0 * Math.PI / 180;
+      ox = -Math.cos(w) * d; oy = -Math.sin(w) * d;
+      p += [0, 120, 240].map((a, i) => (i ? 'L' : 'M') + n(10 + ox + R * Math.cos(w + a * Math.PI / 180)) + ' ' + n(10 + oy + R * Math.sin(w + a * Math.PI / 180))).join('') + 'Z';
+    }
+    if (c === 'c') p += ln(-q, 0, q, 0);
+    const dot = c === 'p' ? `<path stroke-width="${K || S1 || t ? 3 : 3.8}" d="M${n(10 + ox)} ${n(10 + oy - q * .48)}h.01M${n(10 + ox)} ${n(10 + oy + q * .48)}h.01"/>` : '';
+    if (c === 'o') { const h = q * .46; p += ln(-q * .92, -h, q * .92, -h) + ln(-q * .92, h, q * .92, h); }
+    if (c === 'r') { const d = q * .8; p += ln(-d, -d, d, d) + ln(-d, d, d, -d); }
+    if (c === 'x') for (const a of [90, 30, 150]) { const x = q * 1.08 * Math.cos(a * Math.PI / 180), y = q * 1.08 * Math.sin(a * Math.PI / 180); star += ln(-x, -y, x, y); }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="#000" stroke-width="${(K && S1) || (t && (K || S1 || c)) ? 1.6 : 2}" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/>${star && `<path stroke-width="${K && S1 || t ? 1.1 : K || S1 ? 1.4 : 2}" d="${star}"/>`}${dot}</svg>`;
+  }
+  let dmSheet = null;                                     // 쓰인 기호의 가림판 규칙만 그때그때 더함
+  function drumSignRule(g) {
+    if (!dmSheet) { dmSheet = { el: document.createElement('style'), has: new Set() }; document.head.appendChild(dmSheet.el); }
+    if (dmSheet.has.has(g)) return; dmSheet.has.add(g);
+    const u = `url("data:image/svg+xml,${encodeURIComponent(drumSignSvg(g))}")`;
+    dmSheet.el.appendChild(document.createTextNode(`.dm b.sg.g-${g}{-webkit-mask-image:${u};mask-image:${u}}\n`));
+  }
   // 한 칸에 든 합성 종류(k) 모음 → 기호
   function drumGlyph(ks) {
+    if (DRUM_SIGN2) { const g = drumSign(ks); return g && (DM_TXT[g] || [...g].map(x => DM_TXT[x]).join('')); }
     const has = k => ks.has(k), any = set => [...ks].some(k => set.has(k));
     if (any(DM_TOM)) return 'O';
     if (has('crash')) return has('kick') ? '⊛' : '*';
@@ -16360,7 +16403,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Synth;
       const g = drumGlyph(ks), gx = key / R, bi = TL.barOfBeat[Math.min(nb - 1, Math.floor(gx + 1e-9))];
       if (!g || bi == null || !S.barEls[bi] || !S.barEls[bi].dm || !S.barGeo[bi]) continue;
       const bar = TL.bars[bi], geo = S.barGeo[bi], d = document.createElement('b');
-      d.textContent = g; d.style.left = ((geo.shift + gx - bar.startBeat) / geo.slots * 100).toFixed(3) + '%';
+      d.textContent = g; if (DRUM_SIGN2) { const sg = drumSign(ks); d.className = 'sg g-' + sg; drumSignRule(sg); }
+      d.style.left = ((geo.shift + gx - bar.startBeat) / geo.slots * 100).toFixed(3) + '%';
       const bi0 = Math.floor(gx + 1e-9), tc = b[bi0] + (gx - bi0) * (b[Math.min(nb - 1, bi0 + 1)] - b[bi0]);
       let L = S.dmEls.get(bi); if (!L) { L = []; S.dmEls.set(bi, L); } L.push({ t: tc, el: d, key }); S.dmKey.set(key, d);
       let f = frags.get(bi); if (!f) { f = document.createDocumentFragment(); frags.set(bi, f); } f.appendChild(d);

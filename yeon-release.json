@@ -17,11 +17,11 @@
   },
   "chordity": {
     "repo": "Chordity",
-    "commit": "1eaff2395986c224802a4678415f76f1edf8563a",
-    "revision": "c81a55dc7b7179e1",
+    "commit": "68bceaa7f53eb9c20ef712f1e5c36d98d727e4b2",
+    "revision": "287e1e1b9f42110e",
     "entry": "chordity.html",
-    "sha256": "091f7257e70cbc1356e93d3065bb2e9789b1432ff0e1c2c55bfd078d0fd71303",
-    "version": "v1.27.0"
+    "sha256": "c1c0cfa7097877f0bccebbcf6fdfc1b92c8452ef9931684d0966286e11453691",
+    "version": "v1.27.1"
   },
   "posty": {
     "repo": "Posty",
