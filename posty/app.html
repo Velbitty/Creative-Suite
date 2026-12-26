@@ -2,11 +2,11 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="posty-version" content="3.0.11">
+<meta name="posty-version" content="3.0.12">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; manifest-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; worker-src 'self' blob:; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'self'">
-<title>Posty v3.0.11 — AI 소설 집필실</title>
+<title>Posty v3.0.12 — AI 소설 집필실</title>
 <!-- Velvitty launch screen -->
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -445,7 +445,7 @@ function preparePWA(base,notify,watch=()=>{},suite=false){
 <!-- /Velvitty launch screen -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23234d43'/%3E%3Cpath d='M12 51Q28 16 53 9Q53 24 45 32L35 35L41 36Q35 43 22 44L17 53ZM19 44L46 17Q28 29 19 44' fill='%23fffdf4' fill-rule='evenodd'/%3E%3C/svg%3E">
 <style>
-*{box-sizing:border-box}:root{font-family:"Pretendard","SUIT","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",Arial,sans-serif;--serif:"Iowan Old Style","Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR","Batang","AppleMyungjo",Georgia,serif;--bg:#fbfaf7;--panel:#f2f3ee;--surface:#fff;--line:#dee2db;--sub:#e6e8e2;--ink:#212e2a;--dim:#5e6b65;--muted:#717d76;--ghost:#88928d;--light:#e5eee8;--brand:#24594b;--accent:#2d6656;--btn:#225748;--on:#fff;--bad:#b04435;--shade:0 4px 15px #233e2e06,0 1px 3px #233e2e04;--hover:#162d2210;--w:clamp(238px,19.5vw,284px);--gutter:clamp(26px,5.6vw,108px);--bar:69px;color-scheme:light;line-height:1.55;letter-spacing:-.023em;-webkit-font-smoothing:antialiased}:root.dark{--bg:#171e1d;--surface:#202a27;--panel:#1b2421;--line:#39443e;--sub:#2e3b35;--ink:#e6ebe6;--dim:#b3beb6;--muted:#a0afa5;--ghost:#98a69f;--light:#2c483d;--brand:#a3d4bb;--accent:#aacdbb;--btn:#a2d9bf;--on:#15271e;--bad:#ffac94;--shade:none;--hover:#e8fff00e;color-scheme:dark}body{margin:0;background:var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}input,textarea,select{border:1px solid var(--line);background:var(--surface);border-radius:10px;min-width:0;padding:10px 12px;outline:none;width:100%;transition:border-color .17s}textarea{resize:vertical;line-height:1.8;display:block}input:focus,textarea:focus,select:focus{border-color:var(--brand)}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;font-size:.94rem;line-height:1.4;transition:background-color .15s,color .15s,box-shadow .15s,transform .15s;min-width:0;white-space:nowrap;border-radius:8px}button:focus-visible,a:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{opacity:.39;cursor:default}button:not(:disabled):active{transform:translateY(1px)}button:not(:disabled):hover{background:var(--hover)}button.primary{background:var(--btn);color:var(--on);font-weight:600;box-shadow:0 2px 4px #142d2120}button.primary:not(:disabled):hover{background:color-mix(in srgb,var(--btn) 88%,var(--ink));box-shadow:0 4px 13px #173b2d25}button.outline{border:1px solid var(--line);background:var(--surface)}button.normal{padding:0 18px;min-height:42px}button.small{font-size:.875rem;padding:7px 11px;gap:6px}button.ico{width:36px;height:36px;color:var(--dim);flex-shrink:0}button.active,button.ico[aria-pressed=true]{color:var(--brand);background:var(--light);font-weight:600}svg{display:block;flex-shrink:0;pointer-events:none}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.4;font-weight:700;letter-spacing:-.04em}h1{font-size:clamp(1.8rem,2.65vw,2.38rem);font-family:var(--serif)}h2{font-size:1.14rem}h3{font-size:1rem}b,strong{font-weight:650}[hidden],#printView{display:none!important}.flex,.between,.end,.row{display:flex;align-items:center;gap:10px;min-width:0}.between{justify-content:space-between}.end{justify-content:flex-end}.row{flex-wrap:wrap}.grow{flex:1;min-width:0}.muted{color:var(--muted)}.dim{color:var(--dim)}.meta{font-size:.84rem;color:var(--muted);line-height:1.65}.danger,.err{color:var(--bad)!important}.cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;text-align:left}.sep{height:19px;border-left:1px solid var(--line);margin:0 5px;flex:none}#side{position:fixed;inset:0 auto 0 0;width:var(--w);display:flex;flex-direction:column;padding:0 19px 18px;background:var(--panel);border-right:1px solid var(--line);z-index:30;overflow:auto;scrollbar-width:thin;transition:transform .2s}.brand{height:94px;padding:0 10px;display:flex;align-items:center;flex:none;justify-content:space-between}button.wordmark{font:italic 700 2.13rem/1 Georgia,"Times New Roman",serif;letter-spacing:-.057em;color:var(--brand);gap:7px;transform:none!important}button.wordmark:hover{background:none}#newBtn{width:100%;height:47px;border-radius:10px;font-size:1rem;gap:9px;flex:none}nav{margin:22px 0 0;display:grid;gap:3px}.navbtn{justify-content:flex-start;width:100%;text-align:left;height:43px;flex:none;padding:0 14px;gap:13px;color:var(--dim);font-weight:500}.navbtn .n{margin-left:auto;color:var(--muted);font-size:.8rem;font-weight:400}#slist{border-top:1px solid var(--line);margin:21px 6px 26px;padding-top:23px}#slist>h3,.sideLabel{font-size:.83rem;color:var(--muted);font-weight:550;letter-spacing:-.025em;padding:0 6px 11px}.book{display:flex;align-items:center;justify-content:flex-start;gap:13px;padding:9px 6px;width:100%;text-align:left}.book b{font-size:.925rem;display:block;font-weight:550;line-height:1.6}.book span{display:block}.cover{display:block;position:relative;flex:none;overflow:hidden;box-shadow:0 2px 4px #2b312d20;isolation:isolate;background:var(--light);width:38px;aspect-ratio: .73;border-radius:2px 4px 4px 2px}.cover img{width:100%;height:100%;object-fit:cover;display:block}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0002,transparent 4%,#fff2 7%,#0001 9%,#fff0 13%);border:1px solid #0001;border-radius:inherit}.sidefoot{margin-top:auto}.sidefoot button{font-size:.91rem}.local{margin:13px 4px 0;border-top:1px solid var(--line);padding:19px 10px 3px;gap:9px;font-size:.82rem;color:var(--muted)}main{margin-left:var(--w);transition:margin-left .2s}#top{height:var(--bar);padding:0 34px 0 29px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--sub);background:var(--bg);position:sticky;top:0;z-index:10}#top .crumb{font-size:.91rem;color:var(--muted);gap:13px}.crumb strong{font-weight:550;color:var(--ink)}#save{color:var(--muted);font-size:.82rem;gap:6px;white-space:nowrap}#top .crumb .sep{margin:0 3px 0 1px}.sideHidden #side,body.focus #side{transform:translateX(-101%)}.sideHidden main,body.focus main{margin-left:0}.mobile{display:none}#screen{padding:0 var(--gutter);max-width:calc(934px + 2 * var(--gutter));margin:0 auto}.home{padding-bottom:40px}.hero{position:relative;height:clamp(173px,23.6vh,240px);display:flex;flex-direction:column;justify-content:center;isolation:isolate}.hero img{position:absolute;z-index:-1;bottom:-9px;right:-2.6%;width:64%;max-height:108%;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 32%)}.hero h1{margin:7px 0 13px;letter-spacing:-.06em;line-height:1.34}.hero p{font-size:1rem;color:var(--dim);max-width:67%;line-height:1.7;letter-spacing:-.025em}.sheet{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shade);border-radius:17px}.story{padding:21px 26px 19px;position:relative;transition:box-shadow .18s,border-color .18s}.story:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #588f750e}.story.bad{border-color:var(--bad)}.story label{font-size:1.08rem;font-weight:650}#example{font-size:.855rem;color:var(--accent);font-weight:550;gap:6px;border-radius:8px;background:color-mix(in srgb,var(--light) 64%,var(--surface));padding:7px 11px}#example:hover{background:var(--light)}#plot{resize:none;background:none;border:0;min-height:150px;height:clamp(153px,20vh,219px);padding:14px 0 6px;scrollbar-width:thin;font-size:1.065rem;line-height:1.92;color:var(--ink);letter-spacing:-.028em;word-break:normal;outline:none;caret-color:var(--accent)}#plot::placeholder{color:var(--ghost);font-size:1rem;opacity:.94}.count{color:var(--muted);font-size:.87rem;gap:6px;font-variant-numeric:tabular-nums}.count b{color:var(--ink);font-weight:550}.count.good b,.good{color:var(--accent)}.count .ring{width:17px;height:17px;border-radius:100%;margin-right:3px;position:relative;background:conic-gradient(var(--accent) var(--p),var(--sub) 0)}.ring:after{content:"";position:absolute;inset:2.5px;border-radius:50%;background:var(--surface)}#hint{font-size:.84rem;color:var(--muted);gap:6px}#hint button{font-size:inherit;color:var(--accent);text-decoration:underline}.sectionHead{margin:clamp(26px,4.5vh,48px) 0 19px}.sectionHead h2{font-size:1.12rem}.reset{color:var(--muted);font-size:.85rem;gap:5px;padding:4px 1px 4px 8px}.fieldgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.fieldgrid label,.field label,.flabel{display:block;font-size:.91rem;margin-bottom:8px;color:var(--dim);font-weight:500}.pick{position:relative;display:flex;align-items:center;color:var(--brand)}.pick select{height:51px;padding:0 33px 0 43px;font-size:.94rem;color:var(--ink);appearance:none;cursor:pointer;box-shadow:0 1px 2px #233e2e03}.pick select:hover{border-color:var(--accent)}.pick svg{position:absolute;left:15px}.pick svg:last-child{right:12px;left:auto;color:var(--dim)}.bottom{margin-top:clamp(29px,5.1vh,51px);padding:23px 0 0;border-top:1px solid var(--sub)}.more{gap:8px;color:var(--dim);font-size:.94rem;padding:10px 0}.more svg:last-child{margin-left:3px}#go{height:54px;min-width:218px;border-radius:11px;font-size:1.035rem;padding:0 27px;gap:10px}#details{margin-top:20px;grid-template-columns:repeat(2,1fr);gap:16px 20px}#details input,#details select{height:44px;font-size:.93rem}.heading{margin:48px 0 29px}.heading h1{font-size:2rem;margin-bottom:9px}.toolbar{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:thin}.tabbar{margin-bottom:26px;border-bottom:1px solid var(--line);gap:26px}.tabbar button{border-radius:0;padding:12px 2px;color:var(--muted)}.tabbar .chosen{color:var(--brand);font-weight:650;border-bottom:2px solid var(--brand)}.library{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:14px;padding-bottom:42px}.libitem{display:flex;gap:16px;align-items:center;padding:18px}.libitem .book{padding:0;flex:1;min-width:0}.libitem .cover{width:65px}.libitem .book b{font-size:1.06rem;margin-bottom:5px}.libitem .book:hover{background:none;color:var(--accent)}.libitem .actions{display:grid}#search{max-width:235px;font-size:.92rem}.empty{padding:80px 16px;grid-column:1/-1;text-align:center;color:var(--dim)}.empty svg{margin:0 auto 15px}#popup{position:fixed;z-index:55;width:220px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 35px #142b2030;max-height:90dvh;overflow:auto}#popup button{width:100%;justify-content:flex-start;font-size:.92rem;padding:10px;gap:10px}dialog{color:var(--ink);width:min(466px,93vw);margin:auto;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:25px;box-shadow:0 20px 100px #101b1433;max-height:88dvh;overflow:auto}dialog::backdrop{background:#172b2455;backdrop-filter:blur(3px)}dialog h2{font-size:1.26rem}.dialogbody{padding:17px 0;display:grid;gap:15px;line-height:1.72}.dialogbody p{color:var(--dim);font-size:.96rem}.dialogbody input,.dialogbody select,.dialogbody textarea{font-size:1rem}.dialogbody .meta{font-size:.87rem}.dialogbody hr{border:none;border-bottom:1px solid var(--line);width:100%;margin:0}#notice{position:fixed;bottom:36px;z-index:75;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:12px 20px;background:#1d372e;color:#fff;font-size:.925rem;border-radius:12px;box-shadow:0 4px 25px #152a2226;text-align:center}#busy{width:min(340px,91vw);text-align:center;padding:40px 18px}#busy svg{margin:0 auto 18px;color:var(--accent);animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.38;transform:scale(.9)}}@keyframes appear{from{opacity:.25;transform:translateY(4px)}}.home,.library,.manuscript{animation:appear .24s ease-out}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}body.edit #screen{max-width:calc(858px + 2 * var(--gutter));padding-bottom:70px}body.edit{--gutter:clamp(16px,4vw,85px)}.bookHead{display:flex;gap:13px;align-items:center;margin:3px 8px 12px}.bookHead .cover{width:47px}.chrow{width:100%;justify-content:flex-start;max-width:100%;font-size:.92rem;gap:11px;padding:13px 9px}.chrow small{font-weight:500;color:var(--muted);font-size:.82rem}.chrow.active small{color:var(--brand)}#paperBar{position:sticky;top:var(--bar);z-index:7;background:var(--bg);padding:16px 0 12px;gap:4px}#paperBar select{width:auto;appearance:auto;min-width:80px;padding:5px 3px;background:none;font-size:.91rem;border-color:transparent;color:var(--dim)}#paperBar select:last-of-type{min-width:62px}#paperBar .ico{height:34px;width:34px}.manuscript{padding:clamp(22px,4vw,67px) clamp(24px,5vw,80px);min-height:calc(100dvh - 208px);background:var(--surface);border-radius:7px}.manuscript #ctitle{font-family:var(--serif);font-size:clamp(1.38rem,2vw,1.83rem);font-weight:650;padding:5px 0;letter-spacing:-.044em;border:0;background:none;margin:7px 0 23px}#body{min-height:44vh;line-height:2;word-break:normal;overflow-wrap:anywhere;white-space:pre-wrap;caret-color:var(--brand);outline:none!important}#body p,#body div{margin:0 0 .78em}#body:empty:before{content:attr(data-ph);color:var(--ghost)}.editfoot{padding:16px 0}.artStats{background:var(--panel);padding:13px 16px;border-radius:9px;display:flex;justify-content:space-around;gap:12px;text-align:center}.artStats b{font-size:1.14rem;display:block;color:var(--brand)}#reading p{margin:1em 0;white-space:pre-wrap}#reading{font-family:var(--serif);line-height:2.04;padding:12px 0}#reading h2{margin:1.1em 0}#reading .cover{width:106px;margin:10px auto}#dlg.wide{width:min(800px,95vw);padding:26px clamp(22px,4vw,65px)}.dark .hero img{mask-image:linear-gradient(90deg,transparent,#000 38%,#000 80%,transparent),linear-gradient(180deg,transparent,#000 49%);mask-composite:intersect}@media(min-width:901px) and (max-width:1150px){:root{--w:222px;--gutter:34px}#side{padding-inline:14px}.fieldgrid{gap:10px}.pick select{padding-left:36px;padding-right:23px;font-size:.875rem}.pick svg{left:10px}.pick svg:last-child{right:7px}.hero p{font-size:.92rem}.hero img{width:61%}}@media(min-width:901px) and (max-height:770px){:root{--bar:58px}.hero{height:158px}.hero img{width:56%}.hero h1{font-size:2rem;margin:0 0 10px}.story{padding:16px 23px}#plot{min-height:128px;height:19.5vh;padding-top:12px}.sectionHead{margin:24px 0 13px}.bottom{margin-top:27px;padding-top:19px}.brand{height:77px}#slist{margin:16px 4px 15px;padding-top:17px}.book{padding-block:7px}nav{margin-top:14px}.navbtn{height:39px}.home{padding-bottom:24px}.local{padding-top:12px}}@media(max-width:900px){:root{--w:270px;--bar:60px;--gutter:5vw}.mobile{display:inline-flex}#side{transform:translateX(-101%);padding-bottom:16px}body.showSide #side{transform:none}body.showSide #shade{position:fixed;background:#162d245c;inset:0;z-index:28}main{margin-left:0}#top{padding:0 var(--gutter)}.fieldgrid{gap:12px}.pick select{padding-left:37px;padding-right:25px}.pick svg{left:10px}.pick svg:last-child{right:9px}.hero p{font-size:.94rem}.hero img{width:57%}.hero{height:176px}.brand{height:81px}.editorOpt{display:none}}@media(max-width:720px){.fieldgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 13px}#screen{padding:0 5vw}.hero{height:157px}.hero h1{font-size:1.77rem;margin:0 0 9px}.hero p{max-width:58%;font-size:.91rem}.hero img{width:62%;right:-4vw;bottom:-5px}.sectionHead{margin:24px 0 14px}.heading{margin:30px 0 20px;flex-wrap:wrap}.heading h1{font-size:1.63rem}#plot{font-size:1rem;line-height:1.8;min-height:170px;height:23vh}#example{font-size:.8rem;padding:6px 10px}.story{border-radius:14px;padding:16px 17px}.bottom{margin-top:25px;padding-top:18px}.tabbar{gap:15px}.fieldgrid label{margin-bottom:6px;font-size:.87rem}.tabbar button{font-size:.89rem}.pick select{height:47px;font-size:.905rem}#top{padding:0 14px;gap:8px}#top .crumb{gap:8px}#top .end{gap:6px}.notSm,#top .end .sep{display:none}.topTitle{max-width:45vw}.edit #save span,.edit #top .crumb .sep{display:none}.edit #top .normal{font-size:.87rem;min-height:36px;padding:0 11px}.edit #top .crumb{gap:3px}body.edit{--gutter:13px}#paperBar{padding:9px 0}#paperBar .sep{margin:0 3px}#go{min-width:170px;padding:0 18px;font-size:.97rem;height:49px}.more{font-size:.89rem;gap:6px}.home{padding-bottom:33px}#details{gap:13px}#hint,.count{font-size:.81rem}.meta{font-size:.8rem}.manuscript{padding:23px 5vw}.editfoot{align-items:flex-start;flex-wrap:wrap}}@media(max-width:510px){.hero{height:150px}.hero img{width:77%;mask-image:linear-gradient(90deg,transparent 13%,#000 57%);right:-5vw;bottom:0}.hero p{font-size:.87rem;line-height:1.7;max-width:60%}.hero h1{font-size:1.68rem}.pick select{font-size:.88rem}.crumb .notXs{display:none}.pick svg{width:17px}.tabbar{gap:18px;flex-wrap:wrap}#search{order:-1;flex:1 0 100%;max-width:100%}.local{padding-top:12px}.heading{gap:14px}.fieldgrid{gap:13px 11px}#plot::placeholder{font-size:.95rem}#save{font-size:.77rem}.story{padding:14px 15px}.topTitle{max-width:38vw}.count{gap:4px}.fieldgrid .pick svg:last-child{width:15px}.more{gap:5px}.sectionHead h2,.story label{font-size:1.05rem}}@media(max-width:360px){#go{min-width:150px;font-size:.88rem;padding:0 10px}.pick svg:first-child{display:none}.pick select{padding-left:11px}.more svg:first-child{display:none}.count .ring{display:none}}@media print{body,html{display:block!important;color:#111!important;background:white!important;font:12pt/1.9 var(--serif)}body>*{display:none!important}#printView{display:block!important}#printView h1{text-align:center;padding:15mm 0;font-size:25pt}#printView section+section{break-before:page}#printView h2{margin:2em 0 1.4em}#printView p{white-space:pre-wrap;margin:0 0 .72em;orphans:2;widows:2}#printView img{display:block;max-height:80vh;max-width:90%;margin:0 auto;break-after:page}@page{size:A4;margin:22mm}}@media(max-width:510px){.hero p{max-width:100%;font-size:.84rem}.hero p span{display:block}.hero img{mask-image:linear-gradient(90deg,transparent 16%,#000 59%)}}@media(max-width:380px){.hero p span{font-size:.79rem}.hero img{width:70%}}@media(max-width:720px){.edit #top .end{gap:3px}.edit #top .end button.ico{width:30px}.edit #top .crumb .topTitle{display:flex}.edit #top .crumb strong{font-size:.9rem}}.fieldgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.checkgroup{margin-top:20px}.checkgroup .meta{font-weight:400;margin-left:6px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{position:relative;display:inline-flex;cursor:pointer;margin:0}.chip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.chip span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--dim);font-size:.9rem;transition:background .15s,border-color .15s,color .15s}.chip:hover span{border-color:var(--accent)}.chip input:checked+span{background:var(--light);border-color:var(--brand);color:var(--brand);font-weight:600}.chip input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}.taggroup{display:flex;gap:12px;align-items:flex-start;margin-top:10px}.tagname{flex:0 0 52px;font-size:.84rem;color:var(--muted);padding-top:9px}.povpick{max-width:260px}.povpick select{height:40px;font-size:.9rem}@media(max-width:720px){.fieldgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.taggroup{flex-direction:column;gap:6px}.tagname{padding-top:0}.chip span{min-height:34px;padding:0 12px;font-size:.86rem}}.docs-links{line-height:1.9}.docs-links a{color:var(--brand);text-underline-offset:3px}#reviewDialog{width:min(1200px,96vw);max-width:100%;height:94vh;height:94dvh;max-height:100dvh;padding:0;overflow:hidden}#reviewDialog[open]{display:flex;flex-direction:column}.reviewBar{display:flex;align-items:center;gap:10px;padding:12px 18px}.reviewBar h2{margin-right:auto;font-size:1.08rem}.reviewBar label{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:.9rem}#reviewGoal{width:auto;padding:8px 10px}#reviewFrame{width:100%;min-height:0;flex:1;border:none;border-block:1px solid var(--line);background:#faf9f5}#reviewStatus{flex:1;display:grid;place-items:center;padding:20px;background:var(--bg)}#reviewDialog .meta{padding:8px 18px;color:var(--dim);font-size:.82rem}.reviewChoices label{display:flex;align-items:center;gap:10px;cursor:pointer;border-bottom:1px solid var(--sub);padding:10px 4px}.reviewChoices>label{color:var(--brand);font-weight:600}.reviewChoices input{flex:none;width:18px;height:18px;accent-color:var(--btn)}.reviewChoices small{white-space:nowrap;color:var(--muted);margin-left:auto}#reviewChoices{max-height:40dvh;overflow:auto}#top .end{flex:none}.shelfTools,.heading{flex-wrap:wrap}@media(max-width:1050px){.edit #top .notSm,.edit #top .sep,.edit #save span{display:none}.edit #top .crumb{gap:6px}}@media(max-width:720px){#reviewDialog{width:100%;height:100vh;height:100dvh;border:none;border-radius:0}.reviewBar{flex-wrap:wrap;padding:10px;gap:8px}.reviewBar label{order:3;width:100%;justify-content:space-between}.reviewBar .normal{min-height:36px;padding:0 10px;font-size:.875rem}#reviewGoal{flex:1;font-size:1rem;padding:6px}#reviewDialog .meta{padding:6px 10px;font-size:.77rem}.shelfTools .normal{font-size:.86rem;min-height:38px;padding:0 10px;gap:4px}.shelfTools{gap:6px}}@media(max-width:440px){.edit #top .normal{padding:0 7px;gap:3px}.edit #top{padding:0 8px}.edit #top .end>.ico{width:26px}.edit #top .crumb .topTitle svg{display:none}}/* 원고 분량과 사건 목록 */.expPanel{margin:18px 0 0;padding:17px 19px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.expRow,.expPresets,.expStatus{display:flex;align-items:center;flex-wrap:wrap;gap:9px 12px}.expRow label,.expLabel,#expPlan summary{font-size:.92rem;font-weight:600;color:var(--dim)}.expInput{display:flex;align-items:center;gap:6px}.expInput input{padding:6px 8px;width:88px;font-size:1rem;text-align:right;font-variant-numeric:tabular-nums}.expInput input[aria-invalid=true]{border-color:var(--bad)}#targetSize{font-size:.98rem;font-weight:650;color:var(--brand);margin-left:auto;line-height:1.6;font-variant-numeric:tabular-nums}.expPresets{margin-top:11px;gap:5px}.expPresets button{flex:1 0 52px;border-radius:8px;font-size:.85rem;min-height:34px;font-weight:550;color:var(--dim);background:var(--panel);border:1px solid transparent}.expPresets button[aria-pressed=true]{color:var(--brand);background:var(--light);border-color:var(--accent)}.expPanel p{margin:8px 0;word-break:keep-all;overflow-wrap:anywhere}.expPanel #expError{color:var(--bad)}#expPlan{border-top:1px solid var(--sub);margin-top:12px;padding-top:12px}#expPlan summary{cursor:pointer}#planCount{margin-left:6px;font-weight:400}.expLabel{display:block;margin:12px 0 6px}#scenePlan{font-size:1rem;margin-bottom:9px;line-height:1.75;min-height:110px}.expCopy,#expLimit{padding:10px 12px;border-radius:8px;background:var(--panel);color:var(--dim)}.expStatus{justify-content:space-between;padding:14px 17px;border-radius:12px;margin-bottom:14px;background:var(--light);font-size:.88rem;color:var(--brand);line-height:1.6}.expStatus p{margin:2px 0 0;color:var(--dim)}.expStatus>div{flex:1 1 300px}.expStatus button{color:var(--brand);font-weight:600}body.focus .expStatus{display:none}@media(max-width:560px){.expPanel{padding:14px}.expPresets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.expPresets button{min-height:38px}.expStatus button{width:100%}.expRow{gap:6px 9px}}@media(max-width:415px){#targetSize{margin-left:0;flex-basis:100%;font-size:.94rem}}.expWhy{margin-top:4px;color:var(--dim);font-size:.84rem;line-height:1.65}.expWhy summary{cursor:pointer}.postyContinue{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:18px auto;max-width:840px;padding-inline:8px}.postyContinue button{display:inline-flex;align-items:center;gap:7px}/* Posty 3 | Posty 2 기반 UX 집필실 · 시놉시스 스튜디오 · 세 모델 비교 · 사건 구상 · 추가 학습 */.p3Screen{padding-top:10px}.p3NavStrip{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding:10px 0 8px;border-bottom:1px solid var(--sub);margin-bottom:4px}.p3NavBtns{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.p3NavBtn{padding:8px 13px;border-radius:9px;font-size:.9rem;font-weight:550;color:var(--dim);gap:7px}.p3NavBtn.active{background:var(--light);color:var(--brand);font-weight:650}.p3NavMeta{font-size:.82rem;white-space:nowrap}.p3Header{margin:16px 0 18px;flex-wrap:wrap;gap:10px}.p3Header h1{margin-bottom:4px}.p3Badge{padding:6px 12px;border-radius:999px;background:var(--light);color:var(--brand);font-size:.83rem;font-weight:600;white-space:nowrap}.storyHead{gap:10px;flex-wrap:wrap;margin-bottom:2px}.storyTools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.storyTools .small{padding:6px 10px;font-size:.83rem;border-radius:8px}.story.dropping{border-color:var(--brand);background:color-mix(in srgb,var(--light) 34%,var(--surface));box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}#p3Plot,#ev3Plot{resize:vertical;background:none;border:0;min-height:156px;height:clamp(158px,20vh,224px);padding:13px 0 6px;font-size:1.055rem;line-height:1.9;color:var(--ink);letter-spacing:-.026em;word-break:normal;outline:none;caret-color:var(--accent);scrollbar-width:thin}#p3Plot.tall,#ev3Plot.tall{min-height:360px;height:48vh}#p3Plot::placeholder,#ev3Plot::placeholder{color:var(--ghost);font-size:.98rem;opacity:.94}.storyFoot{gap:8px 14px;flex-wrap:wrap;padding-top:4px}.p3HintRow{font-size:.84rem;color:var(--muted);gap:8px;flex-wrap:wrap}.p3SynopsisBrief{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px solid var(--sub)}.p3BriefTags{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}.p3BriefTag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:var(--panel);color:var(--dim);font-size:.8rem;line-height:1.45}.p3BriefTag.strong{background:var(--light);color:var(--brand);font-weight:600}.p3ModelGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.p3ModelCard{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;white-space:normal;gap:6px;padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shade);transition:border-color .16s,background-color .16s,box-shadow .16s}.p3ModelCard:hover{border-color:var(--accent);background:color-mix(in srgb,var(--light) 35%,var(--surface))}.p3ModelCard.active{border-color:var(--brand);background:var(--light);color:var(--ink);box-shadow:0 2px 10px color-mix(in srgb,var(--brand) 14%,transparent)}.p3ModelTop{gap:6px;width:100%}.p3ModelTop strong{font-size:.93rem;font-weight:650;color:var(--ink)}.p3ModelCard.active .p3ModelTop strong{color:var(--brand)}.p3ModelTop small{font-size:.74rem;padding:2px 7px;border-radius:999px;background:var(--panel);color:var(--dim);font-weight:550;flex:none}.p3ModelCard.active .p3ModelTop small{background:var(--surface);color:var(--brand)}.p3ModelDesc{font-size:.8rem;line-height:1.5;color:var(--muted);font-weight:400}.p3ModelCard.active .p3ModelDesc{color:var(--dim)}#p3Details{margin-top:20px;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px}#p3Details input,#p3Details select{height:44px;font-size:.93rem}#p3GoBtn{height:54px;min-width:214px;border-radius:11px;font-size:1.03rem;padding:0 26px;gap:10px}#p3TargetOut{font-size:.95rem;font-weight:650;color:var(--brand);margin-left:auto;font-variant-numeric:tabular-nums}.p3TickGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:5px;margin-top:11px}.p3Tick{min-height:33px;border-radius:8px;font-size:.82rem;font-weight:550;color:var(--dim);background:var(--panel);border:1px solid transparent;font-variant-numeric:tabular-nums}.p3Tick[aria-pressed=true]{color:var(--brand);background:var(--light);border-color:var(--accent);font-weight:650}.p3Tick.disabledTick{opacity:.38;text-decoration:line-through;cursor:not-allowed}.p3CheckRow{display:flex;align-items:flex-start;gap:9px;margin-top:13px;padding-top:12px;border-top:1px solid var(--sub);font-size:.89rem;color:var(--dim);cursor:pointer;line-height:1.55}.p3CheckRow input{width:17px;height:17px;margin-top:2px;flex:none;accent-color:var(--btn)}.p3ResultSection{margin-top:30px}.p3ViewSwitch{display:inline-flex;padding:3px;border-radius:10px;background:var(--panel);border:1px solid var(--line);gap:3px}.p3ViewSwitch button{border-radius:7px;padding:5px 11px;font-size:.83rem;color:var(--dim)}.p3ViewSwitch button.active{background:var(--surface);color:var(--brand);font-weight:650;box-shadow:var(--shade)}.p3ResultTabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.p3CompareGrid{display:grid;gap:16px;align-items:start}.p3CompareGrid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.p3CompareGrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.p3CompareGrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.p3CompareGrid.one{grid-template-columns:minmax(0,1fr)}.p3Card{padding:18px 20px;display:flex;flex-direction:column;gap:11px;min-width:0}.p3Card[data-model-card="merged"]{border-color:color-mix(in srgb,var(--brand) 42%,var(--line))}.p3CardHead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--sub)}.p3CardStat{text-align:right;font-variant-numeric:tabular-nums}.p3CardStat b{font-size:1.08rem;color:var(--brand);display:block}.p3Metrics{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.82rem;color:var(--dim);background:var(--panel);padding:9px 11px;border-radius:10px;font-variant-numeric:tabular-nums}.p3FusionBox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 11px;border-radius:10px;background:color-mix(in srgb,var(--light) 35%,var(--bg));border:1px solid color-mix(in srgb,var(--brand) 22%,var(--sub));font-size:.79rem;line-height:1.5}.p3FusionCol{display:flex;flex-direction:column;gap:3px;min-width:0}.p3FusionCol b{color:var(--brand);font-size:.8rem}.p3FusionCol span{color:var(--dim)}.p3NoticeChip{display:inline-block;padding:4px 9px;border-radius:7px;background:var(--light);color:var(--brand);font-size:.81rem;font-weight:550}.p3HoldReason{padding:9px 12px;border-radius:9px;background:color-mix(in srgb,var(--bad) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--bad) 28%,var(--line));color:var(--ink);font-size:.84rem;line-height:1.6}.p3PassBadge{display:inline-flex;align-self:flex-start;padding:4px 10px;border-radius:999px;background:var(--light);color:var(--brand);font-size:.8rem;font-weight:600}.p3PreviewText{max-height:460px;overflow:auto;white-space:pre-wrap;font-family:var(--serif);font-size:.98rem;line-height:1.92;padding:14px 16px;border-radius:11px;background:var(--bg);border:1px solid var(--sub)}.p3PreviewText.held{font-size:.91rem;background:var(--panel);max-height:280px;margin-top:8px}.p3EmptyDraft{padding:18px 14px;border-radius:10px;background:var(--panel);color:var(--muted);font-size:.88rem;text-align:center}.p3HeldBox{border-top:1px dashed var(--line);padding-top:10px;font-size:.86rem}.p3HeldBox summary{cursor:pointer;font-weight:600;color:var(--dim)}.p3CardFoot{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding-top:6px}.p3ExCard{padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin-top:12px;background:var(--bg)}.p3TableWrap{padding:18px 20px;overflow-x:auto}.p3Table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.86rem;line-height:1.55}.p3Table th,.p3Table td{padding:9px 10px;border-bottom:1px solid var(--sub);text-align:left;vertical-align:top}.p3Table th{color:var(--dim);font-weight:600;background:var(--panel);white-space:nowrap}.p3StageGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}.p3StageBox{padding:11px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--sub);display:flex;flex-direction:column;gap:4px}.p3StageBox b{font-size:.9rem;color:var(--brand)}.p3StageBox p{font-size:.79rem;line-height:1.55;margin-top:2px}.ev3Steps{display:flex;flex-direction:column;gap:12px}.ev3Step{padding:12px 14px;border-radius:11px;background:var(--bg);border:1px solid var(--sub);font-size:.9rem;line-height:1.68}.ev3Why{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}.ev3Why ul,.ev3Statements ul{margin:5px 0 0;padding-left:18px;font-size:.84rem;color:var(--dim)}.ev3Statements{margin-top:14px;padding:11px 13px;border-radius:10px;background:var(--panel);font-size:.87rem}.p3LinkBtn{color:var(--accent);text-decoration:underline;font-size:inherit;padding:0 2px}.p3StatCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.p3StatBox{padding:15px 17px;display:flex;flex-direction:column;gap:4px}.p3StatBox b{font-size:1.15rem;color:var(--brand);font-variant-numeric:tabular-nums}@media(min-width:1100px){#screen:has(.p3CompareGrid.three),#screen:has(.p3CompareGrid.four){max-width:min(1380px,96vw)}}@media(max-width:1050px){.p3StageGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:960px){.p3CompareGrid.three,.p3CompareGrid.two,.p3CompareGrid.four{grid-template-columns:minmax(0,1fr)}}@media(max-width:820px){.p3ModelGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.p3FusionBox{grid-template-columns:minmax(0,1fr)}}@media(max-width:720px){#p3Details{grid-template-columns:minmax(0,1fr)}#p3GoBtn{min-width:170px;height:49px;padding:0 18px;font-size:.97rem}}@media(max-width:560px){.p3ModelGrid,.p3StageGrid{grid-template-columns:minmax(0,1fr)}.p3Card,.p3TableWrap{padding:14px}#p3TargetOut{margin-left:0;flex-basis:100%}.p3NavMeta{display:none}.storyTools{width:100%}}
+*{box-sizing:border-box}:root{font-family:"Pretendard","SUIT","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",Arial,sans-serif;--serif:"Iowan Old Style","Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR","Batang","AppleMyungjo",Georgia,serif;--bg:#fbfaf7;--panel:#f2f3ee;--surface:#fff;--line:#dee2db;--sub:#e6e8e2;--ink:#212e2a;--dim:#5e6b65;--muted:#717d76;--ghost:#88928d;--light:#e5eee8;--brand:#24594b;--accent:#2d6656;--btn:#225748;--on:#fff;--bad:#b04435;--shade:0 4px 15px #233e2e06,0 1px 3px #233e2e04;--hover:#162d2210;--w:clamp(238px,19.5vw,284px);--gutter:clamp(26px,5.6vw,108px);--bar:69px;color-scheme:light;line-height:1.55;letter-spacing:-.023em;-webkit-font-smoothing:antialiased}:root.dark{--bg:#171e1d;--surface:#202a27;--panel:#1b2421;--line:#39443e;--sub:#2e3b35;--ink:#e6ebe6;--dim:#b3beb6;--muted:#a0afa5;--ghost:#98a69f;--light:#2c483d;--brand:#a3d4bb;--accent:#aacdbb;--btn:#a2d9bf;--on:#15271e;--bad:#ffac94;--shade:none;--hover:#e8fff00e;color-scheme:dark}body{margin:0;background:var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}input,textarea,select{border:1px solid var(--line);background:var(--surface);border-radius:10px;min-width:0;padding:10px 12px;outline:none;width:100%;transition:border-color .17s}textarea{resize:vertical;line-height:1.8;display:block}input:focus,textarea:focus,select:focus{border-color:var(--brand)}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;font-size:.94rem;line-height:1.4;transition:background-color .15s,color .15s,box-shadow .15s,transform .15s;min-width:0;white-space:nowrap;border-radius:8px}button:focus-visible,a:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{opacity:.39;cursor:default}button:not(:disabled):active{transform:translateY(1px)}button:not(:disabled):hover{background:var(--hover)}button.primary{background:var(--btn);color:var(--on);font-weight:600;box-shadow:0 2px 4px #142d2120}button.primary:not(:disabled):hover{background:color-mix(in srgb,var(--btn) 88%,var(--ink));box-shadow:0 4px 13px #173b2d25}button.outline{border:1px solid var(--line);background:var(--surface)}button.normal{padding:0 18px;min-height:42px}button.small{font-size:.875rem;padding:7px 11px;gap:6px}button.ico{width:36px;height:36px;color:var(--dim);flex-shrink:0}button.active,button.ico[aria-pressed=true]{color:var(--brand);background:var(--light);font-weight:600}svg{display:block;flex-shrink:0;pointer-events:none}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.4;font-weight:700;letter-spacing:-.04em}h1{font-size:clamp(1.8rem,2.65vw,2.38rem);font-family:var(--serif)}h2{font-size:1.14rem}h3{font-size:1rem}b,strong{font-weight:650}[hidden],#printView{display:none!important}.flex,.between,.end,.row{display:flex;align-items:center;gap:10px;min-width:0}.between{justify-content:space-between}.end{justify-content:flex-end}.row{flex-wrap:wrap}.grow{flex:1;min-width:0}.muted{color:var(--muted)}.dim{color:var(--dim)}.meta{font-size:.84rem;color:var(--muted);line-height:1.65}.danger,.err{color:var(--bad)!important}.cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;text-align:left}.sep{height:19px;border-left:1px solid var(--line);margin:0 5px;flex:none}#side{position:fixed;inset:0 auto 0 0;width:var(--w);display:flex;flex-direction:column;padding:0 19px 18px;background:var(--panel);border-right:1px solid var(--line);z-index:30;overflow:auto;scrollbar-width:thin;transition:transform .2s}.brand{height:94px;padding:0 10px;display:flex;align-items:center;flex:none;justify-content:space-between}button.wordmark{font:italic 700 2.13rem/1 Georgia,"Times New Roman",serif;letter-spacing:-.057em;color:var(--brand);gap:7px;transform:none!important}button.wordmark:hover{background:none}#newBtn{width:100%;height:47px;border-radius:10px;font-size:1rem;gap:9px;flex:none}nav{margin:22px 0 0;display:grid;gap:3px}.navbtn{justify-content:flex-start;width:100%;text-align:left;height:43px;flex:none;padding:0 14px;gap:13px;color:var(--dim);font-weight:500}.navbtn .n{margin-left:auto;color:var(--muted);font-size:.8rem;font-weight:400}#slist{border-top:1px solid var(--line);margin:21px 6px 26px;padding-top:23px}#slist>h3,.sideLabel{font-size:.83rem;color:var(--muted);font-weight:550;letter-spacing:-.025em;padding:0 6px 11px}.book{display:flex;align-items:center;justify-content:flex-start;gap:13px;padding:9px 6px;width:100%;text-align:left}.book b{font-size:.925rem;display:block;font-weight:550;line-height:1.6}.book span{display:block}.cover{display:block;position:relative;flex:none;overflow:hidden;box-shadow:0 2px 4px #2b312d20;isolation:isolate;background:var(--light);width:38px;aspect-ratio: .73;border-radius:2px 4px 4px 2px}.cover img{width:100%;height:100%;object-fit:cover;display:block}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0002,transparent 4%,#fff2 7%,#0001 9%,#fff0 13%);border:1px solid #0001;border-radius:inherit}.sidefoot{margin-top:auto}.sidefoot button{font-size:.91rem}.local{margin:13px 4px 0;border-top:1px solid var(--line);padding:19px 10px 3px;gap:9px;font-size:.82rem;color:var(--muted)}main{margin-left:var(--w);transition:margin-left .2s}#top{height:var(--bar);padding:0 34px 0 29px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--sub);background:var(--bg);position:sticky;top:0;z-index:10}#top .crumb{font-size:.91rem;color:var(--muted);gap:13px}.crumb strong{font-weight:550;color:var(--ink)}#save{color:var(--muted);font-size:.82rem;gap:6px;white-space:nowrap}#top .crumb .sep{margin:0 3px 0 1px}.sideHidden #side,body.focus #side{transform:translateX(-101%)}.sideHidden main,body.focus main{margin-left:0}.mobile{display:none}#screen{padding:0 var(--gutter);max-width:calc(934px + 2 * var(--gutter));margin:0 auto}.home{padding-bottom:40px}.hero{position:relative;height:clamp(173px,23.6vh,240px);display:flex;flex-direction:column;justify-content:center;isolation:isolate}.hero img{position:absolute;z-index:-1;bottom:-9px;right:-2.6%;width:64%;max-height:108%;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 32%)}.hero h1{margin:7px 0 13px;letter-spacing:-.06em;line-height:1.34}.hero p{font-size:1rem;color:var(--dim);max-width:67%;line-height:1.7;letter-spacing:-.025em}.sheet{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shade);border-radius:17px}.story{padding:21px 26px 19px;position:relative;transition:box-shadow .18s,border-color .18s}.story:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #588f750e}.story.bad{border-color:var(--bad)}.story label{font-size:1.08rem;font-weight:650}#example{font-size:.855rem;color:var(--accent);font-weight:550;gap:6px;border-radius:8px;background:color-mix(in srgb,var(--light) 64%,var(--surface));padding:7px 11px}#example:hover{background:var(--light)}#plot{resize:none;background:none;border:0;min-height:150px;height:clamp(153px,20vh,219px);padding:14px 0 6px;scrollbar-width:thin;font-size:1.065rem;line-height:1.92;color:var(--ink);letter-spacing:-.028em;word-break:normal;outline:none;caret-color:var(--accent)}#plot::placeholder{color:var(--ghost);font-size:1rem;opacity:.94}.count{color:var(--muted);font-size:.87rem;gap:6px;font-variant-numeric:tabular-nums}.count b{color:var(--ink);font-weight:550}.count.good b,.good{color:var(--accent)}.count .ring{width:17px;height:17px;border-radius:100%;margin-right:3px;position:relative;background:conic-gradient(var(--accent) var(--p),var(--sub) 0)}.ring:after{content:"";position:absolute;inset:2.5px;border-radius:50%;background:var(--surface)}#hint{font-size:.84rem;color:var(--muted);gap:6px}#hint button{font-size:inherit;color:var(--accent);text-decoration:underline}.sectionHead{margin:clamp(26px,4.5vh,48px) 0 19px}.sectionHead h2{font-size:1.12rem}.reset{color:var(--muted);font-size:.85rem;gap:5px;padding:4px 1px 4px 8px}.fieldgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.fieldgrid label,.field label,.flabel{display:block;font-size:.91rem;margin-bottom:8px;color:var(--dim);font-weight:500}.pick{position:relative;display:flex;align-items:center;color:var(--brand)}.pick select{height:51px;padding:0 33px 0 43px;font-size:.94rem;color:var(--ink);appearance:none;cursor:pointer;box-shadow:0 1px 2px #233e2e03}.pick select:hover{border-color:var(--accent)}.pick svg{position:absolute;left:15px}.pick svg:last-child{right:12px;left:auto;color:var(--dim)}.bottom{margin-top:clamp(29px,5.1vh,51px);padding:23px 0 0;border-top:1px solid var(--sub)}.more{gap:8px;color:var(--dim);font-size:.94rem;padding:10px 0}.more svg:last-child{margin-left:3px}#go{height:54px;min-width:218px;border-radius:11px;font-size:1.035rem;padding:0 27px;gap:10px}#details{margin-top:20px;grid-template-columns:repeat(2,1fr);gap:16px 20px}#details input,#details select{height:44px;font-size:.93rem}.heading{margin:48px 0 29px}.heading h1{font-size:2rem;margin-bottom:9px}.toolbar{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:thin}.tabbar{margin-bottom:26px;border-bottom:1px solid var(--line);gap:26px}.tabbar button{border-radius:0;padding:12px 2px;color:var(--muted)}.tabbar .chosen{color:var(--brand);font-weight:650;border-bottom:2px solid var(--brand)}.library{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:14px;padding-bottom:42px}.libitem{display:flex;gap:16px;align-items:center;padding:18px}.libitem .book{padding:0;flex:1;min-width:0}.libitem .cover{width:65px}.libitem .book b{font-size:1.06rem;margin-bottom:5px}.libitem .book:hover{background:none;color:var(--accent)}.libitem .actions{display:grid}#search{max-width:235px;font-size:.92rem}.empty{padding:80px 16px;grid-column:1/-1;text-align:center;color:var(--dim)}.empty svg{margin:0 auto 15px}#popup{position:fixed;z-index:55;width:220px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 35px #142b2030;max-height:90dvh;overflow:auto}#popup button{width:100%;justify-content:flex-start;font-size:.92rem;padding:10px;gap:10px}dialog{color:var(--ink);width:min(466px,93vw);margin:auto;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:25px;box-shadow:0 20px 100px #101b1433;max-height:88dvh;overflow:auto}dialog::backdrop{background:#172b2455;backdrop-filter:blur(3px)}dialog h2{font-size:1.26rem}.dialogbody{padding:17px 0;display:grid;gap:15px;line-height:1.72}.dialogbody p{color:var(--dim);font-size:.96rem}.dialogbody input,.dialogbody select,.dialogbody textarea{font-size:1rem}.dialogbody .meta{font-size:.87rem}.dialogbody hr{border:none;border-bottom:1px solid var(--line);width:100%;margin:0}#notice{position:fixed;bottom:36px;z-index:75;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:12px 20px;background:#1d372e;color:#fff;font-size:.925rem;border-radius:12px;box-shadow:0 4px 25px #152a2226;text-align:center}#busy{width:min(340px,91vw);text-align:center;padding:40px 18px}#busy svg{margin:0 auto 18px;color:var(--accent);animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.38;transform:scale(.9)}}@keyframes appear{from{opacity:.25;transform:translateY(4px)}}.home,.library,.manuscript{animation:appear .24s ease-out}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}body.edit #screen{max-width:calc(858px + 2 * var(--gutter));padding-bottom:70px}body.edit{--gutter:clamp(16px,4vw,85px)}.bookHead{display:flex;gap:13px;align-items:center;margin:3px 8px 12px}.bookHead .cover{width:47px}.chrow{width:100%;justify-content:flex-start;max-width:100%;font-size:.92rem;gap:11px;padding:13px 9px}.chrow small{font-weight:500;color:var(--muted);font-size:.82rem}.chrow.active small{color:var(--brand)}#paperBar{position:sticky;top:var(--bar);z-index:7;background:var(--bg);padding:16px 0 12px;gap:4px}#paperBar select{width:auto;appearance:auto;min-width:80px;padding:5px 3px;background:none;font-size:.91rem;border-color:transparent;color:var(--dim)}#paperBar select:last-of-type{min-width:62px}#paperBar .ico{height:34px;width:34px}.manuscript{padding:clamp(22px,4vw,67px) clamp(24px,5vw,80px);min-height:calc(100dvh - 208px);background:var(--surface);border-radius:7px}.manuscript #ctitle{font-family:var(--serif);font-size:clamp(1.38rem,2vw,1.83rem);font-weight:650;padding:5px 0;letter-spacing:-.044em;border:0;background:none;margin:7px 0 23px}#body{min-height:44vh;line-height:2;word-break:normal;overflow-wrap:anywhere;white-space:pre-wrap;caret-color:var(--brand);outline:none!important}#body p,#body div{margin:0 0 .78em}#body:empty:before{content:attr(data-ph);color:var(--ghost)}.editfoot{padding:16px 0}.artStats{background:var(--panel);padding:13px 16px;border-radius:9px;display:flex;justify-content:space-around;gap:12px;text-align:center}.artStats b{font-size:1.14rem;display:block;color:var(--brand)}#reading p{margin:1em 0;white-space:pre-wrap}#reading{font-family:var(--serif);line-height:2.04;padding:12px 0}#reading h2{margin:1.1em 0}#reading .cover{width:106px;margin:10px auto}#dlg.wide{width:min(800px,95vw);padding:26px clamp(22px,4vw,65px)}.dark .hero img{mask-image:linear-gradient(90deg,transparent,#000 38%,#000 80%,transparent),linear-gradient(180deg,transparent,#000 49%);mask-composite:intersect}@media(min-width:901px) and (max-width:1150px){:root{--w:222px;--gutter:34px}#side{padding-inline:14px}.fieldgrid{gap:10px}.pick select{padding-left:36px;padding-right:23px;font-size:.875rem}.pick svg{left:10px}.pick svg:last-child{right:7px}.hero p{font-size:.92rem}.hero img{width:61%}}@media(min-width:901px) and (max-height:770px){:root{--bar:58px}.hero{height:158px}.hero img{width:56%}.hero h1{font-size:2rem;margin:0 0 10px}.story{padding:16px 23px}#plot{min-height:128px;height:19.5vh;padding-top:12px}.sectionHead{margin:24px 0 13px}.bottom{margin-top:27px;padding-top:19px}.brand{height:77px}#slist{margin:16px 4px 15px;padding-top:17px}.book{padding-block:7px}nav{margin-top:14px}.navbtn{height:39px}.home{padding-bottom:24px}.local{padding-top:12px}}@media(max-width:900px){:root{--w:270px;--bar:60px;--gutter:5vw}.mobile{display:inline-flex}#side{transform:translateX(-101%);padding-bottom:16px}body.showSide #side{transform:none}body.showSide #shade{position:fixed;background:#162d245c;inset:0;z-index:28}main{margin-left:0}#top{padding:0 var(--gutter)}.fieldgrid{gap:12px}.pick select{padding-left:37px;padding-right:25px}.pick svg{left:10px}.pick svg:last-child{right:9px}.hero p{font-size:.94rem}.hero img{width:57%}.hero{height:176px}.brand{height:81px}.editorOpt{display:none}}@media(max-width:720px){.fieldgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 13px}#screen{padding:0 5vw}.hero{height:157px}.hero h1{font-size:1.77rem;margin:0 0 9px}.hero p{max-width:58%;font-size:.91rem}.hero img{width:62%;right:-4vw;bottom:-5px}.sectionHead{margin:24px 0 14px}.heading{margin:30px 0 20px;flex-wrap:wrap}.heading h1{font-size:1.63rem}#plot{font-size:1rem;line-height:1.8;min-height:170px;height:23vh}#example{font-size:.8rem;padding:6px 10px}.story{border-radius:14px;padding:16px 17px}.bottom{margin-top:25px;padding-top:18px}.tabbar{gap:15px}.fieldgrid label{margin-bottom:6px;font-size:.87rem}.tabbar button{font-size:.89rem}.pick select{height:47px;font-size:.905rem}#top{padding:0 14px;gap:8px}#top .crumb{gap:8px}#top .end{gap:6px}.notSm,#top .end .sep{display:none}.topTitle{max-width:45vw}.edit #save span,.edit #top .crumb .sep{display:none}.edit #top .normal{font-size:.87rem;min-height:36px;padding:0 11px}.edit #top .crumb{gap:3px}body.edit{--gutter:13px}#paperBar{padding:9px 0}#paperBar .sep{margin:0 3px}#go{min-width:170px;padding:0 18px;font-size:.97rem;height:49px}.more{font-size:.89rem;gap:6px}.home{padding-bottom:33px}#details{gap:13px}#hint,.count{font-size:.81rem}.meta{font-size:.8rem}.manuscript{padding:23px 5vw}.editfoot{align-items:flex-start;flex-wrap:wrap}}@media(max-width:510px){.hero{height:150px}.hero img{width:77%;mask-image:linear-gradient(90deg,transparent 13%,#000 57%);right:-5vw;bottom:0}.hero p{font-size:.87rem;line-height:1.7;max-width:60%}.hero h1{font-size:1.68rem}.pick select{font-size:.88rem}.crumb .notXs{display:none}.pick svg{width:17px}.tabbar{gap:18px;flex-wrap:wrap}#search{order:-1;flex:1 0 100%;max-width:100%}.local{padding-top:12px}.heading{gap:14px}.fieldgrid{gap:13px 11px}#plot::placeholder{font-size:.95rem}#save{font-size:.77rem}.story{padding:14px 15px}.topTitle{max-width:38vw}.count{gap:4px}.fieldgrid .pick svg:last-child{width:15px}.more{gap:5px}.sectionHead h2,.story label{font-size:1.05rem}}@media(max-width:360px){#go{min-width:150px;font-size:.88rem;padding:0 10px}.pick svg:first-child{display:none}.pick select{padding-left:11px}.more svg:first-child{display:none}.count .ring{display:none}}@media print{body,html{display:block!important;color:#111!important;background:white!important;font:12pt/1.9 var(--serif)}body>*{display:none!important}#printView{display:block!important}#printView h1{text-align:center;padding:15mm 0;font-size:25pt}#printView section+section{break-before:page}#printView h2{margin:2em 0 1.4em}#printView p{white-space:pre-wrap;margin:0 0 .72em;orphans:2;widows:2}#printView img{display:block;max-height:80vh;max-width:90%;margin:0 auto;break-after:page}@page{size:A4;margin:22mm}}@media(max-width:510px){.hero p{max-width:100%;font-size:.84rem}.hero p span{display:block}.hero img{mask-image:linear-gradient(90deg,transparent 16%,#000 59%)}}@media(max-width:380px){.hero p span{font-size:.79rem}.hero img{width:70%}}@media(max-width:720px){.edit #top .end{gap:3px}.edit #top .end button.ico{width:30px}.edit #top .crumb .topTitle{display:flex}.edit #top .crumb strong{font-size:.9rem}}.fieldgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.checkgroup{margin-top:20px}.checkgroup .meta{font-weight:400;margin-left:6px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{position:relative;display:inline-flex;cursor:pointer;margin:0}.chip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.chip span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--dim);font-size:.9rem;transition:background .15s,border-color .15s,color .15s}.chip:hover span{border-color:var(--accent)}.chip input:checked+span{background:var(--light);border-color:var(--brand);color:var(--brand);font-weight:600}.chip input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}.taggroup{display:flex;gap:12px;align-items:flex-start;margin-top:10px}.tagname{flex:0 0 52px;font-size:.84rem;color:var(--muted);padding-top:9px}.povpick{max-width:260px}.povpick select{height:40px;font-size:.9rem}@media(max-width:720px){.fieldgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.taggroup{flex-direction:column;gap:6px}.tagname{padding-top:0}.chip span{min-height:34px;padding:0 12px;font-size:.86rem}}.docs-links{line-height:1.9}.docs-links a{color:var(--brand);text-underline-offset:3px}#reviewDialog{width:min(1200px,96vw);max-width:100%;height:94vh;height:94dvh;max-height:100dvh;padding:0;overflow:hidden}#reviewDialog[open]{display:flex;flex-direction:column}.reviewBar{display:flex;align-items:center;gap:10px;padding:12px 18px}.reviewBar h2{margin-right:auto;font-size:1.08rem}.reviewBar label{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:.9rem}#reviewGoal{width:auto;padding:8px 10px}#reviewFrame{width:100%;min-height:0;flex:1;border:none;border-block:1px solid var(--line);background:#faf9f5}#reviewStatus{flex:1;display:grid;place-items:center;padding:20px;background:var(--bg)}#reviewDialog .meta{padding:8px 18px;color:var(--dim);font-size:.82rem}.reviewChoices label{display:flex;align-items:center;gap:10px;cursor:pointer;border-bottom:1px solid var(--sub);padding:10px 4px}.reviewChoices>label{color:var(--brand);font-weight:600}.reviewChoices input{flex:none;width:18px;height:18px;accent-color:var(--btn)}.reviewChoices small{white-space:nowrap;color:var(--muted);margin-left:auto}#reviewChoices{max-height:40dvh;overflow:auto}#top .end{flex:none}.shelfTools,.heading{flex-wrap:wrap}@media(max-width:1050px){.edit #top .notSm,.edit #top .sep,.edit #save span{display:none}.edit #top .crumb{gap:6px}}@media(max-width:720px){#reviewDialog{width:100%;height:100vh;height:100dvh;border:none;border-radius:0}.reviewBar{flex-wrap:wrap;padding:10px;gap:8px}.reviewBar label{order:3;width:100%;justify-content:space-between}.reviewBar .normal{min-height:36px;padding:0 10px;font-size:.875rem}#reviewGoal{flex:1;font-size:1rem;padding:6px}#reviewDialog .meta{padding:6px 10px;font-size:.77rem}.shelfTools .normal{font-size:.86rem;min-height:38px;padding:0 10px;gap:4px}.shelfTools{gap:6px}}@media(max-width:440px){.edit #top .normal{padding:0 7px;gap:3px}.edit #top{padding:0 8px}.edit #top .end>.ico{width:26px}.edit #top .crumb .topTitle svg{display:none}}/* 원고 분량과 사건 목록 */.expPanel{margin:18px 0 0;padding:17px 19px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.expRow,.expPresets,.expStatus{display:flex;align-items:center;flex-wrap:wrap;gap:9px 12px}.expRow label,.expLabel,#expPlan summary{font-size:.92rem;font-weight:600;color:var(--dim)}.expInput{display:flex;align-items:center;gap:6px}.expInput input{padding:6px 8px;width:88px;font-size:1rem;text-align:right;font-variant-numeric:tabular-nums}.expInput input[aria-invalid=true]{border-color:var(--bad)}#targetSize{font-size:.98rem;font-weight:650;color:var(--brand);margin-left:auto;line-height:1.6;font-variant-numeric:tabular-nums}.expPresets{margin-top:11px;gap:5px}.expPresets button{flex:1 0 52px;border-radius:8px;font-size:.85rem;min-height:34px;font-weight:550;color:var(--dim);background:var(--panel);border:1px solid transparent}.expPresets button[aria-pressed=true]{color:var(--brand);background:var(--light);border-color:var(--accent)}.expPanel p{margin:8px 0;word-break:keep-all;overflow-wrap:anywhere}.expPanel #expError{color:var(--bad)}#expPlan{border-top:1px solid var(--sub);margin-top:12px;padding-top:12px}#expPlan summary{cursor:pointer}#planCount{margin-left:6px;font-weight:400}.expLabel{display:block;margin:12px 0 6px}#scenePlan{font-size:1rem;margin-bottom:9px;line-height:1.75;min-height:110px}.expCopy,#expLimit{padding:10px 12px;border-radius:8px;background:var(--panel);color:var(--dim)}.expStatus{justify-content:space-between;padding:14px 17px;border-radius:12px;margin-bottom:14px;background:var(--light);font-size:.88rem;color:var(--brand);line-height:1.6}.expStatus p{margin:2px 0 0;color:var(--dim)}.expStatus>div{flex:1 1 300px}.expStatus button{color:var(--brand);font-weight:600}body.focus .expStatus{display:none}@media(max-width:560px){.expPanel{padding:14px}.expPresets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.expPresets button{min-height:38px}.expStatus button{width:100%}.expRow{gap:6px 9px}}@media(max-width:415px){#targetSize{margin-left:0;flex-basis:100%;font-size:.94rem}}.expWhy{margin-top:4px;color:var(--dim);font-size:.84rem;line-height:1.65}.expWhy summary{cursor:pointer}.postyContinue{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:18px auto;max-width:840px;padding-inline:8px}.postyContinue button{display:inline-flex;align-items:center;gap:7px}/* Posty 3 | Posty 2 기반 UX 집필실 · 시놉시스 스튜디오 · 세 모델 비교 · 사건 구상 · 추가 학습 */.p3Screen{padding-top:10px}.p3NavStrip{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding:10px 0 8px;border-bottom:1px solid var(--sub);margin-bottom:4px}.p3NavBtns{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.p3NavBtn{padding:8px 13px;border-radius:9px;font-size:.9rem;font-weight:550;color:var(--dim);gap:7px}.p3NavBtn.active{background:var(--light);color:var(--brand);font-weight:650}.p3NavMeta{font-size:.82rem;white-space:nowrap}.p3Header{margin:16px 0 18px;flex-wrap:wrap;gap:10px}.p3Header h1{margin-bottom:4px}.p3Badge{padding:6px 12px;border-radius:999px;background:var(--light);color:var(--brand);font-size:.83rem;font-weight:600;white-space:nowrap}.storyHead{gap:10px;flex-wrap:wrap;margin-bottom:2px}.storyTools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.storyTools .small{padding:6px 10px;font-size:.83rem;border-radius:8px}.story.dropping{border-color:var(--brand);background:color-mix(in srgb,var(--light) 34%,var(--surface));box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}#p3Plot,#ev3Plot{resize:vertical;background:none;border:0;min-height:156px;height:clamp(158px,20vh,224px);padding:13px 0 6px;font-size:1.055rem;line-height:1.9;color:var(--ink);letter-spacing:-.026em;word-break:normal;outline:none;caret-color:var(--accent);scrollbar-width:thin}#p3Plot.tall,#ev3Plot.tall{min-height:360px;height:48vh}#p3Plot::placeholder,#ev3Plot::placeholder{color:var(--ghost);font-size:.98rem;opacity:.94}.storyFoot{gap:8px 14px;flex-wrap:wrap;padding-top:4px}.p3HintRow{font-size:.84rem;color:var(--muted);gap:8px;flex-wrap:wrap}.p3SynopsisBrief{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px solid var(--sub)}.p3BriefTags{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}.p3BriefTag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:var(--panel);color:var(--dim);font-size:.8rem;line-height:1.45}.p3BriefTag.strong{background:var(--light);color:var(--brand);font-weight:600}.p3ModelGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.p3ModelCard{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;white-space:normal;gap:6px;padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shade);transition:border-color .16s,background-color .16s,box-shadow .16s}.p3ModelCard:hover{border-color:var(--accent);background:color-mix(in srgb,var(--light) 35%,var(--surface))}.p3ModelCard.active{border-color:var(--brand);background:var(--light);color:var(--ink);box-shadow:0 2px 10px color-mix(in srgb,var(--brand) 14%,transparent)}.p3ModelTop{gap:6px;width:100%}.p3ModelTop strong{font-size:.93rem;font-weight:650;color:var(--ink)}.p3ModelCard.active .p3ModelTop strong{color:var(--brand)}.p3ModelTop small{font-size:.74rem;padding:2px 7px;border-radius:999px;background:var(--panel);color:var(--dim);font-weight:550;flex:none}.p3ModelCard.active .p3ModelTop small{background:var(--surface);color:var(--brand)}.p3ModelDesc{font-size:.8rem;line-height:1.5;color:var(--muted);font-weight:400}.p3ModelCard.active .p3ModelDesc{color:var(--dim)}#p3Details{margin-top:20px;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px}#p3Details input,#p3Details select{height:44px;font-size:.93rem}#p3GoBtn{height:54px;min-width:214px;border-radius:11px;font-size:1.03rem;padding:0 26px;gap:10px}#p3TargetOut{font-size:.95rem;font-weight:650;color:var(--brand);margin-left:auto;font-variant-numeric:tabular-nums}.p3TickGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:5px;margin-top:11px}.p3Tick{min-height:33px;border-radius:8px;font-size:.82rem;font-weight:550;color:var(--dim);background:var(--panel);border:1px solid transparent;font-variant-numeric:tabular-nums}.p3Tick[aria-pressed=true]{color:var(--brand);background:var(--light);border-color:var(--accent);font-weight:650}.p3Tick.disabledTick{opacity:.38;text-decoration:line-through;cursor:not-allowed}.p3CheckRow{display:flex;align-items:flex-start;gap:9px;margin-top:13px;padding-top:12px;border-top:1px solid var(--sub);font-size:.89rem;color:var(--dim);cursor:pointer;line-height:1.55}.p3CheckRow input{width:17px;height:17px;margin-top:2px;flex:none;accent-color:var(--btn)}.p3ResultSection{margin-top:30px}.p3ViewSwitch{display:inline-flex;padding:3px;border-radius:10px;background:var(--panel);border:1px solid var(--line);gap:3px}.p3ViewSwitch button{border-radius:7px;padding:5px 11px;font-size:.83rem;color:var(--dim)}.p3ViewSwitch button.active{background:var(--surface);color:var(--brand);font-weight:650;box-shadow:var(--shade)}.p3ResultTabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.p3CompareGrid{display:grid;gap:16px;align-items:start}.p3CompareGrid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.p3CompareGrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.p3CompareGrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.p3CompareGrid.one{grid-template-columns:minmax(0,1fr)}.p3Card{padding:18px 20px;display:flex;flex-direction:column;gap:11px;min-width:0}.p3Card[data-model-card="merged"]{border-color:color-mix(in srgb,var(--brand) 42%,var(--line))}.p3CardHead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--sub)}.p3CardWorkTitle{font-size:.94rem;font-weight:650;color:var(--brand);margin:3px 0 2px}.p3AppliedBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.p3AppliedPill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:var(--light);color:var(--brand);font-size:.78rem;font-weight:600;line-height:1.45}.p3CardStat{text-align:right;font-variant-numeric:tabular-nums}.p3CardStat b{font-size:1.08rem;color:var(--brand);display:block}.p3Metrics{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.82rem;color:var(--dim);background:var(--panel);padding:9px 11px;border-radius:10px;font-variant-numeric:tabular-nums}.p3FusionBox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 11px;border-radius:10px;background:color-mix(in srgb,var(--light) 35%,var(--bg));border:1px solid color-mix(in srgb,var(--brand) 22%,var(--sub));font-size:.79rem;line-height:1.5}.p3FusionCol{display:flex;flex-direction:column;gap:3px;min-width:0}.p3FusionCol b{color:var(--brand);font-size:.8rem}.p3FusionCol span{color:var(--dim)}.p3NoticeChip{display:inline-block;padding:4px 9px;border-radius:7px;background:var(--light);color:var(--brand);font-size:.81rem;font-weight:550}.p3HoldReason{padding:9px 12px;border-radius:9px;background:color-mix(in srgb,var(--bad) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--bad) 28%,var(--line));color:var(--ink);font-size:.84rem;line-height:1.6}.p3PassBadge{display:inline-flex;align-self:flex-start;padding:4px 10px;border-radius:999px;background:var(--light);color:var(--brand);font-size:.8rem;font-weight:600}.p3PreviewText{max-height:460px;overflow:auto;white-space:pre-wrap;font-family:var(--serif);font-size:.98rem;line-height:1.92;padding:14px 16px;border-radius:11px;background:var(--bg);border:1px solid var(--sub)}.p3PreviewText.held{font-size:.91rem;background:var(--panel);max-height:280px;margin-top:8px}.p3EmptyDraft{padding:18px 14px;border-radius:10px;background:var(--panel);color:var(--muted);font-size:.88rem;text-align:center}.p3HeldBox{border-top:1px dashed var(--line);padding-top:10px;font-size:.86rem}.p3HeldBox summary{cursor:pointer;font-weight:600;color:var(--dim)}.p3CardFoot{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding-top:6px}.p3ExCard{padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin-top:12px;background:var(--bg)}.p3TableWrap{padding:18px 20px;overflow-x:auto}.p3Table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.86rem;line-height:1.55}.p3Table th,.p3Table td{padding:9px 10px;border-bottom:1px solid var(--sub);text-align:left;vertical-align:top}.p3Table th{color:var(--dim);font-weight:600;background:var(--panel);white-space:nowrap}.p3StageGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}.p3StageBox{padding:11px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--sub);display:flex;flex-direction:column;gap:4px}.p3StageBox b{font-size:.9rem;color:var(--brand)}.p3StageBox p{font-size:.79rem;line-height:1.55;margin-top:2px}.ev3Steps{display:flex;flex-direction:column;gap:12px}.ev3Step{padding:12px 14px;border-radius:11px;background:var(--bg);border:1px solid var(--sub);font-size:.9rem;line-height:1.68}.ev3Why{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}.ev3Why ul,.ev3Statements ul{margin:5px 0 0;padding-left:18px;font-size:.84rem;color:var(--dim)}.ev3Statements{margin-top:14px;padding:11px 13px;border-radius:10px;background:var(--panel);font-size:.87rem}.p3LinkBtn{color:var(--accent);text-decoration:underline;font-size:inherit;padding:0 2px}.p3StatCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.p3StatBox{padding:15px 17px;display:flex;flex-direction:column;gap:4px}.p3StatBox b{font-size:1.15rem;color:var(--brand);font-variant-numeric:tabular-nums}@media(min-width:1100px){#screen:has(.p3CompareGrid.three),#screen:has(.p3CompareGrid.four){max-width:min(1380px,96vw)}}@media(max-width:1050px){.p3StageGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:960px){.p3CompareGrid.three,.p3CompareGrid.two,.p3CompareGrid.four{grid-template-columns:minmax(0,1fr)}}@media(max-width:820px){.p3ModelGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.p3FusionBox{grid-template-columns:minmax(0,1fr)}}@media(max-width:720px){#p3Details{grid-template-columns:minmax(0,1fr)}#p3GoBtn{min-width:170px;height:49px;padding:0 18px;font-size:.97rem}}@media(max-width:560px){.p3ModelGrid,.p3StageGrid{grid-template-columns:minmax(0,1fr)}.p3Card,.p3TableWrap{padding:14px}#p3TargetOut{margin-left:0;flex-basis:100%}.p3NavMeta{display:none}.storyTools{width:100%}}
 </style>
 </head>
 <body spellcheck="false">
@@ -1996,15 +1996,18 @@ h1{max-width:680px}
 `;
 const povs=['1인칭 주인공 시점','1인칭 관찰자 시점','1인칭 전지적 시점','2인칭 시점','3인칭 관찰자 시점','전지적 작가 시점','제한된 전지적 작가 시점'];
 const styleList=['서정적','담담한','대화 중심','긴장감 있게','간결한','유머러스한'];
-const genreList=['판타지','SF','로맨스','미스터리','스릴러','공포','일상','드라마','성장','무협','역사','코미디'];
+const genreList=['판타지','이세계','SF','로맨스','추리','미스터리','스릴러','공포','학원','일상','드라마','성장','무협','역사','코미디'];
 const POSTY3_GENRES=[
-['판타지','마법,마녀,마법사,주문,요정,정령,용사,왕국,저주,봉인,차원,신화,예언,기사단,공주,왕자,마왕,엘프,드래곤,시간표에 없는,꿈속,시계탑,태엽,방호벽,공방,신비한,전생,마력,이세계,환생'],
+['판타지','마법,마녀,마법사,주문,요정,정령,용사,왕국,저주,봉인,차원,신화,예언,기사단,공주,왕자,마왕,엘프,드래곤,시간표에 없는,꿈속,시계탑,태엽,방호벽,공방,신비한,마력'],
+['이세계','이세계,전이,전생,환생,빙의,상태창,스킬,마왕군,소환진,차원문,모험가 길드,마력석,영지,공작가,황태자,성녀,던전,게이트'],
 ['SF','우주,위성,궤도,중력,인공지능,로봇,우주선,화성,행성,안드로이드,외계,관측소,복제체,복제,데이터,귀환선,탐사선,정거장,드론,산소,시뮬레이션,타임머신,신호를 기록,달 뒷면,기지,함선'],
 ['로맨스','사랑,고백,연인,결혼,짝사랑,첫사랑,설렘,데이트,이별,재회,헤어진,연애,입맞춤,옛 연인,약혼,혼인,청혼,애인,마음을 전,좋아하,설레'],
-['미스터리','실종,사건,증거,단서,시신,형사,경찰,추적,범인,추리,탐정,용의자,범죄,목격,알리바이,증언,수사,미제,의문의,흔적,정체,각인,필체,공문,설계도,원본,보관함,대조,사라진,지워진,행방,진실'],
+['추리','추리,탐정,용의자,알리바이,밀실,트릭,범인,살해,현장 검증,진술,동기,추론,사건 현장,목격자,조작,지문,혈흔,사건 수첩,형사'],
+['미스터리','실종,사건,증거,단서,시신,경찰,추적,범죄,목격,증언,수사,미제,의문의,흔적,정체,각인,필체,공문,설계도,원본,보관함,대조,사라진,지워진,행방,진실'],
 ['스릴러','쫓기,추격,납치,인질,협박,살인,테러,음모,배신,도주,잠입,폭탄,감시,함정,복수,경비대,탈출'],
 ['공포','귀신,괴담,폐가,유령,공포,소름,악몽,비명,괴물,악령,원혼,빈집,기척,빈방,섬뜩'],
-['일상','이웃,동네,할머니,가족,학교,친구,회사,직장,출근,퇴근,엄마,카페,골목,가게,시장,편의점,고양이,강아지,반려,단골,아파트'],
+['학원','학원,학교,교실,학생회,동아리,방과 후,옥상,교복,기말고사,중간고사,체육관,선도부,담임,전학생,짝꿍,아카데미,기숙사,도서부,방송부'],
+['일상','이웃,동네,할머니,가족,친구,회사,직장,출근,퇴근,엄마,카페,골목,가게,시장,편의점,고양이,강아지,반려,단골,아파트'],
 ['드라마','갈등,화해,상처,용서,시한부,장례,유품,유언장,빚,실직,이혼,간병,진단,자존심,미련,분노,연락선,우편낭,등대지기'],
 ['성장','졸업,입시,시험,사춘기,진로,실기,대회,연습,무대,전학,분교,졸업생,견습생,수습,첫 공연'],
 ['무협','강호,무림,검법,내공,문파,협객,사부,비급,고수,무공,객잔,장문인,비무'],
@@ -2024,6 +2027,198 @@ if(c)n+=(w.length>=3?2:1)*Math.min(2,c)
 if(n>top){top=n;best=name}
 }
 return top>=1?best:'일상'
+}
+const POSTY3_GENRE_PROFILES={
+'판타지':{
+spaces:['봉인된 석실 앞','고대 회랑','종탑 계단 위','마법 공방 안쪽','성채 경계석 앞'],
+fixture:'성채 석문',lightProp:'마법진 등불',toolProp:'수정 등불',stakeTerm:'봉인 붕괴',
+ambient:['희미한 마력 잔광이 회랑 돌바닥을 적셨다','오래된 석벽 틈으로 서늘한 바람이 스며들었다','은은한 종소리가 아치 천장 아래로 퍼져 나갔다'],
+askP:'봉인 각인의 결이 처음과 달라졌습니다',askC:'봉인 각인의 결이 처음과 달라졌어',
+replyP:'고대 주술 흔적부터 함께 확인하겠습니다',replyC:'고대 주술 흔적부터 함께 확인하자',
+anchorWords:['빛','어둠','바람','그림자','기억','약속'],featPos:[17,40,46,60,80],eventPos:[0,2,5]
+},
+'이세계':{
+spaces:['소환진 회랑','모험가 길드 접수대','차원 관문 앞','영주관 서고','마력석 보관실'],
+fixture:'차원 관문',lightProp:'마력석 표시등',toolProp:'마력 감지기',stakeTerm:'귀환 경로 단절',
+ambient:['낯선 세계의 푸른 박명이 창살 너머로 밀려들었다','공기 중에 감도는 마력 입자가 손등을 간질였다','소환진 가장자리에서 미세한 공명음이 울렸다'],
+askP:'상태 기록과 차원 표식이 어긋났습니다',askC:'상태 기록과 차원 표식이 어긋났어',
+replyP:'길드 등록부와 차원문 조건부터 맞춰 보겠습니다',replyC:'길드 등록부와 차원문 조건부터 맞춰 보자',
+anchorWords:['세계','빛','바람','길','기억','시간'],featPos:[17,40,59,60,75],eventPos:[0,2,4,7]
+},
+'SF':{
+spaces:['관측 콘솔 앞','에어록 연결 통로','보조 격납고 입구','통신 중계실','비상 배관 구역'],
+fixture:'격납고 철문',lightProp:'제어반 표시등',toolProp:'휴대용 스캐너',stakeTerm:'기지 시스템 정지',
+ambient:['저주파 기계음이 금속 통로 벽면을 타고 울렸다','푸른 계기판 불빛이 어두운 격벽에 길게 비쳤다','차갑게 순환하는 인공 공기가 목덜미를 스쳤다'],
+askP:'계측 로그와 보안 코드가 맞지 않습니다',askC:'계측 로그와 보안 코드가 안 맞아',
+replyP:'비상 단말기 기록부터 교차 검증하겠습니다',replyC:'비상 단말기 기록부터 교차 검증하자',
+anchorWords:['빛','어둠','진동','소음','신호','시간'],featPos:[17,41,61,78,82],eventPos:[0,2,5]
+},
+'로맨스':{
+spaces:['불 켜진 창가','바람이 잦아든 방파제','나무 탁자 맞은편','가로등 아래 골목','조용한 카페 구석'],
+fixture:'유리 테라스 문',lightProp:'창가 노란 조명',toolProp:'작은 손수건',stakeTerm:'엇갈린 마음의 거리',
+ambient:['따뜻한 노을빛이 창틀 모서리에 길게 머물렀다','잔잔한 저녁 바람이 두 사람 사이의 정적을 흔들었다','은은한 커피 향과 낮은 숨결이 탁자 위에 겹쳤다'],
+askP:'그날 남긴 말의 진짜 뜻을 알고 싶습니다',askC:'그날 남긴 말의 진짜 뜻을 알고 싶어',
+replyP:'더 이상 마음을 숨긴 채 지나치지 않겠습니다',replyC:'더 이상 마음을 숨긴 채 지나치지 말자',
+anchorWords:['온기','햇살','향기','숨결','노을','기억'],featPos:[13,18,54,58,59],eventPos:[1,6,4]
+},
+'추리':{
+spaces:['밀실 사건 현장','증거 보관대 앞','탐정 사무소 탁자','목격자 진술실','사건 기록 서가'],
+fixture:'밀실 잠금문',lightProp:'탁상 스탠드',toolProp:'확대경',stakeTerm:'진범 도주와 알리바이 조작',
+ambient:['사건 현장의 정적이 모순된 시간표 위로 무겁게 가라앉았다','탁상 스탠드 불빛이 지문과 발자국 흔적을 또렷하게 비췄다','차가운 공기 속에서 단서 조각들이 하나씩 자리를 찾았다'],
+askP:'알리바이 시각과 현장 흔적이 정면으로 모순됩니다',askC:'알리바이 시각이랑 현장 흔적이 정면으로 모순돼',
+replyP:'목격자 진술과 동선을 초 단위로 대조하겠습니다',replyC:'목격자 진술이랑 동선을 초 단위로 대조하자',
+anchorWords:['정적','그림자','침묵','흔적','긴장','시간'],featPos:[70,78,80,82,85],eventPos:[2,3,5]
+},
+'미스터리':{
+spaces:['보관 서가 앞','출입 기록 창구','복도 모퉁이','점검 계단 아래','안쪽 열람대'],
+fixture:'보관 서가 문',lightProp:'보관대 표시등',toolProp:'손전등',stakeTerm:'기록 훼손과 진상 은폐',
+ambient:['묵직한 먼지 냄새와 낯선 침묵이 서가 사이를 채웠다','반쯤 가려진 불빛 아래로 설명되지 않은 흔적이 드러났다','복도 끝에서 들려온 희미한 기척이 발걸음을 세웠다'],
+askP:'설명과 실제 기록 사이의 빈틈이 너무 큽니다',askC:'설명과 실제 기록 사이의 빈틈이 너무 커',
+replyP:'사라진 행적부터 차례대로 짚어 보겠습니다',replyC:'사라진 행적부터 차례대로 짚어 보자',
+anchorWords:['안개','그림자','침묵','먼지','기척','어둠'],featPos:[57,80,81,82,86],eventPos:[0,2,3]
+},
+'스릴러':{
+spaces:['통제 구역 입구','비상 계단참','감시 사각지대','잠긴 철문 앞','지하 하부 통로'],
+fixture:'통제 철문',lightProp:'비상 경보등',toolProp:'전술 라이트',stakeTerm:'추격망 노출과 치명적 사고',
+ambient:['붉은 비상등이 좁은 통로 바닥에 날카로운 그림자를 드리웠다','등 뒤에서 다가오는 발소리가 숨통을 바짝 조여 왔다','차가운 쇠 냄새가 감도는 복도에 팽팽한 경계심이 감돌았다'],
+askP:'감시망이 닫히기 전에 빠져나가야 합니다',askC:'감시망이 닫히기 전에 빠져나가야 해',
+replyP:'함정 위치를 확인하고 즉시 우회로를 열겠습니다',replyC:'함정 위치를 확인하고 바로 우회로를 열자',
+anchorWords:['긴장','어둠','그림자','진동','냉기','기척'],featPos:[60,61,62,64,66],eventPos:[0,4,5,7]
+},
+'공포':{
+spaces:['불 꺼진 폐가 현관','축축한 지하 계단','빈방 문턱 앞','어두운 복도 끝','금 간 거울 앞'],
+fixture:'낡은 목문',lightProp:'깜박이는 형광등',toolProp:'희미한 손전등',stakeTerm:'설명할 수 없는 저주와 고립',
+ambient:['축축한 한기가 발목부터 등줄기까지 서늘하게 기어올랐다','깜박이던 형광등이 꺼질 때마다 벽면 그림자가 미세하게 흔들렸다','아무도 없는 안쪽 방에서 나직한 기척이 벽을 타고 스며들었다'],
+askP:'방금 문 너머에서 낯선 기척이 들렸습니다',askC:'방금 문 너머에서 이상한 기척이 들렸어',
+replyP:'빛이 꺼지기 전에 이곳 단서부터 챙기겠습니다',replyC:'빛이 꺼지기 전에 여기 단서부터 챙기자',
+anchorWords:['어둠','한기','냉기','그림자','침묵','기척'],featPos:[41,45,51,63,66],eventPos:[0,2,7]
+},
+'학원':{
+spaces:['방과 후 빈 교실','학생회실 탁자 앞','학교 옥상 철문 앞','도서부 서가 사이','본관 복도 창가'],
+fixture:'옥상 철문',lightProp:'교실 복도등',toolProp:'스마트폰 불빛',stakeTerm:'징계와 동아리 존속 위기',
+ambient:['방과 후 석양이 교실 창문 너머로 길게 기울어 들었다','텅 빈 복도 끝에 운동장 함성과 분필 먼지 냄새가 남았다','교복 소매 위로 서늘한 저녁 바람이 스쳐 지나갔다'],
+askP:'학생회 기록부와 방과 후 일정이 엇갈렸습니다',askC:'학생회 기록부랑 방과 후 일정이 엇갈렸어',
+replyP:'선도부 점검이 끝나기 전에 동아리실부터 확인하겠습니다',replyC:'선도부 점검 끝나기 전에 동아리실부터 확인하자',
+anchorWords:['햇살','노을','바람','창가','기억','목소리'],featPos:[13,54,58,59,75],eventPos:[1,6,4]
+},
+'일상':{
+spaces:['문 열린 동네 가게','복도 끝 창가','작은 식탁 앞','골목 입구 계단','안쪽 작업대'],
+fixture:'현관 미닫이문',lightProp:'식탁 위 전등',toolProp:'휴대폰 불빛',stakeTerm:'소중한 약속 어긋남',
+ambient:['익숙한 골목의 저녁 냄새가 열린 창문 틈으로 들어왔다','잔잔한 생활 소음이 잦아들며 방 안에 고요한 온기가 번졌다','식탁 위에 놓인 찻잔에서 옅은 김이 느리게 피어올랐다'],
+askP:'평소와 다른 작은 변화가 계속 마음에 걸렸습니다',askC:'평소와 다른 작은 변화가 계속 마음에 걸렸어',
+replyP:'혼자 끙끙대지 말고 함께 정리해 보겠습니다',replyC:'혼자 끙끙대지 말고 같이 정리해 보자',
+anchorWords:['온기','햇살','바람','향기','숨결','먼지'],featPos:[13,17,45,55,74],eventPos:[1,6,5]
+},
+'드라마':{
+spaces:['조용한 대기실','문턱 앞 복도','창빛이 드는 탁자','계단 아래 마당','정리되지 않은 서랍 앞'],
+fixture:'대기실 문',lightProp:'창가 스탠드',toolProp:'작은 메모장',stakeTerm:'되돌릴 수 없는 관계의 균열',
+ambient:['오래 묵은 침묵이 탁자 양편에 무겁게 내려앉았다','창문 틈으로 들어온 흐린 빛이 두 사람의 굳은 표정을 비췄다','낮은 한숨 소리가 좁은 실내 공기를 천천히 흔들었다'],
+askP:'지금까지 감춰 둔 속사정을 꺼내야 할 때입니다',askC:'지금까지 감춰 둔 속사정을 이제는 꺼내야 해',
+replyP:'상처를 덮어 두기만 해서는 아무것도 풀리지 않습니다',replyC:'상처를 덮어 두기만 해서는 아무것도 안 풀려',
+anchorWords:['침묵','그늘','숨결','여명','잔향','기억'],featPos:[18,53,56,58,73],eventPos:[1,3,4,6]
+},
+'성장':{
+spaces:['불 켜진 연습실','무대 뒤편 통로','시험장 복도 끝','옥상 난간 앞','동아리 준비실'],
+fixture:'연습실 문',lightProp:'무대 조명등',toolProp:'연습 수첩',stakeTerm:'오래 준비한 기회의 좌절',
+ambient:['땀 냄새가 밴 연습실 바닥 위로 새벽빛이 천천히 스며들었다','손끝에 남은 긴장과 기대가 숨결마다 또렷하게 되살아났다','텅 빈 무대 쪽에서 울린 메아리가 망설이던 발걸음을 깨웠다'],
+askP:'여기서 물러서면 그동안 쌓아 온 시간이 무너집니다',askC:'여기서 물러서면 그동안 쌓아 온 시간이 무너져',
+replyP:'서툴더라도 직접 부딪쳐 보겠습니다',replyC:'서툴더라도 직접 부딪쳐 보자',
+anchorWords:['새벽','여명','햇살','숨결','메아리','바람'],featPos:[18,50,58,59,75],eventPos:[2,4,5]
+},
+'무협':{
+spaces:['전각 대문 앞','객잔 이층 난간','문파 서고 안쪽','연무장 석단 위','대나무 숲 오솔길'],
+fixture:'전각 대문',lightProp:'전각 초롱불',toolProp:'화절자 불씨',stakeTerm:'문파 규율 위반과 강호 분쟁',
+ambient:['서늘한 밤바람이 처마 끝 풍경을 맑게 울렸다','초롱불이 흔들리며 연무장 돌바닥 위로 길게 그림자를 뻗었다','숨결을 가다듬는 사이 대숲 너머로 날카로운 기척이 스쳤다'],
+askP:'강호의 약조와 비급 행방이 어긋나 있습니다',askC:'강호의 약조와 비급 행방이 어긋나 있어',
+replyP:'문파의 명예를 걸고 진위를 가리겠습니다',replyC:'문파의 명예를 걸고 진위를 가리자',
+anchorWords:['바람','어둠','그림자','기척','냉기','정적'],featPos:[19,60,64,75,77],eventPos:[0,4,5,7]
+},
+'역사':{
+spaces:['궁궐 협문 앞','관아 서고 안쪽','성곽 망루 아래','기와집 사랑채','나루터 선착장'],
+fixture:'궁궐 협문',lightProp:'처마 등롱',toolProp:'호롱불',stakeTerm:'조정 문책과 백성의 피해',
+ambient:['새벽안개가 기와지붕 너머로 묵직하게 내려앉았다','등롱 불빛 아래 오래된 한지 장부의 먹향이 은은하게 퍼졌다','성문 쪽에서 울린 북소리가 고요한 새벽 공기를 갈랐다'],
+askP:'관아 장부와 실제 보고가 서로 어긋나 있습니다',askC:'관아 장부와 실제 보고가 서로 어긋나 있어',
+replyP:'날이 밝기 전에 전말을 바로잡겠습니다',replyC:'날이 밝기 전에 전말을 바로잡자',
+anchorWords:['안개','새벽','어둠','바람','냄새','침묵'],featPos:[17,40,61,73,82],eventPos:[0,2,3,4]
+},
+'코미디':{
+spaces:['복도 모퉁이 휴게실','소동이 난 로비','엉망이 된 창고 앞','북적이는 광장 한켠','비좁은 사무실 구석'],
+fixture:'복도 여닫이문',lightProp:'천장 알림등',toolProp:'만능 수첩',stakeTerm:'대형 소동과 체면 구김',
+ambient:['어수선한 발소리와 헛기침이 복도 끝까지 우스꽝스럽게 울렸다','묘하게 비뚤어진 안내판 아래서 난감한 정적이 번졌다','엉뚱한 타이밍에 울린 알림음이 두 사람의 표정을 동시에 굳혔다'],
+askP:'이 황당한 오해를 빨리 풀지 않으면 일이 걷잡을 수 없이 커집니다',askC:'이 황당한 오해를 빨리 안 풀면 일이 걷잡을 수 없이 커져',
+replyP:'웃을 일은 아니지만 꼬인 매듭부터 수습하겠습니다',replyC:'웃을 일은 아닌데 꼬인 매듭부터 수습하자',
+anchorWords:['소음','바람','햇살','기척','잔향','불빛'],featPos:[13,16,30,65,69],eventPos:[1,6,7]
+}
+};
+const POSTY3_STYLE_PROFILES={
+'서정적':{
+dialogueDelta:-0.02,sensoryDelta:0.16,actionDelta:-0.04,concise:false,
+featPos:[17,40,41,45,46,53,54,89],featNeg:[20,62],
+tfWords:['빛','바람','노을','그림자','온기','숨결','잔향','새벽']
+},
+'담담한':{
+dialogueDelta:-0.05,sensoryDelta:0.0,actionDelta:0.02,concise:false,
+featPos:[18,19,21,63,70,74],featNeg:[3,6,62,65],
+tfWords:['침묵','정적','시간','자리','시선','사실']
+},
+'대화 중심':{
+dialogueDelta:0.18,sensoryDelta:-0.06,actionDelta:-0.02,concise:false,
+featPos:[13,14,16,30,32,33,38,39],featNeg:[10,22],
+tfWords:['말','목소리','대답','질문','표정','시선']
+},
+'긴장감 있게':{
+dialogueDelta:0.02,sensoryDelta:0.02,actionDelta:0.15,concise:false,
+featPos:[9,23,60,61,62,64,65,66],featNeg:[55,69],
+tfWords:['긴장','순간','기척','시간','어둠','진동']
+},
+'간결한':{
+dialogueDelta:-0.02,sensoryDelta:-0.08,actionDelta:0.10,concise:true,
+featPos:[9,19,20,21,23],featNeg:[8,10,22,25],
+tfWords:['문','손','눈','발','빛','소리']
+},
+'유머러스한':{
+dialogueDelta:0.10,sensoryDelta:-0.02,actionDelta:0.04,concise:false,
+featPos:[13,16,30,36,65,69],featNeg:[51,53,60],
+tfWords:['웃음','표정','목소리','눈빛','기척','바람']
+}
+};
+function resolveActiveGenres3(options,cleanPlotText=''){
+const explicit=(Array.isArray(options?.genres)?options.genres:[]).filter(g=>genreList.includes(g));
+if(explicit.length)return [...new Set(explicit)];
+return [genreOf(cleanPlotText)]
+}
+function extractTitleMotifs3(titleText=''){
+const clean=String(titleText||'').normalize('NFC').trim();
+if(!clean)return [];
+const stop=new Set(['이야기','소설','초안','기록','사건','비밀','기억','하루','오늘','내일','우리','당신','그날','마지막','새로운','작은','푸른','붉은','검은','하얀']);
+const out=[];
+for(const raw of (clean.match(/[가-힣]{2,7}/gu)||[])){
+const stem=raw.replace(/(?:에서의|으로의|에서|으로|에는|까지|부터|은|는|이|가|을|를|의|에|로|과|와|도)$/u,'');
+if(stem.length<2||stop.has(stem))continue;
+if(/(?:하는|되는|했던|있는|없는|이다|였다|했다|한다)$/.test(stem))continue;
+if(!out.includes(stem))out.push(stem);
+if(out.length>=3)break
+}
+return out
+}
+function computeOptionWorkAffinity3(workDist,sBase,activeGenres=[],activeStyles=[]){
+if(!workDist)return 0;
+const inv255=1/255;
+let score=0,terms=0;
+for(const g of activeGenres){
+const gp=POSTY3_GENRE_PROFILES[g];
+if(!gp)continue;
+for(const k of gp.featPos){score+=(workDist[sBase+k]*inv255);terms++}
+for(const ev of gp.eventPos){score+=(workDist[sBase+110+ev]*inv255)*1.2;terms++}
+}
+for(const st of activeStyles){
+const sp=POSTY3_STYLE_PROFILES[st];
+if(!sp)continue;
+for(const k of sp.featPos){score+=(workDist[sBase+k]*inv255)*1.1;terms++}
+for(const k of sp.featNeg){score-=(workDist[sBase+k]*inv255)*0.65;terms++}
+}
+if(!terms)return 0;
+return Math.max(-0.5,Math.min(0.85,score/terms))
 }
 const POSTY3_THEMES=[
 [1,'이세계·작품 속 삶',25,'주요 인물이 다른 세계나 소설·게임 안으로 들어가 그곳에서 살거나 귀환을 모색한다.'],
@@ -2507,15 +2702,11 @@ const EV3_ITEM_PATTERNS=[
 /(?:([가-힣]{1,8}) +)?(설계도 원본|도면 원본|원본|부본|사본|도면|설계도|보수 신청서|신청서|허가서|출입 대장|대장|기록부|종탑 열쇠|열쇠|봉투|지도|수첩|보관함|우편낭|상자|태엽|인장|출입증|승차권|엽서|신호|좌표|귀환선|산소|일지|장부|무전기|회중시계|사진|편지|계약서|암호|발광핵)/gu,
 /([가-힣]{2,10})(?:을|를) *(?:가지고|쥐고|소지하|보유하|들고|가져갔|가져가|챙겼|꺼냈|받았|건네받았|건넸|넘겼|돌려줬|맡겼|감춘|숨긴|요청|원했|찾으려|대조하려|확인하려|모은|기록하|풀어|뒤집어)/gu
 ];
-const EV3_DOMAIN_SPACES={
-'미스터리':['보관 서가 앞','출입 기록 창구','복도 모퉁이','점검 계단 아래','안쪽 열람대'],
-'스릴러':['통제 구역 입구','비상 계단참','감시 사각지대','잠긴 철문 앞','하부 통로'],
-'SF':['관측 콘솔 앞','에어록 연결 통로','보조 격납고 입구','통신 중계실','비상 배관 구역'],
-'판타지':['안개 낀 승강장','봉인된 석실 앞','오래된 회랑','종탑 계단 위','경계석 앞'],
-'로맨스':['불 켜진 창가','바람이 잦아든 방파제','나무 탁자 맞은편','우편 분류대 옆','언덕길 끝'],
-'드라마':['조용한 대기실','문턱 앞 복도','창빛이 드는 탁자','계단 아래 마당','정리되지 않은 서랍 앞'],
-'일상':['문 열린 사무실','복도 끝 창가','작은 탁자 앞','입구 계단','안쪽 작업대']
-};
+const EV3_DOMAIN_SPACES=Object.fromEntries(
+Object.entries(typeof POSTY3_GENRE_PROFILES==='object'&&POSTY3_GENRE_PROFILES?POSTY3_GENRE_PROFILES:{})
+.map(([k,v])=>[k,v.spaces])
+);
+if(!EV3_DOMAIN_SPACES['일상'])EV3_DOMAIN_SPACES['일상']=['문 열린 사무실','복도 끝 창가','작은 탁자 앞','입구 계단','안쪽 작업대'];
 const EV3_ATMOS_BY_STAGE=[
 [
 ['차분히 가라앉은 공기','낮게 깔린 빛','미세하게 어긋난 정적'],
@@ -2731,7 +2922,7 @@ if(!keepSet.has(cn))aliasMap.delete(al)
 }
 return {items:canonical,aliasMap}
 }
-function extractPlaces3(clean,sentences,genre,characters=[]){
+function extractPlaces3(clean,sentences,genreOrList,characters=[],forceGenreSpaces=false){
 const places=[];
 const charSet=new Set(characters);
 const addPlace=p=>{
@@ -2741,18 +2932,41 @@ if(EV3_ABSTRACT_NON_PLACES.has(v)||EV3_CONTAINER_NON_PLACES.test(v)||charSet.has
 if(/^(?:그곳|이곳|저곳|여기|거기|어디|자신|상대|모두|하루|내일|오늘)$/.test(v))return;
 if(!places.some(x=>x===v||x.includes(v)||v.includes(x)))places.push(v);
 };
-const knownPlaces=['산골 기차역','기차역','지하철역','정류장','우체국','등대','관측소','정착촌','정거장','탐사선','우주선','연구소','재래시장','편의점','카페','아파트','경비실','옥상','학교','교실','병원','방송국','창고','사무실','공방','도서관','시계탑','기록실','선착장','종탑'];
+const knownPlaces=['산골 기차역','기차역','지하철역','정류장','우체국','등대','관측소','정착촌','정거장','탐사선','우주선','연구소','재래시장','편의점','카페','아파트','경비실','옥상','학교','교실','학생회실','동아리실','도서실','기숙사','병원','방송국','창고','사무실','공방','도서관','시계탑','기록실','선착장','종탑','던전','길드','영주관','궁궐','객잔'];
 for(const w of knownPlaces)if(clean.includes(w))addPlace(w);
 for(const sent of sentences){
 if(places.length>=12)break;
-for(const m of sent.matchAll(/([가-힣]{1,6}(?:실|소|장|탑|교|다리|부두|창고|방|국|역|선|기지|등대|마을|섬|광장|복도|서고|공방|관측소))(?:에서|으로|로|에|의|을|를| +아래| +앞| +뒤)/gu)){
+for(const m of sent.matchAll(/([가-힣]{1,6}(?:실|소|장|탑|교|다리|부두|창고|방|국|역|선|기지|등대|마을|섬|광장|복도|서고|공방|관측소|회랑|관문|성채|궁궐|객잔))(?:에서|으로|로|에|의|을|를| +아래| +앞| +뒤)/gu)){
 addPlace(m[1]);
 if(places.length>=12)break
 }
 }
-const extras=EV3_DOMAIN_SPACES[genre]||EV3_DOMAIN_SPACES['일상'];
-for(const ex of extras){
-if(places.length>=5)break;
+const genreListArr=Array.isArray(genreOrList)&&genreOrList.length?genreOrList:[genreOrList||'일상'];
+const genreSpaces=[];
+for(const g of genreListArr){
+const sp=EV3_DOMAIN_SPACES[g]||EV3_DOMAIN_SPACES['일상'];
+for(const s of sp)if(!genreSpaces.includes(s))genreSpaces.push(s)
+}
+if(forceGenreSpaces&&genreSpaces.length){
+const injected=[];
+for(const g of genreListArr){
+const sp=EV3_DOMAIN_SPACES[g]||[];
+for(const s of sp){
+if(!places.some(x=>x===s||x.includes(s)||s.includes(x))&&!injected.includes(s)){
+injected.push(s);
+break
+}
+}
+}
+for(const s of genreSpaces){
+if(injected.length>=2)break;
+if(!places.some(x=>x===s||x.includes(s)||s.includes(x))&&!injected.includes(s))injected.push(s)
+}
+if(places.length)places.splice(1,0,...injected);
+else places.push(...injected)
+}
+for(const ex of genreSpaces){
+if(places.length>=6)break;
 addPlace(ex)
 }
 if(!places.length)places.push('현장','안쪽 기록대','복도 창가');
@@ -2793,7 +3007,7 @@ if(!subject&&/(?:그가|그녀가|그는|그녀는)/.test(unquoted)&&lastActor)s
 if(!subject&&characters.length===1)subject=characters[0];
 return {subject,target}
 }
-function parseEventWorld3(plot,seed=1){
+function parseEventWorld3(plot,seed=1,rawOptions=null){
 const clean=cleanPlot(plot);
 const nPlot=chars(clean);
 if(!clean||!/[\p{L}\p{N}]/u.test(clean))
@@ -2802,10 +3016,13 @@ if(nPlot>POSTY3_SYNOPSIS_MAX)
 throw Error('시놉시스는 최대 20만자(200,000자)까지 입력할 수 있습니다.');
 const rawSentences=segment(clean).map(s=>s.trim()).filter(Boolean);
 const clauses=rawSentences.flatMap(s=>s.split(/(?<=(?:하지만|는데|으나|지만|자|고)),?\s+(?=[가-힣]{2,6}(?:은|는|이|가)\s)/u).map(x=>x.trim()).filter(Boolean));
-const genre=typeof genreOf==='function'?genreOf(clean):'드라마';
+const explicitGenresList=(Array.isArray(rawOptions?.genres)?rawOptions.genres:[]).filter(g=>typeof genreList!=='undefined'&&genreList.includes(g));
+const explicitGenres=explicitGenresList.length>0;
+const activeGenres=explicitGenres?[...new Set(explicitGenresList)]:[typeof genreOf==='function'?genreOf(clean):'드라마'];
+const genre=activeGenres[0];
 const {characters,roleMap,ambiguities}=detectCharactersAndAmbiguities3(rawSentences);
 const {items,aliasMap}=extractItems3(rawSentences,characters);
-const places=extractPlaces3(clean,rawSentences,genre,characters);
+const places=extractPlaces3(clean,rawSentences,activeGenres,characters,explicitGenres);
 const deadlineM=clean.match(/(마지막 *(?:밤|배|열차|기회|날)|남은 *[가-힣]+은 *[가-힣0-9]+뿐|내일 *(?:출발|출항|아침)?|출항할 *때|사라지기 *전|시한|자정 *전|새벽 *전)/u);
 const deadline=deadlineM?deadlineM[1]:'';
 const profiles=new Map();
@@ -3091,16 +3308,34 @@ const f=extractFactsFromSents(slice.length?slice:rawSentences);
 return {stage:stg,label,...f}
 });
 const globalFact=extractFactsFromSents(rawSentences);
+const titleMotifs=typeof extractTitleMotifs3==='function'?extractTitleMotifs3(rawOptions?.title||''):[];
+const mergedGlobalKws=[...new Set([...titleMotifs,...(globalFact.keywords||[])])].slice(0,12);
 const synopsisFacts={
-stageDetails,
-keywords:globalFact.keywords,
+stageDetails:stageDetails.map(sd=>({...sd,keywords:[...new Set([...titleMotifs,...(sd.keywords||[])])].slice(0,10)})),
+keywords:mergedGlobalKws,
 timeExprs:globalFact.timeExprs,
 obstacleTerms:globalFact.obstacleTerms
 };
-return {
+const finalSynopsisClause=rawSentences.at(-1)||'';
+const endingTailText=rawSentences.slice(-2).join(' ');
+const endingFacts=[];
+for(const rawW of (endingTailText.match(/[가-힣]{2,7}/gu)||[])){
+const stem=rawW.replace(/(?:에게서|한테서|로부터|에서는|으로는|에서|으로|에는|까지|부터|은|는|이|가|을|를|의|에|로|과|와|도)$/u,'');
+if(stem.length<2||EV3_STOP_NAMES.has(stem)||isVerbOrPredicateToken3(stem))continue;
+if(/(?:했다|한다|한다며|하려|하려고|한다|였다|이다|있었|없었|못했|않았|되어|되며|하고|하며)$/.test(stem))continue;
+if(!endingFacts.includes(stem))endingFacts.push(stem);
+if(endingFacts.length>=4)break
+}
+const worldOut={
 plot:clean,
 synopsisChars:nPlot,
 genre,
+activeGenres,
+explicitGenres,
+titleMotifs,
+finalSynopsisClause,
+endingFacts,
+explicitLead:'',
 deadline,
 places,
 seed:Math.max(1,Math.trunc(Number(seed)||1)),
@@ -3117,7 +3352,54 @@ stageOutline,
 synopsisFacts,
 ambiguities,
 globalUnknowns:[...new Set(globalUnknowns)]
+};
+const leadOpt=typeof rawOptions?.lead==='string'?rawOptions.lead.trim():'';
+if(leadOpt){
+applyLeadOverride3(worldOut,leadOpt)
 }
+return worldOut
+}
+function applyLeadOverride3(world,leadOpt){
+const name=String(leadOpt||'').trim();
+if(!name||!world||!Array.isArray(world.characters))return;
+world.explicitLead=name;
+const existingIdx=world.characters.findIndex(c=>c.name===name);
+if(existingIdx>0){
+const [found]=world.characters.splice(existingIdx,1);
+world.characters.unshift(found);
+return
+}
+if(existingIdx===0)return;
+const c0=world.characters[0];
+if(c0&&(c0.name==='주인공'||EV3_ROLE_NOUNS.includes(c0.name))){
+const oldName=c0.name;
+c0.role=c0.role||(oldName!=='주인공'?oldName:'');
+c0.name=name;
+for(const k of Object.keys(world.holders||{}))if(world.holders[k]===oldName)world.holders[k]=name;
+for(const k of Object.keys(world.owners||{}))if(world.owners[k]===oldName)world.owners[k]=name;
+for(const act of world.priorActions||[]){
+if(act.actor===oldName)act.actor=name;
+if(act.target===oldName)act.target=name
+}
+for(const st of world.statements||[]){
+if(st.speaker===oldName)st.speaker=name;
+if(st.target===oldName)st.target=name
+}
+return
+}
+world.characters.unshift({
+name,
+role:'',
+polite:false,
+location:world.places?.[0]||'현장',
+possessions:[],
+needs:[`${world.items?.[0]||'핵심 단서'} 확인 및 갈등 해결`],
+desires:[`${world.items?.[0]||'핵심 단서'} 확인 및 갈등 해결`],
+permitted:[],
+prohibited:[],
+knownFacts:[],
+unknowns:[]
+})
 }
 function cloneSimState3(world,removedActionId=null){
 const holders=new Map(Object.entries(world.holders||{}));
@@ -3261,7 +3543,7 @@ const secondaryItem=items[1]||primaryItem;
 const places=world.places.length?world.places:['현장','안쪽 기록대'];
 const holder=sim.holders.get(primaryItem)||'';
 const initHolder=holder&&holder!=='보관소'?holder:lead;
-const seeker=charsList.find(c=>c!==initHolder)||second;
+const seeker=(world.explicitLead&&world.explicitLead!==initHolder)?world.explicitLead:(charsList.find(c=>c!==initHolder)||second);
 const hasTakeOut=world.priorActions.some(a=>a.type==='take_out');
 const hasStatement=world.statements.length>0;
 const cands=[];
@@ -3629,10 +3911,22 @@ seed,
 branches:verifiedBranches
 }
 }
+function resolvePovMode3(pov='제한된 전지적 작가 시점'){
+const p=String(pov||'');
+if(p.includes('1인칭 관찰자'))return '1p_observer';
+if(p.includes('1인칭 전지적'))return '1p_omni';
+if(p.includes('1인칭'))return '1p_lead';
+if(p.includes('2인칭'))return '2p';
+if(p.includes('3인칭 관찰자'))return '3p_observer';
+if(p.includes('제한된 전지적'))return '3p_limited';
+if(p.includes('전지적'))return '3p_omni';
+return '3p_limited'
+}
 function ev3FormatActor(name,lead,pov){
+const pm=resolvePovMode3(pov);
 if(name===lead){
-if(pov.includes('1인칭'))return {S:'나는',I:'내가',O:'나를',D:'내게',P:'내',W:'나와',N:'나',is1p:true};
-if(pov.includes('2인칭'))return {S:'당신은',I:'당신이',O:'당신을',D:'당신에게',P:'당신의',W:'당신과',N:'당신',is1p:false};
+if(pm==='1p_lead'||pm==='1p_omni')return {S:'나는',I:'내가',O:'나를',D:'내게',P:'내',W:'나와',N:'나',is1p:true};
+if(pm==='2p')return {S:'당신은',I:'당신이',O:'당신을',D:'당신에게',P:'당신의',W:'당신과',N:'당신',is1p:false};
 }
 return {
 S:jo(name,'은'),
@@ -3657,8 +3951,9 @@ if(!usedSet.has(v)){usedSet.add(v);return v}
 return arr[start]
 }
 function realizeCausalScene3(world,sim,step,sceneMeta,rng,usedAtoms){
-const {lead,pov,stage,sceneIndex,wantDialogue,wantRich}=sceneMeta;
-const outer=pov.includes('관찰자');
+const {lead,pov,stage,sceneIndex,wantDialogue,wantRich,styles=[],ending='여운',isFinal=false}=sceneMeta;
+const pm=resolvePovMode3(pov);
+const outer=pm==='3p_observer'||pm==='1p_observer';
 const A=ev3FormatActor(step.actor||lead,lead,pov);
 const partnerName=(step.target&&step.target!==step.actor)?step.target:(world.characters.find(c=>c.name!==step.actor)?.name||'상대');
 const B=ev3FormatActor(partnerName,lead,pov);
@@ -3666,78 +3961,111 @@ const item=step.item||world.items[0]||'단서';
 const place=step.place||sim.locations.get(step.actor)||world.places[0]||'현장';
 const polite=world.characters.find(c=>c.name===step.actor)?.polite!==false;
 const partnerPolite=world.characters.find(c=>c.name===partnerName)?.polite!==false;
+const activeGenres=Array.isArray(world.activeGenres)&&world.activeGenres.length?world.activeGenres:[world.genre||'일상'];
+const gKey=activeGenres[sceneIndex%activeGenres.length];
+const gp=(typeof POSTY3_GENRE_PROFILES==='object'&&POSTY3_GENRE_PROFILES[gKey])||POSTY3_GENRE_PROFILES['일상'];
+const styleArr=Array.isArray(styles)?styles:[];
+const hasStyle=s=>styleArr.includes(s);
+const isConcise=hasStyle('간결한');
+const isDialogueHeavy=hasStyle('대화 중심');
+const isTense=hasStyle('긴장감 있게');
+const isLyrical=hasStyle('서정적');
+const isHumorous=hasStyle('유머러스한');
+const isCalm=hasStyle('담담한')&&!isTense&&!isLyrical&&!isHumorous;
+const titleMotif=(world.titleMotifs&&world.titleMotifs.length)?world.titleMotifs[sceneIndex%world.titleMotifs.length]:'';
 const atmosGroup=EV3_ATMOS_BY_STAGE[Math.max(0,Math.min(4,stage))]||EV3_ATMOS_BY_STAGE[1];
 const atmosPair=atmosGroup[(sceneIndex+Math.floor(rng()*atmosGroup.length))%atmosGroup.length];
 const air=atmosPair[0],light=atmosPair[1],detailTone=atmosPair[2];
 const isDocItem=/(?:원본|부본|설계도|도면|지도|허가서|신청서|기록|장부|서류|편지|엽서|원고|문서|일지|명부|약도|계약서|대장|표)/.test(item);
-const placeOpeners=[
-`${jo(place,'은')} ${air} 속에 놓여 있었다.`,
-`${place} 안쪽으로 들어서자 ${jo(light,'이')} 먼저 눈에 들어왔다.`,
-`${place} 주변에는 ${jo(detailTone,'이')} 가라앉아 있었다.`,
-`${jo(light,'이')} 스며든 ${place} 한쪽에서 발걸음이 멈췄다.`,
+const fixtureSubj=jo(gp.fixture,'이'),lightSubj=jo(gp.lightProp,'이'),toolObj=jo(gp.toolProp,'을');
+const genreAmb=gp.ambient[sceneIndex%gp.ambient.length];
+const placeOpeners=isConcise?[
+`${place}에 멈춰 섰다. ${lightSubj} 낮게 비쳤다.`,
+`${fixtureSubj} 반쯤 열렸다. ${place} 안이 고요했다.`,
+`${place} 바닥에 발소리가 멎었다. ${toolObj} 손에 쥐었다.`,
+`${place} 공기가 차가웠다. 시선이 ${item} 쪽으로 갔다.`
+]:isTense?[
+`${place} 안쪽으로 들어서자마자 ${lightSubj} 날카롭게 번쩍이며 긴장을 끌어올렸다.`,
+`${fixtureSubj} 굳게 닫힌 ${place} 너머로 ${gp.stakeTerm}의 압박이 바짝 다가왔다.`,
+`${genreAmb}. 숨 돌릴 틈도 없이 ${place} 어귀에서 팽팽한 기척이 번졌다.`,
+`${toolObj} 움켜쥔 채 ${place}에 발을 들이자 좁혀 오는 시한이 등줄기를 찔렀다.`
+]:isHumorous?[
+`${place}에 발을 들이자마자 ${lightSubj} 묘한 박자로 깜박여 헛웃음이 새어 나왔다.`,
+`${genreAmb}. 하필 가장 바쁜 타이밍에 ${fixtureSubj} 삐걱이며 존재감을 드러냈다.`,
+`${place} 한켠에 놓인 ${gp.toolProp} 옆으로 엉뚱하게 비뚤어진 흔적이 눈에 띄었다.`,
+`${place} 어귀에서 마주친 정적이 어딘가 어색해 두 사람 모두 한 박자 눈을 깜박였다.`
+]:isLyrical?[
+`${genreAmb}. ${jo(light,'이')} 스민 ${place} 구석에 고요한 잔향이 머물렀다.`,
+`${place} 문턱 너머로 ${jo(air,'이')} 번지며 ${lightSubj} 은은한 윤곽을 그려 냈다.`,
+`${jo(detailTone,'이')} 감도는 ${place}에서 ${fixtureSubj} 드리운 그늘이 천천히 길어졌다.`,
+`${place} 창가 위로 흐르는 빛 사이로 ${jo(air,'이')} 잔잔하게 내려앉았다.`
+]:[
+`${genreAmb}. ${jo(place,'은')} ${air} 속에 놓여 있었다.`,
+`${place} 안쪽으로 들어서자 ${lightSubj} 먼저 눈에 들어왔다.`,
+`${place} 주변에는 ${jo(detailTone,'이')} 가라앉아 있었고 ${fixtureSubj} 굳게 닫혀 있었다.`,
 `${place}의 문턱을 넘자 ${jo(air,'이')} 피부에 와닿았다.`,
 `${jo(detailTone,'이')} 감도는 ${place}에서는 작은 기척도 또렷하게 들렸다.`,
-`${place} 복도 끝에서 불어온 서늘한 기류가 ${air} 사이로 스며들었다.`,
-`${jo(light,'이')} 비스듬히 걸린 ${place} 내부는 평소보다 한결 낯설게 보였다.`,
-`${place} 어귀에 서자 낮게 깔린 ${jo(detailTone,'이')} 발밑까지 번져 왔다.`,
-`${place} 창가 너머로 어스름이 밀려오며 ${jo(air,'을')} 한층 짙게 만들었다.`
+`${place} 어귀에 서자 낮게 깔린 ${jo(detailTone,'이')} 발밑까지 번져 왔다.`
 ];
-const propFocuses=[
-`시선이 자연스레 ${jo(item,'이')} 놓여 있어야 할 자리로 향했다.`,
-`지금 두 사람 사이에 걸린 문제는 결국 ${jo(item,'을')} 어떻게 다루느냐에 모여 있었다.`,
+const propFocuses=isConcise?[
+`${jo(item,'을')} 확인할 차례였다.`,
+`${titleMotif?jo(titleMotif,'과')+' 맞물린 ':''}${item} 단서가 눈앞에 남았다.`,
+`${gp.stakeTerm} 전에 ${jo(item,'을')} 짚어야 했다.`
+]:[
+`시선이 자연스레 ${titleMotif?jo(titleMotif,'이')+' 걸린 ':''}${jo(item,'이')} 놓여 있어야 할 자리로 향했다.`,
+`지금 두 사람 사이에 걸린 문제는 결국 ${gp.stakeTerm} 앞에서 ${jo(item,'을')} 어떻게 다루느냐에 모여 있었다.`,
 `${world.deadline?jo(world.deadline,'이')+' 가까워질수록 ':'시간이 흐를수록 '}${item}에 얽힌 선후 관계를 미뤄 둘 수 없었다.`,
 isDocItem
 ?`종이 가장자리에 남은 ${item}의 대조 흔적 하나가 앞선 설명과 미묘하게 어긋나 있었다.`
-:`표면에 남은 ${item}의 맞물림 흔적 하나가 앞선 설명과 미묘하게 어긋나 있었다.`,
-`누구도 먼저 입을 열지 않았지만 ${item} 문제를 비켜 갈 수 없다는 사실만은 분명했다.`,
-`${place} 한켠에 남은 출입의 흔적이 ${item}의 행방을 다시 수면 위로 끌어올렸다.`,
-`잠시 멈춰 선 두 사람의 거리만큼이나 ${jo(item,'을')} 둘러싼 입장 차이도 또렷했다.`,
+:`${toolObj} 비춰 보자 표면에 남은 ${item}의 맞물림 흔적이 앞선 설명과 미묘하게 어긋나 있었다.`,
+`${place} 한켠에 남은 출입의 흔적이 ${titleMotif?titleMotif+' 너머 ':''}${item}의 행방을 다시 수면 위로 끌어올렸다.`,
 `${place}에 남겨진 작은 단서들이 모두 ${item} 하나를 가리키고 있었다.`
 ];
-const p1=[ev3Pick(placeOpeners,rng,usedAtoms),ev3Pick(propFocuses,rng,usedAtoms)].join(' ');
+const obsLead=pm==='1p_observer'?`내가 한 걸음 뒤에서 지켜보는 사이 `:'' ;
+const p1=isConcise
+?obsLead+ev3Pick(placeOpeners,rng,usedAtoms)
+:[obsLead+ev3Pick(placeOpeners,rng,usedAtoms),ev3Pick(propFocuses,rng,usedAtoms)].join(' ');
 let actionBlock='',dialogueBlock='',outcomeBlock='';
 const itemObj=jo(item,'을'),itemSubj=jo(item,'이'),itemTop=jo(item,'은');
+const leadCall=world.explicitLead&&((pm==='1p_lead'||pm==='1p_omni'||pm==='2p')&&partnerName!==world.explicitLead&&sceneIndex%2===0)
+?(partnerPolite?`${world.explicitLead} 씨, `:`${jo(world.explicitLead,'아')}, `):'';
 const askPools=(politeFlag)=>{
 switch(step.kind){
 case 'blocked_notice':
 return politeFlag?[
 `“${place} 보관 자리가 비어 있습니다. ${itemTop} 누가 언제 옮긴 겁니까?”`,
-`“원래 자리에 있어야 할 ${itemSubj} 보이지 않습니다. 마지막으로 손댄 사람이 누구입니까?”`
+`“원래 자리에 있어야 할 ${itemSubj} 보이지 않습니다. ${gp.askP}.”`
 ]:[
 `“보관 자리가 비어 있어. ${itemTop} 누가 가져간 거야?”`,
-`“있어야 할 자리에 ${itemSubj} 없어. 마지막으로 누가 확인했지?”`
+`“있어야 할 자리에 ${itemSubj} 없어. ${gp.askC}.”`
 ];
 case 'check_copy_or_log':
 return politeFlag?[
 `“짐작만으로 움직일 수는 없으니 ${item} 출입 기록부터 순서대로 맞춰 보지요.”`,
-`“누가 언제 다녀갔는지 대장에 남아 있을 겁니다. ${item} 인계 시각부터 짚어 봅시다.”`
+`“${gp.askP}. ${item} 인계 시각부터 짚어 봅시다.”`
 ]:[
 `“짐작만으론 안 되겠어. ${item} 기록부터 차례로 맞춰 보자.”`,
-`“누가 다녀갔는지 흔적이 남았을 거야. ${item} 시각부터 다시 보자.”`
+`“${gp.askC}. ${item} 시각부터 다시 보자.”`
 ];
 case 'inspect_clue':
 return politeFlag?[
 isDocItem
 ?`“여기 끝부분 표시를 보십시오. ${item}에 적힌 수치가 처음 들은 설명과 다릅니다.”`
 :`“여기 맞물린 홈을 보십시오. ${item}에 남은 자국이 처음 들은 설명과 다릅니다.”`,
-isDocItem
-?`“이 줄의 서명 시각이 비어 있군요. ${itemObj} 누군가 급히 손댄 흔적입니다.”`
-:`“봉인 테두리가 미세하게 어긋나 있군요. ${itemObj} 최근에 다시 잠근 흔적입니다.”`
+`“${gp.askP}. ${itemObj} 누군가 급히 손댄 흔적입니다.”`
 ]:[
 isDocItem
 ?`“이쪽 표시를 봐. ${item}에 적힌 숫자가 처음 말과 달라.”`
 :`“이쪽 홈을 봐. ${item}에 남은 자국이 처음 설명과 달라.”`,
-isDocItem
-?`“여기 여백이 어긋나 있어. ${itemObj} 누군가 서둘러 옮긴 흔적이야.”`
-:`“표면 자국이 아직 선명해. ${itemObj} 방금 전까지 만진 흔적이야.”`
+`“${gp.askC}. ${itemObj} 방금 전까지 만진 흔적이야.”`
 ];
 case 'verify_permission':
 return politeFlag?[
 `“허가된 범위는 어디까지이고, 별도 확인이 필요한 조항은 무엇인지부터 분명히 해 두겠습니다.”`,
-`“규정으로 막힌 부분과 지금 당장 점검할 수 있는 범위를 먼저 가려 두어야겠습니다.”`
+`“${gp.stakeTerm} 전에 지금 당장 점검할 수 있는 범위를 먼저 가려 두어야겠습니다.”`
 ]:[
 `“어디까지 허용된 일인지, 따로 확인해야 할 조건이 뭔지부터 가려 두자.”`,
-`“무작정 막혀 있을 순 없어. 지금 당장 손댈 수 있는 범위부터 확실히 정하자.”`
+`“${gp.stakeTerm} 전에 당장 손댈 수 있는 범위부터 확실히 정하자.”`
 ];
 case 'move_encounter':
 return politeFlag?[
@@ -3757,10 +4085,10 @@ return politeFlag?[
 ];
 case 'request':
 return politeFlag?[
-`“${world.deadline?world.deadline+' 전까지 ':''}${itemSubj} 없으면 이쪽 작업이 전부 멈춥니다. 지금 넘겨받을 조건을 말씀해 주십시오.”`,
+`“${world.deadline?world.deadline+' 전까지 ':''}${itemSubj} 없으면 ${gp.stakeTerm} 위험을 막지 못합니다. 조건을 말씀해 주십시오.”`,
 `“현장을 지키려면 지금 ${itemSubj} 꼭 필요합니다. 입회 아래에서라도 사용할 수 있게 해 주십시오.”`
 ]:[
-`“${world.deadline?world.deadline+' 전까지 ':''}${itemSubj} 없으면 여긴 한 발도 못 나가. 넘겨줄 조건을 말해 줘.”`,
+`“${world.deadline?world.deadline+' 전까지 ':''}${itemSubj} 없으면 ${gp.stakeTerm} 쪽으로 번져. 넘겨줄 조건을 말해 줘.”`,
 `“시간이 얼마 안 남았어. 네가 지켜보는 앞에서라도 ${itemObj} 쓸 수 있게 해 줘.”`
 ];
 case 'conditional_transfer':
@@ -3781,10 +4109,10 @@ return politeFlag?[
 ];
 case 'pay_cost':
 return politeFlag?[
-`“뒤따르는 책임은 제가 지겠습니다. 대신 지금 바로 ${item} 검증에 들어갑시다.”`,
-`“경위서는 제가 쓰겠습니다. 시한을 놓치기 전에 ${itemObj} 바로 투입해야 합니다.”`
+`“${gp.stakeTerm}에 따르는 책임은 제가 지겠습니다. 대신 지금 바로 ${item} 검증에 들어갑시다.”`,
+`“뒤따르는 문책은 제가 감당하겠습니다. 시한을 놓치기 전에 ${itemObj} 바로 투입해야 합니다.”`
 ]:[
-`“뒤따르는 책임은 내가 질게. 대신 지금 바로 ${item} 확인에 들어가자.”`,
+`“${gp.stakeTerm} 책임은 내가 질게. 대신 지금 바로 ${item} 확인에 들어가자.”`,
 `“문제가 생기면 내가 설명할게. 늦기 전에 ${itemObj} 지금 바로 쓰자.”`
 ];
 case 'climax_resolve':
@@ -3799,7 +4127,7 @@ return politeFlag?[
 default:
 return politeFlag?[
 `“오늘 확인한 ${item} 결과는 그대로 남겨 두겠습니다. 이제 다음 차례로 넘어가도 되겠군요.”`,
-`“급한 불은 껐으니 ${item} 정리 기록만 마저 남기고 현장을 마감하지요.”`
+`“급한 고비는 넘겼으니 ${item} 정리 기록만 마저 남기고 현장을 마감하지요.”`
 ]:[
 `“오늘 확인한 ${item} 결과는 이대로 남겨 두자. 이제 한시름 놓아도 되겠어.”`,
 `“가장 급한 고비는 넘겼어. ${item} 마무리만 챙기고 이제 돌아가자.”`
@@ -3810,152 +4138,195 @@ const replyPools=(politeFlag)=>{
 switch(step.kind){
 case 'blocked_notice':
 return politeFlag?[
-`“방금 전까지만 해도 자리에 있었습니다. 출입 대장부터 바로 열어 보겠습니다.”`,
-`“잠시 자리를 비운 사이에 옮겨진 모양입니다. 이동 경로를 지금 추적해 보지요.”`
+`“${leadCall}방금 전까지만 해도 자리에 있었습니다. ${gp.replyP}.”`,
+`“${leadCall}잠시 자리를 비운 사이에 옮겨진 모양입니다. 이동 경로를 지금 추적해 보지요.”`
 ]:[
-`“조금 전까지 분명히 있었어. 출입 장부부터 바로 열어 볼게.”`,
-`“잠깐 한눈판 사이에 누가 옮긴 모양이야. 발자국부터 따라가 보자.”`
+`“${leadCall}조금 전까지 분명히 있었어. ${gp.replyC}.”`,
+`“${leadCall}잠깐 한눈판 사이에 누가 옮긴 모양이야. 발자국부터 따라가 보자.”`
 ];
 case 'check_copy_or_log':
 return politeFlag?[
-`“좋습니다. 서명된 시각과 보관함 쪽을 함께 대조하면 빈틈이 보일 겁니다.”`,
-`“마지막 점검란을 보지요. 거기 적힌 이름이 이동 순서를 말해 줄 겁니다.”`
+`“${leadCall}좋습니다. ${gp.replyP}.”`,
+`“${leadCall}마지막 점검란을 보지요. 거기 적힌 이름이 이동 순서를 말해 줄 겁니다.”`
 ]:[
-`“그래. 적힌 시각이랑 예비 보관함 쪽을 같이 보면 어디서 갈렸는지 나오겠지.”`,
-`“마지막 확인란부터 보자. 거기 남은 시각이 단서가 될 거야.”`
+`“${leadCall}그래. ${gp.replyC}.”`,
+`“${leadCall}마지막 확인란부터 보자. 거기 남은 시각이 단서가 될 거야.”`
 ];
 case 'inspect_clue':
 return politeFlag?[
-isDocItem
-?`“그 부분은 미처 살피지 못했습니다. 옆 칸의 기준치와 함께 다시 보지요.”`
-:`“그 흔적은 미처 살피지 못했습니다. 맞물리는 장치 쪽과 바로 대조해 보지요.”`,
-`“말씀을 듣고 보니 우연으로 넘길 자국이 아니군요. 바로 다음 단서를 찾아봅시다.”`
+`“${leadCall}그 부분은 미처 살피지 못했습니다. ${gp.replyP}.”`,
+`“${leadCall}말씀을 듣고 보니 우연으로 넘길 자국이 아니군요. 바로 다음 단서를 찾아봅시다.”`
 ]:[
-isDocItem
-?`“그 표시는 미처 못 봤네. 옆에 적힌 기준이랑 바로 대조해 보자.”`
-:`“그 자국은 미처 못 봤네. 잠금장치 쪽이랑 바로 맞춰 보자.”`,
-`“그러고 보니 그냥 생길 흔적이 아니야. 이어진 자리까지 마저 살펴보자.”`
+`“${leadCall}그 표시는 미처 못 봤네. ${gp.replyC}.”`,
+`“${leadCall}그러고 보니 그냥 생길 흔적이 아니야. 이어진 자리까지 마저 살펴보자.”`
 ];
 case 'verify_permission':
 return politeFlag?[
-`“명시된 조항만으로는 전면 금지라고 단정하기 어렵군요. 입회 조건을 따로 적겠습니다.”`,
-`“현장 안전을 위한 긴급 점검 항목이라면 예외 절차를 적용할 수 있습니다.”`
+`“${leadCall}명시된 조항만으로는 전면 금지라고 단정하기 어렵군요. 조건을 따로 적겠습니다.”`,
+`“${leadCall}긴급 점검 항목이라면 예외 절차를 적용할 수 있습니다.”`
 ]:[
-`“적힌 문구만 가지고 다 금지라고 단정하긴 어렵지. 조건을 따로 적어 두자.”`,
-`“긴급 점검 범위에 해당한다면 현장에서 바로 처리할 여지가 있어.”`
+`“${leadCall}적힌 문구만 가지고 다 금지라고 단정하긴 어렵지. 조건을 따로 적어 두자.”`,
+`“${leadCall}긴급 범위에 해당한다면 현장에서 바로 처리할 여지가 있어.”`
 ];
 case 'move_encounter':
 return politeFlag?[
-`“마침 이쪽에서도 ${item} 문제를 정리하던 중이었습니다. 안으로 들어오시지요.”`,
-`“찾아오실 줄 알았습니다. 여기서 바로 ${item} 현황을 맞춰 보시지요.”`
+`“${leadCall}마침 이쪽에서도 ${item} 문제를 정리하던 중이었습니다. 안으로 들어오시지요.”`,
+`“${leadCall}찾아오실 줄 알았습니다. 여기서 바로 ${item} 현황을 맞춰 보시지요.”`
 ]:[
-`“마침 나도 ${item} 때문에 발이 묶여 있던 참이야. 이쪽으로 와서 보자.”`,
-`“곧 올 줄 알았어. 시간 끌 것 없이 여기서 바로 맞춰 보자.”`
+`“${leadCall}마침 나도 ${item} 때문에 발이 묶여 있던 참이야. 이쪽으로 와서 보자.”`,
+`“${leadCall}곧 올 줄 알았어. 시간 끌 것 없이 여기서 바로 맞춰 보자.”`
 ];
 case 'confront_gap':
 return politeFlag?[
-`“숨기려던 게 아니라 선행 점검이 끝나지 않았을 뿐입니다. 조건만 맞으면 공개하겠습니다.”`,
-`“절차가 꼬일까 봐 보류했던 겁니다. 지금 자리에서 함께 확인하시지요.”`
+`“${leadCall}숨기려던 게 아니라 선행 점검이 끝나지 않았을 뿐입니다. 조건만 맞으면 공개하겠습니다.”`,
+`“${leadCall}절차가 꼬일까 봐 보류했던 겁니다. 지금 자리에서 함께 확인하시지요.”`
 ]:[
-`“일부러 미룬 게 아니라 먼저 확인할 게 남아서 그랬어. 지금 바로 보여 줄게.”`,
-`“혼선을 막으려고 붙들어 둔 거야. 네가 직접 본다면 지금 꺼내 놓을게.”`
+`“${leadCall}일부러 미룬 게 아니라 먼저 확인할 게 남아서 그랬어. 지금 바로 보여 줄게.”`,
+`“${leadCall}혼선을 막으려고 붙들어 둔 거야. 네가 직접 본다면 지금 꺼내 놓을게.”`
 ];
 case 'request':
 return politeFlag?[
-`“사정은 알겠습니다. 다만 단독 처리로 남지 않도록 입회 기록을 먼저 남겨 주셔야 합니다.”`,
-`“시한이 급하다는 점은 인정합니다. 책임 범위만 명시하면 바로 협조하겠습니다.”`
+`“${leadCall}사정은 알겠습니다. 다만 단독 처리로 남지 않도록 입회 기록을 먼저 남겨 주셔야 합니다.”`,
+`“${leadCall}시한이 급하다는 점은 인정합니다. 책임 범위만 명시하면 바로 협조하겠습니다.”`
 ]:[
-`“얼마나 급한지는 알겠어. 대신 빈말로 남지 않게 인수 기록부터 같이 남기자.”`,
-`“시한이 촉박한 건 사실이지. 사용 범위만 약속해 주면 지금 내줄게.”`
+`“${leadCall}얼마나 급한지는 알겠어. 대신 빈말로 남지 않게 인수 기록부터 같이 남기자.”`,
+`“${leadCall}시한이 촉박한 건 사실이지. 사용 범위만 약속해 주면 지금 내줄게.”`
 ];
 case 'conditional_transfer':
 return politeFlag?[
-`“충분합니다. 정해 둔 범위 안에서만 사용하고 결과를 바로 공유하겠습니다.”`,
-`“약속드리겠습니다. 확인이 끝나는 즉시 원래 자리로 되돌려 놓겠습니다.”`
+`“${leadCall}충분합니다. 정해 둔 범위 안에서만 사용하고 결과를 바로 공유하겠습니다.”`,
+`“${leadCall}약속드리겠습니다. 확인이 끝나는 즉시 원래 자리로 되돌려 놓겠습니다.”`
 ]:[
-`“고마워. 정해 둔 범위 안에서만 확인하고 결과는 바로 알려 줄게.”`,
-`“약속할게. 급한 대조만 끝내고 바로 제자리에 돌려놓을게.”`
+`“${leadCall}고마워. 정해 둔 범위 안에서만 확인하고 결과는 바로 알려 줄게.”`,
+`“${leadCall}약속할게. 급한 대조만 끝내고 바로 제자리에 돌려놓을게.”`
 ];
 case 'cooperate_split':
 return politeFlag?[
-`“동의합니다. 제가 기준 상태를 잡을 테니 ${step.actor} 쪽에서 ${itemObj} 짚어 주십시오.”`,
-`“그 편이 훨씬 빠르겠군요. 제가 바깥쪽 확인을 맡을 테니 중심부를 맡아 주십시오.”`
+`“${leadCall}동의합니다. 제가 기준 상태를 잡을 테니 ${step.actor} 쪽에서 ${itemObj} 짚어 주십시오.”`,
+`“${leadCall}그 편이 훨씬 빠르겠군요. 제가 바깥쪽 확인을 맡을 테니 중심부를 맡아 주십시오.”`
 ]:[
-`“좋아. 내가 기준점을 잡을 테니까 그쪽에서 ${itemObj} 차례대로 맞춰 줘.”`,
-`“그게 훨씬 빠르겠다. 내가 주변 점검을 맡을 테니 핵심 부분을 봐 줘.”`
+`“${leadCall}좋아. 내가 기준점을 잡을 테니까 그쪽에서 ${itemObj} 차례대로 맞춰 줘.”`,
+`“${leadCall}그게 훨씬 빠르겠다. 내가 주변 점검을 맡을 테니 핵심 부분을 봐 줘.”`
 ];
 case 'pay_cost':
 return politeFlag?[
-`“그렇게까지 말씀하신다면 더 막지 않겠습니다. 필요한 절차를 지금 열겠습니다.”`,
-`“결심이 서셨다면 저도 돕겠습니다. 바로 현장을 열어 확인에 들어가지요.”`
+`“${leadCall}그렇게까지 말씀하신다면 더 막지 않겠습니다. 필요한 절차를 지금 열겠습니다.”`,
+`“${leadCall}결심이 서셨다면 저도 돕겠습니다. 바로 현장을 열어 확인에 들어가지요.”`
 ]:[
-`“네가 거기까지 감수하겠다면 더 말리지 않을게. 지금 바로 열어 보자.”`,
-`“그 정도로 각오했다면 나도 거들게. 지체하지 말고 바로 시작하자.”`
+`“${leadCall}네가 거기까지 감수하겠다면 더 말리지 않을게. 지금 바로 열어 보자.”`,
+`“${leadCall}그 정도로 각오했다면 나도 거들게. 지체하지 말고 바로 시작하자.”`
 ];
 case 'climax_resolve':
 case 'compare_with_item':
 return politeFlag?[
-`“이 결과라면 반박할 여지가 없군요. 막혀 있던 절차도 이제 이어갈 수 있겠습니다.”`,
-`“정확합니다. 그동안 어긋나 있던 원인이 ${item} 하나로 모두 설명되는군요.”`
+`“${leadCall}이 결과라면 반박할 여지가 없군요. 막혀 있던 절차도 이제 이어갈 수 있겠습니다.”`,
+`“${leadCall}정확합니다. 그동안 어긋나 있던 원인이 ${item} 하나로 모두 설명되는군요.”`
 ]:[
-`“이 정도 근거면 더 의심할 여지가 없네. 막혔던 일도 이제 풀리겠어.”`,
-`“정확해. 그동안 왜 어긋났는지 ${item} 하나로 전부 설명되네.”`
+`“${leadCall}이 정도 근거면 더 의심할 여지가 없네. 막혔던 일도 이제 풀리겠어.”`,
+`“${leadCall}정확해. 그동안 왜 어긋났는지 ${item} 하나로 전부 설명되네.”`
 ];
 default:
 return politeFlag?[
-`“덕분에 엉켜 있던 순서가 바로잡혔습니다. 남은 정리는 함께 마무리하지요.”`,
-`“끝까지 놓치지 않은 덕분입니다. 마지막 점검표만 챙기고 철수합시다.”`
+`“${leadCall}덕분에 엉켜 있던 순서가 바로잡혔습니다. 남은 정리는 함께 마무리하지요.”`,
+`“${leadCall}끝까지 놓치지 않은 덕분입니다. 마지막 정리만 챙기고 나가시지요.”`
 ]:[
-`“덕분에 어긋났던 순서가 제자리를 찾았어. 남은 것도 차근차근 마무리하자.”`,
-`“포기하지 않고 끝까지 맞춘 덕분이야. 마지막 정리만 하고 나가자.”`
+`“${leadCall}덕분에 어긋났던 순서가 제자리를 찾았어. 남은 것도 차근차근 마무리하자.”`,
+`“${leadCall}포기하지 않고 끝까지 맞춘 덕분이야. 마지막 정리만 하고 나가자.”`
 ];
 }
 };
-const gestureMids=[
-`${A.S} 숨을 고른 뒤 손에 닿는 ${item} 주변의 표식부터 차분히 짚어 나갔다.`,
+const gestureMids=isConcise?[
+`${A.S} ${toolObj} 들어 ${itemObj} 비췄다.`,
+`${A.I} ${B.D} 한 걸음 다가섰다.`,
+`${A.S} 숨을 고르고 ${item} 모서리를 짚었다.`,
+`${A.I} ${place} 안쪽을 빠르게 훑었다.`
+]:isHumorous?[
+`${A.S} 삐딱하게 고개를 기울인 채 ${toolObj} 들어 ${item} 주변을 살폈다. 상황이 진지할수록 오히려 어이가 없어 입꼬리가 살짝 당겨졌다.`,
+`${A.I} 한숨 반 웃음 반 섞인 숨을 내쉬며 ${B.D} 시선을 맞췄다.`,
+`${A.S} 괜히 폼을 잡는 대신 ${itemObj} 탁자 가운데 툭 내려놓고 턱짓했다.`,
+`${A.I} ${place} 구석에서 꼬여 버린 흔적을 짚으며 짧게 헛기침했다.`
+]:isTense?[
+`${A.S} 맥박이 빨라지는 것을 누르며 ${toolObj} 비춰 ${item} 주변의 이상 흔적을 훑었다.`,
+`${A.I} 반걸음 바짝 좁혀 서며 ${B.D} 시선을 꽂고 ${gp.stakeTerm} 경고를 꺼냈다.`,
+`${A.S} 거친 숨을 죽인 채 ${fixtureSubj} 닫힌 방향과 ${itemObj} 번갈아 살폈다.`,
+`${A.I} 남은 시한을 재듯 손끝을 굳게 쥐고 지금 가장 먼저 풀어야 할 고리를 집어 들었다.`
+]:[
+`${A.S} 숨을 고른 뒤 ${toolObj} 들어 ${item} 주변의 표식부터 차분히 짚어 나갔다.`,
 `${A.I} 한 걸음 다가서며 ${B.D} 시선을 맞추고 지금 확인해야 할 핵심을 꺼냈다.`,
 isDocItem
 ?`${A.S} 성급하게 결론을 내리는 대신 눈앞에 놓인 기록과 근거를 차례로 펼쳐 보였다.`
-:`${A.S} 성급하게 결론을 내리는 대신 작업대 위에 놓인 장치와 단서를 차례로 짚어 보였다.`,
+:`${A.S} 성급하게 결론을 내리는 대신 ${gp.toolProp} 불빛 아래 단서를 차례로 짚어 보였다.`,
 `${A.S} 난간 모서리에 손을 짚은 채 ${partnerName} 쪽의 반응을 차분히 살폈다.`,
 `${A.I} 잠시 말을 멈추고 ${place} 안쪽의 흔적과 ${itemObj} 번갈아 내려다보았다.`,
-`${A.S} 서두르던 호흡을 가다듬으며 놓친 단서가 없는지 주변을 한 번 더 훑었다.`,
-`${A.I} 시계를 짧게 확인한 뒤 ${B.S} 서 있는 쪽으로 반걸음 거리를 좁혔다.`,
 `${A.S} 흔들리는 시선을 다잡고 지금 가장 먼저 풀어야 할 고리를 입에 올렸다.`
 ];
-const innerThoughts=outer?[]:[
+const allowActorInner=!outer&&!isConcise&&(pm==='3p_omni'||pm==='1p_omni'||step.actor===lead);
+const innerThoughts=!allowActorInner?[]:[
 `어설픈 추측으로 움직였다가는 오히려 원래 목적까지 그르칠 수 있었다.`,
 `말로만 오간 약속과 실제로 손에 쥔 근거 사이의 간격을 지금 메워야 했다.`,
 `한쪽을 택하면 다른 쪽의 순서가 늦어지겠지만, 아무 결정도 내리지 않는 편이 더 위험했다.`,
 `지금 여기서 근거를 남기지 못하면 다음 차례에는 아예 질문할 기회조차 사라질 터였다.`,
 `상대의 표정 너머에 걸려 있는 제약이 무엇인지 짚어 내야 길이 열릴 것 같았다.`,
-`시한이 턱밑까지 차오른 상황일수록 절차를 건너뛰지 않는 편이 가장 빠른 지름길이었다.`,
-`작은 어긋남 하나를 그냥 넘겼다가는 마지막 순간에 전체 작업이 멈출 수도 있었다.`,
-`혼자 밀어붙이기보다 상대가 납득할 명분을 건네는 쪽이 훨씬 확실한 해법이었다.`
+`${gp.stakeTerm} 앞에서 절차를 건너뛰지 않는 편이 가장 확실한 선택이었다.`
 ];
+const omniInsight=(!isConcise&&(pm==='3p_omni'||pm==='1p_omni')&&partnerName!==step.actor)
+?ev3Pick([
+`한편 ${B.S} 겉으로 내색하지 않았지만 ${gp.stakeTerm} 책임을 떠안게 될까 속으로 경계심을 세우고 있었다.`,
+`사실 ${B.S} 조금 전부터 ${item}에 숨은 빈틈을 짐작하고도 먼저 입을 열지 않으려 마음을 다잡고 있었다.`,
+`그 사이 ${B.P} 머릿속에서는 지금 협조할 때 얻을 실익과 물러설 때 감수할 손실이 빠르게 엇갈렸다.`
+],rng,usedAtoms)
+:(pm==='1p_observer'&&!isConcise)
+?ev3Pick([
+`내 자리에서는 두 사람의 속내까지 알 길 없었지만, 굳어진 어깨선만으로도 긴장이 전해졌다.`,
+`곁에서 지켜보는 내 눈에도 ${A.P} 손끝이 멈칫하는 순간이 뚜렷이 보였다.`,
+`나는 한 발 물러선 채 두 사람이 ${itemObj} 사이에 두고 주고받는 시선만 묵묵히 쫓았다.`
+],rng,usedAtoms):'';
 const actCore=ev3Pick(gestureMids,rng,usedAtoms);
-const thoughtCore=innerThoughts.length&&wantRich?(' '+ev3Pick(innerThoughts,rng,usedAtoms)):'';
-actionBlock=`${actCore}${thoughtCore}`;
-if(wantDialogue&&partnerName&&partnerName!==step.actor){
-const beatBetween=ev3Pick([
+const thoughtCore=innerThoughts.length&&wantRich&&!isCalm?(' '+ev3Pick(innerThoughts,rng,usedAtoms)):'';
+const povAddon=omniInsight?(' '+omniInsight):'';
+actionBlock=`${actCore}${thoughtCore}${povAddon}`;
+const doDialogue=wantDialogue||isDialogueHeavy;
+if(doDialogue&&partnerName&&partnerName!==step.actor){
+const beatBetween=isConcise
+?`${B.I} 짧게 답했다.`
+:ev3Pick([
 `${B.S} 곧바로 대답하지 않고 ${item} 쪽으로 시선을 떨구었다가 입을 열었다.`,
 `짧은 침묵이 스친 뒤 ${B.I} 고개를 들고 낮게 응수했다.`,
-isDocItem
-?`${B.S} 손끝으로 문서 가장자리를 누르며 신중하게 말을 골랐다.`
-:`${B.S} 손끝으로 차가운 금속 테두리를 짚으며 신중하게 말을 골랐다.`,
+`${B.S} ${toolObj} 내려놓으며 신중하게 말을 골랐다.`,
 `${B.I} 한 박자 숨을 고르더니 미뤄 두었던 조건을 꺼내 놓았다.`,
-`${B.S} 주변 기척을 한 번 살핀 뒤 목소리를 낮추어 대답했다.`,
-`${B.I} 망설이던 기색을 거두고 정면으로 시선을 받아넘겼다.`
+`${B.S} 주변 기척을 한 번 살핀 뒤 목소리를 낮추어 대답했다.`
 ],rng,usedAtoms);
-dialogueBlock=`${ev3Pick(askPools(polite),rng,usedAtoms)}\n${beatBetween}\n${ev3Pick(replyPools(partnerPolite),rng,usedAtoms)}`
-}else if(wantDialogue){
+let extraExchange='';
+if(isDialogueHeavy){
+const fAsk=polite
+?`“그렇다면 지금 바로 순서를 정하시지요. ${item} 다음 확인은 누가 맡습니까?”`
+:`“그럼 지금 바로 정하자. ${item} 다음 확인은 누가 맡을 거야?”`;
+const fRep=partnerPolite
+?`“제가 ${place} 바깥을 살피겠습니다. ${leadCall}안쪽 확인을 바로 이어가 주십시오.”`
+:`“내가 ${place} 바깥을 볼게. ${leadCall}안쪽 확인을 바로 이어서 해 줘.”`;
+extraExchange=`\n${fAsk}\n${fRep}`
+}else if(isHumorous){
+const hRep=partnerPolite
+?`“진지한 상황에서 이런 말씀은 뭣하지만, 이번 일만 넘기면 따뜻한 차 한 잔은 꼭 사셔야겠습니다.”`
+:`“이 난리만 무사히 넘기면 오늘 저녁은 네가 사는 걸로 합의 보자.”`;
+extraExchange=`\n${hRep}`
+}
+dialogueBlock=`${ev3Pick(askPools(polite),rng,usedAtoms)}\n${beatBetween}\n${ev3Pick(replyPools(partnerPolite),rng,usedAtoms)}${extraExchange}`
+}else if(doDialogue){
 dialogueBlock=`${ev3Pick(askPools(polite),rng,usedAtoms)}\n${A.S} 스스로 내뱉은 말을 되짚으며 마지막 빠진 항목이 없는지 다시 확인했다.`
 }
 const holderAfter=sim.holders.get(item);
 const distinctHolder=(holderAfter&&holderAfter!==partnerName&&holderAfter!==step.actor)?holderAfter:'';
 const inspectVerb=isDocItem?'정밀하게 대조해':'세밀하게 점검해';
-const splitAction=isDocItem?`${itemObj} 나란히 펼쳐 맞췄다`:`${itemObj} 작업대 위에 두고 함께 점검했다`;
-const compareAction=isDocItem?`현장 수치와 끝까지 대조해`:`현장 장치에 직접 맞춰 보며`;
+const splitAction=isDocItem?`${itemObj} 나란히 펼쳐 맞췄다`:`${itemObj} 앞에 두고 함께 점검했다`;
+const compareAction=isDocItem?`현장 수치와 끝까지 대조해`:`현장 조건에 직접 맞춰 보며`;
+const ef0=world.endingFacts?.[0]||item;
+const ef1=world.endingFacts?.[1]||world.places?.[0]||place;
+const endCloseByMode=ending==='열린 결말'
+?`${A.S} 정리한 ${itemObj} 품에 챙긴 채 ${gp.spaces[0]||place} 너머에서 다시 반짝인 낯선 신호를 바라보았다. ${titleMotif?jo(titleMotif,'을')+' 둘러싼 ':''}진짜 질문은 이제 막 다음 장을 열려 하고 있었다.`
+:ending==='원문'
+?`${A.S} ${B.W} 함께 시놉시스의 마지막 매듭이던 ${jo(ef0,'과')} ${ef1} 정황을 끝까지 맞춰 마침표를 찍었다. 모든 사실이 제자리에 놓이며 오늘의 선택이 분명한 결말로 닫혔다.`
+:`${A.S} 제자리를 찾은 ${itemObj} 갈무리한 뒤 ${B.W} 함께 달라진 ${place}의 풍경을 둘러보았다. ${titleMotif?jo(titleMotif,'이')+' 남긴 ':'치열했던 선택의 '}여운 위로 비로소 다음 날을 맞는 고요한 숨결이 내려앉았다.`;
 const outcomeClosers={
 blocked_notice:`${A.S} 빈자리를 눈으로 확인한 즉시 ${B.D} 최근 출입 순서를 요청했다. 그 결과 막연하던 의문은 ${item}의 이동 시각을 찾는 구체적인 추적으로 전환됐다.`,
 check_copy_or_log:distinctHolder
@@ -3968,48 +4339,40 @@ confront_gap:`${A.S} 구두 약속과 실제 상태의 간극을 짚어 ${B.D} �
 request:`${A.S} ${B.D} ${itemObj} 사용할 수 있게 해 달라고 요청하며 시한과 근거를 제시했다. 그 요청으로 ${B.S} 더는 판단을 미루지 못하고 인계 조건을 확정해야 하는 입장에 섰다.`,
 conditional_transfer:`${A.S} 인수 시각과 범위를 남기고 ${B.D} ${itemObj} 실제로 건넸다. 그 결과 ${item}의 소지자가 바뀌면서 막혀 있던 현장 작업이 곧장 실행 단계로 넘어갔다.`,
 cooperate_split:`${A.S} ${B.W} 절차를 나누어 맡기로 합의하고 ${splitAction}. 덕분에 한쪽이 독점할 때 생기던 공백이 사라지고 검증 속도가 눈에 띄게 빨라졌다.`,
-pay_cost:`${A.S} 뒤따를 책임을 감수하기로 결단하고 ${itemObj} 정면 점검에 올렸다. 그 선택에 힘입어 ${B.I} 가로막던 보류 조건을 거두면서 결정적인 돌파구가 열렸다.`,
+pay_cost:`${A.S} ${gp.stakeTerm} 책임을 감수하기로 결단하고 ${itemObj} 정면 점검에 올렸다. 그 선택에 힘입어 ${B.I} 가로막던 보류 조건을 거두면서 결정적인 돌파구가 열렸다.`,
 compare_with_item:`${A.I} 손에 확보한 ${itemObj} ${compareAction} 핵심 어긋남을 바로잡았다. 그 결과 멈춰 있던 절차가 다시 맞물리고 다음 결정을 내릴 확실한 근거가 세워졌다.`,
 climax_resolve:`${A.I} 그동안 모은 단서와 ${itemObj} 한자리에 맞춰 마침내 중심 갈등의 매듭을 풀어냈다. 그러자 ${B.S} 결과를 확인하고 길게 이어졌던 대치를 거두었다.`,
-aftermath_close:`${A.S} 제자리를 찾은 ${itemObj} 갈무리한 뒤 ${B.W} 함께 달라진 ${place}의 풍경을 둘러보았다. 치열했던 선택의 흔적 위로 비로소 다음 날을 준비할 고요한 숨결이 내려앉았다.`
+aftermath_close:endCloseByMode
 };
-outcomeBlock=outcomeClosers[step.kind]||outcomeClosers.compare_with_item;
+outcomeBlock=(stage===4||isFinal||step.kind==='aftermath_close')
+?endCloseByMode
+:(outcomeClosers[step.kind]||outcomeClosers.compare_with_item);
+if(isConcise&&!isFinal&&stage<4&&step.kind!=='aftermath_close'){
+const firstSent=segment(outcomeBlock)[0];
+if(firstSent)outcomeBlock=firstSent
+}
 return [p1,actionBlock,dialogueBlock,outcomeBlock].filter(Boolean).join('\n\n').normalize('NFC').trim()
 }
 function simulateAutonomousNovel3(plot,options,classicState,miniTf,seed=1,branchBias=0){
-const world=parseEventWorld3(plot,seed);
-if(Array.isArray(options.genres)&&options.genres.length)world.genre=options.genres[0];
-const leadOpt=typeof options.lead==='string'?options.lead.trim():'';
-if(leadOpt){
-const existingIdx=world.characters.findIndex(c=>c.name===leadOpt);
-if(existingIdx>0){
-const [found]=world.characters.splice(existingIdx,1);
-world.characters.unshift(found);
-}else if(existingIdx<0){
-world.characters.unshift({
-name:leadOpt,role:'',polite:false,location:world.places[0]||'현장',
-possessions:[],needs:[`${world.items[0]||'핵심 단서'} 확인 및 갈등 해결`],
-desires:[`${world.items[0]||'핵심 단서'} 확인 및 갈등 해결`],
-permitted:[],prohibited:[],knownFacts:[],unknowns:[]
-})
-}
-}
+const world=parseEventWorld3(plot,seed,options);
 const sim=cloneSimState3(world,null);
-const rng=seeded(['posty3-world-sim',seed,branchBias,classicState?.addedCount||0].join('|'));
+const styles=Array.isArray(options.styles)?options.styles:[];
+const ending=['여운','원문','열린 결말'].includes(options.ending)?options.ending:'여운';
+const pov=options.pov||'제한된 전지적 작가 시점';
+const lead=world.explicitLead||world.characters[0]?.name||'주인공';
+const rng=seeded(['posty3-world-sim',seed,branchBias,classicState?.addedCount||0,world.activeGenres.join(','),styles.join(','),pov,ending,lead].join('|'));
 const usedAtoms=new Set();
 const recentKinds=[];
-const pov=options.pov||'제한된 전지적 작가 시점';
-const lead=leadOpt||world.characters[0]?.name||'주인공';
 const target=expansionTarget3(options.length,options.multiplier,options.research);
 const chapterCount=typeof options.length==='number'?options.length:12;
 const minAcceptTarget=options.length==='ln'?102000:target;
 const scenes=[];
 let totalChars=0;
 let priorFrom=4;
-const maxScenes=options.continuous===false?1:Math.max(chapterCount,Math.min(1200,Math.ceil(minAcceptTarget/380)+8));
+const maxScenes=options.continuous===false?1:Math.max(chapterCount,Math.min(1200,Math.ceil(minAcceptTarget/360)+8));
 for(let idx=0;idx<maxScenes;idx++){
 const progress=totalChars/Math.max(1,minAcceptTarget);
-const isFinalSlot=totalChars>=minAcceptTarget*0.86&&idx>=Math.max(2,chapterCount-1);
+const isFinalSlot=(totalChars>=minAcceptTarget*0.86&&idx>=Math.max(2,chapterCount-1))||(chapterCount===1&&totalChars>=minAcceptTarget*0.65);
 const stage=isFinalSlot?4:Math.min(3,Math.floor(progress*4));
 let cands=enumerateCausalCandidates3(world,sim,stage);
 if(!cands.length){
@@ -4029,8 +4392,11 @@ pov,
 stage,
 sceneIndex:idx,
 wantDialogue:true,
-wantRich:true
-},seeded([seed,branchBias,idx,ci].join('|')),new Set(usedAtoms));
+wantRich:!styles.includes('간결한'),
+styles,
+ending,
+isFinal:isFinalSlot
+},seeded([seed,branchBias,idx,ci,world.activeGenres.join(','),styles.join(',')].join('|')),new Set(usedAtoms));
 const sRand=((ev3Hash32(`${seed}|${branchBias}|${idx}|${cand.opKey}`)%10000)/10000);
 const classicScore=classicState?scoreClassicCandidate3(
 classicState,
@@ -4044,15 +4410,16 @@ sRand
 const recIdx=recentKinds.lastIndexOf(cand.kind);
 const cooldownPenalty=recIdx>=0?(1.8-0.35*Math.min(4,recentKinds.length-1-recIdx)):0;
 const branchBonus=(branchBias>0&&idx<4&&ci===(branchBias%cands.length))?1.15:0;
+const leadBonus=(world.explicitLead&&cand.actor===lead)?0.45:0;
 const stageBonus=(stage===4&&cand.kind==='aftermath_close')?1.1:(stage===3&&(cand.kind==='climax_resolve'||cand.kind==='compare_with_item'))?0.75:0;
-return {cand,previewText,totalScore:classicScore+branchBonus+stageBonus-cooldownPenalty}
+return {cand,previewText,totalScore:classicScore+branchBonus+leadBonus+stageBonus-cooldownPenalty}
 });
 scoredCands.sort((a,b)=>b.totalScore-a.totalScore);
 const picked=scoredCands[0];
 applyStep3(sim,picked.cand);
 recentKinds.push(picked.cand.kind);
 if(recentKinds.length>6)recentKinds.shift();
-realizeCausalScene3(world,sim,picked.cand,{lead,pov,stage,sceneIndex:idx,wantDialogue:true,wantRich:true},rng,usedAtoms);
+realizeCausalScene3(world,sim,picked.cand,{lead,pov,stage,sceneIndex:idx,wantDialogue:true,wantRich:!styles.includes('간결한'),styles,ending,isFinal:isFinalSlot},rng,usedAtoms);
 if(miniTf)miniTf.read(picked.previewText);
 priorFrom=picked.cand.eventClass??4;
 const addLen=chars(picked.previewText)+(scenes.length?2:0);
@@ -4060,7 +4427,7 @@ totalChars+=addLen;
 scenes.push({step:picked.cand,stage,text:picked.previewText,score:picked.totalScore});
 if(options.continuous===false)break;
 if(totalChars>=minAcceptTarget&&idx>=chapterCount-1){
-if(picked.cand.kind==='aftermath_close'||sim.climaxDone)break
+if(picked.cand.kind==='aftermath_close'||sim.climaxDone||stage===4)break
 }
 }
 const chapters=[];
@@ -4081,6 +4448,15 @@ return {
 world,
 title:options.title||titleHead,
 genre:world.genre,
+appliedOptions:{
+genres:world.activeGenres,
+explicitGenres:world.explicitGenres,
+styles,
+pov,
+lead,
+title:options.title||titleHead,
+ending
+},
 chapters,
 text:fullText,
 actual,
@@ -4192,8 +4568,9 @@ const length=validLengthKey3(o.length??d.length);
 const seedRaw=Number(o.seed);
 const seed=Number.isSafeInteger(seedRaw)&&seedRaw>=1?seedRaw:1;
 const pov=povs.includes(o.pov)?o.pov:d.pov;
-const styles=(Array.isArray(o.styles)?o.styles:[]).filter(s=>styleList.includes(s));
-const genres=(Array.isArray(o.genres)?o.genres:[]).filter(g=>genreList.includes(g)).slice(0,4);
+const rawStyles=(Array.isArray(o.styles)?o.styles:[]).filter(s=>styleList.includes(s));
+const styles=[...new Set(rawStyles)];
+const genres=[...new Set((Array.isArray(o.genres)?o.genres:[]).filter(g=>genreList.includes(g)))];
 return {
 ...d,
 ...o,
@@ -4202,6 +4579,8 @@ model,
 pov,
 styles:styles.length?styles:['담담한'],
 genres,
+explicitGenres:genres.length>0,
+explicitStyles:styles.length>0,
 length,
 multiplier:m,
 research,
@@ -4481,6 +4860,7 @@ seed,
 branchBias,
 title:simRes.title,
 genre:simRes.genre,
+appliedOptions:simRes.appliedOptions,
 chapters:simRes.chapters,
 text:simRes.text,
 actual:simRes.actual,
@@ -4717,12 +5097,15 @@ for(let i=0;i<total;i++)seen.add(clean.slice(i,i+20));
 const duplicates=total-seen.size;
 return {total,unique:seen.size,duplicates,rate:duplicates/total}
 }
-function evaluateDraftWeighted3(weightedState,plot,draftText){
+function evaluateDraftWeighted3(weightedState,plot,draftText,options=null){
 const m=train(draftText);
 const fl=posty3Motion3(draftText);
 const cand=packWorkDistribution3(m,fl,1);
 const plotCues=posty3Signs3(plot);
 const inv255=1/255;
+const useOpt=Boolean(options&&(options.explicitGenres||(Array.isArray(options.genres)&&options.genres.length)||options.explicitStyles||(Array.isArray(options.styles)&&options.styles.length)));
+const activeGenres=useOpt?resolveActiveGenres3(options,plot):[];
+const activeStyles=useOpt&&Array.isArray(options.styles)?options.styles.filter(s=>styleList.includes(s)):[];
 let weightedErr=0,stageWeightSum=0,prevActiveStage=-1;
 for(let s=0;s<5;s++){
 const n=cand.sents[s];
@@ -4752,12 +5135,24 @@ dEvent+=diff*diff
 dEvent/=8;
 D=0.5*dStyle+0.5*dEvent
 }
-const w=work.w0*Math.exp(3*A-Math.min(4,18*D));
+const optAff=useOpt?computeOptionWorkAffinity3(work.dist,sBase,activeGenres,activeStyles):0;
+const w=work.w0*Math.exp(3*A+2.6*optAff-Math.min(4,18*D));
 wMass+=w;
 for(let k=1;k<POSTY3_STAGE_VEC;k++)targetVec[k]+=w*(work.dist[sBase+k]*inv255)
 }
 if(wMass>0){
 for(let k=1;k<POSTY3_STAGE_VEC;k++)targetVec[k]/=wMass;
+if(useOpt&&activeStyles.length){
+const shift=(idx,delta)=>{targetVec[idx]=Math.max(0,Math.min(1,targetVec[idx]+delta))};
+for(const st of activeStyles){
+const sp=POSTY3_STYLE_PROFILES[st];
+if(!sp)continue;
+if(sp.dialogueDelta)shift(13,sp.dialogueDelta*0.45);
+if(sp.sensoryDelta)shift(17,sp.sensoryDelta*0.45);
+if(sp.actionDelta)shift(19,sp.actionDelta*0.35);
+if(sp.concise){shift(9,0.14);shift(10,-0.12)}
+}
+}
 let errStyle=0,errEvent=0,errTrans=0,transMass=0;
 for(let k=1;k<110;k++){
 const d=(cand.dist[sBase+k]*inv255)-targetVec[k];
@@ -4820,7 +5215,7 @@ out.push(cur)
 }
 return out
 }
-function selectBestDraftWeighted3(weightedState,plot,candidates,target,lengthKey=6){
+function selectBestDraftWeighted3(weightedState,plot,candidates,target,lengthKey=6,options=null){
 const valid=[];
 const seenNorm=new Set();
 for(const c of candidates){
@@ -4835,7 +5230,7 @@ valid.push({...c,actual,meetsTarget})
 if(!valid.length)return {selected:null,validCount:0,comparedCount:0,pool:[],heldReason:'유효한 초안 후보가 없어 선택을 보류했습니다.'};
 const targetPool=valid.filter(c=>c.meetsTarget);
 const pool=(targetPool.length?targetPool:valid).map((c,poolIndex)=>{
-const metrics=evaluateDraftWeighted3(weightedState,plot,c.text);
+const metrics=evaluateDraftWeighted3(weightedState,plot,c.text,options);
 return {...c,poolIndex,...metrics}
 });
 let best=pool[0];
@@ -4862,7 +5257,7 @@ const o=normalize3({...rawOptions,seed:seedOverride??rawOptions.seed??1});
 const seeds=derivedSeeds3(o.seed);
 const target=expansionTarget3(o.length,o.multiplier,o.research);
 const rawDrafts=seeds.map((s,idx)=>idx===0&&reuseFirstDraft&&reuseFirstDraft.seed===s?reuseFirstDraft:runClassic3(classicState,clean,o,s,idx));
-const picked=selectBestDraftWeighted3(weightedState,clean,rawDrafts,target,o.length);
+const picked=selectBestDraftWeighted3(weightedState,clean,rawDrafts,target,o.length,o);
 if(!picked.selected){
 return {
 model:'weighted',
@@ -4875,8 +5270,8 @@ comparedCount:0,
 score:0,
 suitability:0,
 repeatRate:0,
-title:'',
-genre:'',
+title:o.title||'',
+genre:(o.genres&&o.genres[0])||genreOf(clean),
 chapters:[],
 text:'',
 actual:0,
@@ -4900,8 +5295,9 @@ score:win.score,
 suitability:win.suitability,
 repeatRate:win.repeatRate,
 candidates:picked.pool.map(p=>({seed:p.seed,actual:p.actual,meetsTarget:p.meetsTarget,suitability:p.suitability,repeatRate:p.repeatRate,score:p.score})),
-title:win.title,
-genre:win.genre,
+title:o.title||win.title,
+genre:(o.genres&&o.genres[0])||win.genre,
+appliedOptions:win.appliedOptions,
 chapters:win.chapters,
 text:win.text,
 actual:win.actual,
@@ -6733,9 +7129,10 @@ if(/(?:^|[\s\n])(?:나는|내가|내게)\s/.test(unquoted))return '3인칭 시�
 }
 return ''
 }
-function prepareTransformerPlotPlan3(cleanPlotText,options,vocab=null){
+function prepareTransformerPlotPlan3(cleanPlotText,options={},vocab=null){
 const ent=extractDocEntityMap3(cleanPlotText,true,null);
 const rawPlotSents=segment(cleanPlotText).map(s=>s.trim()).filter(Boolean);
+const activeGenres=typeof resolveActiveGenres3==='function'?resolveActiveGenres3(options,cleanPlotText):[typeof genreOf==='function'?genreOf(cleanPlotText):'드라마'];
 const leadOpt=typeof options.lead==='string'?options.lead.trim():'';
 if(leadOpt){
 ent.persons=[leadOpt,...ent.persons.filter(p=>p!==leadOpt)].slice(0,6);
@@ -6745,35 +7142,53 @@ const det=detectCharactersAndAmbiguities3(rawPlotSents);
 const lead=(det.characters||[]).find(c=>c&&c!=='나');
 if(lead)ent.persons.push(lead);
 }
+const pm=typeof resolvePovMode3==='function'?resolvePovMode3(options.pov):((options.pov&&options.pov.includes('1인칭'))?'1p_lead':'3p_limited');
 const plotIs1p=/(?:^|[\s,“"])(?:나는|내가|내게)\s/.test(cleanPlotText.slice(0,4000));
-const use1p=(options.pov&&options.pov.includes('1인칭'))||(plotIs1p&&(!options.pov||options.pov.includes('1인칭')));
-if(!ent.persons.length)ent.persons.push(use1p?'나':'그');
+const use1p=(pm==='1p_lead'||pm==='1p_omni'||pm==='1p_observer')||(plotIs1p&&!options.pov);
+if(!ent.persons.length)ent.persons.push((pm==='1p_lead'||pm==='1p_omni')?'나':pm==='2p'?'당신':'그');
 if(ent.persons.length<2)ent.persons.push('상대');
 if(!ent.items.length&&typeof extractItems3==='function'){
 const it=extractItems3(rawPlotSents,ent.persons);
 if(it.items&&it.items[0])ent.items.push(it.items[0]);
 }
 if(!ent.places.length&&typeof extractPlaces3==='function'){
-const g=typeof genreOf==='function'?genreOf(cleanPlotText):'드라마';
-const pl=extractPlaces3(cleanPlotText,rawPlotSents,g,ent.persons);
+const pl=extractPlaces3(cleanPlotText,rawPlotSents,activeGenres,ent.persons,Boolean(options.explicitGenres));
 if(pl&&pl[0])ent.places.push(pl[0]);
 }
+const titleMotifs=typeof extractTitleMotifs3==='function'?extractTitleMotifs3(options.title||''):[];
+const optionAnchors=[];
+const pushOptAnchor=w=>{
+if(!w||optionAnchors.includes(w)||ent.persons.includes(w))return;
+if(vocab&&!vocab.toId.has('\u2581'+w)&&!vocab.toId.has(w))return;
+optionAnchors.push(w)
+};
+for(const tm of titleMotifs)pushOptAnchor(tm);
+for(const g of activeGenres){
+const gp=(typeof POSTY3_GENRE_PROFILES==='object'&&POSTY3_GENRE_PROFILES[g])||null;
+if(gp?.anchorWords)for(const w of gp.anchorWords)pushOptAnchor(w)
+}
+for(const st of (Array.isArray(options.styles)?options.styles:[])){
+const sp=(typeof POSTY3_STYLE_PROFILES==='object'&&POSTY3_STYLE_PROFILES[st])||null;
+if(sp?.tfWords)for(const w of sp.tfWords)pushOptAnchor(w)
+}
+const endingCues=options.ending==='열린 결말'?['길','빛','바람','내일']
+:options.ending==='원문'?['결국','사실','끝','자리']
+:['여운','바람','하늘','숨결'];
 const rawSents=rawPlotSents;
 const stageAnchors=Array.from({length:5},(_,stg)=>{
+const baseWords=[];
 if(rawSents.length<=8){
 const idx=Math.min(rawSents.length-1,Math.floor(stg*rawSents.length/5));
 const sent=rawSents[idx]||cleanPlotText;
-const words=[];
 for(const rawW of (sent.match(/[가-힣]{2,6}/gu)||[])){
 const stem=rawW.replace(/(?:에서|으로|에는|까지|부터|만은|조차|은|는|이|가|을|를|의|에|로|과|와)$/u,'');
 if(stem.length<2||TF3_COMMON_NOUN_NO_PERSON.has(stem)||ent.persons.includes(stem))continue;
 if(/(?:된|한|할|던|진|려|며|고|자|지만|했다|한다|못했|있었|없었|오기|가기|하기)$/.test(stem))continue;
 if(vocab&&!vocab.toId.has('\u2581'+stem)&&!vocab.toId.has(stem))continue;
-if(!words.includes(stem))words.push(stem);
-if(words.length>=5)break
+if(!baseWords.includes(stem))baseWords.push(stem);
+if(baseWords.length>=4)break
 }
-return words
-}
+}else{
 const start=Math.floor(stg*rawSents.length/5);
 const end=Math.max(start+1,Math.floor((stg+1)*rawSents.length/5));
 const span=end-start;
@@ -6789,9 +7204,17 @@ if(vocab&&!vocab.toId.has('\u2581'+stem)&&!vocab.toId.has(stem))continue;
 freq.set(stem,(freq.get(stem)||0)+1)
 }
 }
-return [...freq.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0])
+baseWords.push(...[...freq.entries()].sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]))
+}
+const extra=stg===4?[...endingCues,...optionAnchors]:optionAnchors;
+for(const w of extra){
+if(baseWords.length>=6)break;
+if(vocab&&!vocab.toId.has('\u2581'+w)&&!vocab.toId.has(w))continue;
+if(!baseWords.includes(w))baseWords.push(w)
+}
+return baseWords
 });
-return {ent,povTag:use1p?'1p':'3p',use1p,stageAnchors}
+return {ent,povTag:use1p?'1p':'3p',povMode:pm,use1p,activeGenres,titleMotifs,stageAnchors}
 }
 function runTransformer3(model,plot,rawOptions={},seedOverride=null){
 const t0=Date.now();
@@ -6803,9 +7226,24 @@ if(nPlot<POSTY3_SYNOPSIS_MIN||nPlot>POSTY3_SYNOPSIS_MAX||!/[\p{L}\p{N}]/u.test(c
 throw Error('Transformer 집필에는 140자~20만자(200,000자)의 시놉시스가 필요합니다.');
 const target=expansionTarget3(o.length,o.multiplier,o.research);
 const minGoal=o.length==='ln'?101000:target;
-const rng=seeded(['posty3-tf-v6',seed,model.addedCount].join('|'));
 const plan=prepareTransformerPlotPlan3(clean,o,model.vocab);
-const {ent,povTag,use1p,stageAnchors}=plan;
+const {ent,povTag,povMode,use1p,activeGenres,titleMotifs,stageAnchors}=plan;
+const rng=seeded(['posty3-tf-v6',seed,model.addedCount,activeGenres.join(','),o.styles.join(','),povMode,o.ending,o.lead||'',o.title||''].join('|'));
+const tfBoostWords=new Set(titleMotifs||[]);
+for(const g of activeGenres){
+const gp=(typeof POSTY3_GENRE_PROFILES==='object'&&POSTY3_GENRE_PROFILES[g])||null;
+if(gp&&Array.isArray(gp.anchorWords))for(const w of gp.anchorWords)tfBoostWords.add(w);
+}
+for(const st of o.styles){
+const sp=(typeof POSTY3_STYLE_PROFILES==='object'&&POSTY3_STYLE_PROFILES[st])||null;
+if(sp&&Array.isArray(sp.tfWords))for(const w of sp.tfWords)tfBoostWords.add(w);
+}
+const tfDialogueHeavy=o.styles.includes('대화 중심');
+const tfConcise=o.styles.includes('간결한');
+const tfCalm=o.styles.includes('담담한');
+const tfTense=o.styles.includes('긴장감 있게');
+const tfHumorous=o.styles.includes('유머러스한');
+const tfOuter=povMode==='3p_observer'||povMode==='1p_observer';
 const bannedIds=new Set();
 const bareSpaceId=model.vocab.toId.get('\u2581');
 if(bareSpaceId!==undefined)bannedIds.add(bareSpaceId);
@@ -6913,7 +7351,7 @@ for(const t of slid)forwardStepKv3(model.views,segKv,t)
 let bestTrial=null;
 const numTrials=4;
 for(let tr=0;tr<numTrials;tr++){
-const forbidNewQuote=(tr>=3)||(segAttempt>=2&&tr>=2);
+const forbidNewQuote=tfDialogueHeavy?(segAttempt>=3&&tr>=3):((tr>=3)||(segAttempt>=2&&tr>=2));
 const kvTrial=cloneKvCache3(segKv);
 const trialToks=[];
 let trialText=segText;
@@ -6922,7 +7360,7 @@ let sqOpen=(trialText.match(/‘/g)||[]).length>(trialText.match(/’/g)||[]).le
 let logProbSum=0,entityHits=0,validEnd=false,firstContentSurf='';
 const sentEntitiesUsed=new Set();
 const trialBigrams=new Set();
-const maxSentSteps=Math.min(28,TF3_CTX-kvTrial.len);
+const maxSentSteps=Math.min(tfConcise?20:28,TF3_CTX-kvTrial.len);
 for(let st=0;st<maxSentSteps;st++){
 if(qOpen&&closeQuoteId!==undefined){
 const sinceQ=trialText.slice(trialText.lastIndexOf('“')+1);
@@ -7042,7 +7480,16 @@ const openUsed=st===0?(attemptOpenFreq.get(cleanSurf)||0):0;
 const entBoost=isObjOrPlace?(used<3?1.10:0.94):isPersonSlot?(used<6?1.10:0.95):1.0;
 const openDiv=st===0?(1+openUsed*1.55):1.0;
 const freqPen=(st<2)?Math.pow(1+used*0.24,0.45):Math.pow(1+used*0.05,0.20);
-const penalized=(p*entBoost)/(freqPen*openDiv);
+let optBoost=1.0;
+if(tfBoostWords.has(cleanSurf))optBoost*=1.22;
+if(tfDialogueHeavy&&piece.includes('“')&&!forbidNewQuote)optBoost*=1.30;
+if(tfConcise&&st>=6&&!qOpen&&/^[.!?]$/.test(cleanSurf))optBoost*=1.28;
+if(tfConcise&&st>=8&&cleanSurf===',')optBoost*=0.78;
+if(tfCalm&&cleanSurf==='!')optBoost*=0.76;
+if(tfTense&&/(?:갑자기|순간|급히|서둘러|긴장|위험|어둠|기척)/.test(cleanSurf))optBoost*=1.22;
+if(tfHumorous&&/(?:웃|미소|피식|어이|한숨)/.test(cleanSurf))optBoost*=1.22;
+if(tfOuter&&/(?:느꼈|깨달았|생각했|두려웠|불안했|후회했|믿었다)/.test(cleanSurf))optBoost*=0.78;
+const penalized=(p*entBoost*optBoost)/(freqPen*openDiv);
 cands.push({id,surface,piece,rawP:p,score:penalized,isEntity,cleanSurf})
 };
 for(let ki=0;ki<kCount;ki++){
@@ -7238,11 +7685,21 @@ if(body)chapters.push({name:`제${chapters.length+1}장`,text:body})
 }
 }
 }
+const finalTitle=o.title||(ent.places[0]&&ent.items[0]?`${ent.places[0]}의 ${ent.items[0]}`:(clean.slice(0,18).trim()+'…'));
 return {
 model:'transformer',
 seed,
-title:o.title||(ent.places[0]&&ent.items[0]?`${ent.places[0]}의 ${ent.items[0]}`:(clean.slice(0,18).trim()+'…')),
-genre:genreOf(clean),
+title:finalTitle,
+genre:activeGenres[0]||genreOf(clean),
+appliedOptions:{
+genres:activeGenres,
+explicitGenres:o.explicitGenres,
+styles:o.styles,
+pov:o.pov,
+lead:o.lead||ent.persons[0]||'',
+title:finalTitle,
+ending:o.ending
+},
 chapters,
 text:fullText,
 actual,
@@ -7503,12 +7960,15 @@ compensatedBy:'① 내장 모델(문법·인과가 보장된 7종 문학 장면 
 ]
 }
 }
-function computeWeightedStageDirector3(weightedState,plotCues,stage,prevStageCandDist=null){
+function computeWeightedStageDirector3(weightedState,plotCues,stage,prevStageCandDist=null,options=null){
 const s=Math.max(0,Math.min(4,stage|0));
 const sBase=s*POSTY3_STAGE_VEC;
 const pBase=prevStageCandDist&&s>0?(s-1)*POSTY3_STAGE_VEC:-1;
 const inv255=1/255;
 const targetVec=new Float64Array(POSTY3_STAGE_VEC);
+const useOpt=Boolean(options&&(options.explicitGenres||(Array.isArray(options.genres)&&options.genres.length)||options.explicitStyles||(Array.isArray(options.styles)&&options.styles.length)));
+const activeGenres=useOpt?resolveActiveGenres3(options,''):[];
+const activeStyles=useOpt&&Array.isArray(options.styles)?options.styles.filter(st=>styleList.includes(st)):[];
 let wMass=0;
 const works=weightedState?.works||[];
 for(let wi=0;wi<works.length;wi++){
@@ -7533,17 +7993,35 @@ dEvent+=diff*diff
 dEvent/=8;
 D=0.5*dStyle+0.5*dEvent
 }
-const w=work.w0*Math.exp(3*A-Math.min(4,18*D));
+const optAff=useOpt?computeOptionWorkAffinity3(work.dist,sBase,activeGenres,activeStyles):0;
+const w=work.w0*Math.exp(3*A+2.6*optAff-Math.min(4,18*D));
 wMass+=w;
 for(let k=1;k<POSTY3_STAGE_VEC;k++)targetVec[k]+=w*(work.dist[sBase+k]*inv255)
 }
 if(wMass>0){
 for(let k=1;k<POSTY3_STAGE_VEC;k++)targetVec[k]/=wMass
 }
+let dlgDelta=0,sensDelta=0,actDelta=0,conciseMode=false;
+for(const st of activeStyles){
+const sp=POSTY3_STYLE_PROFILES[st];
+if(!sp)continue;
+dlgDelta+=sp.dialogueDelta||0;
+sensDelta+=sp.sensoryDelta||0;
+actDelta+=sp.actionDelta||0;
+if(sp.concise)conciseMode=true
+}
+if(activeStyles.length>1){
+dlgDelta/=activeStyles.length;
+sensDelta/=activeStyles.length;
+actDelta/=activeStyles.length
+}
 const rawDialogueRate=targetVec[13]*targetVec[13];
-const targetDialogueShare=Math.max(0.22,Math.min(0.34,rawDialogueRate||0.28));
-const targetSensoryRate=Math.max(0.16,Math.min(0.45,targetVec[17]*targetVec[17]||0.26));
-const targetActionRate=Math.max(0.24,Math.min(0.55,targetVec[19]*targetVec[19]||0.38));
+const baseDlg=Math.max(0.24,Math.min(0.34,rawDialogueRate||0.28));
+const baseSens=Math.max(0.16,Math.min(0.45,targetVec[17]*targetVec[17]||0.26));
+const baseAct=Math.max(0.24,Math.min(0.55,targetVec[19]*targetVec[19]||0.38));
+const targetDialogueShare=Math.max(0.12,Math.min(0.56,baseDlg+dlgDelta));
+const targetSensoryRate=Math.max(0.10,Math.min(0.58,baseSens+sensDelta));
+const targetActionRate=Math.max(0.20,Math.min(0.65,baseAct+actDelta));
 const targetEventProbs=Array.from({length:8},(_,j)=>targetVec[110+j]*targetVec[110+j]);
 const targetTransProbs=Array.from({length:64},(_,k)=>targetVec[118+k]*targetVec[118+k]);
 function scoreSceneAgainstStageTarget(sceneText){
@@ -7585,6 +8063,7 @@ targetVec,
 targetDialogueShare,
 targetSensoryRate,
 targetActionRate,
+conciseMode,
 targetEventProbs,
 targetTransProbs,
 scoreSceneAgainstStageTarget
@@ -7592,16 +8071,17 @@ scoreSceneAgainstStageTarget
 }
 function createNeuralMergeDirector3(transformerModel,cleanPlotText,options,world){
 const plan=prepareTransformerPlotPlan3(cleanPlotText,options,transformerModel.vocab);
+const povMode=typeof resolvePovMode3==='function'?resolvePovMode3(options?.pov):((options?.pov&&options.pov.includes('1인칭'))?'1p_lead':'3p_limited');
 const ent={
 persons:world.characters.map(c=>c.name).filter(Boolean).slice(0,6),
 items:world.items.filter(Boolean).slice(0,4),
 places:world.places.filter(Boolean).slice(0,6),
-firstPersonLead:Boolean(options.pov&&options.pov.includes('1인칭'))
+firstPersonLead:povMode==='1p_lead'||povMode==='1p_omni'
 };
 if(ent.firstPersonLead){
 ent.persons=['__1P__',...ent.persons.filter(p=>p!=='__1P__')].slice(0,6)
 }
-const povTag=ent.firstPersonLead?'1p':'3p';
+const povTag=(povMode==='1p_lead'||povMode==='1p_omni'||povMode==='1p_observer')?'1p':'3p';
 const stageAnchors=plan.stageAnchors;
 const vocab=transformerModel.vocab;
 const views=transformerModel.views;
@@ -7609,12 +8089,21 @@ const SENSORY_ATMOS_SET=new Set([
 '어둠','바람','안개','정적','침묵','냉기','온기','그림자','먼지','새벽','밤공기','찬바람','불빛','어스름',
 '물기','잔향','메아리','황혼','여명','습기','한기','열기','그늘','냄새','향기','숨결','긴장','햇살','노을','소음','진동','기척'
 ]);
+const preferredCues=new Set();
+for(const g of (world.activeGenres||[world.genre])){
+const gp=POSTY3_GENRE_PROFILES[g];
+if(gp?.anchorWords)for(const w of gp.anchorWords)if(SENSORY_ATMOS_SET.has(w))preferredCues.add(w)
+}
+for(const st of (options?.styles||[])){
+const sp=POSTY3_STYLE_PROFILES[st];
+if(sp?.tfWords)for(const w of sp.tfWords)if(SENSORY_ATMOS_SET.has(w))preferredCues.add(w)
+}
 const sensoryVocabIds=[];
 for(let tid=4;tid<TF3_VOCAB;tid++){
 const surf=vocab.tokens[tid];
 if(!surf)continue;
 const clean=surf.startsWith('\u2581')?surf.slice(1):surf;
-if(SENSORY_ATMOS_SET.has(clean))sensoryVocabIds.push({tid,word:clean})
+if(SENSORY_ATMOS_SET.has(clean))sensoryVocabIds.push({tid,word:clean,boost:preferredCues.has(clean)?2.4:1.0})
 }
 const prefixCache=Array.from({length:5},(_,stg)=>
 buildPlotPrefixTokens3(vocab,ent,povTag,stg,stageAnchors[stg]||[])
@@ -7695,8 +8184,8 @@ function harvestStageLexiconFromKv3(baseKv){
 const {probs}=distributionFromKv3(views,baseKv,true);
 const byWord=new Map();
 for(let i=0;i<sensoryVocabIds.length;i++){
-const {tid,word}=sensoryVocabIds[i];
-const p=probs[tid]||0;
+const {tid,word,boost}=sensoryVocabIds[i];
+const p=(probs[tid]||0)*boost;
 byWord.set(word,(byWord.get(word)||0)+p)
 }
 const ranked=[...byWord.entries()].sort((a,b)=>b[1]-a[1]);
@@ -7799,8 +8288,9 @@ const t=String(rawTime||'').trim().replace(/\s*(?:전까지|전|안에|까지)$/
 return t||'자정'
 }
 function realizeCooperativeScene3(world,sim,step,meta,rng,usedKeys,usedSents,neuralCue,tracker){
-const {lead,pov,stage,sceneIndex,arch,ending,stageFact,wantDialogue,motifAnchor}=meta;
-const outer=pov.includes('관찰자');
+const {lead,pov,stage,sceneIndex,arch,ending,stageFact,wantDialogue,motifAnchor,styles=[]}=meta;
+const pm=typeof resolvePovMode3==='function'?resolvePovMode3(pov):'3p_limited';
+const outer=pm==='3p_observer'||pm==='1p_observer';
 const A=ev3FormatActor(step.actor||lead,lead,pov);
 const partnerName=(step.target&&step.target!==step.actor)?step.target:(world.characters.find(c=>c.name!==step.actor)?.name||'상대');
 const B=ev3FormatActor(partnerName,lead,pov);
@@ -7811,12 +8301,29 @@ const placeCore=place.replace(/ +(?:앞|위|아래|옆|뒤|끝|맞은편|근처)
 const altPlace=world.places.find(p=>p!==place)||'안쪽 통로';
 const polite=world.characters.find(c=>c.name===step.actor)?.polite!==false;
 const partnerPolite=world.characters.find(c=>c.name===partnerName)?.polite!==false;
+const activeGenres=Array.isArray(world.activeGenres)&&world.activeGenres.length?world.activeGenres:[world.genre||'일상'];
+const gKey=activeGenres[sceneIndex%activeGenres.length];
+const gp=(typeof POSTY3_GENRE_PROFILES==='object'&&POSTY3_GENRE_PROFILES[gKey])||POSTY3_GENRE_PROFILES['일상'];
+const styleArr=Array.isArray(styles)?styles:[];
+const hasStyle=s=>styleArr.includes(s);
+const isConcise=hasStyle('간결한');
+const isDialogueHeavy=hasStyle('대화 중심');
+const isTense=hasStyle('긴장감 있게');
+const isLyrical=hasStyle('서정적');
+const isHumorous=hasStyle('유머러스한');
+const isCalm=hasStyle('담담한')&&!isTense&&!isLyrical&&!isHumorous;
+const titleMotif=(world.titleMotifs&&world.titleMotifs.length)?world.titleMotifs[sceneIndex%world.titleMotifs.length]:'';
+const useDialogue=wantDialogue||isDialogueHeavy;
 const isDocItem=/(?:원본|부본|설계도|도면|지도|허가서|신청서|기록|장부|서류|편지|엽서|원고|문서|일지|명부|약도|계약서|대장|표|승차권|출입증)/.test(item);
 const itemObj=jo(item,'을'),itemSubj=jo(item,'이'),itemTop=jo(item,'은'),itemWith=jo(item,'과');
 const secObj=jo(secItem,'을'),secSubj=jo(secItem,'이'),secWith=jo(secItem,'과');
 const placeObj=jo(place,'을'),placeSubj=jo(place,'이'),placeDir=jo(placeCore,'로');
+const fixtureSubj=jo(gp.fixture,'이'),lightSubj=jo(gp.lightProp,'이'),toolObj=jo(gp.toolProp,'을');
+const genreAmb=gp.ambient[sceneIndex%gp.ambient.length];
+const leadCall=world.explicitLead&&((pm==='1p_lead'||pm==='1p_omni'||pm==='2p')&&partnerName!==world.explicitLead&&sceneIndex%2===0)
+?(partnerPolite?`${world.explicitLead} 씨, `:`${jo(world.explicitLead,'아')}, `):'';
 const kws=(stageFact?.keywords||world.synopsisFacts?.keywords||[]).filter(k=>k&&k!==item&&k!==secItem&&k!==place&&k!==step.actor&&k!==partnerName);
-const factKw=kws[sceneIndex%Math.max(1,kws.length)]||'';
+const factKw=titleMotif||kws[sceneIndex%Math.max(1,kws.length)]||'';
 const factObj=factKw?jo(factKw,'을'):'핵심 항목을';
 const factSubj=factKw?jo(factKw,'이'):'핵심 단서가';
 const rawTime=stageFact?.timeExprs?.[0]||world.deadline||world.synopsisFacts?.timeExprs?.[0]||'자정';
@@ -7824,7 +8331,7 @@ const timeStem=normalizeTimeStem3(rawTime);
 const timeSubj=jo(timeStem,'이');
 const timeObj=jo(timeStem,'을');
 const obstList=(stageFact?.obstacleTerms||world.synopsisFacts?.obstacleTerms||[]);
-const obstTag=obstList[sceneIndex%Math.max(1,obstList.length)]||'이상 징후';
+const obstTag=obstList[sceneIndex%Math.max(1,obstList.length)]||gp.stakeTerm||'이상 징후';
 const obstSubj=jo(obstTag,'이');
 const cueWord=neuralCue||'';
 const cuePhrase=!cueWord
@@ -7845,24 +8352,24 @@ switch(step.kind){
 case 'blocked_notice':
 return pFlag?[
 `“${place} 보관 자리가 비었습니다. ${itemObj} 누가 옮겼는지 당장 확인해야 합니다.”`,
-`“원래 자리에 두었던 ${itemSubj} 사라졌습니다. 방금 이곳을 지나간 사람이 누굽니까?”`,
-`“${item} 함이 비어 있군요. 열람 허가 외에 누가 손을 댄 겁니까?”`,
+`“원래 자리에 두었던 ${itemSubj} 사라졌습니다. ${gp.askP}.”`,
+`“${item} 함이 비어 있군요. ${gp.stakeTerm} 전에 누가 손을 댄 겁니까?”`,
 `“분명 여기 있어야 할 ${itemSubj} 없습니다. 출입 순서를 바로 짚어 보지요.”`
 ]:[
 `“자리가 텅 비었어. ${itemObj} 누가 들고 나간 거야?”`,
-`“여기 두었던 ${itemSubj} 없어졌어. 마지막으로 들른 사람이 누구지?”`,
+`“여기 두었던 ${itemSubj} 없어졌어. ${gp.askC}.”`,
 `“보관 칸이 비었네. ${itemObj} 옮긴 흔적부터 찾자.”`,
 `“분명 여기 있었는데 ${itemSubj} 사라졌어. 누구 짓인지 확인해야 해.”`
 ];
 case 'check_copy_or_log':
 return pFlag?[
 `“추측으로 움직이면 더 꼬입니다. ${secItem}부터 한 줄씩 맞춰 봅시다.”`,
-`“${timeStem} 전에 다녀간 자국이 남았을 겁니다. ${item} 이동 시각부터 짚지요.”`,
+`“${timeStem} 전에 다녀간 자국이 남았을 겁니다. ${gp.askP}.”`,
 `“누구 책임인지 따지기 전에 ${secObj} 열어 마지막 서명부터 대조합시다.”`,
 `“${place} 출입 기록과 ${secObj} 함께 보면 비어 있는 시간이 드러납니다.”`
 ]:[
 `“짐작만으론 틀려. ${secItem}부터 차례대로 맞춰 보자.”`,
-`“${timeStem} 전에 지나간 자국이 남았을 거야. ${item} 시각부터 찾자.”`,
+`“${timeStem} 전에 지나간 자국이 남았을 거야. ${gp.askC}.”`,
 `“싸울 시간 없어. ${secObj} 펼쳐서 마지막 이름부터 확인하자.”`,
 `“출입 기록이랑 ${secObj} 나란히 보면 누가 가져갔는지 바로 나와.”`
 ];
@@ -7871,26 +8378,26 @@ return pFlag?[
 isDocItem
 ?`“가장자리 숫자를 보십시오. ${item} 기록이 처음 보고와 어긋납니다.”`
 :`“잠금 홈을 보십시오. ${item} 겉면에 새로 긁힌 자국이 선명합니다.”`,
-`“${obstTag} 흔적이 예사롭지 않습니다. ${item} 안쪽을 지금 열어 봐야 합니다.”`,
+`“${gp.askP}. ${item} 안쪽을 지금 열어 봐야 합니다.”`,
 `“여기 끝줄 표기가 달라져 있군요. ${itemObj} 최근에 손댄 증거입니다.”`,
 `“${secWith} 맞춰 보니 ${item} 쪽 수치가 딱 한 칸 밀려 있습니다.”`
 ]:[
 isDocItem
 ?`“여기 끝줄 숫자를 봐. ${item} 기록이 처음 들은 말과 달라.”`
 :`“여기 홈을 봐. ${item} 표면에 방금 건드린 자국이 남았어.”`,
-`“${obstTag} 징후가 심상치 않아. ${item}부터 당장 확인하자.”`,
+`“${gp.askC}. ${item}부터 당장 확인하자.”`,
 `“이 모서리 표시가 바뀌었어. 누가 ${itemObj} 미리 건드린 거야.”`,
 `“${secWith} 대조해 보니 ${item} 수치가 어긋나 있네.”`
 ];
 case 'verify_permission':
 return pFlag?[
 `“열람만 적힌 문서로 현장 점검까지 막을 수는 없습니다. 예외 조항부터 보지요.”`,
-`“${timeObj} 넘기면 규정보다 현장 피해가 먼저 터집니다. 허용 범위를 가르지요.”`,
+`“${timeObj} 넘기면 ${gp.stakeTerm} 피해가 먼저 터집니다. 허용 범위를 가르지요.”`,
 `“금지 문구가 명시되지 않았다면 긴급 점검으로 열 수 있는 여지가 있습니다.”`,
 `“규정 문구와 당장 필요한 ${item} 확인 범위를 여기서 분명히 나누어 둡시다.”`
 ]:[
 `“적힌 문구만으로 다 막으면 안 돼. 지금 쓸 수 있는 범위부터 가르자.”`,
-`“${timeSubj} 지나면 돌이킬 수 없어. 허용 조건부터 확실히 정해 줘.”`,
+`“${timeSubj} 지나면 ${gp.stakeTerm} 쪽으로 번져. 허용 조건부터 확실히 정해 줘.”`,
 `“전면 금지라고 쓰인 건 아니잖아. 긴급 점검 절차로 열 수 있어.”`,
 `“막연하게 안 된다고만 하지 말고 ${item} 확인 조건을 말해 줘.”`
 ];
@@ -7908,27 +8415,27 @@ return pFlag?[
 ];
 case 'confront_gap':
 return pFlag?[
-`“나중에 건네겠다는 말만으로는 현장이 움직이지 않습니다. 지금 ${itemObj} 보여 주십시오.”`,
-`“약속만 믿고 기다리다가는 ${obstTag} 대응 시기를 놓칩니다. 보류 사유가 뭡니까?”`,
+`“나중에 건네겠다는 말만으로는 움직이지 않습니다. 지금 ${itemObj} 보여 주십시오.”`,
+`“약속만 믿고 기다리다가는 ${gp.stakeTerm} 대응 시기를 놓칩니다. 보류 사유가 뭡니까?”`,
 `“말로는 협조한다면서 왜 ${itemObj} 아직도 꺼내지 않으시는 겁니까?”`,
 `“${timeSubj} 코앞인데 빈말로 넘길 수 없습니다. 지금 실물을 확인시켜 주십시오.”`
 ]:[
 `“말만으론 아무것도 못 막아. ${itemObj} 지금 여기서 보여 줘.”`,
-`“기다리다간 다 끝장이야. 왜 붙들고 있는지 솔직히 말해.”`,
+`“기다리다간 ${gp.stakeTerm} 꼴이 나. 왜 붙들고 있는지 솔직히 말해.”`,
 `“도와준다면서 왜 아직도 ${itemObj} 감추고 있는 거야?”`,
 `“${timeSubj} 코앞이야. 약속 말고 실물을 당장 꺼내 줘.”`
 ];
 case 'request':
 return pFlag?[
-`“${timeStem} 전까지 ${itemSubj} 없으면 작업 전체가 멈춥니다. 인계 조건을 말씀해 주십시오.”`,
+`“${timeStem} 전까지 ${itemSubj} 없으면 ${gp.stakeTerm} 위험을 막지 못합니다. 인계 조건을 말씀해 주십시오.”`,
 `“단독으로 들고 가지 않겠습니다. 입회 아래에서라도 ${itemObj} 쓰게 해 주십시오.”`,
 `“지금 ${itemSubj} 꼭 필요합니다. 반납 시각을 서명란에 적어 드리겠습니다.”`,
-`“현장을 살리려면 ${itemObj} 넘겨주셔야 합니다. 필요한 절차를 말씀하십시오.”`
+`“모두를 지키려면 ${itemObj} 넘겨주셔야 합니다. 필요한 절차를 말씀하십시오.”`
 ]:[
 `“${timeStem} 안에 ${itemSubj} 없으면 한 발도 못 나가. 조건을 말해 줘.”`,
 `“네가 지켜보는 앞에서 쓸게. 제발 ${itemObj} 지금 넘겨 줘.”`,
 `“시간이 정말 없어. 확인만 끝나면 바로 돌려줄 테니 ${itemObj} 빌려줘.”`,
-`“현장이 멈추기 직전이야. ${itemObj} 쓸 수 있게 한 번만 열어 줘.”`
+`“${gp.stakeTerm} 직전이야. ${itemObj} 쓸 수 있게 한 번만 열어 줘.”`
 ];
 case 'conditional_transfer':
 return pFlag?[
@@ -7956,15 +8463,15 @@ return pFlag?[
 ];
 case 'pay_cost':
 return pFlag?[
-`“징계와 경위서는 제가 감당하겠습니다. 그러니 지금 당장 ${itemObj} 열어야 합니다.”`,
-`“물러섰다가 ${obstTag} 사고가 터지면 돌이킬 수 없습니다. 책임은 제가 집니다.”`,
-`“규정 위반 보고서에 제 이름을 올리겠습니다. 잠금장치만 풀어 주십시오.”`,
-`“여기서 멈추면 모두가 다칩니다. 뒤처리는 제가 맡을 테니 ${itemObj} 투입합시다.”`
+`“${gp.stakeTerm}에 따르는 책임은 제가 감당하겠습니다. 그러니 지금 당장 ${itemObj} 열어야 합니다.”`,
+`“물러섰다가 ${obstTag} 사태가 터지면 돌이킬 수 없습니다. 책임은 제가 집니다.”`,
+`“모든 결과에 제 이름을 올리겠습니다. 잠긴 ${gp.fixture}부터 열어 주십시오.”`,
+`“여기서 멈추면 모두가 위험합니다. 뒤처리는 제가 맡을 테니 ${itemObj} 투입합시다.”`
 ]:[
-`“책임은 내가 뒤집어쓸게. 늦기 전에 ${itemObj} 지금 열어 버리자.”`,
+`“${gp.stakeTerm} 책임은 내가 뒤집어쓸게. 늦기 전에 ${itemObj} 지금 열어 버리자.”`,
 `“이대로 멈추면 더 큰일이 나. 무슨 일이 생겨도 내가 감당할게.”`,
-`“문제가 생기면 내가 다 떠안을게. 잠금부터 당장 풀어 줘.”`,
-`“여기서 물러설 순 없어. 경위서든 뭐든 내가 쓸 테니 바로 시작하자.”`
+`“문제가 생기면 내가 다 떠안을게. ${gp.fixture}부터 당장 열어 줘.”`,
+`“여기서 물러설 순 없어. 무슨 책임을 지든 내가 감수할 테니 바로 시작하자.”`
 ];
 case 'climax_resolve':
 case 'compare_with_item':
@@ -7997,358 +8504,442 @@ const makeReply=pFlag=>{
 switch(step.kind){
 case 'blocked_notice':
 return pFlag?[
-`“조금 전까지만 해도 자물쇠가 걸려 있었습니다. 바로 출입 명부부터 꺼내 오겠습니다.”`,
-`“잠시 자리를 비운 사이 누가 열었군요. 이동 동선을 지금 쫓아 보지요.”`,
-`“열쇠를 맡은 사람은 둘뿐입니다. 교대 시각 장부부터 대조해 보겠습니다.”`,
-`“이상하군요. 당직 교대 전까지 봉인 테이프가 멀쩡했습니다.”`
+`“${leadCall}조금 전까지만 해도 자물쇠가 걸려 있었습니다. ${gp.replyP}.”`,
+`“${leadCall}잠시 자리를 비운 사이 누가 열었군요. 이동 동선을 지금 쫓아 보지요.”`,
+`“${leadCall}열쇠를 맡은 사람은 둘뿐입니다. 교대 시각 장부부터 대조해 보겠습니다.”`,
+`“${leadCall}이상하군요. 당직 교대 전까지 봉인이 멀쩡했습니다.”`
 ]:[
-`“방금 전까지 분명 잠겨 있었어. 출입 명부부터 당장 열어 볼게.”`,
-`“잠깐 한눈판 사이네. 누가 지나갔는지 복도부터 확인하자.”`,
-`“여길 열 수 있는 사람은 몇 안 돼. 교대 기록부터 뒤져 보자.”`,
-`“분명 봉인이 그대로였는데 이상해. 바로 찾아보자.”`
+`“${leadCall}방금 전까지 분명 잠겨 있었어. ${gp.replyC}.”`,
+`“${leadCall}잠깐 한눈판 사이네. 누가 지나갔는지 복도부터 확인하자.”`,
+`“${leadCall}여길 열 수 있는 사람은 몇 안 돼. 교대 기록부터 뒤져 보자.”`,
+`“${leadCall}분명 봉인이 그대로였는데 이상해. 바로 찾아보자.”`
 ];
 case 'check_copy_or_log':
 return pFlag?[
-`“서명란 끝줄이 비어 있군요. 이 시각에 들른 사람을 알겠습니다.”`,
-`“예비 사본과 대조해 보니 반출 시각이 딱 이십 분 어긋납니다.”`,
-`“출입 번호 하나가 지워져 있습니다. 바로 직전 기록을 확인해 보지요.”`,
-`“여기 남은 필체가 익숙합니다. ${altPlace} 쪽으로 이동했을 겁니다.”`
+`“${leadCall}서명란 끝줄이 비어 있군요. ${gp.replyP}.”`,
+`“${leadCall}예비 사본과 대조해 보니 반출 시각이 딱 이십 분 어긋납니다.”`,
+`“${leadCall}출입 번호 하나가 지워져 있습니다. 바로 직전 기록을 확인해 보지요.”`,
+`“${leadCall}여기 남은 필체가 익숙합니다. ${altPlace} 쪽으로 이동했을 겁니다.”`
 ]:[
-`“여기 마지막 칸이 비었어. 누가 왔다 갔는지 이제 감이 잡혀.”`,
-`“사본하고 맞춰 보니 이십 분 차이가 나. 바로 뒤쫓아가자.”`,
-`“번호 하나가 빠져 있어. 바로 앞 줄 시각을 다시 보자.”`,
-`“이 글씨체 알아. 지금쯤 ${altPlace} 쪽에 가 있을 거야.”`
+`“${leadCall}여기 마지막 칸이 비었어. ${gp.replyC}.”`,
+`“${leadCall}사본하고 맞춰 보니 이십 분 차이가 나. 바로 뒤쫓아가자.”`,
+`“${leadCall}번호 하나가 빠져 있어. 바로 앞 줄 시각을 다시 보자.”`,
+`“${leadCall}이 글씨체 알아. 지금쯤 ${altPlace} 쪽에 가 있을 거야.”`
 ];
 case 'inspect_clue':
 return pFlag?[
-`“미처 못 본 자국이군요. 바로 옆 계측 기록과 대조해 보겠습니다.”`,
-`“우연으로 생길 흠집이 아닙니다. 다음 연결 지점까지 열어 봅시다.”`,
-`“이 수치 차이가 맞다면 앞선 보고 자체가 잘못됐던 셈이군요.”`,
-`“눈썰미가 정확하십니다. 바로 안쪽 덮개까지 열어 확인하지요.”`
+`“${leadCall}미처 못 본 자국이군요. ${gp.replyP}.”`,
+`“${leadCall}우연으로 생길 흠집이 아닙니다. 다음 연결 지점까지 열어 봅시다.”`,
+`“${leadCall}이 수치 차이가 맞다면 앞선 보고 자체가 잘못됐던 셈이군요.”`,
+`“${leadCall}눈썰미가 정확하십니다. 바로 안쪽 덮개까지 열어 확인하지요.”`
 ]:[
-`“그건 나도 못 봤어. 옆 기록이랑 바로 맞춰 보자.”`,
-`“우연이 아니야. 이어진 쪽까지 당장 열어 봐야겠어.”`,
-`“이 숫자가 진짜면 처음 보고부터 틀렸던 거네.”`,
-`“잘 찾아냈어. 안쪽까지 마저 열어 보고 결론 내자.”`
+`“${leadCall}그건 나도 못 봤어. ${gp.replyC}.”`,
+`“${leadCall}우연이 아니야. 이어진 쪽까지 당장 열어 봐야겠어.”`,
+`“${leadCall}이 숫자가 진짜면 처음 보고부터 틀렸던 거네.”`,
+`“${leadCall}잘 찾아냈어. 안쪽까지 마저 열어 보고 결론 내자.”`
 ];
 case 'verify_permission':
 return pFlag?[
-`“긴급 안전 점검 항목에 해당하면 입회 서명으로 대체할 수 있습니다.”`,
-`“전면 금지 조항은 없군요. 확인 범위만 따로 적고 진행합시다.”`,
-`“본부 지침 예외 조항이 여기 적혀 있습니다. 이 근거로 열어 드리겠습니다.”`,
-`“좋습니다. 현장 보존을 최우선으로 두고 입회 절차를 밟지요.”`
+`“${leadCall}긴급 안전 점검 항목에 해당하면 입회 서명으로 대체할 수 있습니다.”`,
+`“${leadCall}전면 금지 조항은 없군요. 확인 범위만 따로 적고 진행합시다.”`,
+`“${leadCall}예외 조항이 여기 적혀 있습니다. 이 근거로 열어 드리겠습니다.”`,
+`“${leadCall}좋습니다. 현장 보존을 최우선으로 두고 입회 절차를 밟지요.”`
 ]:[
-`“긴급 점검으로 올리면 입회 서명만으로 열 수 있어.”`,
-`“완전 금지 조항은 아니네. 범위만 적고 바로 움직이자.”`,
-`“예외 조항이 붙어 있었어. 이 근거로 지금 열어 줄게.”`,
-`“알았어. 안전이 먼저니까 확인 범위만 적고 바로 들어가자.”`
+`“${leadCall}긴급 점검으로 올리면 입회 서명만으로 열 수 있어.”`,
+`“${leadCall}완전 금지 조항은 아니네. 범위만 적고 바로 움직이자.”`,
+`“${leadCall}예외 조항이 붙어 있었어. 이 근거로 지금 열어 줄게.”`,
+`“${leadCall}알았어. 확인 범위만 적고 바로 들어가자.”`
 ];
 case 'move_encounter':
 return pFlag?[
-`“오실 줄 알았습니다. 이쪽에서도 ${item} 이상을 붙들고 있던 참입니다.”`,
-`“마침 잘 오셨습니다. 안쪽 작업대로 들어와 함께 보시지요.”`,
-`“직접 내려오실 만큼 급박한 상황이었군요. 지금 바로 꺼내 드리겠습니다.”`,
-`“서로 엇갈릴 뻔했습니다. 여기 앉아 ${item} 현황부터 맞추시지요.”`
+`“${leadCall}오실 줄 알았습니다. 이쪽에서도 ${item} 이상을 붙들고 있던 참입니다.”`,
+`“${leadCall}마침 잘 오셨습니다. 안쪽으로 들어와 함께 보시지요.”`,
+`“${leadCall}직접 오실 만큼 급박한 상황이었군요. 지금 바로 꺼내 드리겠습니다.”`,
+`“${leadCall}서로 엇갈릴 뻔했습니다. 여기 앉아 ${item} 현황부터 맞추시지요.”`
 ]:[
-`“곧 올 줄 알았어. 나도 ${item} 때문에 발이 묶여 있었거든.”`,
-`“마침 잘 왔어. 안으로 들어와서 직접 눈으로 봐.”`,
-`“직접 뛰어올 정도면 진짜 급한 거네. 지금 바로 꺼낼게.”`,
-`“엇갈릴 뻔했다. 여기서 바로 ${item}부터 맞춰 보자.”`
+`“${leadCall}곧 올 줄 알았어. 나도 ${item} 때문에 발이 묶여 있었거든.”`,
+`“${leadCall}마침 잘 왔어. 안으로 들어와서 직접 눈으로 봐.”`,
+`“${leadCall}직접 뛰어올 정도면 진짜 급한 거네. 지금 바로 꺼낼게.”`,
+`“${leadCall}엇갈릴 뻔했다. 여기서 바로 ${item}부터 맞춰 보자.”`
 ];
 case 'confront_gap':
 return pFlag?[
-`“감추려던 게 아닙니다. 앞선 점검이 덜 끝나 함부로 내줄 수 없었습니다.”`,
-`“섣불리 열었다가 기록이 훼손될까 봐 막았을 뿐입니다. 함께 확인하시지요.”`,
-`“오해가 있었습니다. 확인되지 않은 수치가 새어 나갈까 우려했던 겁니다.”`,
-`“알겠습니다. 숨길 이유가 없으니 지금 자리에서 전부 펼쳐 보이겠습니다.”`
+`“${leadCall}감추려던 게 아닙니다. 앞선 점검이 덜 끝나 함부로 내줄 수 없었습니다.”`,
+`“${leadCall}섣불리 열었다가 기록이 훼손될까 봐 막았을 뿐입니다. 함께 확인하시지요.”`,
+`“${leadCall}오해가 있었습니다. 확인되지 않은 수치가 새어 나갈까 우려했던 겁니다.”`,
+`“${leadCall}알겠습니다. 숨길 이유가 없으니 지금 자리에서 전부 펼쳐 보이겠습니다.”`
 ]:[
-`“숨긴 게 아니라 앞선 확인이 덜 끝났어. 지금 꺼내 보여 줄게.”`,
-`“섣불리 건드렸다가 망가질까 봐 붙들었어. 같이 보자.”`,
-`“오해야. 확실하지 않은 채로 넘겼다가 더 커질까 봐 그랬어.”`,
-`“알았어, 숨길 거 없어. 지금 여기서 다 꺼내 놓을게.”`
+`“${leadCall}숨긴 게 아니라 앞선 확인이 덜 끝났어. 지금 꺼내 보여 줄게.”`,
+`“${leadCall}섣불리 건드렸다가 망가질까 봐 붙들었어. 같이 보자.”`,
+`“${leadCall}오해야. 확실하지 않은 채로 넘겼다가 더 커질까 봐 그랬어.”`,
+`“${leadCall}알았어, 숨길 거 없어. 지금 여기서 다 꺼내 놓을게.”`
 ];
 case 'request':
 return pFlag?[
-`“급박한 사정은 알겠습니다. 입회 서명만 남겨 주시면 지금 열겠습니다.”`,
-`“${timeStem} 전까지 끝낼 수 있다면 협조하겠습니다. 조건부터 적지요.”`,
-`“그렇게까지 시급하다면 더 막을 명분이 없군요. 인수증을 준비하겠습니다.”`,
-`“좋습니다. 제가 동행하는 조건으로 ${itemObj} 바로 내어 드리겠습니다.”`
+`“${leadCall}급박한 사정은 알겠습니다. 입회 서명만 남겨 주시면 지금 열겠습니다.”`,
+`“${leadCall}${timeStem} 전까지 끝낼 수 있다면 협조하겠습니다. 조건부터 적지요.”`,
+`“${leadCall}그렇게까지 시급하다면 더 막을 명분이 없군요. 인수증을 준비하겠습니다.”`,
+`“${leadCall}좋습니다. 제가 동행하는 조건으로 ${itemObj} 바로 내어 드리겠습니다.”`
 ]:[
-`“얼마나 급한지 알았어. 인수 서명만 같이 남기면 지금 내줄게.”`,
-`“${timeStem} 안에 끝낼 자신 있지? 그럼 지금 바로 열어 줄게.”`,
-`“네 말이 맞아. 더 시간 끌면 안 되겠어, 지금 꺼내 줄게.”`,
-`“좋아. 나도 같이 가는 조건으로 ${itemObj} 바로 넘길게.”`
+`“${leadCall}얼마나 급한지 알았어. 인수 서명만 같이 남기면 지금 내줄게.”`,
+`“${leadCall}${timeStem} 안에 끝낼 자신 있지? 그럼 지금 바로 열어 줄게.”`,
+`“${leadCall}네 말이 맞아. 더 시간 끌면 안 되겠어, 지금 꺼내 줄게.”`,
+`“${leadCall}좋아. 나도 같이 가는 조건으로 ${itemObj} 바로 넘길게.”`
 ];
 case 'conditional_transfer':
 return pFlag?[
-`“약속대로 정한 범위만 대조하고 즉시 제자리에 돌려놓겠습니다.”`,
-`“믿고 맡겨 주셔서 고맙습니다. 결과부터 바로 공유하겠습니다.”`,
-`“서명 마쳤습니다. 확인이 끝나는 대로 바로 보고드리겠습니다.”`,
-`“감사합니다. ${timeStem} 전까지 반드시 원상태로 반납하겠습니다.”`
+`“${leadCall}약속대로 정한 범위만 대조하고 즉시 제자리에 돌려놓겠습니다.”`,
+`“${leadCall}믿고 맡겨 주셔서 고맙습니다. 결과부터 바로 공유하겠습니다.”`,
+`“${leadCall}서명 마쳤습니다. 확인이 끝나는 대로 바로 보고드리겠습니다.”`,
+`“${leadCall}감사합니다. ${timeStem} 전까지 반드시 원상태로 반납하겠습니다.”`
 ]:[
-`“고마워. 급한 대조만 끝내고 바로 돌려줄게.”`,
-`“약속 지킬게. 확인되는 대로 바로 알려 줄게.”`,
-`“서명했어. 끝나자마자 바로 가져다 놓을게.”`,
-`“고마워, 진짜 큰 도움 됐어. ${timeStem} 전에 꼭 돌려줄게.”`
+`“${leadCall}고마워. 급한 대조만 끝내고 바로 돌려줄게.”`,
+`“${leadCall}약속 지킬게. 확인되는 대로 바로 알려 줄게.”`,
+`“${leadCall}서명했어. 끝나자마자 바로 가져다 놓을게.”`,
+`“${leadCall}고마워, 진짜 큰 도움 됐어. ${timeStem} 전에 꼭 돌려줄게.”`
 ];
 case 'cooperate_split':
 return pFlag?[
-`“그편이 훨씬 빠르겠습니다. 제가 기준점을 잡을 테니 바로 시작하시지요.”`,
-`“좋습니다. 시간을 쪼개서 동시에 확인하면 ${timeStem} 안에 맞출 수 있습니다.”`,
-`“동의합니다. 서로 맡은 쪽 수치를 실시간으로 불러 주며 맞춰 봅시다.”`,
-`“현명한 제안입니다. 지금 바로 양쪽에서 동시에 열어 보지요.”`
+`“${leadCall}그편이 훨씬 빠르겠습니다. 제가 기준점을 잡을 테니 바로 시작하시지요.”`,
+`“${leadCall}좋습니다. 시간을 쪼개서 동시에 확인하면 ${timeStem} 안에 맞출 수 있습니다.”`,
+`“${leadCall}동의합니다. 서로 맡은 쪽 수치를 실시간으로 불러 주며 맞춰 봅시다.”`,
+`“${leadCall}현명한 제안입니다. 지금 바로 양쪽에서 동시에 열어 보지요.”`
 ]:[
-`“그래, 그게 훨씬 빨라. 내가 기준 잡을 테니 바로 들어가자.”`,
-`“좋아. 둘이 나누면 ${timeStem} 전에 충분히 끝낼 수 있어.”`,
-`“찬성이야. 서로 확인한 숫자 바로바로 불러 주자.”`,
-`“그렇게 하자. 지금 당장 양쪽에서 같이 시작하자.”`
+`“${leadCall}그래, 그게 훨씬 빨라. 내가 기준 잡을 테니 바로 들어가자.”`,
+`“${leadCall}좋아. 둘이 나누면 ${timeStem} 전에 충분히 끝낼 수 있어.”`,
+`“${leadCall}찬성이야. 서로 확인한 숫자 바로바로 불러 주자.”`,
+`“${leadCall}그렇게 하자. 지금 당장 양쪽에서 같이 시작하자.”`
 ];
 case 'pay_cost':
 return pFlag?[
-`“그 각오라면 더 가로막지 않겠습니다. 잠금장치부터 풀겠습니다.”`,
-`“혼자 지게 두지 않겠습니다. 제 이름도 경위서에 함께 올리지요.”`,
-`“알겠습니다. 책임을 나눠 질 각오로 지금 바로 문을 열겠습니다.”`,
-`“결심이 확고하시군요. 저도 끝까지 옆에서 돕겠습니다.”`
+`“${leadCall}그 각오라면 더 가로막지 않겠습니다. ${gp.fixture} 잠금부터 풀겠습니다.”`,
+`“${leadCall}혼자 지게 두지 않겠습니다. 제 이름도 함께 올리지요.”`,
+`“${leadCall}알겠습니다. 책임을 나눠 질 각오로 지금 바로 문을 열겠습니다.”`,
+`“${leadCall}결심이 확고하시군요. 저도 끝까지 옆에서 돕겠습니다.”`
 ]:[
-`“네가 거기까지 걸겠다면 나도 안 막아. 당장 열어 버리자.”`,
-`“혼자 뒤집어쓰게 둘 순 없지. 내 이름도 같이 올릴게.”`,
-`“알았어. 무슨 일 나면 같이 감당하자, 지금 열어 줄게.”`,
-`“그 정도 각오면 나도 함께 갈게. 바로 시작하자.”`
+`“${leadCall}네가 거기까지 걸겠다면 나도 안 막아. 당장 열어 버리자.”`,
+`“${leadCall}혼자 뒤집어쓰게 둘 순 없지. 내 이름도 같이 올릴게.”`,
+`“${leadCall}알았어. 무슨 일 나면 같이 감당하자, 지금 열어 줄게.”`,
+`“${leadCall}그 정도 각오면 나도 함께 갈게. 바로 시작하자.”`
 ];
 case 'climax_resolve':
 case 'compare_with_item':
 return pFlag?[
-`“반박할 여지가 없군요. 이제 멈췄던 절차를 다시 올릴 수 있습니다.”`,
-`“정확합니다. 그동안 어긋난 조각이 단번에 제자리를 찾았습니다.”`,
-`“해냈군요. 이 수치대로 보강하면 ${obstTag} 위험을 완전히 막을 수 있습니다.”`,
-`“완벽합니다. 이제 현장에 복구 신호를 보내도 되겠습니다.”`
+`“${leadCall}반박할 여지가 없군요. 이제 멈췄던 절차를 다시 올릴 수 있습니다.”`,
+`“${leadCall}정확합니다. 그동안 어긋난 조각이 단번에 제자리를 찾았습니다.”`,
+`“${leadCall}해냈군요. 이 수치대로 잡으면 ${gp.stakeTerm} 위험을 완전히 막을 수 있습니다.”`,
+`“${leadCall}완벽합니다. 이제 복구 신호를 보내도 되겠습니다.”`
 ]:[
-`“이 정도면 의심할 여지가 없어. 이제 멈춘 걸 다시 돌리자.”`,
-`“완벽해. 어긋났던 이유가 한 번에 설명되네.”`,
-`“해냈어! 이 수치대로 잡으면 ${obstTag} 걱정은 끝이야.”`,
-`“정확히 맞았어. 이제 바로 복구 신호를 보내자.”`
+`“${leadCall}이 정도면 의심할 여지가 없어. 이제 멈춘 걸 다시 돌리자.”`,
+`“${leadCall}완벽해. 어긋났던 이유가 한 번에 설명되네.”`,
+`“${leadCall}해냈어! 이제 ${gp.stakeTerm} 걱정은 끝이야.”`,
+`“${leadCall}정확히 맞았어. 이제 바로 마무리하자.”`
 ];
 default:
 return pFlag?[
-`“끝까지 포기하지 않은 덕분입니다. 이제 한숨 놓아도 되겠습니다.”`,
-`“엉켰던 매듭이 겨우 풀렸군요. 남은 정리는 제가 거들겠습니다.”`,
-`“오늘 고생 많으셨습니다. 덕분에 무사히 넘겼습니다.”`,
-`“이제야 마음이 놓이네요. 바깥 공기라도 잠시 쐬고 가시지요.”`
+`“${leadCall}끝까지 포기하지 않은 덕분입니다. 이제 한숨 놓아도 되겠습니다.”`,
+`“${leadCall}엉켰던 매듭이 겨우 풀렸군요. 남은 정리는 제가 거들겠습니다.”`,
+`“${leadCall}오늘 고생 많으셨습니다. 덕분에 무사히 넘겼습니다.”`,
+`“${leadCall}이제야 마음이 놓이네요. 바깥 공기라도 잠시 쐬고 가시지요.”`
 ]:[
-`“끝까지 붙든 덕분이야. 이제 진짜 한시름 놓았네.”`,
-`“다행이야. 남은 것만 마저 치우고 같이 나가자.”`,
-`“정말 수고 많았어. 네가 끝까지 안 놓아 준 덕분이야.”`,
-`“휴, 이제야 살 것 같아. 바깥 바람 좀 쐬고 돌아가자.”`
+`“${leadCall}끝까지 붙든 덕분이야. 이제 진짜 한시름 놓았네.”`,
+`“${leadCall}다행이야. 남은 것만 마저 치우고 같이 나가자.”`,
+`“${leadCall}정말 수고 많았어. 네가 끝까지 안 놓아 준 덕분이야.”`,
+`“${leadCall}휴, 이제야 살 것 같아. 바깥 바람 좀 쐬고 돌아가자.”`
 ];
 }
 };
 const askLine=mergePickSlot3(`ask_${step.kind}`,makeAsk(polite),rng,usedKeys,usedSents,tracker);
 const replyLine=mergePickSlot3(`rep_${step.kind}`,makeReply(partnerPolite),rng,usedKeys,usedSents,tracker);
+const buildDialogueBlock=(midBeat)=>{
+const lines=[askLine,midBeat,replyLine];
+if(isDialogueHeavy){
+const extraAsk=mergePickSlot3('dlg_ext_a',polite?[
+`“그렇다면 지금 순서를 정하시지요. ${altPlace} 쪽은 누가 먼저 확인합니까?”`,
+`“${item} 다음 단서가 ${secItem} 쪽에 걸려 있습니다. 바로 나눠 움직이시지요.”`,
+`“시간이 모자랍니다. 제가 ${placeCore} 안쪽을 맡을 테니 바깥 동선을 짚어 주십시오.”`
+]:[
+`“그럼 바로 순서 정하자. ${altPlace} 쪽은 누가 먼저 볼 거야?”`,
+`“${item} 다음 단서가 ${secItem} 쪽에 묶여 있어. 둘이 나눠서 바로 움직이자.”`,
+`“시간 없어. 내가 ${placeCore} 안쪽 볼 테니까 네가 바깥 동선 확인해 줘.”`
+],rng,usedKeys,usedSents,tracker);
+const extraRep=mergePickSlot3('dlg_ext_r',partnerPolite?[
+`“알겠습니다. 제가 ${altPlace}부터 훑고 곧장 신호를 드리겠습니다.”`,
+`“좋습니다. ${toolObj} 챙겨서 바로 이동하겠습니다.”`,
+`“동의합니다. 이상이 잡히는 대로 즉시 돌아와 합류하지요.”`
+]:[
+`“알았어. 내가 ${altPlace}부터 훑고 바로 신호 줄게.”`,
+`“좋아. ${toolObj} 챙겨서 지금 바로 움직일게.”`,
+`“응, 이상한 게 보이면 바로 뛰어와서 알려 줄게.”`
+],rng,usedKeys,usedSents,tracker);
+lines.push(extraAsk,extraRep)
+}else if(isHumorous){
+const witLine=mergePickSlot3('hum_wit',partnerPolite?[
+`“상황이 급박하긴 한데, 이 소동이 끝나면 따뜻한 차 한 잔은 꼭 대접받겠습니다.”`,
+`“늘 그렇듯 가장 바쁜 날에 가장 황당한 일이 겹치는 법이군요.”`,
+`“이 정도면 나중에 웃으면서 돌아볼 일화 하나쯤은 확실히 남겠습니다.”`
+]:[
+`“진짜 급한 건 맞는데, 이거 끝나면 오늘 저녁은 네가 사는 거다.”`,
+`“어쩜 매번 제일 바쁜 날에만 이런 일이 터지는지 모르겠네.”`,
+`“이 난리만 무사히 넘기면 한동안 무용담 걱정은 없겠어.”`
+],rng,usedKeys,usedSents,tracker);
+lines.push(witLine)
+}
+return polishParagraphOrder3(lines,tracker).join('\n')
+};
+const povObserverPrefix=pm==='1p_observer'
+?mergePickSlot3('pov_1po',[
+`내가 한 걸음 물러서 지켜보는 사이 `,
+`내 시선 끝에서 `,
+`곁에서 숨을 죽이고 바라보는 내 눈앞에서 `
+],rng,usedKeys,usedSents,tracker):'';
+const povOmniBeat=(!isConcise&&(pm==='3p_omni'||pm==='1p_omni')&&partnerName!==step.actor)
+?mergePickSlot3('pov_omni',[
+`겉으로 내색하지 않았지만 ${B.S} ${gp.stakeTerm} 부담이 번질까 속으로 계산을 굴리고 있었다.`,
+`사실 ${B.S} 조금 전부터 ${item}에 얽힌 모순을 눈치채고도 먼저 꺼내지 않으려 마음을 다잡고 있었다.`,
+`그 짧은 침묵 사이 ${B.P} 속내에서는 협조의 실익과 후폭풍의 무게가 팽팽하게 엇갈렸다.`,
+`표정은 담담했으나 ${B.S} 지금 내린 결정이 ${altPlace} 쪽 계획까지 흔들지 속으로 저울질하고 있었다.`
+],rng,usedKeys,usedSents,tracker)
+:(pm==='1p_observer'&&!isConcise)
+?mergePickSlot3('pov_1po_b',[
+`두 사람의 속내까지 알 길은 없었으나 굳어진 어깨선만으로 긴장이 전해졌다.`,
+`나는 섣불리 끼어들지 못한 채 ${A.P} 손끝과 ${B.P} 시선만 묵묵히 쫓았다.`,
+`곁에서 보는 내 눈에도 ${itemObj} 둘러싼 공기가 단단히 얼어붙은 것이 보였다.`
+],rng,usedKeys,usedSents,tracker):'';
 const paras=[];
 if(arch==='calm_sensory_anomaly'){
 const actorHolds=sim.holders.get(item)===step.actor;
-const shortLead=mergePickSlot3('c0_lead',[
+const shortLead=mergePickSlot3('c0_lead',isConcise?[
+`${place}에 고요가 깔렸다.`,
+`${lightSubj} 낮게 비쳤다.`,
+`${placeCore} 문턱에 발소리가 멎었다.`,
+`${fixtureSubj} 굳게 닫혀 있었다.`
+]:isTense?[
+`${place}에 들어서자마자 ${lightSubj} 날카롭게 번쩍이며 긴장을 깨웠다.`,
+`${genreAmb}. 시한이 다가온 ${placeCore}에 팽팽한 침묵이 감돌았다.`,
+`${fixtureSubj} 닫힌 ${placeCore} 안쪽에서 ${gp.stakeTerm}의 기운이 바짝 죄어 왔다.`
+]:isHumorous?[
+`${place}에 발을 들이자마자 ${lightSubj} 어설프게 깜박여 헛웃음이 났다.`,
+`${genreAmb}. 하필 가장 분주한 순간에 ${fixtureSubj} 삐걱이며 존재감을 알렸다.`,
+`${placeCore} 구석에 놓인 ${gp.toolProp} 옆으로 묘하게 비뚤어진 흔적이 눈에 띄었다.`
+]:isLyrical?[
+`${genreAmb}. ${cuePhrase} ${placeCore} 위로 잔잔한 빛이 내려앉았다.`,
+`${placeCore} 창문 틈으로 스민 바람 끝에 서늘한 잔향이 길게 머물렀다.`,
+`${cuePhrase} ${placeCore} 바닥에 낮고 고요한 그림자가 천천히 번졌다.`
+]:[
+`${genreAmb}.`,
 `${place}에 낮고 고요한 빛이 드리웠다.`,
 `서늘한 밤공기가 ${placeCore} 문턱을 넘어왔다.`,
 `${cuePhrase} ${placeCore} 바닥에 발소리가 멎었다.`,
-`묵직한 철문 너머로 ${placeCore}의 먼지 냄새가 번졌다.`,
-`${placeCore} 창문 틈으로 차가운 미풍이 스며들었다.`,
+`${fixtureSubj} 너머로 ${placeCore}의 공기가 묵직하게 번졌다.`,
 `희미한 불빛 아래 ${placeCore}의 윤곽이 또렷해졌다.`
 ],rng,usedKeys,usedSents,tracker);
 const anchorState=mergePickSlot3('c0_anchor',actorHolds
 ?(isDocItem?[
-`안쪽 서가 문이 굳게 닫혀 있었고, ${A.S} 손에 챙긴 ${itemObj} 살피려 열람대 쪽으로 고개를 숙였다.`,
-`기록대 앞 문이 단단히 닫혔고, ${A.I} 지니고 있던 ${itemObj} 펼쳐 보려 램프를 당겼다.`,
-`보관대 앞 표시등이 꺼졌고, ${A.S} 품에 둔 ${itemObj} 확인하며 손을 멈칫거렸다.`
+`${fixtureSubj} 굳게 닫혀 있었고, ${A.S} 손에 챙긴 ${itemObj} 살피려 열람대 쪽으로 고개를 숙였다.`,
+`${lightSubj} 희미하게 꺼졌고, ${A.I} 지니고 있던 ${itemObj} 펼쳐 보려 ${toolObj} 들어 올렸다.`,
+`${placeCore} 안쪽이 고요했고, ${A.S} 품에 둔 ${itemObj} 확인하며 손을 멈칫거렸다.`
 ]:[
-`제어반 표시등이 희미하게 꺼졌고, ${A.S} 손에 챙긴 ${itemObj} 짚으며 미간을 좁혔다.`,
-`격납고 철문이 굳게 닫혔고, ${A.I} 지니고 있던 ${itemObj} 확인하려 손전등을 들어 올렸다.`,
-`작업대 구석 조명이 꺼진 채로 남았고, ${A.S} 손에 쥔 ${item} 겉면을 차분히 더듬었다.`
+`${lightSubj} 희미하게 꺼졌고, ${A.S} 손에 챙긴 ${itemObj} 짚으며 미간을 좁혔다.`,
+`${fixtureSubj} 굳게 닫혔고, ${A.I} 지니고 있던 ${itemObj} 확인하려 ${toolObj} 들어 올렸다.`,
+`${placeCore} 구석 조명이 꺼진 채로 남았고, ${A.S} 손에 쥔 ${item} 겉면을 차분히 더듬었다.`
 ])
 :(isDocItem?[
-`안쪽 서가 문이 굳게 닫혀 있었고, ${A.S} 비어 있는 ${item} 자리를 살피려 서랍 손잡이를 잡았다.`,
-`기록대 앞 문이 단단히 닫혔고, ${A.I} 자리에 없던 ${itemObj} 확인하려 고개를 숙였다.`,
-`보관대 앞 표시등이 꺼졌고, ${A.S} 비어 있는 ${item} 보관 칸 앞에서 손을 멈칫거렸다.`
+`${fixtureSubj} 굳게 닫혀 있었고, ${A.S} 비어 있는 ${item} 자리를 살피려 서랍 손잡이를 잡았다.`,
+`${lightSubj} 낮게 꺼졌고, ${A.I} 자리에 없던 ${itemObj} 확인하려 ${toolObj} 비추었다.`,
+`${placeCore} 안쪽 표시가 꺼졌고, ${A.S} 비어 있는 ${item} 보관 칸 앞에서 손을 멈칫거렸다.`
 ]:[
-`제어반 표시등이 희미하게 꺼졌고, ${A.S} 비어 있는 ${item} 자리를 살피며 미간을 좁혔다.`,
-`격납고 철문이 굳게 닫혔고, ${A.I} 빠져 있는 ${itemObj} 확인하려 손전등을 들어 올렸다.`,
-`작업대 구석 조명이 꺼진 채로 남았고, ${A.S} 잃어버린 ${item} 흔적을 더듬었다.`
+`${lightSubj} 희미하게 꺼졌고, ${A.S} 비어 있는 ${item} 자리를 살피며 미간을 좁혔다.`,
+`${fixtureSubj} 굳게 닫혔고, ${A.I} 빠져 있는 ${itemObj} 확인하려 ${toolObj} 들어 올렸다.`,
+`${placeCore} 구석 조명이 꺼진 채로 남았고, ${A.S} 사라진 ${item} 흔적을 더듬었다.`
 ]),rng,usedKeys,usedSents,tracker);
 const concreteSetup=mergePickSlot3('c0_setup',[
 `손끝에 닿은 ${factKw||secItem} 가장자리가 평소 배열과 미묘하게 어긋나 있었다.`,
-`탁자 위에 놓인 ${secItem} 여백에서 낯선 필적이 눈에 들어왔다.`,
-`벽시계 바늘이 ${timeStem} 쪽으로 기우는 사이 ${item} 주변의 미세한 틈이 시야에 잡혔다.`,
-`${placeCore} 한켠에 남은 젖은 발자국이 ${secItem} 쪽으로 길게 이어졌다.`
+`탁자 위에 놓인 ${secItem} 여백에서 낯선 표식이 눈에 들어왔다.`,
+`시간이 ${timeStem} 쪽으로 기우는 사이 ${item} 주변의 미세한 틈이 시야에 잡혔다.`,
+`${placeCore} 한켠에 남은 흔적이 ${titleMotif?titleMotif+' 너머 ':''}${secItem} 쪽으로 길게 이어졌다.`
 ],rng,usedKeys,usedSents,tracker);
 const beatMove=mergePickSlot3('c0_close',[
 `손바닥으로 차가운 난간을 짚은 ${A.S} ${altPlace} 방향을 찬찬히 살폈다.`,
-`${B.S} 복도 끝에서 걸어와 ${A.P} 어깨너머로 ${secObj} 함께 내려다보았다.`,
-`짧은 침묵 끝에 두 사람은 ${item}의 행방을 짚어 보려 안쪽 책상으로 다가섰다.`
+`${B.S} 통로 끝에서 걸어와 ${A.P} 어깨너머로 ${secObj} 함께 내려다보았다.`,
+`짧은 침묵 끝에 두 사람은 ${item}의 행방을 짚어 보려 안쪽으로 다가섰다.`
 ],rng,usedKeys,usedSents,tracker);
-paras.push(polishParagraphOrder3([shortLead,anchorState,concreteSetup],tracker).join(' '));
-if(wantDialogue&&partnerName!==step.actor){
-const midReact=mergePickSlot3('c0_mid',[
+const p0Sents=isConcise?[povObserverPrefix+shortLead,anchorState]:[povObserverPrefix+shortLead,anchorState,concreteSetup];
+paras.push(polishParagraphOrder3(p0Sents,tracker).join(' '));
+if(useDialogue&&partnerName!==step.actor){
+const midReact=isConcise
+?`${B.I} 고개를 들었다.`
+:mergePickSlot3('c0_mid',[
 `${B.I} 입술을 다물었다가 천천히 고개를 들었다.`,
 `잠시 시선을 멈춘 ${B.S} 반걸음 앞으로 다가섰다.`,
 `탁자 모서리를 짚은 ${B.I} 낮은 목소리로 응수했다.`
 ],rng,usedKeys,usedSents,tracker);
-paras.push(polishParagraphOrder3([askLine,midReact,replyLine],tracker).join('\n'));
+paras.push(buildDialogueBlock(midReact));
 }
-paras.push(polishParagraphOrder3([beatMove],tracker).join(' '));
+const closeSents=povOmniBeat?[beatMove,povOmniBeat]:[beatMove];
+paras.push(polishParagraphOrder3(closeSents,tracker).join(' '));
 }else if(arch==='dialogue_in_medias_res'){
-const reactAction=mergePickSlot3('d_react',[
+const reactAction=isConcise
+?`${B.I} 짧게 숨을 골랐다.`
+:mergePickSlot3('d_react',[
 `${B.S} 곧바로 답하지 않고 손가락으로 ${item} 가장자리를 꾹 눌렀다.`,
 `${B.I} 시선을 떨구었다가 다시 들며 숨을 깊게 들이마셨다.`,
-`차갑게 식은 ${placeCore} 바닥 위로 두 사람의 그림자가 길게 겹쳤다.`,
-`손목시계를 힐끗 내려다본 ${B.S} 입술을 깨물며 한 박자 늦게 입을 열었다.`,
+`${lightSubj} 비추는 ${placeCore} 바닥 위로 두 사람의 그림자가 길게 겹쳤다.`,
+`시계를 힐끗 내려다본 ${B.S} 입술을 깨물며 한 박자 늦게 입을 열었다.`,
 `굳은 어깨를 세운 ${B.I} 탁자 위 ${secObj} 손바닥으로 덮었다.`,
-`${placeCore} 벽면의 그림자가 흔들리는 사이 ${B.S} 차분하게 시선을 받아넘겼다.`,
-`손에 쥔 열쇠 꾸러미가 짤랑 울리자 ${B.I} 고개를 들어 정면을 보았다.`
+`${placeCore} 벽면의 그림자가 흔들리는 사이 ${B.S} 차분하게 시선을 받아넘겼다.`
 ],rng,usedKeys,usedSents,tracker);
 const bridgeAction=mergePickSlot3('d_bridge',[
-`${A.I} ${factKw?factKw+' 쪽 ':''}${itemObj} 한 뼘 앞으로 밀어 놓았다.`,
-`주머니에서 접힌 메모를 꺼낸 ${A.S} 숫자 두 줄을 손끝으로 가리켰다.`,
-`${cuePhrase} 조명 아래에서 ${B.P} 눈동자가 미세하게 흔들렸다.`,
-`손전등 불빛을 비춘 ${A.I} ${secItem} 귀퉁이에 남은 지문을 보여 주었다.`,
-`서류 철을 탁자 가운데 펼쳐 놓은 ${A.S} ${timeStem} 시계를 손가락으로 짚었다.`,
-`젖은 소매를 걷어 올린 ${A.I} ${obstTag} 흔적이 남은 모서리를 들추었다.`,
-`차가운 공기를 들이마신 ${B.S} 주머니에서 작은 수첩을 꺼내 펼쳤다.`
+`${povObserverPrefix}${A.I} ${factKw?factKw+' 쪽 ':''}${itemObj} 한 뼘 앞으로 밀어 놓았다.`,
+`${povObserverPrefix}주머니에서 접힌 메모를 꺼낸 ${A.S} 숫자 두 줄을 손끝으로 가리켰다.`,
+`${cuePhrase} ${gp.lightProp} 아래에서 ${B.P} 눈동자가 미세하게 흔들렸다.`,
+`${toolObj} 비춘 ${A.I} ${secItem} 귀퉁이에 남은 흔적을 보여 주었다.`,
+`${genreAmb}. ${A.S} ${timeStem} 시한을 손가락으로 짚어 보였다.`,
+`${A.I} ${obstTag} 흔적이 남은 모서리를 조심스레 들추었다.`
 ],rng,usedKeys,usedSents,tracker);
 const landLine=mergePickSlot3('d_land',[
 `결국 ${B.S} 막아섰던 어깨를 비키며 ${secItem} 쪽으로 손을 뻗었다.`,
-`말끝이 떨어지자마자 ${A.S} ${placeCore} 안쪽 점검대로 성큼 다가섰다.`,
+`말끝이 떨어지자마자 ${A.S} ${placeCore} 안쪽 점검 지점으로 성큼 다가섰다.`,
 `그 대답 덕분에 멈춰 있던 ${item} 대조가 다시 속도를 얻었다.`,
-`짧은 망설임 끝에 ${B.I} 잠겨 있던 서랍 손잡이를 잡아당겼다.`,
-`눈빛을 맞춘 두 사람은 지체 없이 ${altPlace} 문 앞으로 발걸음을 옮겼다.`,
-`굳어 있던 얼굴을 푼 ${B.S} 직접 손전등을 들고 앞장을 섰다.`
+`짧은 망설임 끝에 ${B.I} 닫혀 있던 ${gp.fixture} 손잡이를 잡아당겼다.`,
+`눈빛을 맞춘 두 사람은 지체 없이 ${altPlace} 쪽으로 발걸음을 옮겼다.`,
+`굳어 있던 얼굴을 푼 ${B.S} 직접 ${toolObj} 들고 앞장을 섰다.`
 ],rng,usedKeys,usedSents,tracker);
-paras.push(polishParagraphOrder3([askLine,reactAction,replyLine],tracker).join('\n'));
-paras.push(polishParagraphOrder3([bridgeAction,landLine],tracker).join(' '));
+paras.push(buildDialogueBlock(reactAction));
+const tailSents=isConcise?[landLine]:(povOmniBeat?[bridgeAction,povOmniBeat,landLine]:[bridgeAction,landLine]);
+paras.push(polishParagraphOrder3(tailSents,tracker).join(' '));
 }else if(arch==='kinetic_clue_trace'){
-const s1=mergePickSlot3('k_s1',[
-`${A.I} 문손잡이를 돌려 ${placeDir} 들어섰다.`,
-`급한 발소리가 ${placeCore} 복도에 울렸다.`,
+const s1=mergePickSlot3('k_s1',isConcise?[
+`${povObserverPrefix}${A.I} ${placeDir} 들어섰다.`,
+`급한 발소리가 ${placeCore}에 울렸다.`,
+`${toolObj} 비추며 ${A.S} 문턱을 넘었다.`
+]:[
+`${povObserverPrefix}${A.I} ${gp.fixture} 손잡이를 돌려 ${placeDir} 들어섰다.`,
+`급한 발소리가 ${placeCore} 통로에 울렸다.`,
 `${cuePhrase} ${placeCore} 안쪽에서 가느다란 소리가 들렸다.`,
-`철제 계단을 빠르게 내려온 ${A.S} ${placeCore} 문턱에서 숨을 골랐다.`,
-`손전등 빛줄기가 어두운 ${placeCore} 구석을 가로질렀다.`,
-`${placeCore} 바깥의 소음이 잦아들자 작은 진동이 발끝에 전해졌다.`,
-`문을 반쯤 연 ${A.I} ${placeCore} 작업대 쪽으로 시선을 던졌다.`,
-`차가운 손잡이를 놓은 ${A.S} 서둘러 ${placeCore} 안으로 발을 들였다.`
+`${genreAmb}. ${A.S} ${placeCore} 문턱에서 숨을 골랐다.`,
+`${gp.toolProp} 불빛이 어두운 ${placeCore} 구석을 가로질렀다.`,
+`${placeCore} 바깥의 소음이 잦아들자 작은 진동이 발끝에 전해졌다.`
 ],rng,usedKeys,usedSents,tracker);
 const s2=mergePickSlot3('k_s2',isDocItem?[
 `서류 묶음을 빠르게 넘긴 ${A.S} ${item} 끝줄의 ${factKw||'서명'} 흔적을 손끝으로 짚었다.`,
 `열람대 위에 ${itemObj} 펼친 ${A.I} ${secItem}의 번호와 한 줄씩 대조해 내려갔다.`,
-`${item} 귀퉁이를 조심스레 들춘 ${A.S} 지워진 잉크 자국 위로 불빛을 가까이 댔다.`,
-`손바닥으로 구겨진 종이를 편 ${A.I} ${item} 하단에 적힌 ${timeStem} 기록을 읽어 냈다.`,
-`호흡을 낮춘 ${A.S} ${item} 안쪽 페이지에서 접혀 있던 부속 표를 뽑아 들었다.`,
-`탁자 램프를 당겨 비춘 ${A.I} ${itemWith} ${secItem} 사이의 미묘한 수치 차이를 찾아냈다.`,
-`돋보기 대신 손끝으로 종이 결을 더듬은 ${A.S} ${item}의 찢긴 여백을 확인했다.`
+`${item} 귀퉁이를 조심스레 들춘 ${A.S} 지워진 자국 위로 ${toolObj} 가까이 댔다.`,
+`구겨진 종이를 편 ${A.I} ${item} 하단에 적힌 ${timeStem} 기록을 읽어 냈다.`,
+`호흡을 낮춘 ${A.S} ${item} 안쪽에서 접혀 있던 부속 표를 뽑아 들었다.`,
+`${gp.lightProp} 아래로 당겨 비춘 ${A.I} ${itemWith} ${secItem} 사이의 수치 차이를 찾아냈다.`
 ]:[
-`차가운 금속 덮개를 젖힌 ${A.S} ${item} 안쪽의 ${factKw||'접속부'}를 손전등으로 비추었다.`,
-`작업대 위로 ${itemObj} 끌어당긴 ${A.I} 맞물린 톱니와 잠금 홈을 차례로 살폈다.`,
-`손끝으로 매끄러운 외벽을 훑은 ${A.S} ${item} 측면에 새로 난 긁힘을 발견했다.`,
-`무릎을 굽혀 바닥 가까이 몸을 낮춘 ${A.I} ${item} 아래에 끼어 있던 조각을 집어 올렸다.`,
-`공구 주머니에서 얇은 핀을 꺼낸 ${A.S} ${item}의 헐거워진 걸쇠를 조심스레 건드렸다.`,
-`불빛을 비스듬히 비춘 ${A.I} ${item} 표면에 남은 ${obstTag} 자국을 확인했다.`
+`차가운 덮개를 젖힌 ${A.S} ${item} 안쪽의 ${jo(factKw||'흔적','을')} ${toolObj} 들어 비추었다.`,
+`${itemObj} 가까이 끌어당긴 ${A.I} 맞물린 틈과 잠금 홈을 차례로 살폈다.`,
+`손끝으로 외벽을 훑은 ${A.S} ${item} 측면에 새로 난 긁힘을 발견했다.`,
+`몸을 낮춘 ${A.I} ${item} 아래에 끼어 있던 작은 조각을 집어 올렸다.`,
+`${toolObj} 비스듬히 비춘 ${A.I} ${item} 표면에 남은 ${obstTag} 자국을 확인했다.`
 ],rng,usedKeys,usedSents,tracker);
 const s3=mergePickSlot3('k_s3',[
 `그런데 바로 옆 칸이 비어 있었다.`,
 `하지만 적힌 시각이 앞선 설명과 맞지 않았다.`,
 `그러나 그 아래에 낯선 표식이 하나 더 숨어 있었다.`,
 `뜻밖에도 봉인 끝부분이 이미 한 차례 뜯긴 상태였다.`,
-`정작 있어야 할 확인 도장이 감쪽같이 빠져 있었다.`,
-`그 순간 옆 선반에서 종이 한 장이 바닥으로 미끄러졌다.`,
-`확인해 보니 예상과 달리 수치가 정반대로 기록돼 있었다.`
+`정작 있어야 할 확인 표시가 감쪽같이 빠져 있었다.`,
+`확인해 보니 예상과 달리 방향이 정반대로 기록돼 있었다.`
 ],rng,usedKeys,usedSents,tracker);
 const s4=mergePickSlot3('k_s4',[
 `망설임 없이 ${A.I} ${secObj} 꺼내 ${item} 번호와 나란히 맞춰 보았다.`,
 `문턱에 나타난 ${B.I} ${A.P} 손에 들린 ${itemObj} 날카롭게 바라보았다.`,
-`고개를 든 ${A.S} 곧장 수첩에 어긋난 숫자 세 개를 옮겨 적었다.`,
+`고개를 든 ${A.S} 곧장 어긋난 단서 세 가지를 머릿속에 정리했다.`,
 `뒤늦게 다가온 ${B.S} ${A.P} 어깨너머로 ${factObj} 확인하고 숨을 삼켰다.`,
-`발길을 돌린 ${A.I} 확인한 증거를 쥔 채 ${B.I} 서 있는 쪽으로 걸음을 재촉했다.`,
-`그 흔적을 놓치지 않으려 ${A.S} ${secItem}의 다음 장을 단숨에 넘겼다.`
+`발길을 돌린 ${A.I} 확인한 증거를 쥔 채 ${B.I} 서 있는 쪽으로 걸음을 재촉했다.`
 ],rng,usedKeys,usedSents,tracker);
-paras.push(polishParagraphOrder3([s1,s2,s3,s4],tracker).join(' '));
-if(wantDialogue&&partnerName!==step.actor){
-const react=mergePickSlot3('k_react',[
+const kSents=isConcise?[s1,s3,s4]:(povOmniBeat?[s1,s2,s3,s4,povOmniBeat]:[s1,s2,s3,s4]);
+paras.push(polishParagraphOrder3(kSents,tracker).join(' '));
+if(useDialogue&&partnerName!==step.actor){
+const react=isConcise
+?`${B.S} 한 걸음 다가왔다.`
+:mergePickSlot3('k_react',[
 `${B.S} 눈썹을 찌푸린 채 한 걸음 좁혀 왔다.`,
 `고개를 든 ${A.I} ${B.W} 정면으로 시선을 맞췄다.`,
-`${B.I} 손전등 빛을 내려놓고 짧게 숨을 골랐다.`,
-`잠시 정적이 스친 뒤 ${B.S} 목소리를 낮춰 대꾸했다.`,
-`손끝을 꽉 쥔 ${B.I} ${item} 쪽을 가리키며 입을 열었다.`
+`${B.I} ${toolObj} 내려놓고 짧게 숨을 골랐다.`,
+`잠시 정적이 스친 뒤 ${B.S} 목소리를 낮춰 대꾸했다.`
 ],rng,usedKeys,usedSents,tracker);
-paras.push(polishParagraphOrder3([askLine,react,replyLine],tracker).join('\n'));
+paras.push(buildDialogueBlock(react));
 }
 }else if(arch==='costly_dilemma_turn'){
-const pressureLine=mergePickSlot3('w_press',[
+const pressureLine=mergePickSlot3('w_press',isTense?[
+`${timeStem}까지 남은 시간이 초 단위로 줄어들고 있었다. ${gp.stakeTerm} 경고가 목전까지 닥쳤다.`,
+`맥박이 귀청을 울리는 가운데 ${obstSubj} 코앞까지 다가왔다.`,
+`지금 망설이면 ${gp.stakeTerm} 사태를 막을 마지막 기회마저 날아갈 판이었다.`
+]:[
 `${timeStem}까지 남은 여유가 빠르게 줄어들고 있었다.`,
 `${obstTag} 여파가 ${placeCore} 안쪽까지 번지며 공기가 팽팽하게 굳었다.`,
 `한 번만 더 지체하면 ${itemObj} 되돌릴 기회마저 놓칠 위험이 컸다.`,
-`초침 소리가 유난히 크게 울리는 가운데 ${obstSubj} 코앞까지 다가왔다.`,
-`${placeCore} 바깥에서 거센 바람 소리가 유리창을 두드리며 시한을 재촉했다.`,
-`손에 쥔 시간이 십 분도 채 남지 않아 등줄기에 식은땀이 흘렀다.`,
-`지금 결정하지 못하면 ${timeStem} 이전에 ${itemObj} 살릴 방도가 사라질 판이었다.`
+`${placeCore} 바깥에서 거센 바람이 불며 시한을 재촉했다.`,
+`지금 결정하지 못하면 ${gp.stakeTerm} 이전에 ${itemObj} 살릴 방도가 사라질 판이었다.`
 ],rng,usedKeys,usedSents,tracker);
 const turnLine=mergePickSlot3('w_turn',[
-`하지만 ${B.S} 규정을 들어 끝내 문을 열어 주지 않으려 했다.`,
-`그러나 막상 손을 뻗은 찰나, ${placeCore} 반대편에서 예상치 못한 경보음이 짧게 울렸다.`,
+`하지만 ${B.S} 원칙을 들어 끝내 ${gp.fixture} 빗장을 열어 주지 않으려 했다.`,
+`그러나 막상 손을 뻗은 찰나, ${placeCore} 반대편에서 예상치 못한 신호음이 짧게 울렸다.`,
 `정작 확인하려던 ${factKw||item} 조건이 앞선 약속과 정면으로 부딪혔다.`,
-`그런데 잠금장치 번호가 바뀐 탓에 기존 열쇠가 헛돌았다.`,
+`그런데 잠금 배열이 바뀐 탓에 기존 열쇠가 헛돌았다.`,
 `하지만 ${B.I} 팔을 뻗어 ${A.P} 앞을 가로막으며 물러서라고 경고했다.`,
 `오히려 ${secItem}에 적힌 단서가 두 사람의 예상을 완전히 뒤집어 놓았다.`
 ],rng,usedKeys,usedSents,tracker);
-const riskChoice=mergePickSlot3('w_choice',outer?[
-`잠시 숨을 멈춘 ${A.I} 물러서는 대신 ${itemObj} 직접 집어 들기로 결심했다.`,
-`굳은 얼굴로 ${A.S} 뒤따를 책임을 감수한 채 잠긴 걸쇠에 손을 올렸다.`,
-`망설임을 털어 낸 ${A.I} 안전한 대기 대신 정면 돌파를 선택했다.`
+const allowInnerHere=!outer&&!isConcise&&!isCalm&&(pm==='3p_omni'||pm==='1p_omni'||step.actor===lead);
+const riskChoice=mergePickSlot3('w_choice',!allowInnerHere?[
+`${povObserverPrefix}잠시 숨을 멈춘 ${A.I} 물러서는 대신 ${itemObj} 직접 집어 들었다.`,
+`${povObserverPrefix}굳은 얼굴로 ${A.S} 잠긴 ${gp.fixture} 걸쇠에 손을 올렸다.`,
+`${povObserverPrefix}망설임을 털어 낸 ${A.I} 안전한 대기 대신 정면으로 발을 내디뎠다.`
 ]:[
-`가슴이 조여 왔지만 물러서면 더 큰 손실을 막지 못할 판이라, ${A.S} 모든 책임을 안고 한 걸음 내디뎠다.`,
+`가슴이 조여 왔지만 물러서면 ${gp.stakeTerm} 피해를 막지 못할 판이라, ${A.S} 모든 책임을 안고 한 걸음 내디뎠다.`,
 `손끝이 미세하게 떨렸으나 여기서 포기할 수 없어 ${A.I} 직접 ${itemObj} 열어젖히기로 결심했다.`,
-`징계가 두렵지 않은 건 아니었지만 ${obstTag} 피해를 방치할 수는 없어 ${A.S} 단호히 앞장섰다.`,
-`심장이 거세게 뛰는 와중에도 ${A.I} 안전한 회피를 버리고 ${factObj} 확인하는 쪽을 택했다.`,
-`망설이다 늦으면 평생 후회할 것 같아 ${A.S} 두 손으로 ${itemObj} 꽉 움켜쥐었다.`
+`후폭풍이 두렵지 않은 건 아니었지만 ${obstTag} 위기를 방치할 수는 없어 ${A.S} 단호히 앞장섰다.`,
+`심장이 거세게 뛰는 와중에도 ${A.I} 안전한 회피를 버리고 ${factObj} 확인하는 쪽을 택했다.`
 ],rng,usedKeys,usedSents,tracker);
-paras.push(polishParagraphOrder3([pressureLine,turnLine,riskChoice],tracker).join(' '));
-if(wantDialogue&&partnerName!==step.actor){
-const beat=mergePickSlot3('w_beat',[
+const wSents=isConcise?[pressureLine,riskChoice]:[pressureLine,turnLine,riskChoice];
+paras.push(polishParagraphOrder3(wSents,tracker).join(' '));
+if(useDialogue&&partnerName!==step.actor){
+const beat=isConcise
+?`${B.S} 고개를 끄덕였다.`
+:mergePickSlot3('w_beat',[
 `${B.P} 표정이 굳더니 손끝이 미세하게 떨렸다.`,
 `짧게 한숨을 내쉰 ${B.I} 닫혀 있던 서랍을 열었다.`,
-`${B.S} 입술을 깨문 채 잠시 벽시계를 올려다보았다.`,
-`눈을 질끈 감았다 뜬 ${B.I} 단단히 쥐고 있던 열쇠를 내려놓았다.`,
+`${B.S} 입술을 깨문 채 잠시 ${lightSubj} 깜박이는 쪽을 올려다보았다.`,
 `팽팽한 시선 끝에 ${B.S} 천천히 고개를 끄덕였다.`
 ],rng,usedKeys,usedSents,tracker);
-paras.push(polishParagraphOrder3([askLine,beat,replyLine],tracker).join('\n'));
+paras.push(buildDialogueBlock(beat));
 }
 const alterLine=mergePickSlot3('w_alter',[
 `결국 ${B.S} 보류하던 태도를 접고 ${A.D} ${altPlace} 열쇠를 건넸다.`,
-`그 결단 때문에 가로막혀 있던 ${item} 절차가 마침내 움직였다.`,
+`그 결단 덕분에 가로막혀 있던 ${item} 절차가 마침내 움직였다.`,
 `방금 내린 선택으로 두 사람의 대치가 공동 대응으로 방향을 틀었다.`,
-`굳게 버티던 ${B.I} 한 발 물러서면서 닫혔던 통로가 비로소 열렸다.`,
-`서명란에 이름을 적은 순간, 멈춰 있던 작업 시계가 다시 돌아가기 시작했다.`
+`굳게 버티던 ${B.I} 한 발 물러서면서 닫혔던 ${gp.fixture} 너머 통로가 비로소 열렸다.`
 ],rng,usedKeys,usedSents,tracker);
-paras.push(polishParagraphOrder3([alterLine],tracker).join(' '));
+const alterSents=povOmniBeat?[alterLine,povOmniBeat]:[alterLine];
+paras.push(polishParagraphOrder3(alterSents,tracker).join(' '));
 }else if(arch==='tactical_negotiation'){
-const opening=mergePickSlot3('n_open',[
-`${placeCore} 탁자 하나를 사이에 두고 두 사람의 거리가 좁혀졌다.`,
-`${cuePhrase} ${place}에서 ${A.I} ${B.D} 시선을 고정했다.`,
+const opening=mergePickSlot3('n_open',isHumorous?[
+`${povObserverPrefix}${placeCore} 탁자 하나를 사이에 두고 두 사람이 마주 앉자 묘하게 어색한 신경전이 시작됐다.`,
+`${genreAmb}. ${A.I} 헛기침을 한 번 뱉고 ${secObj} 탁자 가운데 밀어 놓았다.`
+]:[
+`${povObserverPrefix}${placeCore} 탁자 하나를 사이에 두고 두 사람의 거리가 좁혀졌다.`,
+`${povObserverPrefix}${cuePhrase} ${place}에서 ${A.I} ${B.D} 시선을 고정했다.`,
 `먼저 꺼내 둔 ${secItem} 위로 ${A.S} 손바닥을 내려놓았다.`,
-`서로의 호흡이 들릴 만큼 가까운 자리에서 ${A.I} ${secObj} 꺼내 보였다.`,
-`${placeCore} 작업등 아래 펼쳐진 ${secItem} 옆에 두 손이 나란히 놓였다.`,
-`발걸음을 멈춘 ${A.S} ${timeStem} 시계를 가리키며 조용히 입을 열었다.`
+`${placeCore} ${gp.lightProp} 아래 펼쳐진 ${secItem} 옆에 두 손이 나란히 놓였다.`,
+`발걸음을 멈춘 ${A.S} ${timeStem} 시한을 짚으며 조용히 입을 열었다.`
 ],rng,usedKeys,usedSents,tracker);
-const midBeat=mergePickSlot3('n_mid',[
+const midBeat=isConcise
+?`${B.S} 고개를 끄덕였다.`
+:mergePickSlot3('n_mid',[
 `잠시 입을 다문 ${B.I} ${timeStem} 시계와 ${secObj} 번갈아 보았다.`,
 `차가운 정적이 흐른 뒤 ${B.S} 고개를 살짝 끄덕였다.`,
 `${B.I} 손등으로 이마의 땀을 훔치고 서명란을 들여다보았다.`,
-`탁자 끝을 두 번 두드린 ${B.S} 나지막이 조건을 받아들였다.`,
-`망설이던 기색을 거둔 ${B.I} 주머니에서 펜을 꺼내 들었다.`
+`탁자 끝을 두 번 두드린 ${B.S} 나지막이 조건을 받아들였다.`
 ],rng,usedKeys,usedSents,tracker);
 const handoff=mergePickSlot3('n_hand',step.kind==='conditional_transfer'?[
 `인수 시각을 또렷하게 적은 ${A.I} ${B.D} ${itemObj} 직접 건넸다.`,
 `서명을 마친 ${A.S} 두 손으로 ${itemObj} 받쳐 ${B.D} 넘겨주었다.`
 ]:step.kind==='cooperate_split'?[
 `두 사람은 ${itemObj} 가운데 두고 역할을 나누어 동시에 ${factObj} 짚어 내려갔다.`,
-`구역을 반씩 가른 ${A.W} ${B.S} 서로 숫자를 불러 주며 ${item} 검증에 속도를 냈다.`
+`구역을 반씩 가른 ${A.W} ${B.S} 서로 단서를 불러 주며 ${item} 검증에 속도를 냈다.`
 ]:[
 `확인 조건을 적은 메모를 ${A.I} 탁자 가운데 밀어 놓았다.`,
 `서명란을 펼친 ${B.S} 입회 조건과 확인 시각을 또렷하게 짚었다.`,
@@ -8358,14 +8949,14 @@ const follow=mergePickSlot3('n_follow',[
 `조건이 정리되자 ${placeCore}의 긴장된 공기가 다른 결로 바뀌었다.`,
 `혼자 버티던 시간이 끝나고 두 사람의 호흡이 비로소 한 방향으로 맞물렸다.`,
 `서로의 등을 맡긴 채 움직이자 막막하던 ${obstTag} 대응에 실마리가 잡혔다.`,
-`의심이 걷힌 자리마다 빠른 손놀림과 분명한 수치가 채워졌다.`,
-`짧은 악수 대신 눈빛을 나눈 두 사람은 다음 점검 지점으로 바로 이동했다.`
+`짧은 눈빛을 나눈 두 사람은 다음 점검 지점인 ${altPlace} 쪽으로 바로 이동했다.`
 ],rng,usedKeys,usedSents,tracker);
 paras.push(polishParagraphOrder3([opening],tracker).join(' '));
-if(wantDialogue&&partnerName!==step.actor){
-paras.push(polishParagraphOrder3([askLine,midBeat,replyLine],tracker).join('\n'));
+if(useDialogue&&partnerName!==step.actor){
+paras.push(buildDialogueBlock(midBeat));
 }
-paras.push(polishParagraphOrder3([handoff,follow],tracker).join(' '));
+const nEnd=isConcise?[handoff]:(povOmniBeat?[handoff,povOmniBeat,follow]:[handoff,follow]);
+paras.push(polishParagraphOrder3(nEnd,tracker).join(' '));
 }else if(arch==='climax_breakthrough'){
 const peak1=mergePickSlot3('x_p1',[
 `더는 물러설 틈이 없었다.`,
@@ -8374,52 +8965,57 @@ const peak1=mergePickSlot3('x_p1',[
 `남은 시간은 단 몇 분뿐이었다.`
 ],rng,usedKeys,usedSents,tracker);
 const peak2=mergePickSlot3('x_p2',isDocItem?[
-`확보한 ${itemObj} ${secItem} 위에 겹쳐 놓은 ${A.I} 어긋난 숫자 세 줄을 단숨에 짚어 냈다.`,
-`숨을 참은 ${A.S} ${item}의 숨겨진 도면 선과 현장 수치를 끝까지 맞춰 결정적 오차를 찾아냈다.`
+`${povObserverPrefix}확보한 ${itemObj} ${secItem} 위에 겹쳐 놓은 ${A.I} 어긋난 기록 세 줄을 단숨에 짚어 냈다.`,
+`${povObserverPrefix}숨을 참은 ${A.S} ${item}의 숨겨진 흔적과 현장 단서를 끝까지 맞춰 결정적 오차를 찾아냈다.`
 ]:[
-`두 손으로 ${itemObj} 홈에 맞춘 ${A.I} 굳게 잠겼던 걸쇠를 힘껏 돌렸다.`,
-`떨리는 손끝을 다잡은 ${A.S} ${itemObj} 제자리에 밀어 넣고 주 차단기를 단번에 올렸다.`
+`${povObserverPrefix}두 손으로 ${itemObj} 제자리에 맞춘 ${A.I} 굳게 잠겼던 ${gp.fixture} 걸쇠를 힘껏 돌렸다.`,
+`${povObserverPrefix}떨리는 손끝을 다잡은 ${A.S} ${itemObj} 맞물려 넣고 꺼졌던 ${gp.lightProp} 회로를 단번에 살려 냈다.`
 ],rng,usedKeys,usedSents,tracker);
 const flip=mergePickSlot3('x_flip',isDocItem?[
-`감춰져 있던 반출 경위와 ${factSubj} 그 자리에서 선명하게 드러났다.`,
-`그 순간 ${obstTag}의 정확한 원인이 풀리며 멈춰 있던 보강 절차가 일제히 움직였다.`
+`감춰져 있던 경위와 ${factSubj} 그 자리에서 선명하게 드러났다.`,
+`그 순간 ${gp.stakeTerm}의 정확한 원인이 풀리며 멈춰 있던 절차가 일제히 움직였다.`
 ]:[
-`둔탁한 금속음과 함께 꺼졌던 표시등에 다시 맑은 불빛이 켜졌다.`,
-`잠시 멈췄던 기계음이 부드럽게 살아나며 ${place}의 어둠을 밀어냈다.`
+`둔탁한 울림과 함께 꺼졌던 ${gp.lightProp}에 다시 맑은 불빛이 켜졌다.`,
+`잠시 멈췄던 흐름이 부드럽게 살아나며 ${place}의 어둠을 밀어냈다.`
 ],rng,usedKeys,usedSents,tracker);
 const partnerReact=mergePickSlot3('x_react',[
 `옆에서 지켜보던 ${B.I} 안도의 숨을 내쉬며 ${A.P} 어깨를 짧게 두드렸다.`,
 `눈앞의 결과를 확인한 ${B.S} 굳었던 얼굴을 풀고 환하게 웃었다.`,
 `가슴을 쓸어내린 ${B.I} 두 손으로 ${A.P} 팔을 잡으며 고개를 끄덕였다.`
 ],rng,usedKeys,usedSents,tracker);
-paras.push(polishParagraphOrder3([peak1,peak2,flip],tracker).join(' '));
-if(wantDialogue&&partnerName!==step.actor){
-paras.push(polishParagraphOrder3([askLine,partnerReact,replyLine],tracker).join('\n'));
+paras.push(polishParagraphOrder3(isConcise?[peak1,peak2]:[peak1,peak2,flip],tracker).join(' '));
+if(useDialogue&&partnerName!==step.actor){
+paras.push(buildDialogueBlock(partnerReact));
 }else{
 paras.push(polishParagraphOrder3([partnerReact],tracker).join(' '));
 }
 }else{
 const reversedLine=mergePickSlot3('e_rev',isDocItem?[
-`굳게 닫혔던 ${motifPlace} 서가 문이 활짝 열렸다. 제자리를 찾아 돌아온 ${motifItem} 위로 맑은 새벽빛이 내려앉았다.`,
-`잠겨 있던 ${motifPlace} 기록대 문이 열렸다. 마침내 되찾은 ${motifItem}의 종이 결 위로 따뜻한 아침 햇살이 번졌다.`
+`굳게 닫혔던 ${motifPlace} ${fixtureSubj} 활짝 열렸다. 제자리를 찾아 돌아온 ${motifItem} 위로 맑은 빛이 내려앉았다.`,
+`잠겨 있던 ${motifPlace} 기록 자리가 열렸다. 마침내 되찾은 ${motifItem}의 결 위로 따뜻한 아침빛이 번졌다.`
 ]:[
-`꺼졌던 ${motifPlace}의 표시등이 환하게 켜졌다. 제자리를 찾아 돌아온 ${motifItem}의 온기가 차갑던 공기를 밀어냈다.`,
-`굳게 닫혔던 ${motifPlace} 철문이 열렸다. 다시 켜진 불빛 아래 ${motifItemSubj} 일정한 리듬으로 숨 쉬듯 울렸다.`
+`꺼졌던 ${motifPlace}의 ${lightSubj} 환하게 켜졌다. 제자리를 찾아 돌아온 ${motifItem}의 온기가 차갑던 공기를 밀어냈다.`,
+`굳게 닫혔던 ${motifPlace} ${fixtureSubj} 열렸다. 다시 켜진 ${gp.lightProp} 아래 ${motifItemSubj} 일정한 숨결을 되찾았다.`
 ],rng,usedKeys,usedSents,tracker);
+const ef0=world.endingFacts?.[0]||motifItem;
+const ef1=world.endingFacts?.[1]||motifPlace;
+const motifTail=titleMotif?`${jo(titleMotif,'을')} 품은 `:'';
 const endingTail=ending==='열린 결말'
-?`미처 다 접지 않은 메모를 주머니에 넣은 ${A.I} ${motifPlace} 바깥의 먼 불빛을 바라보았다. 두 사람 앞에는 아직 쓰이지 않은 다음 장이 열려 있었다.`
+?`미처 다 접지 않은 메모를 챙긴 ${A.I} ${gp.spaces[0]||altPlace} 너머에서 새로 반짝인 낯선 신호를 바라보았다. ${motifTail}두 사람 앞에는 아직 끝나지 않은 다음 장이 조용히 열려 있었다.`
 :ending==='원문'
-?`${A.W} ${B.S} 나란히 서서 오늘의 확인 기록에 마지막 서명을 남겼다. ${timeStem} 전에 지켜 낸 결과는 두 사람의 다음 걸음으로 단단히 이어졌다.`
-:`길게 숨을 내쉰 ${A.S} ${B.W} 시선을 맞추며 환하게 웃었다. 한 차례 거친 소란을 건너온 ${motifPlace}에는 비로소 다음 날을 맞는 고요한 바람이 불어왔다.`;
-paras.push(polishParagraphOrder3([reversedLine],tracker).join(' '));
-if(wantDialogue&&partnerName!==step.actor){
-const softBeat=mergePickSlot3('e_beat',[
-`${B.I} ${motifItem} 옆에 놓인 손전등을 끄며 나지막이 고개를 끄덕였다.`,
+?`${A.W} ${B.S} 나란히 서서 시놉시스의 마지막 매듭이던 ${jo(ef0,'과')} ${ef1} 정황에 최종 마침표를 찍었다. ${timeStem} 전에 지켜 낸 ${motifTail}결과는 흔들림 없는 결말로 단단히 닫혔다.`
+:`길게 숨을 내쉰 ${A.S} ${B.W} 시선을 맞추며 환하게 웃었다. 한 차례 거친 소란을 건너온 ${motifPlace}에는 ${motifTail}다음 날을 맞는 고요한 여운과 바람이 천천히 불어왔다.`;
+paras.push(polishParagraphOrder3([povObserverPrefix+reversedLine],tracker).join(' '));
+if(useDialogue&&partnerName!==step.actor){
+const softBeat=isConcise
+?`${B.S} 미소 지었다.`
+:mergePickSlot3('e_beat',[
+`${B.I} ${motifItem} 옆에 놓인 ${toolObj} 끄며 나지막이 고개를 끄덕였다.`,
 `수첩을 덮은 ${B.S} 창밖으로 밝아 오는 하늘을 향해 미소 지었다.`
 ],rng,usedKeys,usedSents,tracker);
-paras.push(polishParagraphOrder3([askLine,softBeat,replyLine],tracker).join('\n'));
+paras.push(buildDialogueBlock(softBeat));
 }
-paras.push(polishParagraphOrder3([endingTail],tracker).join(' '));
+paras.push(polishParagraphOrder3(povOmniBeat?[endingTail,povOmniBeat]:[endingTail],tracker).join(' '));
 }
 return paras.filter(Boolean).join('\n\n').normalize('NFC').trim()
 }
@@ -8489,43 +9085,40 @@ const chapterCount=typeof o.length==='number'?o.length:12;
 const minAcceptTarget=o.length==='ln'?102000:target;
 const pov=o.pov||'제한된 전지적 작가 시점';
 const ending=o.ending||'여운';
-const world=parseEventWorld3(clean,o.seed);
-if(Array.isArray(o.genres)&&o.genres.length)world.genre=o.genres[0];
-const leadOpt=typeof o.lead==='string'?o.lead.trim():'';
-if(leadOpt){
-const existingIdx=world.characters.findIndex(c=>c.name===leadOpt);
-if(existingIdx>0){
-const [found]=world.characters.splice(existingIdx,1);
-world.characters.unshift(found);
-}else if(existingIdx<0){
-world.characters.unshift({
-name:leadOpt,role:'',polite:false,location:world.places[0]||'현장',
-possessions:[],needs:[`${world.items[0]||'핵심 단서'} 확인 및 갈등 해결`],
-desires:[`${world.items[0]||'핵심 단서'} 확인 및 갈등 해결`],
-permitted:[],prohibited:[],knownFacts:[],unknowns:[]
-})
-}
-}
-const lead=leadOpt||world.characters[0]?.name||'주인공';
+const world=parseEventWorld3(clean,o.seed,o);
+const lead=world.explicitLead||world.characters[0]?.name||'주인공';
 const plotCues=posty3Signs3(clean);
 const neuralDir=createNeuralMergeDirector3(transformer,clean,o,world);
-const baseStageDirectors=Array.from({length:5},(_,stg)=>computeWeightedStageDirector3(weighted,plotCues,stg,null));
+const baseStageDirectors=Array.from({length:5},(_,stg)=>computeWeightedStageDirector3(weighted,plotCues,stg,null,o));
 const motifAnchor={item:world.items[0]||'단서',place:world.places[0]||'현장'};
 const isLargeTarget=minAcceptTarget>16000;
 const beamSeeds=o.continuous===false||isLargeTarget?[o.seed]:derivedSeeds3(o.seed).slice(0,2);
+const isDlgStyle=o.styles.includes('대화 중심');
+const isTenseStyle=o.styles.includes('긴장감 있게');
+const isHumStyle=o.styles.includes('유머러스한');
 function chooseStageArchitectures(stage,stepKind,sceneIdx){
 if(stage===0&&sceneIdx===0)return ['calm_sensory_anomaly'];
 if(stage===4||stepKind==='aftermath_close')return ['resonant_aftermath'];
 if(stage===3&&(stepKind==='climax_resolve'||stepKind==='compare_with_item'))return ['climax_breakthrough','costly_dilemma_turn'];
 if(stage===3)return ['costly_dilemma_turn','climax_breakthrough'];
-if(stage===2)return ['costly_dilemma_turn','tactical_negotiation','dialogue_in_medias_res'];
-if(stepKind==='conditional_transfer'||stepKind==='cooperate_split'||stepKind==='request')return ['tactical_negotiation','dialogue_in_medias_res'];
+if(stage===2){
+if(isDlgStyle)return ['dialogue_in_medias_res','costly_dilemma_turn','tactical_negotiation'];
+if(isTenseStyle)return ['costly_dilemma_turn','kinetic_clue_trace','tactical_negotiation'];
+return ['costly_dilemma_turn','tactical_negotiation','dialogue_in_medias_res']
+}
+if(stepKind==='conditional_transfer'||stepKind==='cooperate_split'||stepKind==='request'){
+return isDlgStyle?['dialogue_in_medias_res','tactical_negotiation']:['tactical_negotiation','dialogue_in_medias_res']
+}
+if(isDlgStyle)return ['dialogue_in_medias_res','tactical_negotiation'];
+if(isHumStyle)return sceneIdx%2===0?['tactical_negotiation','dialogue_in_medias_res']:['dialogue_in_medias_res','kinetic_clue_trace'];
+if(isTenseStyle)return ['kinetic_clue_trace','costly_dilemma_turn'];
 if(sceneIdx%2===1)return ['dialogue_in_medias_res','kinetic_clue_trace'];
 return ['kinetic_clue_trace','tactical_negotiation']
 }
 function buildTrajectory(trajSeed,trajIdx){
 const sim=cloneSimState3(world,null);
-const rng=seeded(['posty3-merge-v2',trajSeed,trajIdx,classic.addedCount,weighted.works.length].join('|'));
+const optSig=[world.activeGenres.join(','),o.styles.join(','),pov,ending,lead,o.title||''].join('/');
+const rng=seeded(['posty3-merge-v2',trajSeed,trajIdx,classic.addedCount,weighted.works.length,optSig].join('|'));
 const usedKeys=new Set();
 const usedSents=new Set();
 const accum20Set=new Set();
@@ -8544,14 +9137,14 @@ const stageHarvested=Array(5).fill(null);
 const maxScenes=o.continuous===false?1:Math.max(chapterCount,Math.min(1200,Math.ceil(minAcceptTarget/320)+10));
 for(let idx=0;idx<maxScenes;idx++){
 const progress=totalChars/Math.max(1,minAcceptTarget);
-const isFinalSlot=totalChars>=minAcceptTarget*0.86&&idx>=Math.max(2,chapterCount-1);
+const isFinalSlot=(totalChars>=minAcceptTarget*0.86&&idx>=Math.max(2,chapterCount-1))||(chapterCount===1&&totalChars>=minAcceptTarget*0.65);
 const stage=idx===0?0:isFinalSlot?4:Math.min(3,Math.max(1,Math.floor(progress*4)));
 if(stage>0&&!stageHarvested[stage]&&stageTexts[stage-1].length>60){
 const prevM=train(stageTexts[stage-1]);
 const prevFl=posty3Motion3(stageTexts[stage-1]);
 const prevPacked=packWorkDistribution3(prevM,prevFl,1);
 const prevSlice=prevPacked.dist.slice(0,POSTY3_STAGE_VEC);
-stageDirectors[stage]=computeWeightedStageDirector3(weighted,plotCues,stage,prevSlice)
+stageDirectors[stage]=computeWeightedStageDirector3(weighted,plotCues,stage,prevSlice,o)
 }
 const stDir=stageDirectors[stage];
 const doNeural=!isLargeTarget||(idx%4===0);
@@ -8579,9 +9172,10 @@ const stageFit=(stage===4&&cand.kind==='aftermath_close')?2.2
 :(stage===3&&(cand.kind==='climax_resolve'||cand.kind==='compare_with_item'))?1.3
 :(stage<3&&(cand.kind==='climax_resolve'||cand.kind==='compare_with_item'))?-1.2
 :(stage===0&&cand.kind==='blocked_notice')?1.1:0;
-const jitter=((ev3Hash32(`${trajSeed}|${trajIdx}|${idx}|${cand.opKey}`)%1000)/1000)*0.16;
+const leadBonus=(world.explicitLead&&cand.actor===lead)?0.42:0;
+const jitter=((ev3Hash32(`${trajSeed}|${trajIdx}|${idx}|${cand.opKey}|${optSig}`)%1000)/1000)*0.16;
 const trajDiversify=(trajIdx>0&&idx<3&&ci===(trajIdx%cands.length))?0.42:0;
-return {cand,priorScore:0.55*classicPrior+0.45*weightedPrior+stageFit+jitter+trajDiversify-cooldown}
+return {cand,priorScore:0.55*classicPrior+0.45*weightedPrior+stageFit+leadBonus+jitter+trajDiversify-cooldown}
 }).sort((a,b)=>b.priorScore-a.priorScore);
 const topCausal=rankedCausal.slice(0,isLargeTarget?1:2);
 const stageFact=world.synopsisFacts?.stageDetails?.[stage]||world.synopsisFacts;
@@ -8595,13 +9189,14 @@ const simPrev=cloneSimState3(world,null);
 for(const sc of scenes)applyStep3(simPrev,sc.step);
 applyStep3(simPrev,cand);
 const cue=cuePool.length?cuePool[(idx+ci+ai)%cuePool.length]:'';
-const candRng=seeded([trajSeed,trajIdx,idx,ci,ai,cand.opKey].join('|'));
+const candRng=seeded([trajSeed,trajIdx,idx,ci,ai,cand.opKey,optSig].join('|'));
 const candTracker={...tracker};
 const candUsedKeys=new Set(usedKeys);
 const candUsedSents=new Set(usedSents);
 const candText=realizeCooperativeScene3(world,simPrev,cand,{
 lead,pov,stage,sceneIndex:idx,arch,ending,stageFact,
-wantDialogue:stDir.targetDialogueShare>=0.16,
+styles:o.styles,
+wantDialogue:stDir.targetDialogueShare>=0.16||isDlgStyle,
 motifAnchor
 },candRng,candUsedKeys,candUsedSents,cue,candTracker);
 const wLocal=stDir.scoreSceneAgainstStageTarget(candText);
@@ -8683,7 +9278,7 @@ if(chunk)chapters.push({name:`제${chapters.length+1}장`,text:chunk})
 const fullText=chapters.map(c=>c.text).join('\n\n').normalize('NFC').trim();
 const actual=chars(fullText);
 const complete=o.continuous!==false&&actual>=minAcceptTarget;
-const wFull=fullText?evaluateDraftWeighted3(weighted,clean,fullText):{L:1,suitability:0,repeatRate:0,score:0};
+const wFull=fullText?evaluateDraftWeighted3(weighted,clean,fullText,o):{L:1,suitability:0,repeatRate:0,score:0};
 const neuralAvgLogProb=neuralScenesScored>0?neuralLpSum/neuralScenesScored:-5.0;
 const bloomCleanRate=neuralScenesScored>0?bloomCleanSum/neuralScenesScored:1;
 let readerTotal=0,readerAvgs=null;
@@ -8731,14 +9326,25 @@ heldReason=o.continuous===false
 :`목표 ${target.toLocaleString('ko-KR')}자 중 ${win.actual.toLocaleString('ko-KR')}자 집필`;
 }
 const titleHead=world.items[0]&&world.places[0]?`${world.places[0]}의 ${world.items[0]}`:(world.places[0]||world.items[0]||'새 통합 초안');
+const finalTitle=o.title||titleHead;
+const appliedOptions={
+genres:world.activeGenres,
+explicitGenres:world.explicitGenres,
+styles:o.styles,
+pov,
+lead,
+title:finalTitle,
+ending
+};
 const roleDiag=diagnoseSuiteRoles3(suiteState);
 return {
 model:'merged',
 seed:o.seed,
 selectedSeed:win.seed,
 trajectoriesCompared:trajectories.length,
-title:o.title||titleHead,
+title:finalTitle,
 genre:world.genre,
+appliedOptions,
 chapters:win.chapters,
 text:win.text,
 actual:win.actual,
@@ -8752,6 +9358,7 @@ suitability:win.wFull.suitability,
 repeatRate:win.wFull.repeatRate,
 fusionReport:{
 roles:roleDiag.models,
+appliedOptions,
 classicEntities:{
 characters:world.characters.map(c=>c.name).slice(0,6),
 items:world.items.slice(0,4),
@@ -9236,14 +9843,14 @@ openNew(b)
 }catch{toast('원고를 읽지 못했습니다. TXT, Markdown 또는 Posty JSON인지 확인해 주세요.')}
 };
 function guide(){
-modal('사용 가이드',`<p class="meta">Posty v3.0.11</p><h3>시놉시스 140자~20만자 · 세 모델 통합 및 비교 · 사건 구상</h3><p>Posty 3 집필실에서는 <b>140자~20만자(200,000자)</b> 시놉시스를 직접 작성하거나 TXT·Markdown·Posty JSON 파일 끌어놓기·불러오기·이어 붙이기·내 서재 가져오기로 입력할 수 있습니다. 세 모델 통합 창작(상호 보완 머지), Transformer, 내장 세계 상태, 가중치 분기 선택 및 비교 초안을 생성한 뒤 나란히 보기 또는 넓게 읽기로 비교하고, 8인 독자 평가서로 점검하거나 한 편을 새 원고로 열어 퇴고하세요.</p>
+modal('사용 가이드',`<p class="meta">Posty v3.0.12</p><h3>시놉시스 140자~20만자 · 세 모델 통합 및 비교 · 사건 구상</h3><p>Posty 3 집필실에서는 <b>140자~20만자(200,000자)</b> 시놉시스를 직접 작성하거나 TXT·Markdown·Posty JSON 파일 끌어놓기·불러오기·이어 붙이기·내 서재 가져오기로 입력할 수 있습니다. 세 모델 통합 창작(상호 보완 머지), Transformer, 내장 세계 상태, 가중치 분기 선택 및 비교 초안을 생성한 뒤 나란히 보기 또는 넓게 읽기로 비교하고, 8인 독자 평가서로 점검하거나 한 편을 새 원고로 열어 퇴고하세요.</p>
 <h3>분량과 배율</h3><p>기본은 <b>6장 · 3,000자 · 1배</b>입니다. 1장부터 36장, 단편 한 권(120,000자)에 1~384배(연구 모드 최대 1,536배)를 적용합니다. 2⅓배와 2⅔배는 비활성입니다.</p>
 <h3>세 모델과 추가 학습</h3><p>① 내장 모델은 세계 상태 시뮬레이션과 5단계 문체·사건 전환 통계로 장면을 자율 전개하고, ② 가중치 모델은 작품별 910분포와 20자 반복 감점으로 후보 분기 중 최고점 한 편을 고르며, ③ Posty Transformer(664,705 매개변수 · 160문맥 RoPE · 어휘 8,192개)는 시놉시스 5단계 핵심 단서와 문맥 복사를 혼합해 다음 토큰을 직접 예측합니다. <b>추가 학습</b> 화면에서 기본 40편(가중치 170)과 순차 528편 현황을 확인하고, 소장 도서(+1.0)·개인 원고(+10.0) 파일(.txt·.md·.epub·.html·.posty.json) 또는 다음 순번 원고를 세 모델에 동시에 반영할 수 있습니다.</p>
 <h3>독자 평가서와 백업</h3><p>집필 결과 카드나 편집 화면에서 평가서를 누르면 8가지 독자 관점으로 분석합니다. 내 서재에서 여러 편을 함께 비교하거나 TXT, Markdown, DOCX, Posty JSON 백업 파일을 관리할 수 있습니다.</p>
 <div class="row"><button class="outline normal" data-cmd="import">원고 가져오기</button><button class="outline normal" data-cmd="blank">빈 원고 열기</button></div><p class="meta">Ctrl 또는 ⌘ + Enter로 집필 · Ctrl 또는 ⌘ + S로 저장 · Ctrl 또는 ⌘ + H로 찾아 바꾸기 · Esc로 집중 모드 종료</p>`)
 }
 function settingsPanel(){
-modal('환경 설정',field('theme','화면 모드',`<select id="theme">${options([['light','밝게'],['dark','어둡게'],['system','기기와 동일하게']],state.theme)}</select>`)+field('spacing','편집기 줄 간격',`<select id="spacing">${options([[1.6,'좁게'],[1.8,'보통'],[2,'넓게'],[2.3,'아주 넓게']],state.spacing)}</select>`)+`<p class="meta">Posty v3.0.11 · 인터넷 연결 없이 이 기기에서 실행됩니다. 자동 저장은 현재 브라우저의 저장 공간을 사용합니다.</p>`,()=>{
+modal('환경 설정',field('theme','화면 모드',`<select id="theme">${options([['light','밝게'],['dark','어둡게'],['system','기기와 동일하게']],state.theme)}</select>`)+field('spacing','편집기 줄 간격',`<select id="spacing">${options([[1.6,'좁게'],[1.8,'보통'],[2,'넓게'],[2.3,'아주 넓게']],state.spacing)}</select>`)+`<p class="meta">Posty v3.0.12 · 인터넷 연결 없이 이 기기에서 실행됩니다. 자동 저장은 현재 브라우저의 저장 공간을 사용합니다.</p>`,()=>{
 state.theme=$('theme').value;state.spacing=+$('spacing').value;save();theme();top();applyFont()
 },'적용')
 }
@@ -9720,9 +10327,14 @@ el.hidden=true;
 el.innerHTML='';
 return
 }
+const d=targetMode==='posty3'?ensurePosty3Draft():null;
 const paras=clean.split(/\n+/).filter(x=>x.trim()).length;
 const scaleTag=n>=50000?'장편 시놉시스':n>=5000?'중장문 시놉시스':n>=1000?'중문 시놉시스':'단문 시놉시스';
 const genre=genreOf(clean);
+const selGenres=d&&Array.isArray(d.genres)?d.genres.filter(g=>genreList.includes(g)):[];
+const selStyles=d&&Array.isArray(d.styles)?d.styles.filter(s=>styleList.includes(s)):[];
+const selLead=d&&typeof d.lead==='string'?d.lead.trim():'';
+const activeGenres=selGenres.length?selGenres:[genre];
 let sample=clean;
 if(clean.length>24000){
 const parts=[];
@@ -9735,14 +10347,18 @@ sample=parts.join('\n')
 const sents=segment(sample).map(s=>s.trim()).filter(Boolean);
 const det=detectCharactersAndAmbiguities3(sents);
 const it=extractItems3(sents,det.characters);
-const pl=extractPlaces3(sample,sents,genre,det.characters);
-const topChars=det.characters.filter(c=>c!=='주인공').slice(0,4);
+const pl=extractPlaces3(sample,sents,activeGenres,det.characters,selGenres.length>0);
+const topChars=det.characters.filter(c=>c!=='주인공'&&c!==selLead).slice(0,4);
 const topItems=it.items.slice(0,3);
 const topPlaces=pl.slice(0,2);
 const chips=[
 `<span class="p3BriefTag strong">${esc(scaleTag)}</span>`,
 `<span class="p3BriefTag">${expansionNum(paras)}문단</span>`,
-`<span class="p3BriefTag">추정 장르 · ${esc(genre)}</span>`,
+selGenres.length
+?`<span class="p3BriefTag strong">선택 장르 · ${selGenres.map(esc).join(', ')}</span>`
+:`<span class="p3BriefTag">추정 장르 · ${esc(genre)}</span>`,
+selStyles.length?`<span class="p3BriefTag strong">문체 · ${selStyles.map(esc).join(', ')}</span>`:'',
+selLead?`<span class="p3BriefTag strong">주인공 · ${esc(selLead)}</span>`:'',
 topChars.length?`<span class="p3BriefTag">인물 · ${topChars.map(esc).join(', ')}</span>`:'',
 topItems.length?`<span class="p3BriefTag">사물 · ${topItems.map(esc).join(', ')}</span>`:'',
 topPlaces.length?`<span class="p3BriefTag">공간 · ${topPlaces.map(esc).join(', ')}</span>`:''
@@ -9889,6 +10505,16 @@ const hasText=!!(res.text&&res.text.trim());
 const hasHeld=kind==='transformer'&&!!(res.heldOutput&&res.heldOutput.trim());
 const sameAsClassic=kind==='weighted'&&hasText&&suiteRes?.classic?.text&&res.text===suiteRes.classic.text;
 const sec=((res.elapsedMs||0)/1000).toFixed(2);
+const ao=res.appliedOptions||null;
+const optSrc=ao||suiteRes?.options||null;
+const endLabels={'여운':'여운 남기기','원문':'시놉시스 결말','열린 결말':'열린 결말'};
+const appliedBar=optSrc?`<div class="p3AppliedBar" aria-label="적용된 집필 설정">
+${(ao?.genres?.length||res.genre)?`<span class="p3AppliedPill">장르 · ${esc((ao?.genres?.length?ao.genres:[res.genre]).join(', '))}</span>`:''}
+${Array.isArray(optSrc.styles)&&optSrc.styles.length?`<span class="p3AppliedPill">문체 · ${esc(optSrc.styles.join(', '))}</span>`:''}
+${optSrc.pov?`<span class="p3AppliedPill">시점 · ${esc(optSrc.pov)}</span>`:''}
+${optSrc.lead?`<span class="p3AppliedPill">주인공 · ${esc(optSrc.lead)}</span>`:''}
+${optSrc.ending?`<span class="p3AppliedPill">맺음 · ${esc(endLabels[optSrc.ending]||optSrc.ending)}</span>`:''}
+</div>`:'';
 let extraMeta='';
 if(kind==='merged'){
 const fr=res.fusionReport||{};
@@ -9936,6 +10562,7 @@ return `<article class="sheet p3Card" data-model-card="${kind}">
 <header class="p3CardHead">
 <div>
 <h3>${title}</h3>
+${res.title?`<p class="p3CardWorkTitle">「${esc(res.title)}」</p>`:''}
 <p class="meta">${sub}</p>
 </div>
 <div class="p3CardStat">
@@ -9943,6 +10570,7 @@ return `<article class="sheet p3Card" data-model-card="${kind}">
 <span class="meta">/ 목표 ${expansionNum(res.target||0)}자 · ${sec}초</span>
 </div>
 </header>
+${appliedBar}
 ${extraMeta}
 ${res.heldReason?`<p class="p3HoldReason" role="status">${esc(res.heldReason)}</p>`:'<p class="p3PassBadge">목표 분량 충족</p>'}
 ${hasText?`<div class="p3PreviewText">${esc(res.text)}</div>`:`<div class="p3EmptyDraft">채택된 본문이 없습니다 (0자). ${hasHeld?'아래 보류 출력에서 중단 사유와 초안을 대조하세요.':'마지막으로 확인한 인물의 목표, 이동 경로, 소지품과 허락 범위를 점검한 뒤 같은 시드로 다시 비교할 수 있습니다.'}</div>`}
@@ -10081,11 +10709,11 @@ ${renderMultiplierTicks3(d)}
 </label>
 </section>
 <div class="checkgroup">
-<div class="flabel">장르 <span class="meta">고르지 않으면 시놉시스에서 자동으로 판별합니다.</span></div>
+<div class="flabel">장르 <span class="meta">고르지 않으면 시놉시스에서 자동으로 판별하며, 복수 선택도 모두 반영합니다.</span></div>
 <div class="chips">${genreList.map(v=>`<label class="chip"><input type="checkbox" data-p3genre="1" value="${esc(v)}" ${(d.genres||[]).includes(v)?'checked':''}><span>${esc(v)}</span></label>`).join('')}</div>
 </div>
 <div class="checkgroup">
-<div class="flabel">문체 <span class="meta">내장·가중치 모델 전개에 반영합니다.</span></div>
+<div class="flabel">문체 <span class="meta">통합·내장·가중치·Transformer 전개에 모두 반영합니다.</span></div>
 <div class="chips">${styleList.map(v=>`<label class="chip"><input type="checkbox" data-p3style="1" value="${esc(v)}" ${(d.styles||[]).includes(v)?'checked':''}><span>${esc(v)}</span></label>`).join('')}</div>
 </div>
 <div class="fieldgrid" id="p3Details" ${d.detailsOpen?'':'hidden'}>
@@ -10112,12 +10740,12 @@ const cur=ensurePosty3Draft();
 const t=e.target;
 if(!t)return;
 if(t.dataset?.p3genre){
-cur.genres=[...$screen.querySelectorAll('input[data-p3genre]:checked')].map(x=>x.value).slice(0,4);
-later(null);return
+cur.genres=[...$screen.querySelectorAll('input[data-p3genre]:checked')].map(x=>x.value);
+scheduleSynopsisBrief3(cur.plot,'posty3');later(null);return
 }
 if(t.dataset?.p3style){
 cur.styles=[...$screen.querySelectorAll('input[data-p3style]:checked')].map(x=>x.value);
-later(null);return
+scheduleSynopsisBrief3(cur.plot,'posty3');later(null);return
 }
 if(t.id==='p3Plot'){cur.plot=t.value;backupPlot3='';syncPosty3WriteStatus(false);later(null);return}
 if(t.id==='p3Length'){cur.length=validLengthKey3(t.value);syncPosty3WriteStatus(false);later(null);return}
@@ -10130,10 +10758,10 @@ const s=validSeedUI3();if(s)cur.seed=s;
 syncPosty3WriteStatus(false);if(s)later(null);return
 }
 if(t.id==='p3Continuous'){cur.continuous=t.checked;later(null);return}
-if(t.id==='p3Pov'){cur.pov=t.value;later(null);return}
-if(t.id==='p3Title'){cur.title=t.value;later(null);return}
-if(t.id==='p3Lead'){cur.lead=t.value;later(null);return}
-if(t.id==='p3Ending'){cur.ending=t.value;later(null)}
+if(t.id==='p3Pov'){cur.pov=t.value;scheduleSynopsisBrief3(cur.plot,'posty3');later(null);return}
+if(t.id==='p3Title'){cur.title=t.value;scheduleSynopsisBrief3(cur.plot,'posty3');later(null);return}
+if(t.id==='p3Lead'){cur.lead=t.value;scheduleSynopsisBrief3(cur.plot,'posty3');later(null);return}
+if(t.id==='p3Ending'){cur.ending=t.value;scheduleSynopsisBrief3(cur.plot,'posty3');later(null)}
 };
 $screen.oninput=$screen.onchange=onWriteField
 }
