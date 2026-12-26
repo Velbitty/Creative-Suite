@@ -2,11 +2,11 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="posty-version" content="3.0.12">
+<meta name="posty-version" content="3.0.13">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; manifest-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; worker-src 'self' blob:; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'self'">
-<title>Posty v3.0.12 — AI 소설 집필실</title>
+<title>Posty v3.0.13 — AI 소설 집필실</title>
 <!-- Velvitty launch screen -->
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -445,7 +445,7 @@ function preparePWA(base,notify,watch=()=>{},suite=false){
 <!-- /Velvitty launch screen -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23234d43'/%3E%3Cpath d='M12 51Q28 16 53 9Q53 24 45 32L35 35L41 36Q35 43 22 44L17 53ZM19 44L46 17Q28 29 19 44' fill='%23fffdf4' fill-rule='evenodd'/%3E%3C/svg%3E">
 <style>
-*{box-sizing:border-box}:root{font-family:"Pretendard","SUIT","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",Arial,sans-serif;--serif:"Iowan Old Style","Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR","Batang","AppleMyungjo",Georgia,serif;--bg:#fbfaf7;--panel:#f2f3ee;--surface:#fff;--line:#dee2db;--sub:#e6e8e2;--ink:#212e2a;--dim:#5e6b65;--muted:#717d76;--ghost:#88928d;--light:#e5eee8;--brand:#24594b;--accent:#2d6656;--btn:#225748;--on:#fff;--bad:#b04435;--shade:0 4px 15px #233e2e06,0 1px 3px #233e2e04;--hover:#162d2210;--w:clamp(238px,19.5vw,284px);--gutter:clamp(26px,5.6vw,108px);--bar:69px;color-scheme:light;line-height:1.55;letter-spacing:-.023em;-webkit-font-smoothing:antialiased}:root.dark{--bg:#171e1d;--surface:#202a27;--panel:#1b2421;--line:#39443e;--sub:#2e3b35;--ink:#e6ebe6;--dim:#b3beb6;--muted:#a0afa5;--ghost:#98a69f;--light:#2c483d;--brand:#a3d4bb;--accent:#aacdbb;--btn:#a2d9bf;--on:#15271e;--bad:#ffac94;--shade:none;--hover:#e8fff00e;color-scheme:dark}body{margin:0;background:var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}input,textarea,select{border:1px solid var(--line);background:var(--surface);border-radius:10px;min-width:0;padding:10px 12px;outline:none;width:100%;transition:border-color .17s}textarea{resize:vertical;line-height:1.8;display:block}input:focus,textarea:focus,select:focus{border-color:var(--brand)}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;font-size:.94rem;line-height:1.4;transition:background-color .15s,color .15s,box-shadow .15s,transform .15s;min-width:0;white-space:nowrap;border-radius:8px}button:focus-visible,a:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{opacity:.39;cursor:default}button:not(:disabled):active{transform:translateY(1px)}button:not(:disabled):hover{background:var(--hover)}button.primary{background:var(--btn);color:var(--on);font-weight:600;box-shadow:0 2px 4px #142d2120}button.primary:not(:disabled):hover{background:color-mix(in srgb,var(--btn) 88%,var(--ink));box-shadow:0 4px 13px #173b2d25}button.outline{border:1px solid var(--line);background:var(--surface)}button.normal{padding:0 18px;min-height:42px}button.small{font-size:.875rem;padding:7px 11px;gap:6px}button.ico{width:36px;height:36px;color:var(--dim);flex-shrink:0}button.active,button.ico[aria-pressed=true]{color:var(--brand);background:var(--light);font-weight:600}svg{display:block;flex-shrink:0;pointer-events:none}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.4;font-weight:700;letter-spacing:-.04em}h1{font-size:clamp(1.8rem,2.65vw,2.38rem);font-family:var(--serif)}h2{font-size:1.14rem}h3{font-size:1rem}b,strong{font-weight:650}[hidden],#printView{display:none!important}.flex,.between,.end,.row{display:flex;align-items:center;gap:10px;min-width:0}.between{justify-content:space-between}.end{justify-content:flex-end}.row{flex-wrap:wrap}.grow{flex:1;min-width:0}.muted{color:var(--muted)}.dim{color:var(--dim)}.meta{font-size:.84rem;color:var(--muted);line-height:1.65}.danger,.err{color:var(--bad)!important}.cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;text-align:left}.sep{height:19px;border-left:1px solid var(--line);margin:0 5px;flex:none}#side{position:fixed;inset:0 auto 0 0;width:var(--w);display:flex;flex-direction:column;padding:0 19px 18px;background:var(--panel);border-right:1px solid var(--line);z-index:30;overflow:auto;scrollbar-width:thin;transition:transform .2s}.brand{height:94px;padding:0 10px;display:flex;align-items:center;flex:none;justify-content:space-between}button.wordmark{font:italic 700 2.13rem/1 Georgia,"Times New Roman",serif;letter-spacing:-.057em;color:var(--brand);gap:7px;transform:none!important}button.wordmark:hover{background:none}#newBtn{width:100%;height:47px;border-radius:10px;font-size:1rem;gap:9px;flex:none}nav{margin:22px 0 0;display:grid;gap:3px}.navbtn{justify-content:flex-start;width:100%;text-align:left;height:43px;flex:none;padding:0 14px;gap:13px;color:var(--dim);font-weight:500}.navbtn .n{margin-left:auto;color:var(--muted);font-size:.8rem;font-weight:400}#slist{border-top:1px solid var(--line);margin:21px 6px 26px;padding-top:23px}#slist>h3,.sideLabel{font-size:.83rem;color:var(--muted);font-weight:550;letter-spacing:-.025em;padding:0 6px 11px}.book{display:flex;align-items:center;justify-content:flex-start;gap:13px;padding:9px 6px;width:100%;text-align:left}.book b{font-size:.925rem;display:block;font-weight:550;line-height:1.6}.book span{display:block}.cover{display:block;position:relative;flex:none;overflow:hidden;box-shadow:0 2px 4px #2b312d20;isolation:isolate;background:var(--light);width:38px;aspect-ratio: .73;border-radius:2px 4px 4px 2px}.cover img{width:100%;height:100%;object-fit:cover;display:block}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0002,transparent 4%,#fff2 7%,#0001 9%,#fff0 13%);border:1px solid #0001;border-radius:inherit}.sidefoot{margin-top:auto}.sidefoot button{font-size:.91rem}.local{margin:13px 4px 0;border-top:1px solid var(--line);padding:19px 10px 3px;gap:9px;font-size:.82rem;color:var(--muted)}main{margin-left:var(--w);transition:margin-left .2s}#top{height:var(--bar);padding:0 34px 0 29px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--sub);background:var(--bg);position:sticky;top:0;z-index:10}#top .crumb{font-size:.91rem;color:var(--muted);gap:13px}.crumb strong{font-weight:550;color:var(--ink)}#save{color:var(--muted);font-size:.82rem;gap:6px;white-space:nowrap}#top .crumb .sep{margin:0 3px 0 1px}.sideHidden #side,body.focus #side{transform:translateX(-101%)}.sideHidden main,body.focus main{margin-left:0}.mobile{display:none}#screen{padding:0 var(--gutter);max-width:calc(934px + 2 * var(--gutter));margin:0 auto}.home{padding-bottom:40px}.hero{position:relative;height:clamp(173px,23.6vh,240px);display:flex;flex-direction:column;justify-content:center;isolation:isolate}.hero img{position:absolute;z-index:-1;bottom:-9px;right:-2.6%;width:64%;max-height:108%;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 32%)}.hero h1{margin:7px 0 13px;letter-spacing:-.06em;line-height:1.34}.hero p{font-size:1rem;color:var(--dim);max-width:67%;line-height:1.7;letter-spacing:-.025em}.sheet{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shade);border-radius:17px}.story{padding:21px 26px 19px;position:relative;transition:box-shadow .18s,border-color .18s}.story:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #588f750e}.story.bad{border-color:var(--bad)}.story label{font-size:1.08rem;font-weight:650}#example{font-size:.855rem;color:var(--accent);font-weight:550;gap:6px;border-radius:8px;background:color-mix(in srgb,var(--light) 64%,var(--surface));padding:7px 11px}#example:hover{background:var(--light)}#plot{resize:none;background:none;border:0;min-height:150px;height:clamp(153px,20vh,219px);padding:14px 0 6px;scrollbar-width:thin;font-size:1.065rem;line-height:1.92;color:var(--ink);letter-spacing:-.028em;word-break:normal;outline:none;caret-color:var(--accent)}#plot::placeholder{color:var(--ghost);font-size:1rem;opacity:.94}.count{color:var(--muted);font-size:.87rem;gap:6px;font-variant-numeric:tabular-nums}.count b{color:var(--ink);font-weight:550}.count.good b,.good{color:var(--accent)}.count .ring{width:17px;height:17px;border-radius:100%;margin-right:3px;position:relative;background:conic-gradient(var(--accent) var(--p),var(--sub) 0)}.ring:after{content:"";position:absolute;inset:2.5px;border-radius:50%;background:var(--surface)}#hint{font-size:.84rem;color:var(--muted);gap:6px}#hint button{font-size:inherit;color:var(--accent);text-decoration:underline}.sectionHead{margin:clamp(26px,4.5vh,48px) 0 19px}.sectionHead h2{font-size:1.12rem}.reset{color:var(--muted);font-size:.85rem;gap:5px;padding:4px 1px 4px 8px}.fieldgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.fieldgrid label,.field label,.flabel{display:block;font-size:.91rem;margin-bottom:8px;color:var(--dim);font-weight:500}.pick{position:relative;display:flex;align-items:center;color:var(--brand)}.pick select{height:51px;padding:0 33px 0 43px;font-size:.94rem;color:var(--ink);appearance:none;cursor:pointer;box-shadow:0 1px 2px #233e2e03}.pick select:hover{border-color:var(--accent)}.pick svg{position:absolute;left:15px}.pick svg:last-child{right:12px;left:auto;color:var(--dim)}.bottom{margin-top:clamp(29px,5.1vh,51px);padding:23px 0 0;border-top:1px solid var(--sub)}.more{gap:8px;color:var(--dim);font-size:.94rem;padding:10px 0}.more svg:last-child{margin-left:3px}#go{height:54px;min-width:218px;border-radius:11px;font-size:1.035rem;padding:0 27px;gap:10px}#details{margin-top:20px;grid-template-columns:repeat(2,1fr);gap:16px 20px}#details input,#details select{height:44px;font-size:.93rem}.heading{margin:48px 0 29px}.heading h1{font-size:2rem;margin-bottom:9px}.toolbar{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:thin}.tabbar{margin-bottom:26px;border-bottom:1px solid var(--line);gap:26px}.tabbar button{border-radius:0;padding:12px 2px;color:var(--muted)}.tabbar .chosen{color:var(--brand);font-weight:650;border-bottom:2px solid var(--brand)}.library{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:14px;padding-bottom:42px}.libitem{display:flex;gap:16px;align-items:center;padding:18px}.libitem .book{padding:0;flex:1;min-width:0}.libitem .cover{width:65px}.libitem .book b{font-size:1.06rem;margin-bottom:5px}.libitem .book:hover{background:none;color:var(--accent)}.libitem .actions{display:grid}#search{max-width:235px;font-size:.92rem}.empty{padding:80px 16px;grid-column:1/-1;text-align:center;color:var(--dim)}.empty svg{margin:0 auto 15px}#popup{position:fixed;z-index:55;width:220px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 35px #142b2030;max-height:90dvh;overflow:auto}#popup button{width:100%;justify-content:flex-start;font-size:.92rem;padding:10px;gap:10px}dialog{color:var(--ink);width:min(466px,93vw);margin:auto;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:25px;box-shadow:0 20px 100px #101b1433;max-height:88dvh;overflow:auto}dialog::backdrop{background:#172b2455;backdrop-filter:blur(3px)}dialog h2{font-size:1.26rem}.dialogbody{padding:17px 0;display:grid;gap:15px;line-height:1.72}.dialogbody p{color:var(--dim);font-size:.96rem}.dialogbody input,.dialogbody select,.dialogbody textarea{font-size:1rem}.dialogbody .meta{font-size:.87rem}.dialogbody hr{border:none;border-bottom:1px solid var(--line);width:100%;margin:0}#notice{position:fixed;bottom:36px;z-index:75;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:12px 20px;background:#1d372e;color:#fff;font-size:.925rem;border-radius:12px;box-shadow:0 4px 25px #152a2226;text-align:center}#busy{width:min(340px,91vw);text-align:center;padding:40px 18px}#busy svg{margin:0 auto 18px;color:var(--accent);animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.38;transform:scale(.9)}}@keyframes appear{from{opacity:.25;transform:translateY(4px)}}.home,.library,.manuscript{animation:appear .24s ease-out}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}body.edit #screen{max-width:calc(858px + 2 * var(--gutter));padding-bottom:70px}body.edit{--gutter:clamp(16px,4vw,85px)}.bookHead{display:flex;gap:13px;align-items:center;margin:3px 8px 12px}.bookHead .cover{width:47px}.chrow{width:100%;justify-content:flex-start;max-width:100%;font-size:.92rem;gap:11px;padding:13px 9px}.chrow small{font-weight:500;color:var(--muted);font-size:.82rem}.chrow.active small{color:var(--brand)}#paperBar{position:sticky;top:var(--bar);z-index:7;background:var(--bg);padding:16px 0 12px;gap:4px}#paperBar select{width:auto;appearance:auto;min-width:80px;padding:5px 3px;background:none;font-size:.91rem;border-color:transparent;color:var(--dim)}#paperBar select:last-of-type{min-width:62px}#paperBar .ico{height:34px;width:34px}.manuscript{padding:clamp(22px,4vw,67px) clamp(24px,5vw,80px);min-height:calc(100dvh - 208px);background:var(--surface);border-radius:7px}.manuscript #ctitle{font-family:var(--serif);font-size:clamp(1.38rem,2vw,1.83rem);font-weight:650;padding:5px 0;letter-spacing:-.044em;border:0;background:none;margin:7px 0 23px}#body{min-height:44vh;line-height:2;word-break:normal;overflow-wrap:anywhere;white-space:pre-wrap;caret-color:var(--brand);outline:none!important}#body p,#body div{margin:0 0 .78em}#body:empty:before{content:attr(data-ph);color:var(--ghost)}.editfoot{padding:16px 0}.artStats{background:var(--panel);padding:13px 16px;border-radius:9px;display:flex;justify-content:space-around;gap:12px;text-align:center}.artStats b{font-size:1.14rem;display:block;color:var(--brand)}#reading p{margin:1em 0;white-space:pre-wrap}#reading{font-family:var(--serif);line-height:2.04;padding:12px 0}#reading h2{margin:1.1em 0}#reading .cover{width:106px;margin:10px auto}#dlg.wide{width:min(800px,95vw);padding:26px clamp(22px,4vw,65px)}.dark .hero img{mask-image:linear-gradient(90deg,transparent,#000 38%,#000 80%,transparent),linear-gradient(180deg,transparent,#000 49%);mask-composite:intersect}@media(min-width:901px) and (max-width:1150px){:root{--w:222px;--gutter:34px}#side{padding-inline:14px}.fieldgrid{gap:10px}.pick select{padding-left:36px;padding-right:23px;font-size:.875rem}.pick svg{left:10px}.pick svg:last-child{right:7px}.hero p{font-size:.92rem}.hero img{width:61%}}@media(min-width:901px) and (max-height:770px){:root{--bar:58px}.hero{height:158px}.hero img{width:56%}.hero h1{font-size:2rem;margin:0 0 10px}.story{padding:16px 23px}#plot{min-height:128px;height:19.5vh;padding-top:12px}.sectionHead{margin:24px 0 13px}.bottom{margin-top:27px;padding-top:19px}.brand{height:77px}#slist{margin:16px 4px 15px;padding-top:17px}.book{padding-block:7px}nav{margin-top:14px}.navbtn{height:39px}.home{padding-bottom:24px}.local{padding-top:12px}}@media(max-width:900px){:root{--w:270px;--bar:60px;--gutter:5vw}.mobile{display:inline-flex}#side{transform:translateX(-101%);padding-bottom:16px}body.showSide #side{transform:none}body.showSide #shade{position:fixed;background:#162d245c;inset:0;z-index:28}main{margin-left:0}#top{padding:0 var(--gutter)}.fieldgrid{gap:12px}.pick select{padding-left:37px;padding-right:25px}.pick svg{left:10px}.pick svg:last-child{right:9px}.hero p{font-size:.94rem}.hero img{width:57%}.hero{height:176px}.brand{height:81px}.editorOpt{display:none}}@media(max-width:720px){.fieldgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 13px}#screen{padding:0 5vw}.hero{height:157px}.hero h1{font-size:1.77rem;margin:0 0 9px}.hero p{max-width:58%;font-size:.91rem}.hero img{width:62%;right:-4vw;bottom:-5px}.sectionHead{margin:24px 0 14px}.heading{margin:30px 0 20px;flex-wrap:wrap}.heading h1{font-size:1.63rem}#plot{font-size:1rem;line-height:1.8;min-height:170px;height:23vh}#example{font-size:.8rem;padding:6px 10px}.story{border-radius:14px;padding:16px 17px}.bottom{margin-top:25px;padding-top:18px}.tabbar{gap:15px}.fieldgrid label{margin-bottom:6px;font-size:.87rem}.tabbar button{font-size:.89rem}.pick select{height:47px;font-size:.905rem}#top{padding:0 14px;gap:8px}#top .crumb{gap:8px}#top .end{gap:6px}.notSm,#top .end .sep{display:none}.topTitle{max-width:45vw}.edit #save span,.edit #top .crumb .sep{display:none}.edit #top .normal{font-size:.87rem;min-height:36px;padding:0 11px}.edit #top .crumb{gap:3px}body.edit{--gutter:13px}#paperBar{padding:9px 0}#paperBar .sep{margin:0 3px}#go{min-width:170px;padding:0 18px;font-size:.97rem;height:49px}.more{font-size:.89rem;gap:6px}.home{padding-bottom:33px}#details{gap:13px}#hint,.count{font-size:.81rem}.meta{font-size:.8rem}.manuscript{padding:23px 5vw}.editfoot{align-items:flex-start;flex-wrap:wrap}}@media(max-width:510px){.hero{height:150px}.hero img{width:77%;mask-image:linear-gradient(90deg,transparent 13%,#000 57%);right:-5vw;bottom:0}.hero p{font-size:.87rem;line-height:1.7;max-width:60%}.hero h1{font-size:1.68rem}.pick select{font-size:.88rem}.crumb .notXs{display:none}.pick svg{width:17px}.tabbar{gap:18px;flex-wrap:wrap}#search{order:-1;flex:1 0 100%;max-width:100%}.local{padding-top:12px}.heading{gap:14px}.fieldgrid{gap:13px 11px}#plot::placeholder{font-size:.95rem}#save{font-size:.77rem}.story{padding:14px 15px}.topTitle{max-width:38vw}.count{gap:4px}.fieldgrid .pick svg:last-child{width:15px}.more{gap:5px}.sectionHead h2,.story label{font-size:1.05rem}}@media(max-width:360px){#go{min-width:150px;font-size:.88rem;padding:0 10px}.pick svg:first-child{display:none}.pick select{padding-left:11px}.more svg:first-child{display:none}.count .ring{display:none}}@media print{body,html{display:block!important;color:#111!important;background:white!important;font:12pt/1.9 var(--serif)}body>*{display:none!important}#printView{display:block!important}#printView h1{text-align:center;padding:15mm 0;font-size:25pt}#printView section+section{break-before:page}#printView h2{margin:2em 0 1.4em}#printView p{white-space:pre-wrap;margin:0 0 .72em;orphans:2;widows:2}#printView img{display:block;max-height:80vh;max-width:90%;margin:0 auto;break-after:page}@page{size:A4;margin:22mm}}@media(max-width:510px){.hero p{max-width:100%;font-size:.84rem}.hero p span{display:block}.hero img{mask-image:linear-gradient(90deg,transparent 16%,#000 59%)}}@media(max-width:380px){.hero p span{font-size:.79rem}.hero img{width:70%}}@media(max-width:720px){.edit #top .end{gap:3px}.edit #top .end button.ico{width:30px}.edit #top .crumb .topTitle{display:flex}.edit #top .crumb strong{font-size:.9rem}}.fieldgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.checkgroup{margin-top:20px}.checkgroup .meta{font-weight:400;margin-left:6px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{position:relative;display:inline-flex;cursor:pointer;margin:0}.chip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.chip span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--dim);font-size:.9rem;transition:background .15s,border-color .15s,color .15s}.chip:hover span{border-color:var(--accent)}.chip input:checked+span{background:var(--light);border-color:var(--brand);color:var(--brand);font-weight:600}.chip input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}.taggroup{display:flex;gap:12px;align-items:flex-start;margin-top:10px}.tagname{flex:0 0 52px;font-size:.84rem;color:var(--muted);padding-top:9px}.povpick{max-width:260px}.povpick select{height:40px;font-size:.9rem}@media(max-width:720px){.fieldgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.taggroup{flex-direction:column;gap:6px}.tagname{padding-top:0}.chip span{min-height:34px;padding:0 12px;font-size:.86rem}}.docs-links{line-height:1.9}.docs-links a{color:var(--brand);text-underline-offset:3px}#reviewDialog{width:min(1200px,96vw);max-width:100%;height:94vh;height:94dvh;max-height:100dvh;padding:0;overflow:hidden}#reviewDialog[open]{display:flex;flex-direction:column}.reviewBar{display:flex;align-items:center;gap:10px;padding:12px 18px}.reviewBar h2{margin-right:auto;font-size:1.08rem}.reviewBar label{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:.9rem}#reviewGoal{width:auto;padding:8px 10px}#reviewFrame{width:100%;min-height:0;flex:1;border:none;border-block:1px solid var(--line);background:#faf9f5}#reviewStatus{flex:1;display:grid;place-items:center;padding:20px;background:var(--bg)}#reviewDialog .meta{padding:8px 18px;color:var(--dim);font-size:.82rem}.reviewChoices label{display:flex;align-items:center;gap:10px;cursor:pointer;border-bottom:1px solid var(--sub);padding:10px 4px}.reviewChoices>label{color:var(--brand);font-weight:600}.reviewChoices input{flex:none;width:18px;height:18px;accent-color:var(--btn)}.reviewChoices small{white-space:nowrap;color:var(--muted);margin-left:auto}#reviewChoices{max-height:40dvh;overflow:auto}#top .end{flex:none}.shelfTools,.heading{flex-wrap:wrap}@media(max-width:1050px){.edit #top .notSm,.edit #top .sep,.edit #save span{display:none}.edit #top .crumb{gap:6px}}@media(max-width:720px){#reviewDialog{width:100%;height:100vh;height:100dvh;border:none;border-radius:0}.reviewBar{flex-wrap:wrap;padding:10px;gap:8px}.reviewBar label{order:3;width:100%;justify-content:space-between}.reviewBar .normal{min-height:36px;padding:0 10px;font-size:.875rem}#reviewGoal{flex:1;font-size:1rem;padding:6px}#reviewDialog .meta{padding:6px 10px;font-size:.77rem}.shelfTools .normal{font-size:.86rem;min-height:38px;padding:0 10px;gap:4px}.shelfTools{gap:6px}}@media(max-width:440px){.edit #top .normal{padding:0 7px;gap:3px}.edit #top{padding:0 8px}.edit #top .end>.ico{width:26px}.edit #top .crumb .topTitle svg{display:none}}/* 원고 분량과 사건 목록 */.expPanel{margin:18px 0 0;padding:17px 19px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.expRow,.expPresets,.expStatus{display:flex;align-items:center;flex-wrap:wrap;gap:9px 12px}.expRow label,.expLabel,#expPlan summary{font-size:.92rem;font-weight:600;color:var(--dim)}.expInput{display:flex;align-items:center;gap:6px}.expInput input{padding:6px 8px;width:88px;font-size:1rem;text-align:right;font-variant-numeric:tabular-nums}.expInput input[aria-invalid=true]{border-color:var(--bad)}#targetSize{font-size:.98rem;font-weight:650;color:var(--brand);margin-left:auto;line-height:1.6;font-variant-numeric:tabular-nums}.expPresets{margin-top:11px;gap:5px}.expPresets button{flex:1 0 52px;border-radius:8px;font-size:.85rem;min-height:34px;font-weight:550;color:var(--dim);background:var(--panel);border:1px solid transparent}.expPresets button[aria-pressed=true]{color:var(--brand);background:var(--light);border-color:var(--accent)}.expPanel p{margin:8px 0;word-break:keep-all;overflow-wrap:anywhere}.expPanel #expError{color:var(--bad)}#expPlan{border-top:1px solid var(--sub);margin-top:12px;padding-top:12px}#expPlan summary{cursor:pointer}#planCount{margin-left:6px;font-weight:400}.expLabel{display:block;margin:12px 0 6px}#scenePlan{font-size:1rem;margin-bottom:9px;line-height:1.75;min-height:110px}.expCopy,#expLimit{padding:10px 12px;border-radius:8px;background:var(--panel);color:var(--dim)}.expStatus{justify-content:space-between;padding:14px 17px;border-radius:12px;margin-bottom:14px;background:var(--light);font-size:.88rem;color:var(--brand);line-height:1.6}.expStatus p{margin:2px 0 0;color:var(--dim)}.expStatus>div{flex:1 1 300px}.expStatus button{color:var(--brand);font-weight:600}body.focus .expStatus{display:none}@media(max-width:560px){.expPanel{padding:14px}.expPresets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.expPresets button{min-height:38px}.expStatus button{width:100%}.expRow{gap:6px 9px}}@media(max-width:415px){#targetSize{margin-left:0;flex-basis:100%;font-size:.94rem}}.expWhy{margin-top:4px;color:var(--dim);font-size:.84rem;line-height:1.65}.expWhy summary{cursor:pointer}.postyContinue{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:18px auto;max-width:840px;padding-inline:8px}.postyContinue button{display:inline-flex;align-items:center;gap:7px}/* Posty 3 | Posty 2 기반 UX 집필실 · 시놉시스 스튜디오 · 세 모델 비교 · 사건 구상 · 추가 학습 */.p3Screen{padding-top:10px}.p3NavStrip{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding:10px 0 8px;border-bottom:1px solid var(--sub);margin-bottom:4px}.p3NavBtns{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.p3NavBtn{padding:8px 13px;border-radius:9px;font-size:.9rem;font-weight:550;color:var(--dim);gap:7px}.p3NavBtn.active{background:var(--light);color:var(--brand);font-weight:650}.p3NavMeta{font-size:.82rem;white-space:nowrap}.p3Header{margin:16px 0 18px;flex-wrap:wrap;gap:10px}.p3Header h1{margin-bottom:4px}.p3Badge{padding:6px 12px;border-radius:999px;background:var(--light);color:var(--brand);font-size:.83rem;font-weight:600;white-space:nowrap}.storyHead{gap:10px;flex-wrap:wrap;margin-bottom:2px}.storyTools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.storyTools .small{padding:6px 10px;font-size:.83rem;border-radius:8px}.story.dropping{border-color:var(--brand);background:color-mix(in srgb,var(--light) 34%,var(--surface));box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}#p3Plot,#ev3Plot{resize:vertical;background:none;border:0;min-height:156px;height:clamp(158px,20vh,224px);padding:13px 0 6px;font-size:1.055rem;line-height:1.9;color:var(--ink);letter-spacing:-.026em;word-break:normal;outline:none;caret-color:var(--accent);scrollbar-width:thin}#p3Plot.tall,#ev3Plot.tall{min-height:360px;height:48vh}#p3Plot::placeholder,#ev3Plot::placeholder{color:var(--ghost);font-size:.98rem;opacity:.94}.storyFoot{gap:8px 14px;flex-wrap:wrap;padding-top:4px}.p3HintRow{font-size:.84rem;color:var(--muted);gap:8px;flex-wrap:wrap}.p3SynopsisBrief{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px solid var(--sub)}.p3BriefTags{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}.p3BriefTag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:var(--panel);color:var(--dim);font-size:.8rem;line-height:1.45}.p3BriefTag.strong{background:var(--light);color:var(--brand);font-weight:600}.p3ModelGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.p3ModelCard{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;white-space:normal;gap:6px;padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shade);transition:border-color .16s,background-color .16s,box-shadow .16s}.p3ModelCard:hover{border-color:var(--accent);background:color-mix(in srgb,var(--light) 35%,var(--surface))}.p3ModelCard.active{border-color:var(--brand);background:var(--light);color:var(--ink);box-shadow:0 2px 10px color-mix(in srgb,var(--brand) 14%,transparent)}.p3ModelTop{gap:6px;width:100%}.p3ModelTop strong{font-size:.93rem;font-weight:650;color:var(--ink)}.p3ModelCard.active .p3ModelTop strong{color:var(--brand)}.p3ModelTop small{font-size:.74rem;padding:2px 7px;border-radius:999px;background:var(--panel);color:var(--dim);font-weight:550;flex:none}.p3ModelCard.active .p3ModelTop small{background:var(--surface);color:var(--brand)}.p3ModelDesc{font-size:.8rem;line-height:1.5;color:var(--muted);font-weight:400}.p3ModelCard.active .p3ModelDesc{color:var(--dim)}#p3Details{margin-top:20px;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px}#p3Details input,#p3Details select{height:44px;font-size:.93rem}#p3GoBtn{height:54px;min-width:214px;border-radius:11px;font-size:1.03rem;padding:0 26px;gap:10px}#p3TargetOut{font-size:.95rem;font-weight:650;color:var(--brand);margin-left:auto;font-variant-numeric:tabular-nums}.p3TickGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:5px;margin-top:11px}.p3Tick{min-height:33px;border-radius:8px;font-size:.82rem;font-weight:550;color:var(--dim);background:var(--panel);border:1px solid transparent;font-variant-numeric:tabular-nums}.p3Tick[aria-pressed=true]{color:var(--brand);background:var(--light);border-color:var(--accent);font-weight:650}.p3Tick.disabledTick{opacity:.38;text-decoration:line-through;cursor:not-allowed}.p3CheckRow{display:flex;align-items:flex-start;gap:9px;margin-top:13px;padding-top:12px;border-top:1px solid var(--sub);font-size:.89rem;color:var(--dim);cursor:pointer;line-height:1.55}.p3CheckRow input{width:17px;height:17px;margin-top:2px;flex:none;accent-color:var(--btn)}.p3ResultSection{margin-top:30px}.p3ViewSwitch{display:inline-flex;padding:3px;border-radius:10px;background:var(--panel);border:1px solid var(--line);gap:3px}.p3ViewSwitch button{border-radius:7px;padding:5px 11px;font-size:.83rem;color:var(--dim)}.p3ViewSwitch button.active{background:var(--surface);color:var(--brand);font-weight:650;box-shadow:var(--shade)}.p3ResultTabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.p3CompareGrid{display:grid;gap:16px;align-items:start}.p3CompareGrid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.p3CompareGrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.p3CompareGrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.p3CompareGrid.one{grid-template-columns:minmax(0,1fr)}.p3Card{padding:18px 20px;display:flex;flex-direction:column;gap:11px;min-width:0}.p3Card[data-model-card="merged"]{border-color:color-mix(in srgb,var(--brand) 42%,var(--line))}.p3CardHead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--sub)}.p3CardWorkTitle{font-size:.94rem;font-weight:650;color:var(--brand);margin:3px 0 2px}.p3AppliedBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.p3AppliedPill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:var(--light);color:var(--brand);font-size:.78rem;font-weight:600;line-height:1.45}.p3CardStat{text-align:right;font-variant-numeric:tabular-nums}.p3CardStat b{font-size:1.08rem;color:var(--brand);display:block}.p3Metrics{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.82rem;color:var(--dim);background:var(--panel);padding:9px 11px;border-radius:10px;font-variant-numeric:tabular-nums}.p3FusionBox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 11px;border-radius:10px;background:color-mix(in srgb,var(--light) 35%,var(--bg));border:1px solid color-mix(in srgb,var(--brand) 22%,var(--sub));font-size:.79rem;line-height:1.5}.p3FusionCol{display:flex;flex-direction:column;gap:3px;min-width:0}.p3FusionCol b{color:var(--brand);font-size:.8rem}.p3FusionCol span{color:var(--dim)}.p3NoticeChip{display:inline-block;padding:4px 9px;border-radius:7px;background:var(--light);color:var(--brand);font-size:.81rem;font-weight:550}.p3HoldReason{padding:9px 12px;border-radius:9px;background:color-mix(in srgb,var(--bad) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--bad) 28%,var(--line));color:var(--ink);font-size:.84rem;line-height:1.6}.p3PassBadge{display:inline-flex;align-self:flex-start;padding:4px 10px;border-radius:999px;background:var(--light);color:var(--brand);font-size:.8rem;font-weight:600}.p3PreviewText{max-height:460px;overflow:auto;white-space:pre-wrap;font-family:var(--serif);font-size:.98rem;line-height:1.92;padding:14px 16px;border-radius:11px;background:var(--bg);border:1px solid var(--sub)}.p3PreviewText.held{font-size:.91rem;background:var(--panel);max-height:280px;margin-top:8px}.p3EmptyDraft{padding:18px 14px;border-radius:10px;background:var(--panel);color:var(--muted);font-size:.88rem;text-align:center}.p3HeldBox{border-top:1px dashed var(--line);padding-top:10px;font-size:.86rem}.p3HeldBox summary{cursor:pointer;font-weight:600;color:var(--dim)}.p3CardFoot{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding-top:6px}.p3ExCard{padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin-top:12px;background:var(--bg)}.p3TableWrap{padding:18px 20px;overflow-x:auto}.p3Table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.86rem;line-height:1.55}.p3Table th,.p3Table td{padding:9px 10px;border-bottom:1px solid var(--sub);text-align:left;vertical-align:top}.p3Table th{color:var(--dim);font-weight:600;background:var(--panel);white-space:nowrap}.p3StageGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}.p3StageBox{padding:11px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--sub);display:flex;flex-direction:column;gap:4px}.p3StageBox b{font-size:.9rem;color:var(--brand)}.p3StageBox p{font-size:.79rem;line-height:1.55;margin-top:2px}.ev3Steps{display:flex;flex-direction:column;gap:12px}.ev3Step{padding:12px 14px;border-radius:11px;background:var(--bg);border:1px solid var(--sub);font-size:.9rem;line-height:1.68}.ev3Why{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}.ev3Why ul,.ev3Statements ul{margin:5px 0 0;padding-left:18px;font-size:.84rem;color:var(--dim)}.ev3Statements{margin-top:14px;padding:11px 13px;border-radius:10px;background:var(--panel);font-size:.87rem}.p3LinkBtn{color:var(--accent);text-decoration:underline;font-size:inherit;padding:0 2px}.p3StatCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.p3StatBox{padding:15px 17px;display:flex;flex-direction:column;gap:4px}.p3StatBox b{font-size:1.15rem;color:var(--brand);font-variant-numeric:tabular-nums}@media(min-width:1100px){#screen:has(.p3CompareGrid.three),#screen:has(.p3CompareGrid.four){max-width:min(1380px,96vw)}}@media(max-width:1050px){.p3StageGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:960px){.p3CompareGrid.three,.p3CompareGrid.two,.p3CompareGrid.four{grid-template-columns:minmax(0,1fr)}}@media(max-width:820px){.p3ModelGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.p3FusionBox{grid-template-columns:minmax(0,1fr)}}@media(max-width:720px){#p3Details{grid-template-columns:minmax(0,1fr)}#p3GoBtn{min-width:170px;height:49px;padding:0 18px;font-size:.97rem}}@media(max-width:560px){.p3ModelGrid,.p3StageGrid{grid-template-columns:minmax(0,1fr)}.p3Card,.p3TableWrap{padding:14px}#p3TargetOut{margin-left:0;flex-basis:100%}.p3NavMeta{display:none}.storyTools{width:100%}}
+*{box-sizing:border-box}:root{font-family:"Pretendard","SUIT","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",Arial,sans-serif;--serif:"Iowan Old Style","Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR","Batang","AppleMyungjo",Georgia,serif;--bg:#fbfaf7;--panel:#f2f3ee;--surface:#fff;--line:#dee2db;--sub:#e6e8e2;--ink:#212e2a;--dim:#5e6b65;--muted:#717d76;--ghost:#88928d;--light:#e5eee8;--brand:#24594b;--accent:#2d6656;--btn:#225748;--on:#fff;--bad:#b04435;--shade:0 4px 15px #233e2e06,0 1px 3px #233e2e04;--hover:#162d2210;--w:clamp(238px,19.5vw,284px);--gutter:clamp(26px,5.6vw,108px);--bar:69px;color-scheme:light;line-height:1.55;letter-spacing:-.023em;-webkit-font-smoothing:antialiased}:root.dark{--bg:#171e1d;--surface:#202a27;--panel:#1b2421;--line:#39443e;--sub:#2e3b35;--ink:#e6ebe6;--dim:#b3beb6;--muted:#a0afa5;--ghost:#98a69f;--light:#2c483d;--brand:#a3d4bb;--accent:#aacdbb;--btn:#a2d9bf;--on:#15271e;--bad:#ffac94;--shade:none;--hover:#e8fff00e;color-scheme:dark}body{margin:0;background:var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}input,textarea,select{border:1px solid var(--line);background:var(--surface);border-radius:10px;min-width:0;padding:10px 12px;outline:none;width:100%;transition:border-color .17s}textarea{resize:vertical;line-height:1.8;display:block}input:focus,textarea:focus,select:focus{border-color:var(--brand)}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;font-size:.94rem;line-height:1.4;transition:background-color .15s,color .15s,box-shadow .15s,transform .15s;min-width:0;white-space:nowrap;border-radius:8px}button:focus-visible,a:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{opacity:.39;cursor:default}button:not(:disabled):active{transform:translateY(1px)}button:not(:disabled):hover{background:var(--hover)}button.primary{background:var(--btn);color:var(--on);font-weight:600;box-shadow:0 2px 4px #142d2120}button.primary:not(:disabled):hover{background:color-mix(in srgb,var(--btn) 88%,var(--ink));box-shadow:0 4px 13px #173b2d25}button.outline{border:1px solid var(--line);background:var(--surface)}button.normal{padding:0 18px;min-height:42px}button.small{font-size:.875rem;padding:7px 11px;gap:6px}button.ico{width:36px;height:36px;color:var(--dim);flex-shrink:0}button.active,button.ico[aria-pressed=true]{color:var(--brand);background:var(--light);font-weight:600}svg{display:block;flex-shrink:0;pointer-events:none}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.4;font-weight:700;letter-spacing:-.04em}h1{font-size:clamp(1.8rem,2.65vw,2.38rem);font-family:var(--serif)}h2{font-size:1.14rem}h3{font-size:1rem}b,strong{font-weight:650}[hidden],#printView{display:none!important}.flex,.between,.end,.row{display:flex;align-items:center;gap:10px;min-width:0}.between{justify-content:space-between}.end{justify-content:flex-end}.row{flex-wrap:wrap}.grow{flex:1;min-width:0}.muted{color:var(--muted)}.dim{color:var(--dim)}.meta{font-size:.84rem;color:var(--muted);line-height:1.65}.danger,.err{color:var(--bad)!important}.cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;text-align:left}.sep{height:19px;border-left:1px solid var(--line);margin:0 5px;flex:none}#side{position:fixed;inset:0 auto 0 0;width:var(--w);display:flex;flex-direction:column;padding:0 19px 18px;background:var(--panel);border-right:1px solid var(--line);z-index:30;overflow:auto;scrollbar-width:thin;transition:transform .2s}.brand{height:94px;padding:0 10px;display:flex;align-items:center;flex:none;justify-content:space-between}button.wordmark{font:italic 700 2.13rem/1 Georgia,"Times New Roman",serif;letter-spacing:-.057em;color:var(--brand);gap:7px;transform:none!important}button.wordmark:hover{background:none}#newBtn{width:100%;height:47px;border-radius:10px;font-size:1rem;gap:9px;flex:none}nav{margin:22px 0 0;display:grid;gap:3px}.navbtn{justify-content:flex-start;width:100%;text-align:left;height:43px;flex:none;padding:0 14px;gap:13px;color:var(--dim);font-weight:500}.navbtn .n{margin-left:auto;color:var(--muted);font-size:.8rem;font-weight:400}#slist{border-top:1px solid var(--line);margin:21px 6px 26px;padding-top:23px}#slist>h3,.sideLabel{font-size:.83rem;color:var(--muted);font-weight:550;letter-spacing:-.025em;padding:0 6px 11px}.book{display:flex;align-items:center;justify-content:flex-start;gap:13px;padding:9px 6px;width:100%;text-align:left}.book b{font-size:.925rem;display:block;font-weight:550;line-height:1.6}.book span{display:block}.cover{display:block;position:relative;flex:none;overflow:hidden;box-shadow:0 2px 4px #2b312d20;isolation:isolate;background:var(--light);width:38px;aspect-ratio: .73;border-radius:2px 4px 4px 2px}.cover img{width:100%;height:100%;object-fit:cover;display:block}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0002,transparent 4%,#fff2 7%,#0001 9%,#fff0 13%);border:1px solid #0001;border-radius:inherit}.sidefoot{margin-top:auto}.sidefoot button{font-size:.91rem}.local{margin:13px 4px 0;border-top:1px solid var(--line);padding:19px 10px 3px;gap:9px;font-size:.82rem;color:var(--muted)}main{margin-left:var(--w);transition:margin-left .2s}#top{height:var(--bar);padding:0 34px 0 29px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--sub);background:var(--bg);position:sticky;top:0;z-index:10}#top .crumb{font-size:.91rem;color:var(--muted);gap:13px}.crumb strong{font-weight:550;color:var(--ink)}#save{color:var(--muted);font-size:.82rem;gap:6px;white-space:nowrap}#top .crumb .sep{margin:0 3px 0 1px}.sideHidden #side,body.focus #side{transform:translateX(-101%)}.sideHidden main,body.focus main{margin-left:0}.mobile{display:none}#screen{padding:0 var(--gutter);max-width:calc(934px + 2 * var(--gutter));margin:0 auto}.home{padding-bottom:40px}.hero{position:relative;height:clamp(173px,23.6vh,240px);display:flex;flex-direction:column;justify-content:center;isolation:isolate}.hero img{position:absolute;z-index:-1;bottom:-9px;right:-2.6%;width:64%;max-height:108%;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 32%)}.hero h1{margin:7px 0 13px;letter-spacing:-.06em;line-height:1.34}.hero p{font-size:1rem;color:var(--dim);max-width:67%;line-height:1.7;letter-spacing:-.025em}.sheet{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shade);border-radius:17px}.story{padding:21px 26px 19px;position:relative;transition:box-shadow .18s,border-color .18s}.story:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #588f750e}.story.bad{border-color:var(--bad)}.story label{font-size:1.08rem;font-weight:650}#example{font-size:.855rem;color:var(--accent);font-weight:550;gap:6px;border-radius:8px;background:color-mix(in srgb,var(--light) 64%,var(--surface));padding:7px 11px}#example:hover{background:var(--light)}#plot{resize:none;background:none;border:0;min-height:150px;height:clamp(153px,20vh,219px);padding:14px 0 6px;scrollbar-width:thin;font-size:1.065rem;line-height:1.92;color:var(--ink);letter-spacing:-.028em;word-break:normal;outline:none;caret-color:var(--accent)}#plot::placeholder{color:var(--ghost);font-size:1rem;opacity:.94}.count{color:var(--muted);font-size:.87rem;gap:6px;font-variant-numeric:tabular-nums}.count b{color:var(--ink);font-weight:550}.count.good b,.good{color:var(--accent)}.count .ring{width:17px;height:17px;border-radius:100%;margin-right:3px;position:relative;background:conic-gradient(var(--accent) var(--p),var(--sub) 0)}.ring:after{content:"";position:absolute;inset:2.5px;border-radius:50%;background:var(--surface)}#hint{font-size:.84rem;color:var(--muted);gap:6px}#hint button{font-size:inherit;color:var(--accent);text-decoration:underline}.sectionHead{margin:clamp(26px,4.5vh,48px) 0 19px}.sectionHead h2{font-size:1.12rem}.reset{color:var(--muted);font-size:.85rem;gap:5px;padding:4px 1px 4px 8px}.fieldgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.fieldgrid label,.field label,.flabel{display:block;font-size:.91rem;margin-bottom:8px;color:var(--dim);font-weight:500}.pick{position:relative;display:flex;align-items:center;color:var(--brand)}.pick select{height:51px;padding:0 33px 0 43px;font-size:.94rem;color:var(--ink);appearance:none;cursor:pointer;box-shadow:0 1px 2px #233e2e03}.pick select:hover{border-color:var(--accent)}.pick svg{position:absolute;left:15px}.pick svg:last-child{right:12px;left:auto;color:var(--dim)}.bottom{margin-top:clamp(29px,5.1vh,51px);padding:23px 0 0;border-top:1px solid var(--sub)}.more{gap:8px;color:var(--dim);font-size:.94rem;padding:10px 0}.more svg:last-child{margin-left:3px}#go{height:54px;min-width:218px;border-radius:11px;font-size:1.035rem;padding:0 27px;gap:10px}#details{margin-top:20px;grid-template-columns:repeat(2,1fr);gap:16px 20px}#details input,#details select{height:44px;font-size:.93rem}.heading{margin:48px 0 29px}.heading h1{font-size:2rem;margin-bottom:9px}.toolbar{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:thin}.tabbar{margin-bottom:26px;border-bottom:1px solid var(--line);gap:26px}.tabbar button{border-radius:0;padding:12px 2px;color:var(--muted)}.tabbar .chosen{color:var(--brand);font-weight:650;border-bottom:2px solid var(--brand)}.library{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:14px;padding-bottom:42px}.libitem{display:flex;gap:16px;align-items:center;padding:18px}.libitem .book{padding:0;flex:1;min-width:0}.libitem .cover{width:65px}.libitem .book b{font-size:1.06rem;margin-bottom:5px}.libitem .book:hover{background:none;color:var(--accent)}.libitem .actions{display:grid}#search{max-width:235px;font-size:.92rem}.empty{padding:80px 16px;grid-column:1/-1;text-align:center;color:var(--dim)}.empty svg{margin:0 auto 15px}#popup{position:fixed;z-index:55;width:220px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 35px #142b2030;max-height:90dvh;overflow:auto}#popup button{width:100%;justify-content:flex-start;font-size:.92rem;padding:10px;gap:10px}dialog{color:var(--ink);width:min(466px,93vw);margin:auto;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:25px;box-shadow:0 20px 100px #101b1433;max-height:88dvh;overflow:auto}dialog::backdrop{background:#172b2455;backdrop-filter:blur(3px)}dialog h2{font-size:1.26rem}.dialogbody{padding:17px 0;display:grid;gap:15px;line-height:1.72}.dialogbody p{color:var(--dim);font-size:.96rem}.dialogbody input,.dialogbody select,.dialogbody textarea{font-size:1rem}.dialogbody .meta{font-size:.87rem}.dialogbody hr{border:none;border-bottom:1px solid var(--line);width:100%;margin:0}#notice{position:fixed;bottom:36px;z-index:75;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:12px 20px;background:#1d372e;color:#fff;font-size:.925rem;border-radius:12px;box-shadow:0 4px 25px #152a2226;text-align:center}#busy{width:min(340px,91vw);text-align:center;padding:40px 18px}#busy svg{margin:0 auto 18px;color:var(--accent);animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.38;transform:scale(.9)}}@keyframes appear{from{opacity:.25;transform:translateY(4px)}}.home,.library,.manuscript{animation:appear .24s ease-out}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}body.edit #screen{max-width:calc(858px + 2 * var(--gutter));padding-bottom:70px}body.edit{--gutter:clamp(16px,4vw,85px)}.bookHead{display:flex;gap:13px;align-items:center;margin:3px 8px 12px}.bookHead .cover{width:47px}.chrow{width:100%;justify-content:flex-start;max-width:100%;font-size:.92rem;gap:11px;padding:13px 9px}.chrow small{font-weight:500;color:var(--muted);font-size:.82rem}.chrow.active small{color:var(--brand)}#paperBar{position:sticky;top:var(--bar);z-index:7;background:var(--bg);padding:16px 0 12px;gap:4px}#paperBar select{width:auto;appearance:auto;min-width:80px;padding:5px 3px;background:none;font-size:.91rem;border-color:transparent;color:var(--dim)}#paperBar select:last-of-type{min-width:62px}#paperBar .ico{height:34px;width:34px}.manuscript{padding:clamp(22px,4vw,67px) clamp(24px,5vw,80px);min-height:calc(100dvh - 208px);background:var(--surface);border-radius:7px}.manuscript #ctitle{font-family:var(--serif);font-size:clamp(1.38rem,2vw,1.83rem);font-weight:650;padding:5px 0;letter-spacing:-.044em;border:0;background:none;margin:7px 0 23px}#body{min-height:44vh;line-height:2;word-break:normal;overflow-wrap:anywhere;white-space:pre-wrap;caret-color:var(--brand);outline:none!important}#body p,#body div{margin:0 0 .78em}#body:empty:before{content:attr(data-ph);color:var(--ghost)}.editfoot{padding:16px 0}.artStats{background:var(--panel);padding:13px 16px;border-radius:9px;display:flex;justify-content:space-around;gap:12px;text-align:center}.artStats b{font-size:1.14rem;display:block;color:var(--brand)}#reading p{margin:1em 0;white-space:pre-wrap}#reading{font-family:var(--serif);line-height:2.04;padding:12px 0}#reading h2{margin:1.1em 0}#reading .cover{width:106px;margin:10px auto}#dlg.wide{width:min(800px,95vw);padding:26px clamp(22px,4vw,65px)}.dark .hero img{mask-image:linear-gradient(90deg,transparent,#000 38%,#000 80%,transparent),linear-gradient(180deg,transparent,#000 49%);mask-composite:intersect}@media(min-width:901px) and (max-width:1150px){:root{--w:222px;--gutter:34px}#side{padding-inline:14px}.fieldgrid{gap:10px}.pick select{padding-left:36px;padding-right:23px;font-size:.875rem}.pick svg{left:10px}.pick svg:last-child{right:7px}.hero p{font-size:.92rem}.hero img{width:61%}}@media(min-width:901px) and (max-height:770px){:root{--bar:58px}.hero{height:158px}.hero img{width:56%}.hero h1{font-size:2rem;margin:0 0 10px}.story{padding:16px 23px}#plot{min-height:128px;height:19.5vh;padding-top:12px}.sectionHead{margin:24px 0 13px}.bottom{margin-top:27px;padding-top:19px}.brand{height:77px}#slist{margin:16px 4px 15px;padding-top:17px}.book{padding-block:7px}nav{margin-top:14px}.navbtn{height:39px}.home{padding-bottom:24px}.local{padding-top:12px}}@media(max-width:900px){:root{--w:270px;--bar:60px;--gutter:5vw}.mobile{display:inline-flex}#side{transform:translateX(-101%);padding-bottom:16px}body.showSide #side{transform:none}body.showSide #shade{position:fixed;background:#162d245c;inset:0;z-index:28}main{margin-left:0}#top{padding:0 var(--gutter)}.fieldgrid{gap:12px}.pick select{padding-left:37px;padding-right:25px}.pick svg{left:10px}.pick svg:last-child{right:9px}.hero p{font-size:.94rem}.hero img{width:57%}.hero{height:176px}.brand{height:81px}.editorOpt{display:none}}@media(max-width:720px){.fieldgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 13px}#screen{padding:0 5vw}.hero{height:157px}.hero h1{font-size:1.77rem;margin:0 0 9px}.hero p{max-width:58%;font-size:.91rem}.hero img{width:62%;right:-4vw;bottom:-5px}.sectionHead{margin:24px 0 14px}.heading{margin:30px 0 20px;flex-wrap:wrap}.heading h1{font-size:1.63rem}#plot{font-size:1rem;line-height:1.8;min-height:170px;height:23vh}#example{font-size:.8rem;padding:6px 10px}.story{border-radius:14px;padding:16px 17px}.bottom{margin-top:25px;padding-top:18px}.tabbar{gap:15px}.fieldgrid label{margin-bottom:6px;font-size:.87rem}.tabbar button{font-size:.89rem}.pick select{height:47px;font-size:.905rem}#top{padding:0 14px;gap:8px}#top .crumb{gap:8px}#top .end{gap:6px}.notSm,#top .end .sep{display:none}.topTitle{max-width:45vw}.edit #save span,.edit #top .crumb .sep{display:none}.edit #top .normal{font-size:.87rem;min-height:36px;padding:0 11px}.edit #top .crumb{gap:3px}body.edit{--gutter:13px}#paperBar{padding:9px 0}#paperBar .sep{margin:0 3px}#go{min-width:170px;padding:0 18px;font-size:.97rem;height:49px}.more{font-size:.89rem;gap:6px}.home{padding-bottom:33px}#details{gap:13px}#hint,.count{font-size:.81rem}.meta{font-size:.8rem}.manuscript{padding:23px 5vw}.editfoot{align-items:flex-start;flex-wrap:wrap}}@media(max-width:510px){.hero{height:150px}.hero img{width:77%;mask-image:linear-gradient(90deg,transparent 13%,#000 57%);right:-5vw;bottom:0}.hero p{font-size:.87rem;line-height:1.7;max-width:60%}.hero h1{font-size:1.68rem}.pick select{font-size:.88rem}.crumb .notXs{display:none}.pick svg{width:17px}.tabbar{gap:18px;flex-wrap:wrap}#search{order:-1;flex:1 0 100%;max-width:100%}.local{padding-top:12px}.heading{gap:14px}.fieldgrid{gap:13px 11px}#plot::placeholder{font-size:.95rem}#save{font-size:.77rem}.story{padding:14px 15px}.topTitle{max-width:38vw}.count{gap:4px}.fieldgrid .pick svg:last-child{width:15px}.more{gap:5px}.sectionHead h2,.story label{font-size:1.05rem}}@media(max-width:360px){#go{min-width:150px;font-size:.88rem;padding:0 10px}.pick svg:first-child{display:none}.pick select{padding-left:11px}.more svg:first-child{display:none}.count .ring{display:none}}@media print{body,html{display:block!important;color:#111!important;background:white!important;font:12pt/1.9 var(--serif)}body>*{display:none!important}#printView{display:block!important}#printView h1{text-align:center;padding:15mm 0;font-size:25pt}#printView section+section{break-before:page}#printView h2{margin:2em 0 1.4em}#printView p{white-space:pre-wrap;margin:0 0 .72em;orphans:2;widows:2}#printView img{display:block;max-height:80vh;max-width:90%;margin:0 auto;break-after:page}@page{size:A4;margin:22mm}}@media(max-width:510px){.hero p{max-width:100%;font-size:.84rem}.hero p span{display:block}.hero img{mask-image:linear-gradient(90deg,transparent 16%,#000 59%)}}@media(max-width:380px){.hero p span{font-size:.79rem}.hero img{width:70%}}@media(max-width:720px){.edit #top .end{gap:3px}.edit #top .end button.ico{width:30px}.edit #top .crumb .topTitle{display:flex}.edit #top .crumb strong{font-size:.9rem}}.fieldgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.checkgroup{margin-top:20px}.checkgroup .meta{font-weight:400;margin-left:6px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{position:relative;display:inline-flex;cursor:pointer;margin:0}.chip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.chip span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--dim);font-size:.9rem;transition:background .15s,border-color .15s,color .15s}.chip:hover span{border-color:var(--accent)}.chip input:checked+span{background:var(--light);border-color:var(--brand);color:var(--brand);font-weight:600}.chip input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}.taggroup{display:flex;gap:12px;align-items:flex-start;margin-top:10px}.tagname{flex:0 0 52px;font-size:.84rem;color:var(--muted);padding-top:9px}.povpick{max-width:260px}.povpick select{height:40px;font-size:.9rem}@media(max-width:720px){.fieldgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.taggroup{flex-direction:column;gap:6px}.tagname{padding-top:0}.chip span{min-height:34px;padding:0 12px;font-size:.86rem}}.docs-links{line-height:1.9}.docs-links a{color:var(--brand);text-underline-offset:3px}#reviewDialog{width:min(1200px,96vw);max-width:100%;height:94vh;height:94dvh;max-height:100dvh;padding:0;overflow:hidden}#reviewDialog[open]{display:flex;flex-direction:column}.reviewBar{display:flex;align-items:center;gap:10px;padding:12px 18px}.reviewBar h2{margin-right:auto;font-size:1.08rem}.reviewBar label{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:.9rem}#reviewGoal{width:auto;padding:8px 10px}#reviewFrame{width:100%;min-height:0;flex:1;border:none;border-block:1px solid var(--line);background:#faf9f5}#reviewStatus{flex:1;display:grid;place-items:center;padding:20px;background:var(--bg)}#reviewDialog .meta{padding:8px 18px;color:var(--dim);font-size:.82rem}.reviewChoices label{display:flex;align-items:center;gap:10px;cursor:pointer;border-bottom:1px solid var(--sub);padding:10px 4px}.reviewChoices>label{color:var(--brand);font-weight:600}.reviewChoices input{flex:none;width:18px;height:18px;accent-color:var(--btn)}.reviewChoices small{white-space:nowrap;color:var(--muted);margin-left:auto}#reviewChoices{max-height:40dvh;overflow:auto}#top .end{flex:none}.shelfTools,.heading{flex-wrap:wrap}@media(max-width:1050px){.edit #top .notSm,.edit #top .sep,.edit #save span{display:none}.edit #top .crumb{gap:6px}}@media(max-width:720px){#reviewDialog{width:100%;height:100vh;height:100dvh;border:none;border-radius:0}.reviewBar{flex-wrap:wrap;padding:10px;gap:8px}.reviewBar label{order:3;width:100%;justify-content:space-between}.reviewBar .normal{min-height:36px;padding:0 10px;font-size:.875rem}#reviewGoal{flex:1;font-size:1rem;padding:6px}#reviewDialog .meta{padding:6px 10px;font-size:.77rem}.shelfTools .normal{font-size:.86rem;min-height:38px;padding:0 10px;gap:4px}.shelfTools{gap:6px}}@media(max-width:440px){.edit #top .normal{padding:0 7px;gap:3px}.edit #top{padding:0 8px}.edit #top .end>.ico{width:26px}.edit #top .crumb .topTitle svg{display:none}}/* 원고 분량과 사건 목록 */.expPanel{margin:18px 0 0;padding:17px 19px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.expRow,.expPresets,.expStatus{display:flex;align-items:center;flex-wrap:wrap;gap:9px 12px}.expRow label,.expLabel,#expPlan summary{font-size:.92rem;font-weight:600;color:var(--dim)}.expInput{display:flex;align-items:center;gap:6px}.expInput input{padding:6px 8px;width:88px;font-size:1rem;text-align:right;font-variant-numeric:tabular-nums}.expInput input[aria-invalid=true]{border-color:var(--bad)}#targetSize{font-size:.98rem;font-weight:650;color:var(--brand);margin-left:auto;line-height:1.6;font-variant-numeric:tabular-nums}.expPresets{margin-top:11px;gap:5px}.expPresets button{flex:1 0 52px;border-radius:8px;font-size:.85rem;min-height:34px;font-weight:550;color:var(--dim);background:var(--panel);border:1px solid transparent}.expPresets button[aria-pressed=true]{color:var(--brand);background:var(--light);border-color:var(--accent)}.expPanel p{margin:8px 0;word-break:keep-all;overflow-wrap:anywhere}.expPanel #expError{color:var(--bad)}#expPlan{border-top:1px solid var(--sub);margin-top:12px;padding-top:12px}#expPlan summary{cursor:pointer}#planCount{margin-left:6px;font-weight:400}.expLabel{display:block;margin:12px 0 6px}#scenePlan{font-size:1rem;margin-bottom:9px;line-height:1.75;min-height:110px}.expCopy,#expLimit{padding:10px 12px;border-radius:8px;background:var(--panel);color:var(--dim)}.expStatus{justify-content:space-between;padding:14px 17px;border-radius:12px;margin-bottom:14px;background:var(--light);font-size:.88rem;color:var(--brand);line-height:1.6}.expStatus p{margin:2px 0 0;color:var(--dim)}.expStatus>div{flex:1 1 300px}.expStatus button{color:var(--brand);font-weight:600}body.focus .expStatus{display:none}@media(max-width:560px){.expPanel{padding:14px}.expPresets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.expPresets button{min-height:38px}.expStatus button{width:100%}.expRow{gap:6px 9px}}@media(max-width:415px){#targetSize{margin-left:0;flex-basis:100%;font-size:.94rem}}.expWhy{margin-top:4px;color:var(--dim);font-size:.84rem;line-height:1.65}.expWhy summary{cursor:pointer}.postyContinue{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:18px auto;max-width:840px;padding-inline:8px}.postyContinue button{display:inline-flex;align-items:center;gap:7px}/* Posty 3 | Posty 2 기반 UX 집필실 · 시놉시스 스튜디오 · 세 모델 비교 · 사건 구상 · 추가 학습 */.p3Screen{padding-top:10px}.p3NavStrip{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding:10px 0 8px;border-bottom:1px solid var(--sub);margin-bottom:4px}.p3NavBtns{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.p3NavBtn{padding:8px 13px;border-radius:9px;font-size:.9rem;font-weight:550;color:var(--dim);gap:7px}.p3NavBtn.active{background:var(--light);color:var(--brand);font-weight:650}.p3NavMeta{font-size:.82rem;white-space:nowrap}.p3Header{margin:16px 0 18px;flex-wrap:wrap;gap:10px}.p3Header h1{margin-bottom:4px}.p3Badge{padding:6px 12px;border-radius:999px;background:var(--light);color:var(--brand);font-size:.83rem;font-weight:600;white-space:nowrap}.storyHead{gap:10px;flex-wrap:wrap;margin-bottom:2px}.storyTools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.storyTools .small{padding:6px 10px;font-size:.83rem;border-radius:8px}.story.dropping{border-color:var(--brand);background:color-mix(in srgb,var(--light) 34%,var(--surface));box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}#p3Plot,#ev3Plot{resize:vertical;background:none;border:0;min-height:156px;height:clamp(158px,20vh,224px);padding:13px 0 6px;font-size:1.055rem;line-height:1.9;color:var(--ink);letter-spacing:-.026em;word-break:normal;outline:none;caret-color:var(--accent);scrollbar-width:thin}#p3Plot.tall,#ev3Plot.tall{min-height:360px;height:48vh}#p3Plot::placeholder,#ev3Plot::placeholder{color:var(--ghost);font-size:.98rem;opacity:.94}.storyFoot{gap:8px 14px;flex-wrap:wrap;padding-top:4px}.p3HintRow{font-size:.84rem;color:var(--muted);gap:8px;flex-wrap:wrap}.p3SynopsisBrief{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px solid var(--sub)}.p3BriefTags{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}.p3BriefTag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:var(--panel);color:var(--dim);font-size:.8rem;line-height:1.45}.p3BriefTag.strong{background:var(--light);color:var(--brand);font-weight:600}.p3ModelGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.p3ModelCard{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;white-space:normal;gap:6px;padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shade);transition:border-color .16s,background-color .16s,box-shadow .16s}.p3ModelCard:hover{border-color:var(--accent);background:color-mix(in srgb,var(--light) 35%,var(--surface))}.p3ModelCard.active{border-color:var(--brand);background:var(--light);color:var(--ink);box-shadow:0 2px 10px color-mix(in srgb,var(--brand) 14%,transparent)}.p3ModelTop{gap:6px;width:100%}.p3ModelTop strong{font-size:.93rem;font-weight:650;color:var(--ink)}.p3ModelCard.active .p3ModelTop strong{color:var(--brand)}.p3ModelTop small{font-size:.74rem;padding:2px 7px;border-radius:999px;background:var(--panel);color:var(--dim);font-weight:550;flex:none}.p3ModelCard.active .p3ModelTop small{background:var(--surface);color:var(--brand)}.p3ModelDesc{font-size:.8rem;line-height:1.5;color:var(--muted);font-weight:400}.p3ModelCard.active .p3ModelDesc{color:var(--dim)}#p3Details{margin-top:20px;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px}#p3Details input,#p3Details select{height:44px;font-size:.93rem}#p3GoBtn{height:54px;min-width:214px;border-radius:11px;font-size:1.03rem;padding:0 26px;gap:10px}#p3TargetOut{font-size:.95rem;font-weight:650;color:var(--brand);margin-left:auto;font-variant-numeric:tabular-nums}.p3TickGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:5px;margin-top:11px}.p3Tick{min-height:33px;border-radius:8px;font-size:.82rem;font-weight:550;color:var(--dim);background:var(--panel);border:1px solid transparent;font-variant-numeric:tabular-nums}.p3Tick[aria-pressed=true]{color:var(--brand);background:var(--light);border-color:var(--accent);font-weight:650}.p3Tick.disabledTick{opacity:.38;text-decoration:line-through;cursor:not-allowed}.p3CheckRow{display:flex;align-items:flex-start;gap:9px;margin-top:13px;padding-top:12px;border-top:1px solid var(--sub);font-size:.89rem;color:var(--dim);cursor:pointer;line-height:1.55}.p3CheckRow input{width:17px;height:17px;margin-top:2px;flex:none;accent-color:var(--btn)}.p3ResultSection{margin-top:30px}.p3ViewSwitch{display:inline-flex;padding:3px;border-radius:10px;background:var(--panel);border:1px solid var(--line);gap:3px}.p3ViewSwitch button{border-radius:7px;padding:5px 11px;font-size:.83rem;color:var(--dim)}.p3ViewSwitch button.active{background:var(--surface);color:var(--brand);font-weight:650;box-shadow:var(--shade)}.p3ResultTabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.p3CompareGrid{display:grid;gap:16px;align-items:start}.p3CompareGrid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.p3CompareGrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.p3CompareGrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.p3CompareGrid.one{grid-template-columns:minmax(0,1fr)}.p3Card{padding:18px 20px;display:flex;flex-direction:column;gap:11px;min-width:0}.p3Card[data-model-card="merged"]{border-color:color-mix(in srgb,var(--brand) 42%,var(--line))}.p3CardHead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--sub)}.p3CardWorkTitle{font-size:.94rem;font-weight:650;color:var(--brand);margin:3px 0 2px}.p3AppliedBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.p3AppliedPill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:var(--light);color:var(--brand);font-size:.78rem;font-weight:600;line-height:1.45}.p3CardStat{text-align:right;font-variant-numeric:tabular-nums}.p3CardStat b{font-size:1.08rem;color:var(--brand);display:block}.p3Metrics{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.82rem;color:var(--dim);background:var(--panel);padding:9px 11px;border-radius:10px;font-variant-numeric:tabular-nums}.p3FusionBox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 11px;border-radius:10px;background:color-mix(in srgb,var(--light) 35%,var(--bg));border:1px solid color-mix(in srgb,var(--brand) 22%,var(--sub));font-size:.79rem;line-height:1.5}.p3FusionCol{display:flex;flex-direction:column;gap:3px;min-width:0}.p3FusionCol b{color:var(--brand);font-size:.8rem}.p3FusionCol span{color:var(--dim)}.p3NoticeChip{display:inline-block;padding:4px 9px;border-radius:7px;background:var(--light);color:var(--brand);font-size:.81rem;font-weight:550}.p3HoldReason{padding:9px 12px;border-radius:9px;background:color-mix(in srgb,var(--bad) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--bad) 28%,var(--line));color:var(--ink);font-size:.84rem;line-height:1.6}.p3PassBadge{display:inline-flex;align-self:flex-start;padding:4px 10px;border-radius:999px;background:var(--light);color:var(--brand);font-size:.8rem;font-weight:600}.p3PreviewText{max-height:460px;overflow:auto;white-space:pre-wrap;font-family:var(--serif);font-size:.98rem;line-height:1.92;padding:14px 16px;border-radius:11px;background:var(--bg);border:1px solid var(--sub)}.p3PreviewText.held{font-size:.91rem;background:var(--panel);max-height:280px;margin-top:8px}.p3EmptyDraft{padding:18px 14px;border-radius:10px;background:var(--panel);color:var(--muted);font-size:.88rem;text-align:center}.p3HeldBox{border-top:1px dashed var(--line);padding-top:10px;font-size:.86rem}.p3HeldBox summary{cursor:pointer;font-weight:600;color:var(--dim)}.p3CardFoot{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding-top:6px}.p3ExCard{padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin-top:12px;background:var(--bg)}.p3TableWrap{padding:18px 20px;overflow-x:auto}.p3Table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.86rem;line-height:1.55}.p3Table th,.p3Table td{padding:9px 10px;border-bottom:1px solid var(--sub);text-align:left;vertical-align:top}.p3Table th{color:var(--dim);font-weight:600;background:var(--panel);white-space:nowrap}.p3StageGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}.p3StageBox{padding:11px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--sub);display:flex;flex-direction:column;gap:4px}.p3StageBox b{font-size:.9rem;color:var(--brand)}.p3StageBox p{font-size:.79rem;line-height:1.55;margin-top:2px}.ev3Steps{display:flex;flex-direction:column;gap:12px}.ev3Step{padding:12px 14px;border-radius:11px;background:var(--bg);border:1px solid var(--sub);font-size:.9rem;line-height:1.68}.ev3Why{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}.ev3Why ul,.ev3Statements ul{margin:5px 0 0;padding-left:18px;font-size:.84rem;color:var(--dim)}.ev3Statements{margin-top:14px;padding:11px 13px;border-radius:10px;background:var(--panel);font-size:.87rem}.p3LinkBtn{color:var(--accent);text-decoration:underline;font-size:inherit;padding:0 2px}.p3StatCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.p3StatBox{padding:15px 17px;display:flex;flex-direction:column;gap:4px}.p3StatBox b{font-size:1.15rem;color:var(--brand);font-variant-numeric:tabular-nums}@media(min-width:1100px){#screen:has(.p3CompareGrid.three),#screen:has(.p3CompareGrid.four){max-width:min(1380px,96vw)}}@media(max-width:1050px){.p3StageGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:960px){.p3CompareGrid.three,.p3CompareGrid.two,.p3CompareGrid.four{grid-template-columns:minmax(0,1fr)}}@media(max-width:820px){.p3ModelGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.p3FusionBox{grid-template-columns:minmax(0,1fr)}}@media(max-width:720px){#p3Details{grid-template-columns:minmax(0,1fr)}#p3GoBtn{min-width:170px;height:49px;padding:0 18px;font-size:.97rem}}@media(max-width:560px){.p3ModelGrid,.p3StageGrid{grid-template-columns:minmax(0,1fr)}.p3Card,.p3TableWrap{padding:14px}#p3TargetOut{margin-left:0;flex-basis:100%}.p3NavMeta{display:none}.storyTools{width:100%}}.helpbtn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;border:1.5px solid var(--brand);border-radius:50%;color:var(--brand);background:var(--surface);text-decoration:none;line-height:0;transition:background-color .18s,color .18s,border-color .18s,transform .15s}.helpbtn:hover{background:var(--light);border-color:var(--accent);color:var(--brand)}.helpbtn:active{transform:translateY(1px)}.p3HelpLink{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--brand);font-size:.8rem;font-weight:600;text-decoration:none;white-space:nowrap;transition:background-color .16s,border-color .16s}.p3HelpLink:hover{background:var(--light);border-color:var(--accent)}.guideCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0}.guideCard{display:flex;flex-direction:column;gap:5px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;transition:border-color .16s,background-color .16s,transform .14s}.guideCard:hover{border-color:var(--brand);background:var(--light);transform:translateY(-1px)}.guideCard b{font-size:.93rem;color:var(--brand);display:flex;align-items:center;justify-content:space-between;gap:6px}.guideCard span{font-size:.8rem;line-height:1.5;color:var(--dim)}@media(max-width:680px){.guideCards{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body spellcheck="false">
@@ -1995,7 +1995,29 @@ h1{max-width:680px}
 @media print{.book,.detail,.reviews{overflow:visible}body{print-color-adjust:exact}article{border-color:#ccd9cd}.goal td{font-size:9pt}}
 `;
 const povs=['1인칭 주인공 시점','1인칭 관찰자 시점','1인칭 전지적 시점','2인칭 시점','3인칭 관찰자 시점','전지적 작가 시점','제한된 전지적 작가 시점'];
-const styleList=['서정적','담담한','대화 중심','긴장감 있게','간결한','유머러스한'];
+const styleList=[
+'서정적','감각 묘사',
+'담담한','절제',
+'대화 중심','2차 주고받기','대화 구도 우선',
+'긴장감 있게','시한 압박',
+'간결한','단문 압축',
+'유머러스한','위트 응수'
+];
+const POSTY3_STYLE_TIPS={
+'서정적':'여운과 정서적 울림을 살린 서정적 호흡',
+'감각 묘사':'빛·온도·소리·촉감 등 오감 디테일 집중 묘사',
+'담담한':'과장을 덜어낸 차분하고 평온한 서술 어조',
+'절제':'내면 설명을 비우고 행동·표정으로만 암시하는 절제미',
+'대화 중심':'2차 주고받기와 대화 구도를 함께 앞세우는 대화체',
+'2차 주고받기':'핵심 대사 뒤에 추궁·합의 2차 대화를 덧붙이는 기법',
+'대화 구도 우선':'장면 진입부터 대화·협상 구도를 우선 배치하는 기법',
+'긴장감 있게':'긴박한 동선과 갈등의 팽팽한 압박을 높이는 호흡',
+'시한 압박':'마감 시각과 남은 분초 카운트다운을 거듭 조이는 기법',
+'간결한':'군더더기를 덜어낸 명료하고 빠른 문장 호흡',
+'단문 압축':'한 절 단문으로 잘게 끊어 치는 초압축 리듬',
+'유머러스한':'익살스러운 관찰과 경쾌한 위트가 어우러진 어조',
+'위트 응수':'서술은 담백하게 두고 대사 끝에 재치 있는 한 줄 응수를 얹는 기법'
+};
 const genreList=['판타지','이세계','SF','로맨스','추리','미스터리','스릴러','공포','학원','일상','드라마','성장','무협','역사','코미디'];
 const POSTY3_GENRES=[
 ['판타지','마법,마녀,마법사,주문,요정,정령,용사,왕국,저주,봉인,차원,신화,예언,기사단,공주,왕자,마왕,엘프,드래곤,시간표에 없는,꿈속,시계탑,태엽,방호벽,공방,신비한,마력'],
@@ -2152,34 +2174,69 @@ anchorWords:['소음','바람','햇살','기척','잔향','불빛'],featPos:[13,
 };
 const POSTY3_STYLE_PROFILES={
 '서정적':{
-dialogueDelta:-0.02,sensoryDelta:0.16,actionDelta:-0.04,concise:false,
+dialogueDelta:-0.02,sensoryDelta:0.16,actionDelta:-0.04,concise:false,ultraShort:false,
 featPos:[17,40,41,45,46,53,54,89],featNeg:[20,62],
 tfWords:['빛','바람','노을','그림자','온기','숨결','잔향','새벽']
 },
+'감각 묘사':{
+dialogueDelta:-0.04,sensoryDelta:0.22,actionDelta:-0.02,concise:false,ultraShort:false,
+featPos:[17,40,41,42,43,45,46,47,89],featNeg:[13,20],
+tfWords:['냉기','온기','물기','냄새','향기','빛','소음','진동']
+},
 '담담한':{
-dialogueDelta:-0.05,sensoryDelta:0.0,actionDelta:0.02,concise:false,
+dialogueDelta:-0.05,sensoryDelta:0.0,actionDelta:0.02,concise:false,ultraShort:false,
 featPos:[18,19,21,63,70,74],featNeg:[3,6,62,65],
 tfWords:['침묵','정적','시간','자리','시선','사실']
 },
+'절제':{
+dialogueDelta:-0.08,sensoryDelta:0.02,actionDelta:0.06,concise:false,ultraShort:false,
+featPos:[18,19,20,21,63,70],featNeg:[3,6,50,51,53,62,65],
+tfWords:['정적','침묵','그늘','그림자','시선','숨결']
+},
 '대화 중심':{
-dialogueDelta:0.18,sensoryDelta:-0.06,actionDelta:-0.02,concise:false,
+dialogueDelta:0.18,sensoryDelta:-0.06,actionDelta:-0.02,concise:false,ultraShort:false,
 featPos:[13,14,16,30,32,33,38,39],featNeg:[10,22],
 tfWords:['말','목소리','대답','질문','표정','시선']
 },
+'2차 주고받기':{
+dialogueDelta:0.20,sensoryDelta:-0.04,actionDelta:0.0,concise:false,ultraShort:false,
+featPos:[13,14,15,16,30,32,33],featNeg:[10,22],
+tfWords:['대답','질문','말','목소리','확인','조건']
+},
+'대화 구도 우선':{
+dialogueDelta:0.12,sensoryDelta:-0.06,actionDelta:0.02,concise:false,ultraShort:false,
+featPos:[13,16,30,38,39],featNeg:[10,17,22],
+tfWords:['목소리','표정','시선','대답','말','기척']
+},
 '긴장감 있게':{
-dialogueDelta:0.02,sensoryDelta:0.02,actionDelta:0.15,concise:false,
+dialogueDelta:0.02,sensoryDelta:0.02,actionDelta:0.15,concise:false,ultraShort:false,
 featPos:[9,23,60,61,62,64,65,66],featNeg:[55,69],
 tfWords:['긴장','순간','기척','시간','어둠','진동']
 },
+'시한 압박':{
+dialogueDelta:0.04,sensoryDelta:0.0,actionDelta:0.18,concise:false,ultraShort:false,
+featPos:[9,23,60,61,62,64,66],featNeg:[55,69,89],
+tfWords:['시간','순간','긴장','진동','어둠','소음']
+},
 '간결한':{
-dialogueDelta:-0.02,sensoryDelta:-0.08,actionDelta:0.10,concise:true,
+dialogueDelta:-0.02,sensoryDelta:-0.08,actionDelta:0.10,concise:true,ultraShort:false,
 featPos:[9,19,20,21,23],featNeg:[8,10,22,25],
 tfWords:['문','손','눈','발','빛','소리']
 },
+'단문 압축':{
+dialogueDelta:-0.04,sensoryDelta:-0.10,actionDelta:0.14,concise:true,ultraShort:true,
+featPos:[9,19,20,21,23],featNeg:[8,10,22,25,26,27],
+tfWords:['문','손','눈','발','끝','숨']
+},
 '유머러스한':{
-dialogueDelta:0.10,sensoryDelta:-0.02,actionDelta:0.04,concise:false,
+dialogueDelta:0.10,sensoryDelta:-0.02,actionDelta:0.04,concise:false,ultraShort:false,
 featPos:[13,16,30,36,65,69],featNeg:[51,53,60],
 tfWords:['웃음','표정','목소리','눈빛','기척','바람']
+},
+'위트 응수':{
+dialogueDelta:0.12,sensoryDelta:-0.02,actionDelta:0.02,concise:false,ultraShort:false,
+featPos:[13,16,30,36,69],featNeg:[51,60,62],
+tfWords:['웃음','대답','표정','목소리','말','시선']
 }
 };
 function resolveActiveGenres3(options,cleanPlotText=''){
@@ -3966,24 +4023,42 @@ const gKey=activeGenres[sceneIndex%activeGenres.length];
 const gp=(typeof POSTY3_GENRE_PROFILES==='object'&&POSTY3_GENRE_PROFILES[gKey])||POSTY3_GENRE_PROFILES['일상'];
 const styleArr=Array.isArray(styles)?styles:[];
 const hasStyle=s=>styleArr.includes(s);
-const isConcise=hasStyle('간결한');
-const isDialogueHeavy=hasStyle('대화 중심');
-const isTense=hasStyle('긴장감 있게');
+const isUltraShort=hasStyle('단문 압축');
+const isConcise=hasStyle('간결한')||isUltraShort;
+const isSecondExchange=hasStyle('대화 중심')||hasStyle('2차 주고받기');
+const isDialogueArch=hasStyle('대화 중심')||hasStyle('대화 구도 우선');
+const isDialogueHeavy=isSecondExchange||isDialogueArch;
+const isSensoryCraft=hasStyle('감각 묘사');
 const isLyrical=hasStyle('서정적');
+const isDeadlinePress=hasStyle('시한 압박');
+const isTense=hasStyle('긴장감 있게');
+const isRestrained=hasStyle('절제');
+const isWitReply=hasStyle('유머러스한')||hasStyle('위트 응수');
 const isHumorous=hasStyle('유머러스한');
-const isCalm=hasStyle('담담한')&&!isTense&&!isLyrical&&!isHumorous;
+const isCalm=(hasStyle('담담한')||isRestrained)&&!isTense&&!isDeadlinePress&&!isLyrical&&!isSensoryCraft&&!isHumorous&&!isWitReply;
 const titleMotif=(world.titleMotifs&&world.titleMotifs.length)?world.titleMotifs[sceneIndex%world.titleMotifs.length]:'';
+const dlStem=(world.deadline||'자정').replace(/\s*(?:전까지|전|안에|까지)$/,'').trim()||'자정';
 const atmosGroup=EV3_ATMOS_BY_STAGE[Math.max(0,Math.min(4,stage))]||EV3_ATMOS_BY_STAGE[1];
 const atmosPair=atmosGroup[(sceneIndex+Math.floor(rng()*atmosGroup.length))%atmosGroup.length];
 const air=atmosPair[0],light=atmosPair[1],detailTone=atmosPair[2];
 const isDocItem=/(?:원본|부본|설계도|도면|지도|허가서|신청서|기록|장부|서류|편지|엽서|원고|문서|일지|명부|약도|계약서|대장|표)/.test(item);
 const fixtureSubj=jo(gp.fixture,'이'),lightSubj=jo(gp.lightProp,'이'),toolObj=jo(gp.toolProp,'을');
 const genreAmb=gp.ambient[sceneIndex%gp.ambient.length];
-const placeOpeners=isConcise?[
+const placeOpeners=isUltraShort?[
+`${place}. ${lightSubj} 낮았다.`,
+`${fixtureSubj} 닫혔다. ${item} 자리가 비었다.`,
+`${place}에 섰다. ${toolObj} 들었다.`,
+`공기가 식었다. ${item} 흔적이 보였다.`
+]:isConcise?[
 `${place}에 멈춰 섰다. ${lightSubj} 낮게 비쳤다.`,
 `${fixtureSubj} 반쯤 열렸다. ${place} 안이 고요했다.`,
 `${place} 바닥에 발소리가 멎었다. ${toolObj} 손에 쥐었다.`,
 `${place} 공기가 차가웠다. 시선이 ${item} 쪽으로 갔다.`
+]:isDeadlinePress?[
+`${dlStem}까지 남은 분침이 바짝 좁혀졌다. ${place} 문턱 너머로 초침 소리가 날카롭게 울렸다.`,
+`시한이 코앞으로 다가온 ${place}에서 ${lightSubj} 경고 신호로 깜박였다.`,
+`${dlStem} 전에 ${item} 확인을 끝내야 했다. ${fixtureSubj} 닫힌 통로에 촉박한 압박이 밀려들었다.`,
+`남은 시간이 빠르게 줄어드는 가운데 ${place} 어귀에 다급한 발소리가 울렸다.`
 ]:isTense?[
 `${place} 안쪽으로 들어서자마자 ${lightSubj} 날카롭게 번쩍이며 긴장을 끌어올렸다.`,
 `${fixtureSubj} 굳게 닫힌 ${place} 너머로 ${gp.stakeTerm}의 압박이 바짝 다가왔다.`,
@@ -3994,11 +4069,21 @@ const placeOpeners=isConcise?[
 `${genreAmb}. 하필 가장 바쁜 타이밍에 ${fixtureSubj} 삐걱이며 존재감을 드러냈다.`,
 `${place} 한켠에 놓인 ${gp.toolProp} 옆으로 엉뚱하게 비뚤어진 흔적이 눈에 띄었다.`,
 `${place} 어귀에서 마주친 정적이 어딘가 어색해 두 사람 모두 한 박자 눈을 깜박였다.`
+]:isSensoryCraft?[
+`${place} 문턱을 넘자 차가운 쇠 냄새와 습기 어린 ${jo(air,'이')} 손등에 먼저 닿았다.`,
+`${lightSubj} 드리운 ${place} 바닥에서 미세한 진동과 마른 먼지 내음이 동시에 올라왔다.`,
+`${jo(detailTone,'이')} 배어든 ${place} 안쪽에서 ${fixtureSubj} 삐걱이는 마찰음이 귓가를 스쳤다.`,
+`손끝에 닿은 ${gp.toolProp} 표면이 서늘하게 식어 있었고, ${place} 구석으로 ${jo(light,'이')} 얇게 기울었다.`
 ]:isLyrical?[
 `${genreAmb}. ${jo(light,'이')} 스민 ${place} 구석에 고요한 잔향이 머물렀다.`,
 `${place} 문턱 너머로 ${jo(air,'이')} 번지며 ${lightSubj} 은은한 윤곽을 그려 냈다.`,
 `${jo(detailTone,'이')} 감도는 ${place}에서 ${fixtureSubj} 드리운 그늘이 천천히 길어졌다.`,
 `${place} 창가 위로 흐르는 빛 사이로 ${jo(air,'이')} 잔잔하게 내려앉았다.`
+]:isRestrained?[
+`${place} 안쪽이 조용했다. ${fixtureSubj} 닫혀 있었다.`,
+`${lightSubj} 켜진 ${place}에 두 사람이 섰다.`,
+`${place} 탁자 위에 ${gp.toolProp} 하나가 놓여 있었다.`,
+`${genreAmb}. ${place} 공기가 차분히 가라앉아 있었다.`
 ]:[
 `${genreAmb}. ${jo(place,'은')} ${air} 속에 놓여 있었다.`,
 `${place} 안쪽으로 들어서자 ${lightSubj} 먼저 눈에 들어왔다.`,
@@ -4011,6 +4096,18 @@ const propFocuses=isConcise?[
 `${jo(item,'을')} 확인할 차례였다.`,
 `${titleMotif?jo(titleMotif,'과')+' 맞물린 ':''}${item} 단서가 눈앞에 남았다.`,
 `${gp.stakeTerm} 전에 ${jo(item,'을')} 짚어야 했다.`
+]:isSensoryCraft?[
+`손가락 끝으로 스친 ${item} 모서리에 서늘한 물기와 긁힌 결이 선명하게 잡혔다.`,
+`${toolObj} 비추자 ${item} 표면의 미세한 음영과 오래된 종이 내음이 또렷이 드러났다.`,
+`${place} 공기에 섞인 잔향 사이로 ${titleMotif?jo(titleMotif,'이')+' 스민 ':''}${item} 흔적이 눈에 들어왔다.`
+]:isDeadlinePress?[
+`${dlStem}까지 남은 분초를 따져 볼수록 ${item} 선후 확인을 한 순간도 늦출 수 없었다.`,
+`시계 바늘이 한 칸 움직일 때마다 ${gp.stakeTerm} 위기가 ${item} 쪽으로 바짝 다가왔다.`,
+`당장 ${item} 행방을 가리지 못하면 ${dlStem} 마감선 자체가 무너질 상황이었다.`
+]:isRestrained?[
+`시선이 ${item} 자리에 머물렀다.`,
+`${gp.stakeTerm} 문제는 결국 ${item} 확인으로 좁혀졌다.`,
+`${place} 구석의 흔적이 ${item} 방향을 가리켰다.`
 ]:[
 `시선이 자연스레 ${titleMotif?jo(titleMotif,'이')+' 걸린 ':''}${jo(item,'이')} 놓여 있어야 할 자리로 향했다.`,
 `지금 두 사람 사이에 걸린 문제는 결국 ${gp.stakeTerm} 앞에서 ${jo(item,'을')} 어떻게 다루느냐에 모여 있었다.`,
@@ -4022,7 +4119,9 @@ isDocItem
 `${place}에 남겨진 작은 단서들이 모두 ${item} 하나를 가리키고 있었다.`
 ];
 const obsLead=pm==='1p_observer'?`내가 한 걸음 뒤에서 지켜보는 사이 `:'' ;
-const p1=isConcise
+const p1=isUltraShort
+?obsLead+ev3Pick(placeOpeners,rng,usedAtoms)
+:isConcise
 ?obsLead+ev3Pick(placeOpeners,rng,usedAtoms)
 :[obsLead+ev3Pick(placeOpeners,rng,usedAtoms),ev3Pick(propFocuses,rng,usedAtoms)].join(' ');
 let actionBlock='',dialogueBlock='',outcomeBlock='';
@@ -4235,11 +4334,21 @@ return politeFlag?[
 ];
 }
 };
-const gestureMids=isConcise?[
+const gestureMids=isUltraShort?[
+`${A.S} ${toolObj} 켰다.`,
+`${A.I} 멈췄다. ${itemObj} 짚었다.`,
+`${A.S} 돌아섰다. ${B.D} 시선을 뒀다.`,
+`${A.I} ${place} 안을 훑었다.`
+]:isConcise?[
 `${A.S} ${toolObj} 들어 ${itemObj} 비췄다.`,
 `${A.I} ${B.D} 한 걸음 다가섰다.`,
 `${A.S} 숨을 고르고 ${item} 모서리를 짚었다.`,
 `${A.I} ${place} 안쪽을 빠르게 훑었다.`
+]:isDeadlinePress?[
+`${A.S} 시계를 확인하자마자 ${toolObj} 치켜들어 ${item} 끝줄을 빠르게 대조했다.`,
+`${A.I} ${dlStem} 마감까지 남은 분초를 셈하며 ${B.D} 성큼 다가섰다.`,
+`${A.S} 거친 숨을 삼킨 채 ${item} 잠금 부위를 서둘러 짚고 다음 절차를 재촉했다.`,
+`${A.I} ${gp.stakeTerm} 시한이 임박한 순간에 주저 없이 ${itemObj} 앞으로 끌어당겼다.`
 ]:isHumorous?[
 `${A.S} 삐딱하게 고개를 기울인 채 ${toolObj} 들어 ${item} 주변을 살폈다. 상황이 진지할수록 오히려 어이가 없어 입꼬리가 살짝 당겨졌다.`,
 `${A.I} 한숨 반 웃음 반 섞인 숨을 내쉬며 ${B.D} 시선을 맞췄다.`,
@@ -4250,6 +4359,16 @@ const gestureMids=isConcise?[
 `${A.I} 반걸음 바짝 좁혀 서며 ${B.D} 시선을 꽂고 ${gp.stakeTerm} 경고를 꺼냈다.`,
 `${A.S} 거친 숨을 죽인 채 ${fixtureSubj} 닫힌 방향과 ${itemObj} 번갈아 살폈다.`,
 `${A.I} 남은 시한을 재듯 손끝을 굳게 쥐고 지금 가장 먼저 풀어야 할 고리를 집어 들었다.`
+]:isSensoryCraft?[
+`${A.S} 서늘한 금속 표면을 손끝으로 훑으며 ${toolObj} 비춰 ${item} 가장자리의 젖은 자국을 살폈다.`,
+`${A.I} 차가운 공기를 깊이 들이마신 뒤 ${B.D} 고개를 돌리고 낮게 가라앉은 목소리를 건넸다.`,
+`${A.S} ${gp.lightProp} 불빛에 드러난 미세한 먼지 결 사이로 ${item} 모서리를 찬찬히 더듬었다.`,
+`${A.I} 발밑에서 울린 마른 바닥 소리에 잠시 멈춰 서서 ${itemObj} 눈높이로 들어 올렸다.`
+]:isRestrained?[
+`${A.S} 표정을 바꾸지 않은 채 ${toolObj} 내려놓고 ${item} 쪽을 가리켰다.`,
+`${A.I} 말없이 ${B.D} 한 걸음 다가섰다.`,
+`${A.S} 짧게 숨을 고르고 ${item} 가장자리에 손가락을 얹었다.`,
+`${A.I} 시선만 들어 ${place} 안쪽과 ${itemObj} 차례로 확인했다.`
 ]:[
 `${A.S} 숨을 고른 뒤 ${toolObj} 들어 ${item} 주변의 표식부터 차분히 짚어 나갔다.`,
 `${A.I} 한 걸음 다가서며 ${B.D} 시선을 맞추고 지금 확인해야 할 핵심을 꺼냈다.`,
@@ -4260,7 +4379,7 @@ isDocItem
 `${A.I} 잠시 말을 멈추고 ${place} 안쪽의 흔적과 ${itemObj} 번갈아 내려다보았다.`,
 `${A.S} 흔들리는 시선을 다잡고 지금 가장 먼저 풀어야 할 고리를 입에 올렸다.`
 ];
-const allowActorInner=!outer&&!isConcise&&(pm==='3p_omni'||pm==='1p_omni'||step.actor===lead);
+const allowActorInner=!outer&&!isConcise&&!isRestrained&&(pm==='3p_omni'||pm==='1p_omni'||step.actor===lead);
 const innerThoughts=!allowActorInner?[]:[
 `어설픈 추측으로 움직였다가는 오히려 원래 목적까지 그르칠 수 있었다.`,
 `말로만 오간 약속과 실제로 손에 쥔 근거 사이의 간격을 지금 메워야 했다.`,
@@ -4269,7 +4388,7 @@ const innerThoughts=!allowActorInner?[]:[
 `상대의 표정 너머에 걸려 있는 제약이 무엇인지 짚어 내야 길이 열릴 것 같았다.`,
 `${gp.stakeTerm} 앞에서 절차를 건너뛰지 않는 편이 가장 확실한 선택이었다.`
 ];
-const omniInsight=(!isConcise&&(pm==='3p_omni'||pm==='1p_omni')&&partnerName!==step.actor)
+const omniInsight=(!isConcise&&!isRestrained&&(pm==='3p_omni'||pm==='1p_omni')&&partnerName!==step.actor)
 ?ev3Pick([
 `한편 ${B.S} 겉으로 내색하지 않았지만 ${gp.stakeTerm} 책임을 떠안게 될까 속으로 경계심을 세우고 있었다.`,
 `사실 ${B.S} 조금 전부터 ${item}에 숨은 빈틈을 짐작하고도 먼저 입을 열지 않으려 마음을 다잡고 있었다.`,
@@ -4287,8 +4406,12 @@ const povAddon=omniInsight?(' '+omniInsight):'';
 actionBlock=`${actCore}${thoughtCore}${povAddon}`;
 const doDialogue=wantDialogue||isDialogueHeavy;
 if(doDialogue&&partnerName&&partnerName!==step.actor){
-const beatBetween=isConcise
+const beatBetween=isUltraShort
+?`${B.I} 고개를 들었다.`
+:isConcise
 ?`${B.I} 짧게 답했다.`
+:isRestrained
+?`${B.S} 표정을 굳힌 채 낮게 답했다.`
 :ev3Pick([
 `${B.S} 곧바로 대답하지 않고 ${item} 쪽으로 시선을 떨구었다가 입을 열었다.`,
 `짧은 침묵이 스친 뒤 ${B.I} 고개를 들고 낮게 응수했다.`,
@@ -4297,19 +4420,20 @@ const beatBetween=isConcise
 `${B.S} 주변 기척을 한 번 살핀 뒤 목소리를 낮추어 대답했다.`
 ],rng,usedAtoms);
 let extraExchange='';
-if(isDialogueHeavy){
+if(isSecondExchange){
 const fAsk=polite
 ?`“그렇다면 지금 바로 순서를 정하시지요. ${item} 다음 확인은 누가 맡습니까?”`
 :`“그럼 지금 바로 정하자. ${item} 다음 확인은 누가 맡을 거야?”`;
 const fRep=partnerPolite
 ?`“제가 ${place} 바깥을 살피겠습니다. ${leadCall}안쪽 확인을 바로 이어가 주십시오.”`
 :`“내가 ${place} 바깥을 볼게. ${leadCall}안쪽 확인을 바로 이어서 해 줘.”`;
-extraExchange=`\n${fAsk}\n${fRep}`
-}else if(isHumorous){
+extraExchange+=`\n${fAsk}\n${fRep}`
+}
+if(isWitReply){
 const hRep=partnerPolite
 ?`“진지한 상황에서 이런 말씀은 뭣하지만, 이번 일만 넘기면 따뜻한 차 한 잔은 꼭 사셔야겠습니다.”`
 :`“이 난리만 무사히 넘기면 오늘 저녁은 네가 사는 걸로 합의 보자.”`;
-extraExchange=`\n${hRep}`
+extraExchange+=`\n${hRep}`
 }
 dialogueBlock=`${ev3Pick(askPools(polite),rng,usedAtoms)}\n${beatBetween}\n${ev3Pick(replyPools(partnerPolite),rng,usedAtoms)}${extraExchange}`
 }else if(doDialogue){
@@ -4568,7 +4692,21 @@ const length=validLengthKey3(o.length??d.length);
 const seedRaw=Number(o.seed);
 const seed=Number.isSafeInteger(seedRaw)&&seedRaw>=1?seedRaw:1;
 const pov=povs.includes(o.pov)?o.pov:d.pov;
-const rawStyles=(Array.isArray(o.styles)?o.styles:[]).filter(s=>styleList.includes(s));
+const rawStyles=[];
+for(const raw of (Array.isArray(o.styles)?o.styles:[])){
+const s=String(raw||'').trim();
+if(!s)continue;
+if(styleList.includes(s)){rawStyles.push(s);continue}
+const m=/^([^(]+)\(([^)]+)\)$/.exec(s);
+if(m){
+const head=m[1].trim();
+if(styleList.includes(head))rawStyles.push(head);
+for(const part of m[2].split(/[·,/]/)){
+const p=part.trim();
+if(styleList.includes(p))rawStyles.push(p)
+}
+}
+}
 const styles=[...new Set(rawStyles)];
 const genres=[...new Set((Array.isArray(o.genres)?o.genres:[]).filter(g=>genreList.includes(g)))];
 return {
@@ -7238,10 +7376,17 @@ for(const st of o.styles){
 const sp=(typeof POSTY3_STYLE_PROFILES==='object'&&POSTY3_STYLE_PROFILES[st])||null;
 if(sp&&Array.isArray(sp.tfWords))for(const w of sp.tfWords)tfBoostWords.add(w);
 }
-const tfDialogueHeavy=o.styles.includes('대화 중심');
-const tfConcise=o.styles.includes('간결한');
-const tfCalm=o.styles.includes('담담한');
-const tfTense=o.styles.includes('긴장감 있게');
+const tfSecondExchange=o.styles.includes('대화 중심')||o.styles.includes('2차 주고받기');
+const tfDialogueArch=o.styles.includes('대화 중심')||o.styles.includes('대화 구도 우선');
+const tfDialogueHeavy=tfSecondExchange||tfDialogueArch;
+const tfUltraShort=o.styles.includes('단문 압축');
+const tfConcise=o.styles.includes('간결한')||tfUltraShort;
+const tfRestrained=o.styles.includes('절제');
+const tfCalm=o.styles.includes('담담한')||tfRestrained;
+const tfSensory=o.styles.includes('감각 묘사')||o.styles.includes('서정적');
+const tfDeadline=o.styles.includes('시한 압박');
+const tfTense=o.styles.includes('긴장감 있게')||tfDeadline;
+const tfWit=o.styles.includes('유머러스한')||o.styles.includes('위트 응수');
 const tfHumorous=o.styles.includes('유머러스한');
 const tfOuter=povMode==='3p_observer'||povMode==='1p_observer';
 const bannedIds=new Set();
@@ -7360,7 +7505,7 @@ let sqOpen=(trialText.match(/‘/g)||[]).length>(trialText.match(/’/g)||[]).le
 let logProbSum=0,entityHits=0,validEnd=false,firstContentSurf='';
 const sentEntitiesUsed=new Set();
 const trialBigrams=new Set();
-const maxSentSteps=Math.min(tfConcise?20:28,TF3_CTX-kvTrial.len);
+const maxSentSteps=Math.min(tfUltraShort?16:(tfConcise?20:28),TF3_CTX-kvTrial.len);
 for(let st=0;st<maxSentSteps;st++){
 if(qOpen&&closeQuoteId!==undefined){
 const sinceQ=trialText.slice(trialText.lastIndexOf('“')+1);
@@ -7482,12 +7627,15 @@ const openDiv=st===0?(1+openUsed*1.55):1.0;
 const freqPen=(st<2)?Math.pow(1+used*0.24,0.45):Math.pow(1+used*0.05,0.20);
 let optBoost=1.0;
 if(tfBoostWords.has(cleanSurf))optBoost*=1.22;
-if(tfDialogueHeavy&&piece.includes('“')&&!forbidNewQuote)optBoost*=1.30;
-if(tfConcise&&st>=6&&!qOpen&&/^[.!?]$/.test(cleanSurf))optBoost*=1.28;
-if(tfConcise&&st>=8&&cleanSurf===',')optBoost*=0.78;
-if(tfCalm&&cleanSurf==='!')optBoost*=0.76;
+if(tfDialogueHeavy&&piece.includes('“')&&!forbidNewQuote)optBoost*=tfSecondExchange?1.34:1.26;
+if(tfConcise&&st>=(tfUltraShort?4:6)&&!qOpen&&/^[.!?]$/.test(cleanSurf))optBoost*=tfUltraShort?1.40:1.28;
+if(tfConcise&&st>=(tfUltraShort?6:8)&&cleanSurf===',')optBoost*=tfUltraShort?0.68:0.78;
+if(tfCalm&&cleanSurf==='!')optBoost*=tfRestrained?0.68:0.76;
+if(tfRestrained&&/(?:느꼈|깨달았|생각했|두려웠|불안했|후회했|믿었다)/.test(cleanSurf))optBoost*=0.72;
+if(tfSensory&&/(?:빛|바람|냉기|온기|냄새|향기|물기|소리|그림자|노을|잔향)/.test(cleanSurf))optBoost*=1.22;
 if(tfTense&&/(?:갑자기|순간|급히|서둘러|긴장|위험|어둠|기척)/.test(cleanSurf))optBoost*=1.22;
-if(tfHumorous&&/(?:웃|미소|피식|어이|한숨)/.test(cleanSurf))optBoost*=1.22;
+if(tfDeadline&&/(?:시한|시간|자정|새벽|분|초|늦|마감|곧)/.test(cleanSurf))optBoost*=1.26;
+if(tfWit&&/(?:웃|미소|피식|어이|한숨)/.test(cleanSurf))optBoost*=tfHumorous?1.24:1.18;
 if(tfOuter&&/(?:느꼈|깨달았|생각했|두려웠|불안했|후회했|믿었다)/.test(cleanSurf))optBoost*=0.78;
 const penalized=(p*entBoost*optBoost)/(freqPen*openDiv);
 cands.push({id,surface,piece,rawP:p,score:penalized,isEntity,cleanSurf})
@@ -8306,12 +8454,19 @@ const gKey=activeGenres[sceneIndex%activeGenres.length];
 const gp=(typeof POSTY3_GENRE_PROFILES==='object'&&POSTY3_GENRE_PROFILES[gKey])||POSTY3_GENRE_PROFILES['일상'];
 const styleArr=Array.isArray(styles)?styles:[];
 const hasStyle=s=>styleArr.includes(s);
-const isConcise=hasStyle('간결한');
-const isDialogueHeavy=hasStyle('대화 중심');
-const isTense=hasStyle('긴장감 있게');
+const isUltraShort=hasStyle('단문 압축');
+const isConcise=hasStyle('간결한')||isUltraShort;
+const isSecondExchange=hasStyle('대화 중심')||hasStyle('2차 주고받기');
+const isDialogueArch=hasStyle('대화 중심')||hasStyle('대화 구도 우선');
+const isDialogueHeavy=isSecondExchange||isDialogueArch;
+const isSensoryCraft=hasStyle('감각 묘사');
 const isLyrical=hasStyle('서정적');
+const isDeadlinePress=hasStyle('시한 압박');
+const isTense=hasStyle('긴장감 있게');
+const isRestrained=hasStyle('절제');
+const isWitReply=hasStyle('유머러스한')||hasStyle('위트 응수');
 const isHumorous=hasStyle('유머러스한');
-const isCalm=hasStyle('담담한')&&!isTense&&!isLyrical&&!isHumorous;
+const isCalm=(hasStyle('담담한')||isRestrained)&&!isTense&&!isDeadlinePress&&!isLyrical&&!isSensoryCraft&&!isHumorous&&!isWitReply;
 const titleMotif=(world.titleMotifs&&world.titleMotifs.length)?world.titleMotifs[sceneIndex%world.titleMotifs.length]:'';
 const useDialogue=wantDialogue||isDialogueHeavy;
 const isDocItem=/(?:원본|부본|설계도|도면|지도|허가서|신청서|기록|장부|서류|편지|엽서|원고|문서|일지|명부|약도|계약서|대장|표|승차권|출입증)/.test(item);
@@ -8653,7 +8808,7 @@ const askLine=mergePickSlot3(`ask_${step.kind}`,makeAsk(polite),rng,usedKeys,use
 const replyLine=mergePickSlot3(`rep_${step.kind}`,makeReply(partnerPolite),rng,usedKeys,usedSents,tracker);
 const buildDialogueBlock=(midBeat)=>{
 const lines=[askLine,midBeat,replyLine];
-if(isDialogueHeavy){
+if(isSecondExchange){
 const extraAsk=mergePickSlot3('dlg_ext_a',polite?[
 `“그렇다면 지금 순서를 정하시지요. ${altPlace} 쪽은 누가 먼저 확인합니까?”`,
 `“${item} 다음 단서가 ${secItem} 쪽에 걸려 있습니다. 바로 나눠 움직이시지요.”`,
@@ -8673,7 +8828,8 @@ const extraRep=mergePickSlot3('dlg_ext_r',partnerPolite?[
 `“응, 이상한 게 보이면 바로 뛰어와서 알려 줄게.”`
 ],rng,usedKeys,usedSents,tracker);
 lines.push(extraAsk,extraRep)
-}else if(isHumorous){
+}
+if(isWitReply){
 const witLine=mergePickSlot3('hum_wit',partnerPolite?[
 `“상황이 급박하긴 한데, 이 소동이 끝나면 따뜻한 차 한 잔은 꼭 대접받겠습니다.”`,
 `“늘 그렇듯 가장 바쁜 날에 가장 황당한 일이 겹치는 법이군요.”`,
@@ -8693,7 +8849,7 @@ const povObserverPrefix=pm==='1p_observer'
 `내 시선 끝에서 `,
 `곁에서 숨을 죽이고 바라보는 내 눈앞에서 `
 ],rng,usedKeys,usedSents,tracker):'';
-const povOmniBeat=(!isConcise&&(pm==='3p_omni'||pm==='1p_omni')&&partnerName!==step.actor)
+const povOmniBeat=(!isConcise&&!isRestrained&&(pm==='3p_omni'||pm==='1p_omni')&&partnerName!==step.actor)
 ?mergePickSlot3('pov_omni',[
 `겉으로 내색하지 않았지만 ${B.S} ${gp.stakeTerm} 부담이 번질까 속으로 계산을 굴리고 있었다.`,
 `사실 ${B.S} 조금 전부터 ${item}에 얽힌 모순을 눈치채고도 먼저 꺼내지 않으려 마음을 다잡고 있었다.`,
@@ -8709,11 +8865,20 @@ const povOmniBeat=(!isConcise&&(pm==='3p_omni'||pm==='1p_omni')&&partnerName!==s
 const paras=[];
 if(arch==='calm_sensory_anomaly'){
 const actorHolds=sim.holders.get(item)===step.actor;
-const shortLead=mergePickSlot3('c0_lead',isConcise?[
+const shortLead=mergePickSlot3('c0_lead',isUltraShort?[
+`${placeCore}. ${lightSubj} 낮았다.`,
+`발소리가 멎었다. ${fixtureSubj} 닫혔다.`,
+`공기가 식었다. ${item} 자리가 비었다.`,
+`${placeCore}에 섰다. ${toolObj} 켰다.`
+]:isConcise?[
 `${place}에 고요가 깔렸다.`,
 `${lightSubj} 낮게 비쳤다.`,
 `${placeCore} 문턱에 발소리가 멎었다.`,
 `${fixtureSubj} 굳게 닫혀 있었다.`
+]:isDeadlinePress?[
+`${timeStem}까지 남은 분침이 바짝 좁혀졌다. ${placeCore} 문턱 위로 초침 소리가 날카롭게 번졌다.`,
+`${genreAmb}. 시한이 목전에 닿은 ${placeCore}에서 ${lightSubj} 붉게 깜박였다.`,
+`${timeStem} 마감선까지 여유가 사라진 ${placeCore} 안쪽으로 촉박한 압박이 밀려들었다.`
 ]:isTense?[
 `${place}에 들어서자마자 ${lightSubj} 날카롭게 번쩍이며 긴장을 깨웠다.`,
 `${genreAmb}. 시한이 다가온 ${placeCore}에 팽팽한 침묵이 감돌았다.`,
@@ -8722,10 +8887,18 @@ const shortLead=mergePickSlot3('c0_lead',isConcise?[
 `${place}에 발을 들이자마자 ${lightSubj} 어설프게 깜박여 헛웃음이 났다.`,
 `${genreAmb}. 하필 가장 분주한 순간에 ${fixtureSubj} 삐걱이며 존재감을 알렸다.`,
 `${placeCore} 구석에 놓인 ${gp.toolProp} 옆으로 묘하게 비뚤어진 흔적이 눈에 띄었다.`
+]:isSensoryCraft?[
+`차가운 쇠 냄새와 눅눅한 밤기운이 ${placeCore} 문턱을 넘어 손등에 감겼다.`,
+`${lightSubj} 비스듬히 눕는 ${placeCore} 바닥 위로 마른 먼지 내음과 미세한 진동이 동시에 번졌다.`,
+`${cuePhrase} ${placeCore} 안쪽에서 ${fixtureSubj} 마찰하는 낮은 소리와 서늘한 물기가 교차했다.`
 ]:isLyrical?[
 `${genreAmb}. ${cuePhrase} ${placeCore} 위로 잔잔한 빛이 내려앉았다.`,
 `${placeCore} 창문 틈으로 스민 바람 끝에 서늘한 잔향이 길게 머물렀다.`,
 `${cuePhrase} ${placeCore} 바닥에 낮고 고요한 그림자가 천천히 번졌다.`
+]:isRestrained?[
+`${placeCore} 안이 조용했다. ${fixtureSubj} 닫혀 있었다.`,
+`${lightSubj} 켜진 ${placeCore}에 두 사람이 멈춰 섰다.`,
+`${placeCore} 탁자 위에 ${gp.toolProp} 하나만 놓여 있었다.`
 ]:[
 `${genreAmb}.`,
 `${place}에 낮고 고요한 빛이 드리웠다.`,
@@ -8734,7 +8907,11 @@ const shortLead=mergePickSlot3('c0_lead',isConcise?[
 `${fixtureSubj} 너머로 ${placeCore}의 공기가 묵직하게 번졌다.`,
 `희미한 불빛 아래 ${placeCore}의 윤곽이 또렷해졌다.`
 ],rng,usedKeys,usedSents,tracker);
-const anchorState=mergePickSlot3('c0_anchor',actorHolds
+const anchorState=mergePickSlot3('c0_anchor',isUltraShort?[
+`${A.S} ${itemObj} 살폈다. ${toolObj} 들었다.`,
+`${A.I} 멈췄다. ${item} 흔적이 어긋났다.`,
+`${A.S} ${gp.fixture} 앞에 섰다. 시선이 굳었다.`
+]:actorHolds
 ?(isDocItem?[
 `${fixtureSubj} 굳게 닫혀 있었고, ${A.S} 손에 챙긴 ${itemObj} 살피려 열람대 쪽으로 고개를 숙였다.`,
 `${lightSubj} 희미하게 꺼졌고, ${A.I} 지니고 있던 ${itemObj} 펼쳐 보려 ${toolObj} 들어 올렸다.`,
@@ -8753,22 +8930,46 @@ const anchorState=mergePickSlot3('c0_anchor',actorHolds
 `${fixtureSubj} 굳게 닫혔고, ${A.I} 빠져 있는 ${itemObj} 확인하려 ${toolObj} 들어 올렸다.`,
 `${placeCore} 구석 조명이 꺼진 채로 남았고, ${A.S} 사라진 ${item} 흔적을 더듬었다.`
 ]),rng,usedKeys,usedSents,tracker);
-const concreteSetup=mergePickSlot3('c0_setup',[
+const concreteSetup=mergePickSlot3('c0_setup',isSensoryCraft?[
+`손끝으로 문지른 ${factKw||secItem} 가장자리에 싸늘한 물기와 거친 긁힘이 또렷하게 걸렸다.`,
+`${gp.lightProp} 빛줄기 아래 놓인 ${secItem} 표면에 희미한 먹향과 젖은 지문 자국이 남았다.`,
+`${placeCore} 벽면의 찬 기운 사이로 ${titleMotif?titleMotif+' 너머 ':''}${secItem} 쪽에서 낮게 울리는 금속음이 잡혔다.`
+]:isDeadlinePress?[
+`${timeStem}까지 남은 분침을 확인할수록 ${secItem} 대조를 한 순간도 미룰 수 없었다.`,
+`초침이 한 칸 넘어갈 때마다 ${gp.stakeTerm} 마감선이 ${item} 쪽으로 바짝 죄어 왔다.`,
+`당장 ${factKw||secItem} 순서를 바로잡지 못하면 ${timeStem} 시한을 통째로 놓칠 판이었다.`
+]:isRestrained?[
+`${factKw||secItem} 가장자리가 어긋나 있었다.`,
+`탁자 위 ${secItem} 여백에 낯선 표식이 남았다.`,
+`${placeCore} 한켠의 흔적이 ${secItem} 쪽으로 이어졌다.`
+]:[
 `손끝에 닿은 ${factKw||secItem} 가장자리가 평소 배열과 미묘하게 어긋나 있었다.`,
 `탁자 위에 놓인 ${secItem} 여백에서 낯선 표식이 눈에 들어왔다.`,
 `시간이 ${timeStem} 쪽으로 기우는 사이 ${item} 주변의 미세한 틈이 시야에 잡혔다.`,
 `${placeCore} 한켠에 남은 흔적이 ${titleMotif?titleMotif+' 너머 ':''}${secItem} 쪽으로 길게 이어졌다.`
 ],rng,usedKeys,usedSents,tracker);
-const beatMove=mergePickSlot3('c0_close',[
+const beatMove=mergePickSlot3('c0_close',isUltraShort?[
+`${A.S} ${altPlace} 쪽을 봤다.`,
+`${B.S} 다가와 ${secObj} 살폈다.`,
+`두 사람이 안쪽으로 걸었다.`
+]:isRestrained?[
+`${A.S} 난간에서 손을 떼고 ${altPlace} 방향을 바라보았다.`,
+`${B.S} 통로 끝에서 걸어와 말없이 ${secObj} 내려다보았다.`,
+`두 사람은 별말 없이 ${item} 자리를 향해 다가섰다.`
+]:[
 `손바닥으로 차가운 난간을 짚은 ${A.S} ${altPlace} 방향을 찬찬히 살폈다.`,
 `${B.S} 통로 끝에서 걸어와 ${A.P} 어깨너머로 ${secObj} 함께 내려다보았다.`,
 `짧은 침묵 끝에 두 사람은 ${item}의 행방을 짚어 보려 안쪽으로 다가섰다.`
 ],rng,usedKeys,usedSents,tracker);
-const p0Sents=isConcise?[povObserverPrefix+shortLead,anchorState]:[povObserverPrefix+shortLead,anchorState,concreteSetup];
+const p0Sents=isUltraShort?[povObserverPrefix+shortLead,anchorState]:isConcise?[povObserverPrefix+shortLead,anchorState]:[povObserverPrefix+shortLead,anchorState,concreteSetup];
 paras.push(polishParagraphOrder3(p0Sents,tracker).join(' '));
 if(useDialogue&&partnerName!==step.actor){
-const midReact=isConcise
+const midReact=isUltraShort
+?`${B.I} 눈을 들었다.`
+:isConcise
 ?`${B.I} 고개를 들었다.`
+:isRestrained
+?`${B.S} 표정을 바꾸지 않고 짧게 답했다.`
 :mergePickSlot3('c0_mid',[
 `${B.I} 입술을 다물었다가 천천히 고개를 들었다.`,
 `잠시 시선을 멈춘 ${B.S} 반걸음 앞으로 다가섰다.`,
@@ -8779,8 +8980,12 @@ paras.push(buildDialogueBlock(midReact));
 const closeSents=povOmniBeat?[beatMove,povOmniBeat]:[beatMove];
 paras.push(polishParagraphOrder3(closeSents,tracker).join(' '));
 }else if(arch==='dialogue_in_medias_res'){
-const reactAction=isConcise
+const reactAction=isUltraShort
+?`${B.I} 숨을 멎었다.`
+:isConcise
 ?`${B.I} 짧게 숨을 골랐다.`
+:isRestrained
+?`${B.S} 시선만 들어 낮게 응수했다.`
 :mergePickSlot3('d_react',[
 `${B.S} 곧바로 답하지 않고 손가락으로 ${item} 가장자리를 꾹 눌렀다.`,
 `${B.I} 시선을 떨구었다가 다시 들며 숨을 깊게 들이마셨다.`,
@@ -8789,7 +8994,15 @@ const reactAction=isConcise
 `굳은 어깨를 세운 ${B.I} 탁자 위 ${secObj} 손바닥으로 덮었다.`,
 `${placeCore} 벽면의 그림자가 흔들리는 사이 ${B.S} 차분하게 시선을 받아넘겼다.`
 ],rng,usedKeys,usedSents,tracker);
-const bridgeAction=mergePickSlot3('d_bridge',[
+const bridgeAction=mergePickSlot3('d_bridge',isSensoryCraft?[
+`${povObserverPrefix}차가운 ${item} 겉면을 손바닥으로 밀어 놓자 묵직한 마찰음이 탁자 위에 번졌다.`,
+`${povObserverPrefix}${gp.lightProp} 아래서 ${A.S} 젖은 잉크 냄새가 남은 숫자 두 줄을 손끝으로 짚었다.`,
+`${cuePhrase} 서늘한 공기 사이로 ${B.P} 눈동자가 작게 흔들렸다.`
+]:isDeadlinePress?[
+`${povObserverPrefix}${A.S} 시계 분침을 가리키며 ${timeStem} 전까지 남은 여유가 없음을 짚었다.`,
+`${povObserverPrefix}촉박한 초침 소리를 등진 채 ${A.I} ${itemObj} 한 뼘 앞으로 밀어 놓았다.`,
+`${A.I} ${timeStem} 마감선을 손가락으로 그어 보이며 ${obstTag} 흔적을 드러냈다.`
+]:[
 `${povObserverPrefix}${A.I} ${factKw?factKw+' 쪽 ':''}${itemObj} 한 뼘 앞으로 밀어 놓았다.`,
 `${povObserverPrefix}주머니에서 접힌 메모를 꺼낸 ${A.S} 숫자 두 줄을 손끝으로 가리켰다.`,
 `${cuePhrase} ${gp.lightProp} 아래에서 ${B.P} 눈동자가 미세하게 흔들렸다.`,
@@ -8797,7 +9010,11 @@ const bridgeAction=mergePickSlot3('d_bridge',[
 `${genreAmb}. ${A.S} ${timeStem} 시한을 손가락으로 짚어 보였다.`,
 `${A.I} ${obstTag} 흔적이 남은 모서리를 조심스레 들추었다.`
 ],rng,usedKeys,usedSents,tracker);
-const landLine=mergePickSlot3('d_land',[
+const landLine=mergePickSlot3('d_land',isUltraShort?[
+`${B.S} 비켜섰다. ${secItem} 쪽으로 손을 뻗었다.`,
+`${A.S} 안쪽으로 걸었다. 대조가 시작됐다.`,
+`${B.I} ${gp.fixture} 손잡이를 당겼다.`
+]:[
 `결국 ${B.S} 막아섰던 어깨를 비키며 ${secItem} 쪽으로 손을 뻗었다.`,
 `말끝이 떨어지자마자 ${A.S} ${placeCore} 안쪽 점검 지점으로 성큼 다가섰다.`,
 `그 대답 덕분에 멈춰 있던 ${item} 대조가 다시 속도를 얻었다.`,
@@ -8809,10 +9026,26 @@ paras.push(buildDialogueBlock(reactAction));
 const tailSents=isConcise?[landLine]:(povOmniBeat?[bridgeAction,povOmniBeat,landLine]:[bridgeAction,landLine]);
 paras.push(polishParagraphOrder3(tailSents,tracker).join(' '));
 }else if(arch==='kinetic_clue_trace'){
-const s1=mergePickSlot3('k_s1',isConcise?[
+const s1=mergePickSlot3('k_s1',isUltraShort?[
+`${povObserverPrefix}${A.I} 들어섰다. ${placeCore} 안이 비었다.`,
+`발소리가 멎었다. ${toolObj} 켰다.`,
+`${A.S} 문턱을 넘었다. 공기가 차가웠다.`
+]:isConcise?[
 `${povObserverPrefix}${A.I} ${placeDir} 들어섰다.`,
 `급한 발소리가 ${placeCore}에 울렸다.`,
 `${toolObj} 비추며 ${A.S} 문턱을 넘었다.`
+]:isSensoryCraft?[
+`${povObserverPrefix}${A.I} 차가운 ${gp.fixture} 손잡이를 돌리자 눅눅한 흙내음과 서늘한 바람이 ${placeDir} 밀려들었다.`,
+`${gp.toolProp} 불빛이 먼지 낀 ${placeCore} 바닥을 가르는 순간 귓가에 낮게 긁히는 진동이 전해졌다.`,
+`${cuePhrase} ${placeCore} 어귀에 서자 발바닥을 타고 올라오는 냉기와 옅은 기름 냄새가 선명하게 느껴졌다.`
+]:isDeadlinePress?[
+`${povObserverPrefix}${timeStem}까지 남은 시간을 재며 ${A.I} ${gp.fixture} 손잡이를 거세게 돌려 ${placeDir} 들어섰다.`,
+`초침을 쫓는 급한 발소리가 ${placeCore} 통로 벽면에 짧게 메아리쳤다.`,
+`${timeStem} 마감선 전에 끝내려 ${A.S} 숨을 몰아쉬며 ${placeCore} 문턱을 넘어섰다.`
+]:isRestrained?[
+`${povObserverPrefix}${A.I} 조용히 ${gp.fixture} 손잡이를 돌려 ${placeDir} 들어섰다.`,
+`${placeCore} 통로에 발소리가 한 번 울렸다가 멎었다.`,
+`${A.S} ${placeCore} 문턱에 서서 안쪽을 훑었다.`
 ]:[
 `${povObserverPrefix}${A.I} ${gp.fixture} 손잡이를 돌려 ${placeDir} 들어섰다.`,
 `급한 발소리가 ${placeCore} 통로에 울렸다.`,
@@ -8843,18 +9076,26 @@ const s3=mergePickSlot3('k_s3',[
 `정작 있어야 할 확인 표시가 감쪽같이 빠져 있었다.`,
 `확인해 보니 예상과 달리 방향이 정반대로 기록돼 있었다.`
 ],rng,usedKeys,usedSents,tracker);
-const s4=mergePickSlot3('k_s4',[
+const s4=mergePickSlot3('k_s4',isUltraShort?[
+`${A.I} ${secObj} 꺼냈다. 번호를 맞췄다.`,
+`${B.I} 문턱에 섰다. ${itemObj} 노려봤다.`,
+`${A.S} 돌아섰다. ${B.I} 선 쪽으로 걸었다.`
+]:[
 `망설임 없이 ${A.I} ${secObj} 꺼내 ${item} 번호와 나란히 맞춰 보았다.`,
 `문턱에 나타난 ${B.I} ${A.P} 손에 들린 ${itemObj} 날카롭게 바라보았다.`,
 `고개를 든 ${A.S} 곧장 어긋난 단서 세 가지를 머릿속에 정리했다.`,
 `뒤늦게 다가온 ${B.S} ${A.P} 어깨너머로 ${factObj} 확인하고 숨을 삼켰다.`,
 `발길을 돌린 ${A.I} 확인한 증거를 쥔 채 ${B.I} 서 있는 쪽으로 걸음을 재촉했다.`
 ],rng,usedKeys,usedSents,tracker);
-const kSents=isConcise?[s1,s3,s4]:(povOmniBeat?[s1,s2,s3,s4,povOmniBeat]:[s1,s2,s3,s4]);
+const kSents=isUltraShort?[s1,s3,s4]:isConcise?[s1,s3,s4]:(povOmniBeat?[s1,s2,s3,s4,povOmniBeat]:[s1,s2,s3,s4]);
 paras.push(polishParagraphOrder3(kSents,tracker).join(' '));
 if(useDialogue&&partnerName!==step.actor){
-const react=isConcise
+const react=isUltraShort
+?`${B.S} 다가왔다.`
+:isConcise
 ?`${B.S} 한 걸음 다가왔다.`
+:isRestrained
+?`${B.I} 말없이 ${toolObj} 내려놓았다.`
 :mergePickSlot3('k_react',[
 `${B.S} 눈썹을 찌푸린 채 한 걸음 좁혀 왔다.`,
 `고개를 든 ${A.I} ${B.W} 정면으로 시선을 맞췄다.`,
@@ -8864,10 +9105,18 @@ const react=isConcise
 paras.push(buildDialogueBlock(react));
 }
 }else if(arch==='costly_dilemma_turn'){
-const pressureLine=mergePickSlot3('w_press',isTense?[
+const pressureLine=mergePickSlot3('w_press',isDeadlinePress?[
+`${timeStem}까지 남은 분침이 눈에 띄게 줄어들며 ${gp.stakeTerm} 마감선이 코앞에 닥쳤다.`,
+`초침이 한 번 넘길 때마다 ${obstSubj} 문턱 너머로 바짝 밀고 들어왔다.`,
+`${timeStem} 전에 매듭짓지 못하면 ${itemObj} 건질 마지막 시간마저 닫힐 판이었다.`
+]:isTense?[
 `${timeStem}까지 남은 시간이 초 단위로 줄어들고 있었다. ${gp.stakeTerm} 경고가 목전까지 닥쳤다.`,
 `맥박이 귀청을 울리는 가운데 ${obstSubj} 코앞까지 다가왔다.`,
 `지금 망설이면 ${gp.stakeTerm} 사태를 막을 마지막 기회마저 날아갈 판이었다.`
+]:isUltraShort?[
+`${timeSubj} 가까웠다. 여유가 없었다.`,
+`${obstSubj} 밀려왔다. 공기가 굳었다.`,
+`지체할 틈이 없었다.`
 ]:[
 `${timeStem}까지 남은 여유가 빠르게 줄어들고 있었다.`,
 `${obstTag} 여파가 ${placeCore} 안쪽까지 번지며 공기가 팽팽하게 굳었다.`,
@@ -8883,8 +9132,12 @@ const turnLine=mergePickSlot3('w_turn',[
 `하지만 ${B.I} 팔을 뻗어 ${A.P} 앞을 가로막으며 물러서라고 경고했다.`,
 `오히려 ${secItem}에 적힌 단서가 두 사람의 예상을 완전히 뒤집어 놓았다.`
 ],rng,usedKeys,usedSents,tracker);
-const allowInnerHere=!outer&&!isConcise&&!isCalm&&(pm==='3p_omni'||pm==='1p_omni'||step.actor===lead);
-const riskChoice=mergePickSlot3('w_choice',!allowInnerHere?[
+const allowInnerHere=!outer&&!isConcise&&!isCalm&&!isRestrained&&(pm==='3p_omni'||pm==='1p_omni'||step.actor===lead);
+const riskChoice=mergePickSlot3('w_choice',isUltraShort?[
+`${povObserverPrefix}${A.I} ${itemObj} 집었다.`,
+`${povObserverPrefix}${A.S} ${gp.fixture} 걸쇠를 잡았다.`,
+`${povObserverPrefix}${A.I} 정면으로 걸었다.`
+]:!allowInnerHere?[
 `${povObserverPrefix}잠시 숨을 멈춘 ${A.I} 물러서는 대신 ${itemObj} 직접 집어 들었다.`,
 `${povObserverPrefix}굳은 얼굴로 ${A.S} 잠긴 ${gp.fixture} 걸쇠에 손을 올렸다.`,
 `${povObserverPrefix}망설임을 털어 낸 ${A.I} 안전한 대기 대신 정면으로 발을 내디뎠다.`
@@ -8897,8 +9150,12 @@ const riskChoice=mergePickSlot3('w_choice',!allowInnerHere?[
 const wSents=isConcise?[pressureLine,riskChoice]:[pressureLine,turnLine,riskChoice];
 paras.push(polishParagraphOrder3(wSents,tracker).join(' '));
 if(useDialogue&&partnerName!==step.actor){
-const beat=isConcise
+const beat=isUltraShort
+?`${B.S} 끄덕였다.`
+:isConcise
 ?`${B.S} 고개를 끄덕였다.`
+:isRestrained
+?`${B.I} 잠자코 서랍을 열었다.`
 :mergePickSlot3('w_beat',[
 `${B.P} 표정이 굳더니 손끝이 미세하게 떨렸다.`,
 `짧게 한숨을 내쉰 ${B.I} 닫혀 있던 서랍을 열었다.`,
@@ -8907,7 +9164,11 @@ const beat=isConcise
 ],rng,usedKeys,usedSents,tracker);
 paras.push(buildDialogueBlock(beat));
 }
-const alterLine=mergePickSlot3('w_alter',[
+const alterLine=mergePickSlot3('w_alter',isUltraShort?[
+`${B.S} ${altPlace} 열쇠를 건넸다.`,
+`막힌 ${item} 절차가 움직였다.`,
+`닫혔던 ${gp.fixture} 통로가 열렸다.`
+]:[
 `결국 ${B.S} 보류하던 태도를 접고 ${A.D} ${altPlace} 열쇠를 건넸다.`,
 `그 결단 덕분에 가로막혀 있던 ${item} 절차가 마침내 움직였다.`,
 `방금 내린 선택으로 두 사람의 대치가 공동 대응으로 방향을 틀었다.`,
@@ -8916,9 +9177,22 @@ const alterLine=mergePickSlot3('w_alter',[
 const alterSents=povOmniBeat?[alterLine,povOmniBeat]:[alterLine];
 paras.push(polishParagraphOrder3(alterSents,tracker).join(' '));
 }else if(arch==='tactical_negotiation'){
-const opening=mergePickSlot3('n_open',isHumorous?[
+const opening=mergePickSlot3('n_open',isUltraShort?[
+`${povObserverPrefix}탁자 앞에 마주 섰다.`,
+`${A.I} ${secObj} 탁자에 놓았다.`,
+`${A.S} ${timeStem} 시한을 짚었다.`
+]:isDeadlinePress?[
+`${povObserverPrefix}${timeStem}까지 남은 분침을 짚으며 ${A.I} ${secObj} 탁자 가운데 밀어 놓았다.`,
+`${placeCore} 시계 바늘이 넘어가는 소리 사이로 두 사람의 협상이 촉박하게 시작됐다.`
+]:isSensoryCraft?[
+`${povObserverPrefix}서늘한 ${placeCore} 탁자 위로 ${gp.lightProp} 불빛과 종이 내음이 겹쳐 앉았다.`,
+`${cuePhrase} 공기 속에서 ${A.S} 차가운 ${secItem} 가장자리에 손바닥을 얹었다.`
+]:isHumorous?[
 `${povObserverPrefix}${placeCore} 탁자 하나를 사이에 두고 두 사람이 마주 앉자 묘하게 어색한 신경전이 시작됐다.`,
 `${genreAmb}. ${A.I} 헛기침을 한 번 뱉고 ${secObj} 탁자 가운데 밀어 놓았다.`
+]:isRestrained?[
+`${povObserverPrefix}${placeCore} 탁자 앞에 두 사람이 마주 섰다.`,
+`${A.S} 말없이 ${secObj} 탁자 가운데 놓았다.`
 ]:[
 `${povObserverPrefix}${placeCore} 탁자 하나를 사이에 두고 두 사람의 거리가 좁혀졌다.`,
 `${povObserverPrefix}${cuePhrase} ${place}에서 ${A.I} ${B.D} 시선을 고정했다.`,
@@ -8926,15 +9200,23 @@ const opening=mergePickSlot3('n_open',isHumorous?[
 `${placeCore} ${gp.lightProp} 아래 펼쳐진 ${secItem} 옆에 두 손이 나란히 놓였다.`,
 `발걸음을 멈춘 ${A.S} ${timeStem} 시한을 짚으며 조용히 입을 열었다.`
 ],rng,usedKeys,usedSents,tracker);
-const midBeat=isConcise
+const midBeat=isUltraShort
+?`${B.S} 끄덕였다.`
+:isConcise
 ?`${B.S} 고개를 끄덕였다.`
+:isRestrained
+?`${B.I} 잠자코 서명란을 들여다보았다.`
 :mergePickSlot3('n_mid',[
 `잠시 입을 다문 ${B.I} ${timeStem} 시계와 ${secObj} 번갈아 보았다.`,
 `차가운 정적이 흐른 뒤 ${B.S} 고개를 살짝 끄덕였다.`,
 `${B.I} 손등으로 이마의 땀을 훔치고 서명란을 들여다보았다.`,
 `탁자 끝을 두 번 두드린 ${B.S} 나지막이 조건을 받아들였다.`
 ],rng,usedKeys,usedSents,tracker);
-const handoff=mergePickSlot3('n_hand',step.kind==='conditional_transfer'?[
+const handoff=mergePickSlot3('n_hand',isUltraShort?[
+`${A.I} ${B.D} ${itemObj} 건넸다.`,
+`두 사람이 ${factObj} 맞췄다.`,
+`${A.I} 메모를 탁자에 밀었다.`
+]:step.kind==='conditional_transfer'?[
 `인수 시각을 또렷하게 적은 ${A.I} ${B.D} ${itemObj} 직접 건넸다.`,
 `서명을 마친 ${A.S} 두 손으로 ${itemObj} 받쳐 ${B.D} 넘겨주었다.`
 ]:step.kind==='cooperate_split'?[
@@ -8958,13 +9240,20 @@ paras.push(buildDialogueBlock(midBeat));
 const nEnd=isConcise?[handoff]:(povOmniBeat?[handoff,povOmniBeat,follow]:[handoff,follow]);
 paras.push(polishParagraphOrder3(nEnd,tracker).join(' '));
 }else if(arch==='climax_breakthrough'){
-const peak1=mergePickSlot3('x_p1',[
+const peak1=mergePickSlot3('x_p1',isDeadlinePress?[
+`${timeStem} 마감까지 단 몇 분뿐이었다.`,
+`초침이 마지막 칸으로 다가섰다.`,
+`더는 시간을 끌 틈이 없었다.`
+]:[
 `더는 물러설 틈이 없었다.`,
 `${timeSubj} 코앞으로 다가왔다.`,
 `마지막 기회였다.`,
 `남은 시간은 단 몇 분뿐이었다.`
 ],rng,usedKeys,usedSents,tracker);
-const peak2=mergePickSlot3('x_p2',isDocItem?[
+const peak2=mergePickSlot3('x_p2',isUltraShort?[
+`${povObserverPrefix}${A.I} ${itemObj} 맞췄다. 오차가 드러났다.`,
+`${povObserverPrefix}${A.S} ${gp.fixture} 걸쇠를 돌렸다.`
+]:isDocItem?[
 `${povObserverPrefix}확보한 ${itemObj} ${secItem} 위에 겹쳐 놓은 ${A.I} 어긋난 기록 세 줄을 단숨에 짚어 냈다.`,
 `${povObserverPrefix}숨을 참은 ${A.S} ${item}의 숨겨진 흔적과 현장 단서를 끝까지 맞춰 결정적 오차를 찾아냈다.`
 ]:[
@@ -8978,7 +9267,13 @@ const flip=mergePickSlot3('x_flip',isDocItem?[
 `둔탁한 울림과 함께 꺼졌던 ${gp.lightProp}에 다시 맑은 불빛이 켜졌다.`,
 `잠시 멈췄던 흐름이 부드럽게 살아나며 ${place}의 어둠을 밀어냈다.`
 ],rng,usedKeys,usedSents,tracker);
-const partnerReact=mergePickSlot3('x_react',[
+const partnerReact=mergePickSlot3('x_react',isUltraShort?[
+`${B.I} 숨을 놓았다.`,
+`${B.S} 고개를 끄덕였다.`
+]:isRestrained?[
+`${B.I} 말없이 ${A.P} 어깨를 한 번 두드렸다.`,
+`결과를 본 ${B.S} 짧게 고개를 끄덕였다.`
+]:[
 `옆에서 지켜보던 ${B.I} 안도의 숨을 내쉬며 ${A.P} 어깨를 짧게 두드렸다.`,
 `눈앞의 결과를 확인한 ${B.S} 굳었던 얼굴을 풀고 환하게 웃었다.`,
 `가슴을 쓸어내린 ${B.I} 두 손으로 ${A.P} 팔을 잡으며 고개를 끄덕였다.`
@@ -8990,7 +9285,10 @@ paras.push(buildDialogueBlock(partnerReact));
 paras.push(polishParagraphOrder3([partnerReact],tracker).join(' '));
 }
 }else{
-const reversedLine=mergePickSlot3('e_rev',isDocItem?[
+const reversedLine=mergePickSlot3('e_rev',isUltraShort?[
+`${motifPlace} ${fixtureSubj} 열렸다. ${motifItem} 위로 빛이 들었다.`,
+`${motifPlace} ${lightSubj} 켜졌다. 공기가 풀렸다.`
+]:isDocItem?[
 `굳게 닫혔던 ${motifPlace} ${fixtureSubj} 활짝 열렸다. 제자리를 찾아 돌아온 ${motifItem} 위로 맑은 빛이 내려앉았다.`,
 `잠겨 있던 ${motifPlace} 기록 자리가 열렸다. 마침내 되찾은 ${motifItem}의 결 위로 따뜻한 아침빛이 번졌다.`
 ]:[
@@ -9007,8 +9305,12 @@ const endingTail=ending==='열린 결말'
 :`길게 숨을 내쉰 ${A.S} ${B.W} 시선을 맞추며 환하게 웃었다. 한 차례 거친 소란을 건너온 ${motifPlace}에는 ${motifTail}다음 날을 맞는 고요한 여운과 바람이 천천히 불어왔다.`;
 paras.push(polishParagraphOrder3([povObserverPrefix+reversedLine],tracker).join(' '));
 if(useDialogue&&partnerName!==step.actor){
-const softBeat=isConcise
+const softBeat=isUltraShort
+?`${B.S} 웃었다.`
+:isConcise
 ?`${B.S} 미소 지었다.`
+:isRestrained
+?`${B.I} ${toolObj} 끄고 고개를 끄덕였다.`
 :mergePickSlot3('e_beat',[
 `${B.I} ${motifItem} 옆에 놓인 ${toolObj} 끄며 나지막이 고개를 끄덕였다.`,
 `수첩을 덮은 ${B.S} 창밖으로 밝아 오는 하늘을 향해 미소 지었다.`
@@ -9093,8 +9395,8 @@ const baseStageDirectors=Array.from({length:5},(_,stg)=>computeWeightedStageDire
 const motifAnchor={item:world.items[0]||'단서',place:world.places[0]||'현장'};
 const isLargeTarget=minAcceptTarget>16000;
 const beamSeeds=o.continuous===false||isLargeTarget?[o.seed]:derivedSeeds3(o.seed).slice(0,2);
-const isDlgStyle=o.styles.includes('대화 중심');
-const isTenseStyle=o.styles.includes('긴장감 있게');
+const isDlgStyle=o.styles.includes('대화 중심')||o.styles.includes('대화 구도 우선');
+const isTenseStyle=o.styles.includes('긴장감 있게')||o.styles.includes('시한 압박');
 const isHumStyle=o.styles.includes('유머러스한');
 function chooseStageArchitectures(stage,stepKind,sceneIdx){
 if(stage===0&&sceneIdx===0)return ['calm_sensory_anomaly'];
@@ -9574,6 +9876,11 @@ function cover(b){return `<span class="cover"><img alt="" src="${b.image||pictur
 function bookLink(b,id,meta){return `<button class="book" data-cmd="${id}">${cover(b)}<span class="grow"><b class="cut">${esc(b.title||'제목 없는 작품')}</b><span class="meta cut">${meta}</span></span></button>`}
 function sideRow(cmd,k,text,n,active){return `<button class="navbtn ${active?'active':''}" data-cmd="${cmd}">${icon(k,19)}${text}${n?'<span class="n">'+n+'</span>':''}</button>`}
 function liveBooks(){return state.books.filter(b=>!b.trash).sort((a,b)=>b.updated-a.updated)}
+function infoUrl3(hash=''){
+const base=/\/dist\/[^/]*$/.test(location.pathname)?'../information.html':'./information.html';
+return hash?`${base}#${hash}`:base
+}
+const helpBtnHtml=()=>`<a class="helpbtn" href="${infoUrl3()}" target="_blank" rel="noopener" aria-label="도움말" title="도움말 (쉬운말 시작 가이드 · 제품 설명서 · 개발자 논고)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="17" r=".7" fill="currentColor" stroke="none"/></svg></a>`;
 function side(){
 const books=liveBooks(),editing=mode==='edit',b=current;
 const sum=typeof activeSuiteSummary3==='function'?activeSuiteSummary3():null;
@@ -9583,13 +9890,13 @@ const links=editing?`<div class="bookHead">${cover(b)}<div class="grow"><b class
 `<button class="primary" id="newBtn" data-cmd="new">${icon('plus',20)} 새 작품</button>
 <nav>${p3Nav}${sideRow('shelf','books','내 서재',books.length,mode==='shelf'&&tab==='all')}${sideRow('favorites','star','즐겨찾기',null,mode==='shelf'&&tab==='fav')}</nav>
 <div id="slist"><h3>최근 작품</h3>${books.length?books.slice(0,4).map(b=>bookLink(b,'open:'+b.id,esc(b.genre)+' · '+b.chapters.length+'장')).join(''):'<p class="meta" style="padding:4px 8px">시놉시스 집필이나 직접 쓰기로 첫 작품을 만들어 보세요.</p>'}</div>`;
-$('side').innerHTML=`<div class="brand"><button data-cmd="p3:write" class="wordmark" aria-label="Posty 홈">${logo}</button><span class="mobile">${ib('closeSide','close','메뉴 닫기')}</span></div>${links}<div class="sidefoot">${sideRow('guide','info','사용 가이드')}${sideRow('settings','cog','환경 설정')}<div class="flex local">${icon('lock',15)}이 기기에서만 저장</div></div>`
+$('side').innerHTML=`<div class="brand"><button data-cmd="p3:write" class="wordmark" aria-label="Posty 홈">${logo}</button><span class="mobile">${ib('closeSide','close','메뉴 닫기')}</span></div>${links}<div class="sidefoot">${sideRow('guide','info','도움말 · 설명서')}${sideRow('settings','cog','환경 설정')}<div class="flex local">${icon('lock',15)}이 기기에서만 저장</div></div>`
 }
 function top(){
 const edit=mode==='edit',black=document.documentElement.classList.contains('dark');
 const modeTitle=mode==='posty3'?'집필실':mode==='events3'?'사건 구상':mode==='train3'?'추가 학습':'내 서재';
 $('top').innerHTML=`<div class="flex crumb">${ib('sidebar','panel','사이드바 열기 및 닫기')}<i class="sep"></i><span class="notSm">Posty 3</span><span class="notSm" style="opacity:.55">${icon('right',14)}</span>${edit?`<button class="cut topTitle" data-cmd="rename"><strong class="cut">${esc(current.title||'제목 없는 작품')}</strong>${icon('edit',15)}</button>`:'<strong>'+modeTitle+'</strong>'}</div>
-<div class="end"><div class="flex" id="save" role="status"></div><i class="sep"></i>${edit?ib('star','star','즐겨찾기',`aria-pressed="${!!current.fav}"`,current.fav)+`<button class="outline normal" data-cmd="review" aria-label="독자 평가서 열기">평가서</button><button class="primary normal" data-cmd="export">내보내기 ${icon('down',15)}</button>`:ib('theme',black?'sun':'moon',black?'밝은 모드':'어두운 모드')}</div>`;status()
+<div class="end"><div class="flex" id="save" role="status"></div><i class="sep"></i>${edit?ib('star','star','즐겨찾기',`aria-pressed="${!!current.fav}"`,current.fav)+`<button class="outline normal" data-cmd="review" aria-label="독자 평가서 열기">평가서</button><button class="primary normal" data-cmd="export">내보내기 ${icon('down',15)}</button>`+helpBtnHtml():helpBtnHtml()+ib('theme',black?'sun':'moon',black?'밝은 모드':'어두운 모드')}</div>`;status()
 }
 function start(modeNew){
 flush();$screen.oninput=$screen.onchange=null;mode=modeNew;current=null;body.classList.remove('edit','focus','showSide');theme();hideMenu();window.scrollTo(0,0)
@@ -9843,14 +10150,17 @@ openNew(b)
 }catch{toast('원고를 읽지 못했습니다. TXT, Markdown 또는 Posty JSON인지 확인해 주세요.')}
 };
 function guide(){
-modal('사용 가이드',`<p class="meta">Posty v3.0.12</p><h3>시놉시스 140자~20만자 · 세 모델 통합 및 비교 · 사건 구상</h3><p>Posty 3 집필실에서는 <b>140자~20만자(200,000자)</b> 시놉시스를 직접 작성하거나 TXT·Markdown·Posty JSON 파일 끌어놓기·불러오기·이어 붙이기·내 서재 가져오기로 입력할 수 있습니다. 세 모델 통합 창작(상호 보완 머지), Transformer, 내장 세계 상태, 가중치 분기 선택 및 비교 초안을 생성한 뒤 나란히 보기 또는 넓게 읽기로 비교하고, 8인 독자 평가서로 점검하거나 한 편을 새 원고로 열어 퇴고하세요.</p>
-<h3>분량과 배율</h3><p>기본은 <b>6장 · 3,000자 · 1배</b>입니다. 1장부터 36장, 단편 한 권(120,000자)에 1~384배(연구 모드 최대 1,536배)를 적용합니다. 2⅓배와 2⅔배는 비활성입니다.</p>
-<h3>세 모델과 추가 학습</h3><p>① 내장 모델은 세계 상태 시뮬레이션과 5단계 문체·사건 전환 통계로 장면을 자율 전개하고, ② 가중치 모델은 작품별 910분포와 20자 반복 감점으로 후보 분기 중 최고점 한 편을 고르며, ③ Posty Transformer(664,705 매개변수 · 160문맥 RoPE · 어휘 8,192개)는 시놉시스 5단계 핵심 단서와 문맥 복사를 혼합해 다음 토큰을 직접 예측합니다. <b>추가 학습</b> 화면에서 기본 40편(가중치 170)과 순차 528편 현황을 확인하고, 소장 도서(+1.0)·개인 원고(+10.0) 파일(.txt·.md·.epub·.html·.posty.json) 또는 다음 순번 원고를 세 모델에 동시에 반영할 수 있습니다.</p>
-<h3>독자 평가서와 백업</h3><p>집필 결과 카드나 편집 화면에서 평가서를 누르면 8가지 독자 관점으로 분석합니다. 내 서재에서 여러 편을 함께 비교하거나 TXT, Markdown, DOCX, Posty JSON 백업 파일을 관리할 수 있습니다.</p>
-<div class="row"><button class="outline normal" data-cmd="import">원고 가져오기</button><button class="outline normal" data-cmd="blank">빈 원고 열기</button></div><p class="meta">Ctrl 또는 ⌘ + Enter로 집필 · Ctrl 또는 ⌘ + S로 저장 · Ctrl 또는 ⌘ + H로 찾아 바꾸기 · Esc로 집중 모드 종료</p>`)
+modal('사용 가이드',`<p class="meta">Posty v3.0.13 · 3종 오프라인 도움말 문서 (쉬운말 시작 가이드 · 제품 설명서 · 개발자 논고)</p>
+<div class="guideCards">
+<a class="guideCard" href="${infoUrl3('easy')}" target="_blank" rel="noopener"><b>쉬운말 시작 가이드 <span>↗</span></b><span>처음 쓰는 분을 위한 4단계 안내, 세 작가·연출가 비유, 상황별 설정 처방전</span></a>
+<a class="guideCard" href="${infoUrl3('manual')}" target="_blank" rel="noopener"><b>제품 설명서 <span>↗</span></b><span>6가지 집필 모드, 15장르·13문체·7시점·3맺음, 배율·사건 구상·추가 학습 전체 명세</span></a>
+<a class="guideCard" href="${infoUrl3('treatise')}" target="_blank" rel="noopener"><b>개발자 논고 <span>↗</span></b><span>철학·대수·논리·해석·물리·알고리즘·언어학·문학·사학 총망라 + 전 버전 아키텍처 탐색기</span></a>
+</div>
+<h3>한눈에 요약</h3><p>Posty 3 집필실에서는 <b>140자~20만자(200,000자)</b> 시놉시스를 직접 작성하거나 TXT·Markdown·Posty JSON 파일로 입력해, <b>★ 세 모델 통합 창작(상호 보완 머지)</b>과 개별 3모델(내장·가중치·664,705 Transformer)을 바로 비교할 수 있습니다. <b>15종 장르 · 13종 문체 · 7종 시점 · 3종 맺음</b>이 네 엔진 모두에 반영되며, <b>추가 학습</b>에서 기본 40편(가중치 170)과 순차 528편 현황을 확인하고 새 도서(+1.0)·원고(+10.0)를 세 모델에 동시에 반영할 수 있습니다.</p>
+<div class="row"><button class="outline normal" data-cmd="import">원고 가져오기</button><button class="outline normal" data-cmd="blank">빈 원고 열기</button></div><p class="meta">Ctrl 또는 ⌘ + Enter로 집필 · Ctrl 또는 ⌘ + S로 저장 · Ctrl 또는 ⌘ + H로 찾아 바꾸기 · Esc로 집중 모드 종료</p>`,null,'',true)
 }
 function settingsPanel(){
-modal('환경 설정',field('theme','화면 모드',`<select id="theme">${options([['light','밝게'],['dark','어둡게'],['system','기기와 동일하게']],state.theme)}</select>`)+field('spacing','편집기 줄 간격',`<select id="spacing">${options([[1.6,'좁게'],[1.8,'보통'],[2,'넓게'],[2.3,'아주 넓게']],state.spacing)}</select>`)+`<p class="meta">Posty v3.0.12 · 인터넷 연결 없이 이 기기에서 실행됩니다. 자동 저장은 현재 브라우저의 저장 공간을 사용합니다.</p>`,()=>{
+modal('환경 설정',field('theme','화면 모드',`<select id="theme">${options([['light','밝게'],['dark','어둡게'],['system','기기와 동일하게']],state.theme)}</select>`)+field('spacing','편집기 줄 간격',`<select id="spacing">${options([[1.6,'좁게'],[1.8,'보통'],[2,'넓게'],[2.3,'아주 넓게']],state.spacing)}</select>`)+`<p class="meta">Posty v3.0.13 · 인터넷 연결 없이 이 기기에서 실행됩니다. 자동 저장은 현재 브라우저의 저장 공간을 사용합니다.</p>`,()=>{
 state.theme=$('theme').value;state.spacing=+$('spacing').value;save();theme();top();applyFont()
 },'적용')
 }
@@ -10190,7 +10500,7 @@ const tabs=[
 ];
 return `<nav class="p3NavStrip" aria-label="Posty 3 작업 방식">
 <div class="p3NavBtns">${tabs.map(([cmd,ic,label,on])=>`<button type="button" class="p3NavBtn ${on?'active':''}" data-cmd="${cmd}" aria-current="${on?'page':'false'}">${icon(ic,16)}<span>${label}</span></button>`).join('')}</div>
-<span class="meta p3NavMeta" id="p3TrainBadge">${p3TrainBadgeLabel(sum)}</span>
+<div class="flex" style="gap:8px;flex-wrap:wrap"><span class="meta p3NavMeta" id="p3TrainBadge">${p3TrainBadgeLabel(sum)}</span><a class="p3HelpLink" href="${typeof infoUrl3==='function'?infoUrl3('manual'):'./information.html#manual'}" target="_blank" rel="noopener" title="Posty 3 도움말 (쉬운말 시작 가이드 · 제품 설명서 · 개발자 논고)">도움말 ↗</a></div>
 </nav>`
 }
 function posty3PlotRule(modelKey){
@@ -10713,8 +11023,8 @@ ${renderMultiplierTicks3(d)}
 <div class="chips">${genreList.map(v=>`<label class="chip"><input type="checkbox" data-p3genre="1" value="${esc(v)}" ${(d.genres||[]).includes(v)?'checked':''}><span>${esc(v)}</span></label>`).join('')}</div>
 </div>
 <div class="checkgroup">
-<div class="flabel">문체 <span class="meta">통합·내장·가중치·Transformer 전개에 모두 반영합니다.</span></div>
-<div class="chips">${styleList.map(v=>`<label class="chip"><input type="checkbox" data-p3style="1" value="${esc(v)}" ${(d.styles||[]).includes(v)?'checked':''}><span>${esc(v)}</span></label>`).join('')}</div>
+<div class="flabel">문체 <span class="meta">13종(기본 6종 + 세부 기법 7종) · 통합·내장·가중치·Transformer 전개에 모두 반영합니다.</span></div>
+<div class="chips">${styleList.map(v=>`<label class="chip" title="${esc((typeof POSTY3_STYLE_TIPS==='object'&&POSTY3_STYLE_TIPS[v])||v)}"><input type="checkbox" data-p3style="1" value="${esc(v)}" ${(d.styles||[]).includes(v)?'checked':''}><span>${esc(v)}</span></label>`).join('')}</div>
 </div>
 <div class="fieldgrid" id="p3Details" ${d.detailsOpen?'':'hidden'}>
 ${field('p3Title','작품 제목',input('p3Title',d.title,'자동으로 짓기',72))}
