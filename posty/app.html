@@ -2,11 +2,11 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="posty-version" content="3.0.10">
+<meta name="posty-version" content="3.0.11">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; manifest-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; worker-src 'self' blob:; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'self'">
-<title>Posty v3.0.10 — AI 소설 집필실</title>
+<title>Posty v3.0.11 — AI 소설 집필실</title>
 <!-- Velvitty launch screen -->
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -4001,8 +4001,8 @@ const recentKinds=[];
 const pov=options.pov||'제한된 전지적 작가 시점';
 const lead=leadOpt||world.characters[0]?.name||'주인공';
 const target=expansionTarget3(options.length,options.multiplier,options.research);
-const chapterCount=typeof options.length==='number'?options.length:(options.length==='micro'?5:12);
-const minAcceptTarget=options.length==='micro'?4200:options.length==='ln'?102000:target;
+const chapterCount=typeof options.length==='number'?options.length:12;
+const minAcceptTarget=options.length==='ln'?102000:target;
 const scenes=[];
 let totalChars=0;
 let priorFrom=4;
@@ -4130,8 +4130,7 @@ const POSTY3_LENGTHS=[
 [18,'18장',7000],
 [26,'26장',9800],
 [36,'36장',13500],
-['micro','초단편',5000],
-['ln','단편',120000]
+['ln','단편 한 권',120000]
 ];
 const POSTY3_MULTIPLIER_TICKS=[
 1,2,'2⅓','2⅔',3,4,5,6,8,10,12,16,20,24,32,40,48,64,80,96,128,160,192,256,320,384,512,640,768,1024,1280,1536
@@ -4164,7 +4163,7 @@ lead:''
 }
 }
 function validLengthKey3(v){
-if(v==='micro'||v==='ln')return v;
+if(v==='ln')return v;
 const n=Number(v);
 return POSTY3_LENGTHS.some(r=>r[0]===n)?n:6
 }
@@ -4468,7 +4467,7 @@ if(nPlot<POSTY3_SYNOPSIS_MIN||nPlot>POSTY3_SYNOPSIS_MAX||!/[가-힣]/u.test(clea
 throw Error('내장 모델 집필에는 140자~20만자(200,000자)의 한국어 시놉시스가 필요합니다.');
 const miniTf=miniTfOverride||null;
 const simRes=simulateAutonomousNovel3(clean,o,classicState,miniTf,seed,branchBias);
-const isContinuous=o.multiplier>=2||o.length==='micro'||o.length==='ln';
+const isContinuous=o.multiplier>=2||o.length==='ln';
 let heldReason='';
 if(!simRes.complete){
 heldReason=o.continuous===false
@@ -4830,7 +4829,7 @@ const norm=c.text.normalize('NFC').replace(/\s+/g,'');
 if(!norm||seenNorm.has(norm))continue;
 seenNorm.add(norm);
 const actual=c.actual??chars(c.text);
-const meetsTarget=lengthKey==='micro'?(actual>=4000&&c.complete!==false):lengthKey==='ln'?actual>=100000:actual>=target;
+const meetsTarget=lengthKey==='ln'?actual>=100000:actual>=target;
 valid.push({...c,actual,meetsTarget})
 }
 if(!valid.length)return {selected:null,validCount:0,comparedCount:0,pool:[],heldReason:'유효한 초안 후보가 없어 선택을 보류했습니다.'};
@@ -6803,7 +6802,7 @@ const nPlot=chars(clean);
 if(nPlot<POSTY3_SYNOPSIS_MIN||nPlot>POSTY3_SYNOPSIS_MAX||!/[\p{L}\p{N}]/u.test(clean))
 throw Error('Transformer 집필에는 140자~20만자(200,000자)의 시놉시스가 필요합니다.');
 const target=expansionTarget3(o.length,o.multiplier,o.research);
-const minGoal=o.length==='micro'?4100:o.length==='ln'?101000:target;
+const minGoal=o.length==='ln'?101000:target;
 const rng=seeded(['posty3-tf-v6',seed,model.addedCount].join('|'));
 const plan=prepareTransformerPlotPlan3(clean,o,model.vocab);
 const {ent,povTag,use1p,stageAnchors}=plan;
@@ -7221,11 +7220,11 @@ break
 }
 const fullText=acceptedSegments.join('\n\n').normalize('NFC').trim();
 const actual=chars(fullText);
-const complete=o.length==='micro'?actual>=4000:o.length==='ln'?actual>=100000:actual>=target;
+const complete=o.length==='ln'?actual>=100000:actual>=target;
 if(!complete&&!heldReason){
 heldReason=`목표 ${target.toLocaleString('ko-KR')}자 중 ${actual.toLocaleString('ko-KR')}자 생성`
 }
-const chapterCount=typeof o.length==='number'?o.length:(o.length==='micro'?5:12);
+const chapterCount=typeof o.length==='number'?o.length:12;
 const chapters=[];
 if(acceptedSegments.length){
 if(acceptedSegments.length<=chapterCount){
@@ -8486,8 +8485,8 @@ if(nPlot<POSTY3_SYNOPSIS_MIN||nPlot>POSTY3_SYNOPSIS_MAX||!/[가-힣]/u.test(clea
 throw Error('세 모델 통합 창작에는 140자~20만자(200,000자)의 한국어 시놉시스가 필요합니다.');
 const o=normalize3({...rawOptions,seed:seedOverride??rawOptions.seed??1});
 const target=expansionTarget3(o.length,o.multiplier,o.research);
-const chapterCount=typeof o.length==='number'?o.length:(o.length==='micro'?5:12);
-const minAcceptTarget=o.length==='micro'?4200:o.length==='ln'?102000:target;
+const chapterCount=typeof o.length==='number'?o.length:12;
+const minAcceptTarget=o.length==='ln'?102000:target;
 const pov=o.pov||'제한된 전지적 작가 시점';
 const ending=o.ending||'여운';
 const world=parseEventWorld3(clean,o.seed);
@@ -8986,7 +8985,7 @@ $('top').innerHTML=`<div class="flex crumb">${ib('sidebar','panel','사이드바
 <div class="end"><div class="flex" id="save" role="status"></div><i class="sep"></i>${edit?ib('star','star','즐겨찾기',`aria-pressed="${!!current.fav}"`,current.fav)+`<button class="outline normal" data-cmd="review" aria-label="독자 평가서 열기">평가서</button><button class="primary normal" data-cmd="export">내보내기 ${icon('down',15)}</button>`:ib('theme',black?'sun':'moon',black?'밝은 모드':'어두운 모드')}</div>`;status()
 }
 function start(modeNew){
-flush();mode=modeNew;current=null;body.classList.remove('edit','focus','showSide');theme();hideMenu();window.scrollTo(0,0)
+flush();$screen.oninput=$screen.onchange=null;mode=modeNew;current=null;body.classList.remove('edit','focus','showSide');theme();hideMenu();window.scrollTo(0,0)
 }
 const expansionNum=n=>Number(n).toLocaleString('ko-KR');
 function modal(title,html,submit,accept='확인',wide=false){
@@ -9009,7 +9008,7 @@ function shelf(which='all'){
 start('shelf');tab=which;top();side();document.title='내 서재 — Posty 3';
 $screen.innerHTML=`<div class="heading between"><div><h1>내 서재</h1><p class="meta">이 브라우저에 저장된 작품을 관리합니다.</p></div><div class="flex shelfTools"><button class="outline normal" data-cmd="reviews">원고 평가</button><button class="outline normal" data-cmd="import">${icon('upload',17)}가져오기</button><button class="normal primary" data-cmd="blank">${icon('blank',17)}빈 원고</button></div></div>
 <div class="flex tabbar">${[['all','전체'],['fav','즐겨찾기'],['trash','휴지통']].map(([k,l])=>`<button data-cmd="tab:${k}" class="${tab===k?'chosen':''}">${l}</button>`).join('')}<span class="grow"></span><input type="search" id="search" placeholder="작품 검색" aria-label="작품 검색"></div><div class="library" id="results"></div>`;
-$screen.oninput=null;$('search').oninput=renderResults;renderResults()
+$screen.oninput=$screen.onchange=null;$('search').oninput=renderResults;renderResults()
 }
 function renderResults(){
 const query=$('search').value.trim().toLowerCase(),trash=tab==='trash';
@@ -9068,7 +9067,7 @@ ${typeof posty3StatusBanner==='function'?posty3StatusBanner(current):''}
 <input id="ctitle" aria-label="장 제목" value="${esc(c.name)}" placeholder="장 제목" maxlength="90">
 <div id="body" role="textbox" aria-multiline="true" aria-label="원고 본문" contenteditable="true" spellcheck="false" data-ph="첫 문장을 써 보세요.">${paragraphs(c.lines)}</div></article>
 <div class="between editfoot"><span class="meta" id="statistics"></span><div class="flex"><button class="small outline" data-cmd="chap:${current.index-1}" ${current.index?'':'disabled'}>이전 장</button><button class="small outline" data-cmd="${current.index===current.chapters.length-1?'add':'chap:'+(current.index+1)}">${current.index===current.chapters.length-1?'장 추가':'다음 장'}</button></div></div>`;
-$screen.oninput=null;
+$screen.oninput=$screen.onchange=null;
 const paper=$('body');
 applyFont();stats();
 $('font').onchange=$('size').onchange=()=>{state.size=+$('size').value;state.font=$('font').value;applyFont();save();paper.focus()};
@@ -9237,14 +9236,14 @@ openNew(b)
 }catch{toast('원고를 읽지 못했습니다. TXT, Markdown 또는 Posty JSON인지 확인해 주세요.')}
 };
 function guide(){
-modal('사용 가이드',`<p class="meta">Posty v3.0.10</p><h3>시놉시스 140자~20만자 · 세 모델 비교 · 사건 구상</h3><p>Posty 3 집필실에서는 <b>140자~20만자(200,000자)</b> 시놉시스를 직접 작성하거나 TXT·Markdown·Posty JSON 파일 끌어놓기·불러오기·이어 붙이기·내 서재 가져오기로 입력할 수 있습니다. Transformer, 내장 세계 상태, 가중치 분기 선택, 2모델·3모델 비교 초안을 생성한 뒤 나란히 보기 또는 넓게 읽기로 비교하고, 8인 독자 평가서로 점검하거나 한 편을 새 원고로 열어 퇴고하세요.</p>
-<h3>분량과 배율</h3><p>기본은 <b>6장 · 3,000자 · 1배</b>입니다. 1장부터 36장, 초단편(5,000자), 단편(120,000자)에 1~384배(연구 모드 최대 1,536배)를 적용합니다. 2⅓배와 2⅔배는 비활성입니다.</p>
+modal('사용 가이드',`<p class="meta">Posty v3.0.11</p><h3>시놉시스 140자~20만자 · 세 모델 통합 및 비교 · 사건 구상</h3><p>Posty 3 집필실에서는 <b>140자~20만자(200,000자)</b> 시놉시스를 직접 작성하거나 TXT·Markdown·Posty JSON 파일 끌어놓기·불러오기·이어 붙이기·내 서재 가져오기로 입력할 수 있습니다. 세 모델 통합 창작(상호 보완 머지), Transformer, 내장 세계 상태, 가중치 분기 선택 및 비교 초안을 생성한 뒤 나란히 보기 또는 넓게 읽기로 비교하고, 8인 독자 평가서로 점검하거나 한 편을 새 원고로 열어 퇴고하세요.</p>
+<h3>분량과 배율</h3><p>기본은 <b>6장 · 3,000자 · 1배</b>입니다. 1장부터 36장, 단편 한 권(120,000자)에 1~384배(연구 모드 최대 1,536배)를 적용합니다. 2⅓배와 2⅔배는 비활성입니다.</p>
 <h3>세 모델과 추가 학습</h3><p>① 내장 모델은 세계 상태 시뮬레이션과 5단계 문체·사건 전환 통계로 장면을 자율 전개하고, ② 가중치 모델은 작품별 910분포와 20자 반복 감점으로 후보 분기 중 최고점 한 편을 고르며, ③ Posty Transformer(664,705 매개변수 · 160문맥 RoPE · 어휘 8,192개)는 시놉시스 5단계 핵심 단서와 문맥 복사를 혼합해 다음 토큰을 직접 예측합니다. <b>추가 학습</b> 화면에서 기본 40편(가중치 170)과 순차 528편 현황을 확인하고, 소장 도서(+1.0)·개인 원고(+10.0) 파일(.txt·.md·.epub·.html·.posty.json) 또는 다음 순번 원고를 세 모델에 동시에 반영할 수 있습니다.</p>
 <h3>독자 평가서와 백업</h3><p>집필 결과 카드나 편집 화면에서 평가서를 누르면 8가지 독자 관점으로 분석합니다. 내 서재에서 여러 편을 함께 비교하거나 TXT, Markdown, DOCX, Posty JSON 백업 파일을 관리할 수 있습니다.</p>
 <div class="row"><button class="outline normal" data-cmd="import">원고 가져오기</button><button class="outline normal" data-cmd="blank">빈 원고 열기</button></div><p class="meta">Ctrl 또는 ⌘ + Enter로 집필 · Ctrl 또는 ⌘ + S로 저장 · Ctrl 또는 ⌘ + H로 찾아 바꾸기 · Esc로 집중 모드 종료</p>`)
 }
 function settingsPanel(){
-modal('환경 설정',field('theme','화면 모드',`<select id="theme">${options([['light','밝게'],['dark','어둡게'],['system','기기와 동일하게']],state.theme)}</select>`)+field('spacing','편집기 줄 간격',`<select id="spacing">${options([[1.6,'좁게'],[1.8,'보통'],[2,'넓게'],[2.3,'아주 넓게']],state.spacing)}</select>`)+`<p class="meta">Posty v3.0.10 · 인터넷 연결 없이 이 기기에서 실행됩니다. 자동 저장은 현재 브라우저의 저장 공간을 사용합니다.</p>`,()=>{
+modal('환경 설정',field('theme','화면 모드',`<select id="theme">${options([['light','밝게'],['dark','어둡게'],['system','기기와 동일하게']],state.theme)}</select>`)+field('spacing','편집기 줄 간격',`<select id="spacing">${options([[1.6,'좁게'],[1.8,'보통'],[2,'넓게'],[2.3,'아주 넓게']],state.spacing)}</select>`)+`<p class="meta">Posty v3.0.11 · 인터넷 연결 없이 이 기기에서 실행됩니다. 자동 저장은 현재 브라우저의 저장 공간을 사용합니다.</p>`,()=>{
 state.theme=$('theme').value;state.spacing=+$('spacing').value;save();theme();top();applyFont()
 },'적용')
 }
@@ -9483,9 +9482,10 @@ let backupEventPlot3='';
 let customCheckpointData3=null;
 let p3BriefTimer=null;
 function ensurePosty3Draft(){
-const raw=state.posty3Draft||{};
+if(!state.posty3Draft||typeof state.posty3Draft!=='object')state.posty3Draft={};
+const raw=state.posty3Draft;
 const norm=normalize3(raw);
-state.posty3Draft={
+Object.assign(raw,{
 model:norm.model,
 length:norm.length,
 multiplier:norm.multiplier,
@@ -9505,8 +9505,8 @@ tallPlot:raw.tallPlot===true,
 allTicksOpen:raw.allTicksOpen===true,
 resultView:raw.resultView==='tabs'?'tabs':'split',
 activeResultTab:['merged','classic','weighted','transformer'].includes(raw.activeResultTab)?raw.activeResultTab:'merged'
-};
-return state.posty3Draft
+});
+return raw
 }
 function activeSuiteSummary3(){
 try{
@@ -9783,6 +9783,7 @@ return `<div class="expPresets" role="group" aria-label="배율 빠른 선택">$
 }
 function syncPosty3WriteStatus(alert=false){
 const d=ensurePosty3Draft();
+if($('p3Length'))d.length=validLengthKey3($('p3Length').value);
 const rule=posty3PlotRule(d.model);
 const clean=cleanPlot(d.plot);
 const n=chars(clean);
@@ -9821,8 +9822,7 @@ n?'<button type="button" class="p3LinkBtn" data-cmd="p3:clearPlot">비우기</bu
 $('p3Hint').innerHTML=`<span>${msg}</span>${extras}`
 }
 if($('p3TargetOut')){
-const rangeNote=d.length==='micro'&&mult===1?' (초단편 4,000~6,000자)':
-d.length==='ln'&&mult===1?' (단편 100,000~150,000자)':'';
+const rangeNote=d.length==='ln'&&mult===1?' (단편 한 권 100,000~150,000자)':'';
 $('p3TargetOut').textContent=mult?`목표 약 ${expansionNum(target)}자${rangeNote}`:'정수 배율을 확인하세요'
 }
 if($('p3MultErr')){
@@ -10107,32 +10107,35 @@ renderSuiteResults3();
 bindSynopsisDropZone3('p3StoryBox','write');
 if($('p3PlotFile'))$('p3PlotFile').onchange=e=>{const fs=[...(e.target.files||[])];e.target.value='';applySynopsisFiles3(fs,'write',false)};
 if($('p3PlotAppendFile'))$('p3PlotAppendFile').onchange=e=>{const fs=[...(e.target.files||[])];e.target.value='';applySynopsisFiles3(fs,'write',true)};
-$screen.oninput=e=>{
+const onWriteField=e=>{
+const cur=ensurePosty3Draft();
 const t=e.target;
+if(!t)return;
 if(t.dataset?.p3genre){
-d.genres=[...$screen.querySelectorAll('input[data-p3genre]:checked')].map(x=>x.value).slice(0,4);
+cur.genres=[...$screen.querySelectorAll('input[data-p3genre]:checked')].map(x=>x.value).slice(0,4);
 later(null);return
 }
 if(t.dataset?.p3style){
-d.styles=[...$screen.querySelectorAll('input[data-p3style]:checked')].map(x=>x.value);
+cur.styles=[...$screen.querySelectorAll('input[data-p3style]:checked')].map(x=>x.value);
 later(null);return
 }
-if(t.id==='p3Plot'){d.plot=t.value;backupPlot3='';syncPosty3WriteStatus(false);later(null);return}
-if(t.id==='p3Length'){d.length=validLengthKey3(t.value);syncPosty3WriteStatus(false);later(null);return}
+if(t.id==='p3Plot'){cur.plot=t.value;backupPlot3='';syncPosty3WriteStatus(false);later(null);return}
+if(t.id==='p3Length'){cur.length=validLengthKey3(t.value);syncPosty3WriteStatus(false);later(null);return}
 if(t.id==='p3Multiplier'){
-const m=validMultiplierUI3();if(m)d.multiplier=m;
+const m=validMultiplierUI3();if(m)cur.multiplier=m;
 syncPosty3WriteStatus(false);if(m)later(null);return
 }
 if(t.id==='p3Seed'){
-const s=validSeedUI3();if(s)d.seed=s;
+const s=validSeedUI3();if(s)cur.seed=s;
 syncPosty3WriteStatus(false);if(s)later(null);return
 }
-if(t.id==='p3Continuous'){d.continuous=t.checked;later(null);return}
-if(t.id==='p3Pov'){d.pov=t.value;later(null);return}
-if(t.id==='p3Title'){d.title=t.value;later(null);return}
-if(t.id==='p3Lead'){d.lead=t.value;later(null);return}
-if(t.id==='p3Ending'){d.ending=t.value;later(null)}
-}
+if(t.id==='p3Continuous'){cur.continuous=t.checked;later(null);return}
+if(t.id==='p3Pov'){cur.pov=t.value;later(null);return}
+if(t.id==='p3Title'){cur.title=t.value;later(null);return}
+if(t.id==='p3Lead'){cur.lead=t.value;later(null);return}
+if(t.id==='p3Ending'){cur.ending=t.value;later(null)}
+};
+$screen.oninput=$screen.onchange=onWriteField
 }
 function showPosty3ExamplesModal(){
 const cards=POSTY3_PLOT_EXAMPLES.map((ex,idx)=>`<section class="p3ExCard">
@@ -10308,21 +10311,25 @@ syncEvents3Status(false);
 renderEvents3Output();
 bindSynopsisDropZone3('ev3StoryBox','event');
 if($('ev3PlotFile'))$('ev3PlotFile').onchange=e=>{const fs=[...(e.target.files||[])];e.target.value='';applySynopsisFiles3(fs,'event',false)};
-$screen.oninput=e=>{
-if(e.target.id==='ev3Plot'){
-d.eventPlot=e.target.value;
+const onEventField=e=>{
+const cur=ensurePosty3Draft();
+const t=e.target;
+if(!t)return;
+if(t.id==='ev3Plot'){
+cur.eventPlot=t.value;
 backupEventPlot3='';
 syncEvents3Status(false);
-if(lastEventPlan3&&cleanPlot(d.eventPlot)!==lastEventPlan3.world.plot){
+if(lastEventPlan3&&cleanPlot(cur.eventPlot)!==lastEventPlan3.world.plot){
 const warn=$('ev3StaleNotice');
 if(warn)warn.hidden=false
 }
 later(null)
-}else if(e.target.id==='ev3Seed'){
-const s=Number(e.target.value);
-if(Number.isSafeInteger(s)&&s>=1){d.seed=s;later(null)}
+}else if(t.id==='ev3Seed'){
+const s=Number(t.value);
+if(Number.isSafeInteger(s)&&s>=1){cur.seed=s;later(null)}
 }
-}
+};
+$screen.oninput=$screen.onchange=onEventField
 }
 function renderBranchDetail3(b){
 return `<article class="sheet p3Card">
@@ -10597,7 +10604,7 @@ ${recentLogs.slice(-12).reverse().map(r=>`<tr>
 </table>
 </section>`:''}
 </div>`;
-$screen.oninput=null;
+$screen.oninput=$screen.onchange=null;
 if($('p3BookFiles')){
 $('p3BookFiles').onchange=e=>{
 const files=[...(e.target.files||[])];
@@ -10935,7 +10942,7 @@ d.seed=Math.floor(Math.random()*900000)+100000;
 if($('p3Seed'))$('p3Seed').value=String(d.seed);
 syncPosty3WriteStatus(false);save();return true;
 case 'reset':
-state.posty3Draft={...defaults3(),plot:d.plot,eventPlot:d.eventPlot,tallPlot:d.tallPlot,detailsOpen:false,allTicksOpen:false,resultView:'split',activeResultTab:'merged'};
+Object.assign(d,{...defaults3(),plot:d.plot,eventPlot:d.eventPlot,tallPlot:d.tallPlot,detailsOpen:false,allTicksOpen:false,resultView:'split',activeResultTab:'merged'});
 save();posty3Home();toast('집필 설정을 기본값(세 모델 통합 창작 · 6장 3,000자 · 1배)으로 초기화했습니다.');
 return true;
 case 'run':runPosty3FromUI();return true;
