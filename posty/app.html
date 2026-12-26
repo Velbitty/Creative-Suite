@@ -2,11 +2,11 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="posty-version" content="3.0.9">
+<meta name="posty-version" content="3.0.10">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; manifest-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; worker-src 'self' blob:; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'self'">
-<title>Posty v3.0.9 — AI 소설 집필실</title>
+<title>Posty v3.0.10 — AI 소설 집필실</title>
 <!-- Velvitty launch screen -->
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -2388,6 +2388,22 @@ const EV3_STOP_NAMES=new Set([
 '공기','침묵','정적','소음','경보','기척','흔적','진동','충격','붕괴','화재','사고','사건','위기','혼란','절차','순서','단서','기록','장치','발광핵',
 '시각','누군','아무','어느','무슨','각자','서로','여럿','일부','전체','나머지','누구','승인','봉인','우회로','차단기','통로','격납고','동력실','정화','궤도','본부','출입','지점','여부','방식','경위','범위','목적','이유'
 ]);
+const EV3_NON_PERSON_NOUNS=new Set([
+'우리','저희','너희','당신','자네','그대','자신','자기','스스로','서로','상대','그녀','그들',
+'이것','그것','저것','이곳','그곳','저곳','이쪽','그쪽','저쪽','여기','거기','저기','어디',
+'누구','누군','누군가','언젠','언젠가','어딘','어딘가','무언','무언가','뭔','뭔가','아무','아무도','아무것',
+'모두','전부','전체','일부','여럿','몇몇','각자','혼자','하나','둘','셋','첫째','둘째','타인',
+'몰래','대신','없이','출신','자격','전원','일동','허락','서명','지시','명령','소견','교대','감시',
+'확인','결재','연락','보고','출근','호출','파견','강의','회견','처벌','판결','점검','조사','수사',
+'심사','감사','통제','부재','실종','사망','증언','진술','명단','목록',
+'소리','목소리','헛소리','발소리','숨소리','종소리','도시','나이','자리','빈자리','자리수','정도','경우','계절','가지',
+'온도','이별','공포','믿음','태도','예산','소유','연결','피로','소식','거짓말','소용','재산','보석','정원','나라','수만','모래',
+'표정','얼굴','고개','시선','눈길','손길','손끝','발목','손목','어깨','가슴','오른손','왼손',
+'마음','마음가짐','생각','기억','사랑','행복','자유','음악','노래','소설','문장','문서','종이','우산','얼음','세상','하늘','나무',
+'구멍','옷깃','소란','음성','결정','계획','표시','앞뒤','하루','시세','채도','길이','이해','원인','모양','사이','파문','재회','고소',
+'입구','출구','문턱','앞길','난간','소매','밧줄','도움','목숨','양해','자문','해답','조작','진위','배후','동기','알리바이',
+'위험','폭발','유출','참사','오해','의혹','용기','택시','구급차','폭풍우'
+]);
 const EV3_ROLE_NOUNS=[
 '현장 기사','심사 담당자','심사역','당직자','관리자','관리인','감독관','수습 수리공','수리공','우체국 직원','등대지기','기사단장',
 '조사관','책임자','담당자','연구원','역무원','기관사','항해사','선장','경비원','사서','기록관','변호사','편집자',
@@ -2399,13 +2415,92 @@ const EV3_ABSTRACT_NON_PLACES=new Set([
 '최소','감소','취소','요소','장소','주소','미소','호소','비교','외교','종교','조교','애교'
 ]);
 const EV3_CONTAINER_NON_PLACES=/(?:보관함|우편함|서류함|사물함|공구함|도면함|투표함|열쇠함|약함|상자|가방|봉투|우편낭|수첩|대장|기록부|일지|장부|원본|부본|사본|허가서|신청서|열쇠|태엽|발광핵|장치|차단기|출입증)$/;
-function isVerbOrPredicateToken3(tok){
+const EV3_TWO_SYL_VERBS_DA=new Set([
+'먹다','걷다','뛰다','쉬다','열다','닫다','찾다','잡다','놓다','넣다','빼다','쓰다','끄다','켜다','펴다',
+'가다','오다','보다','주다','하다','되다','내다','서다','타다','파다','차다','자다','나다','읽다','듣다',
+'묻다','짓다','돌다','살다','죽다','입다','벗다','씻다','닦다','밀다','끌다','치다','메다','매다','베다',
+'세다','쥐다','풀다','걸다','알다','들다','물다','불다','울다','웃다','믿다','받다','얻다','잃다','잊다',
+'찢다','꽂다','뽑다','쌓다','닿다','낳다','앓다','끊다','얹다','앉다','남다','담다','삼다','감다','참다',
+'숨다','넘다','품다','돕다','줍다','눕다','굽다','접다','덮다','짚다','갚다','있다','없다','같다','많다',
+'적다','크다','작다','높다','낮다','깊다','얕다','넓다','좁다','길다','짧다','멀다','좋다','싫다','맞다',
+'늦다','밝다','맑다','검다','붉다','희다','달다','짜다','맵다','곱다','밉다','쉽다','덥다','춥다'
+]);
+const EV3_ROLE_AGENT_JA=/(?:관리자|당직자|책임자|담당자|지원자|제작자|연구자|후보자|피해자|목격자|용의자|보호자|관계자|대표자|실무자|기술자|노동자|여행자|방문자|생존자|계승자|관찰자|설계자|발신자|수신자|서명자)$/;
+const EV3_FOREIGN_DA_NAMES=/^(?:마틸다|아만다|미란다|에스메랄다|요란다|완다)$/;
+function hasValidParticleHarmony3(cand,josa){
+if(!cand||!josa)return true;
+const code=cand.charCodeAt(cand.length-1);
+if(code<0xAC00||code>0xD7A3)return true;
+const jong=(code-0xAC00)%28;
+if(josa==='은'||josa==='이'||josa==='과'||josa==='을')return jong>0;
+if(josa==='는'||josa==='가'||josa==='와'||josa==='를')return jong===0;
+return true
+}
+function isVerbOrPredicateToken3(tok,josa='',afterText=''){
 const s=String(tok||'').trim();
 if(!s)return true;
-if(s.length>=3&&s.endsWith('다'))return true;
-if(/(?:한다|된다|간다|온다|본다|준다|춘다|른다|는다|은다|인다|운다|진다|친다|킨다|핀다|민다|선다|슨다|탄다|판다|찬다|잔다|산다|난다|단다|란다|만다|앤다|깬다|낸다|맨다|밴다|샌다|짼다|캔다|팬다|핸다|았다|었다|했다|였다|됐다|렸다|졌다|났다|갔다|왔다|봤다|줬다|쳤다|켰다|폈다|썼다|떴다|꼈다|깼다|뺐다|냈다|섰다|있다|없다|같다|아니다|마라|보라|하라|달라|주라|하자|라고)$/.test(s))return true;
-if(/(?:열린다|닫힌다|잠긴다|꺼진다|켜진다|울린다|들린다|보인다|멈춘다|사라진다|드러난다|밝혀진다)$/.test(s))return true;
-if(/(?:멈추|꺼지|사라지|드러나|밝혀지)$/.test(s))return true;
+const len=s.length;
+if(len>=2&&s.endsWith('들'))return true;
+if(len>=2&&s.endsWith('다')){
+const prevCode=s.charCodeAt(len-2);
+const prevJong=(prevCode>=0xAC00&&prevCode<=0xD7A3)?(prevCode-0xAC00)%28:-1;
+if(prevJong===20)return true; // ㅆ 받침 + 다 (열었다, 갔었다, 있겠다 등)
+if(len>=3){
+if(EV3_FOREIGN_DA_NAMES.test(s)){
+if(josa==='는'&&/^(?:사실|소식|말|것|점|조건|보고|경고|이유|근거)/.test(afterText))return true;
+return false
+}
+return true
+}
+if(prevJong===4||EV3_TWO_SYL_VERBS_DA.has(s))return true
+}
+if(josa==='는'){
+if(s.endsWith('려')||s.endsWith('냐'))return true;
+if(s.endsWith('자')&&!EV3_ROLE_AGENT_JA.test(s)){
+if(/(?:하자|되자|가자|오자|보자|주자|내자|서자|타자|찾자|열자|닫자|풀자|잡자|막자|쓰자|끄자|켜자|떠나자|만나자|나누자|멈추자|꺼내자|돌아가자|들어가자|나아가자|올라가자|내려가자|확인하자|대조하자)$/.test(s))return true;
+if(/^(?:제안|말|요청|의견|주장|약속|신호|뜻|목소리|얘기|이야기)/.test(afterText))return true
+}
+if(s.endsWith('라')){
+if(/(?:하라|되라|가라|오라|보라|주라|달라|말라|마라|내라|서라|열라|닫으라|풀라|잡으라|막으라|쓰라|끄라|켜라|비우라|채우라|기다리라|멈추라|나가라|나오라|들어가라|들어오라|돌아가라|돌아오라|올라가라|내려가라|떠나라|찾으라|열어라|닫아라|찾아라|잡아라|막아라|거두라|바꾸라|지키라|숨기라|남기라|옮기라)$/.test(s))return true;
+if(/^(?:명령|지시|요구|요청|경고|충고|조언|부탁|전언|신호|쪽지|규정|조항|소리|목소리|외침|비명)/.test(afterText))return true
+}
+}
+if(len>=3&&s.endsWith('라')&&/(?:하라|되라|가라|오라|보라|주라|달라|말라|마라|내라|서라|열라|닫으라|풀라|잡으라|막으라|쓰라|끄라|켜라|비우라|채우라|기다리라|멈추라|나가라|나오라|들어가라|들어오라|돌아가라|돌아오라|올라가라|내려가라|떠나라|찾으라|열어라|닫아라|찾아라|잡아라|막아라|거두라|바꾸라|지키라|숨기라|남기라|옮기라)$/.test(s))return true;
+if(josa==='가'){
+if(/(?:있는|없는|않는|못하는|하는|되는|가는|오는|보는|주는|내는|서는|있던|없던|하던|되던|보던|오던|가던|사실인|진실인|거짓인|범인인|누구인|무엇인|어디인|언제인|가능한|불가능한|필요한|충분한|확실한|분명한|위험한|안전한|중요한)$/.test(s))return true;
+if((s.endsWith('는')||s.endsWith('던'))&&len>=2){
+const prevCode=s.charCodeAt(len-2);
+if(prevCode>=0xAC00&&prevCode<=0xD7A3&&(prevCode-0xAC00)%28===20)return true
+}
+}
+if(/(?:고있|어있|아있|여있|해있|해지|아지|어지|여지|워지|러지|너지|라지|꺼지|켜지|커지|해주|어주|아주|여주|와주|워주|해보|어보|아보|여보|다보|펴보|라보|켜보|보이|들리|열리|닫히|잠기|울리|멈추|사라지|드러나|밝혀지|흐르|오르|내리|부르|누르|고르|자르|따르|마르|바르|모르|기다리|가리키|움직이|속삭이|망설이|서성이|흔들리|떠오르|다가서|물러서|돌아서|일어서|마주서|앞서|꺼내|보내|끝내|해내|퍼내|찾아내|알아내|끌어내|드러내|떠나|만나|지나|끝나|불타|일어나|벗어나|살아나|깨어나|피어나|생겨나|늘어나|줄어드|스며드|밀려드|파고드|뛰어드|가라앉|붙잡|되찾|깨달|깨닫|되짚|전달받|주고받|내미|만드|나누|지나가|다가가|돌아오|올라오|내려오|들어오|다가오|밀려오|빠져나오|빠져나가|뛰쳐나가|몰리|쌓이|섞이|남기|숨기|감추|밝히|찾으|잡으|막으)$/.test(s))return true;
+if(len>=3&&/(?:하|되|시키|당하|드리)$/.test(s)&&(josa==='는'||!josa))return true;
+if(/^(?:못하|안하|잘하|말하|원하|구하|피하|향하|위하|대하|통하|인하|의하|관하|속하|처하|접하|정하|택하|취하|가하|당하|변하|합하|행하|나가|나오|있|없|않|같|아니라|거라|바라|몰라|달라|언제라|어디라|누구라|뭐라|아무라|혹시라|설마라|잠시라|이제라|하루라)$/.test(s))return true;
+if(len>=3&&/(?:더라|기라|이라)$/.test(s))return true;
+if(josa==='는'&&/(?:보이지|열리지|닫히지|꺼지지|멈추지|사라지지|하지|되지|있지|없지|않지|못하지|알지|모르지|가지|오지|주지|받지|찾지|열지|풀지)$/.test(s))return true;
+if(josa==='가'||josa==='와'){
+if(/^(?:올라|내려|들어|나가|나와|돌아|다가|따라|달려|걸어|뛰어|건너|넘어|비켜|스쳐|찾아|가져|데려|밀려|몰려|불러|꺼내|나아|물러)$/.test(s))return true;
+if(/(?:쳐나|져나|러나|려나|어나|아나|어들|아들|어오|아오|어가|아가|당겨)$/.test(s))return true
+}
+if(josa==='는'){
+if(/^(?:그러고|그리고|해놓고|주고받고|보고|듣고|알고|잡고|열고|닫고|들고|놓고|먹고|걷고|앉고|서고|웃고|울고|묻고|찾고|받고|주고|가고|오고|하고|되고|가서|와서|나서|서서|해서|돼서)$/.test(s))return true;
+if(len>=3&&/(?:하고|되고|놓고|받고|주고|보고|듣고|잡고|열고|닫고|들고|밀고|끌고|쓰고|끄고|켜고|타고|서고|앉고|가고|오고|내고|지고|치고|키고|아서|어서|여서|해서|돼서|나서|가서|와서|서서|에서|에게|한테|께서|으로|부터|까지|만큼|처럼|보다|마다|조차|마저|밖에|대로|기에|기로|기는)$/.test(s))return true;
+if(s.endsWith('에'))return true
+}
+if(josa==='은'){
+if(len>=3&&/(?:만큼|처럼|보다|마다|조차|마저)$/.test(s))return true;
+if(/(?:수많|뒤늦|괜찮|똑같|알맞|드문)$/.test(s))return true
+}
+if(josa==='이'&&/(?:없|같|듯|깊숙|나직|깨끗|반듯|기꺼|일찍|가까|틈틈|겹겹|나날|일일|샅샅|번번|간간|곰곰)$/.test(s))return true;
+if(len>=3&&/(?:하기|되기|가기|오기|보기|주기|내기|서기|열기|닫기|찾기|잡기|막기|쓰기|끄기|켜기|풀기|받기|먹기|걷기|뛰기|살기|죽기|믿기|알기|모르기|만나기|떠나기|꺼내기|지키기|숨기기|피하기|구하기)$/.test(s))return true;
+return false
+}
+function isNonPersonToken3(tok,josa='',afterText=''){
+const s=String(tok||'').trim();
+if(!s)return true;
+if(EV3_STOP_NAMES.has(s)||EV3_NON_PERSON_NOUNS.has(s)||EV3_ABSTRACT_NON_PLACES.has(s))return true;
+if(EV3_CONTAINER_NON_PLACES.test(s))return true;
+if(isVerbOrPredicateToken3(s,josa,afterText))return true;
 return false
 }
 const EV3_ITEM_PATTERNS=[
@@ -2458,12 +2553,17 @@ const freqMap=new Map();
 const fullText=sentences.join(' ');
 const isLong=sentences.length>30;
 const bump=(name,w=1)=>freqMap.set(name,(freqMap.get(name)||0)+w);
+const ev3NameSyl='서윤민지연은하현수나경채도주유해정진아승우가보태세시성준동다소예혜재이린리온설한새봄가람누리솔빛별원훈석철영희호빈율결담란미순옥숙자혁환규찬건겸강산용웅범표선숙정윤후식만길덕복';
+const isLikelyKoName=w=>w.length>=2&&w.length<=3&&[...w].every(ch=>ev3NameSyl.includes(ch))&&!/[하되다]$/.test(w)&&!isNonPersonToken3(w);
+const humanPredRe=/(?:가져갔|가져가|받았|건넸|건네|요청|말했|말한|물었|찾았|확인|대조|열었|내려가|내려갔|맞섰|맞선|원했|필요|들고|쥐고|쥔|약속|일하는|모은|기록|오른|발견|쓴다|부탁|추궁|설득|끄덕|돌아보|바라보|살펴보|내쉬|두드|읽었|숨겼|감췄|꺼냈|챙겼|거절|수락|동의|대답|외쳤|속삭|불렀|기다렸|추적|조사|점검|수리|복구|서명|승인|허가|거부|차단|풀었|잠갔|닫았|피했|전달|인계|보관|보고|지시|경고|고민|망설|결심|결정|선택|다가갔|다가가|다가섰|돌아섰|물러섰|뛰어갔|달려갔|지켰|지키|막았|버텼|견뎠|나섰|움직였|살폈|남았|떠났)/;
+const nonItemGuard=/([가-힣]*(?:도면|설계도|원본|부본|보관함|허가서|신청서|열쇠|봉투|지도|종소리|방호벽|경보|연락선|태엽|상자|우편낭|출입증|승차권|엽서|귀환선|신호|좌표|열차|산소|발광핵))$/;
 for(const role of EV3_ROLE_NOUNS){
 const rEsc=role.replace(/ /g,' *');
-const paired=new RegExp('(?:^|[ ,])('+rEsc+') +([가-힣]{2,4}?)(?:(?:은|는|이|가|도|에게|한테|께|의|와|과|을|를)(?=[ ,.!?]|$)|(?=[ ,.!?]|$))','gu');
+const paired=new RegExp('(?:^|[ ,])('+rEsc+') +([가-힣]{2,4}?)(?:(은|는|이|가|도|에게|한테|께|의|와|과|을|를)(?=[ ,.!?]|$)|(?=[,.!?]|$))','gu');
 for(const m of fullText.matchAll(paired)){
-const cand=m[2];
-if(!EV3_STOP_NAMES.has(cand)&&!EV3_ABSTRACT_NON_PLACES.has(cand)&&!isVerbOrPredicateToken3(cand)){
+const cand=m[2],josa=m[3]||'';
+if(josa&&!hasValidParticleHarmony3(cand,josa))continue;
+if(!isNonPersonToken3(cand,josa)){
 confirmed.add(cand);
 if(!roleMap.has(cand))roleMap.set(cand,role.replace(/\s+/g,' '));
 bump(cand,4)
@@ -2472,15 +2572,20 @@ bump(cand,4)
 }
 const raRe=/(?:^|[ ,])([가-힣]{1,3}라)(?=(?:가|는|은|도|에게|의|와|과|를|을|고|며|니|던|[ ,.!?]|$))/gu;
 const subRe=/(?:^|[ ,])([가-힣]{2,4})(은|는|이|가|에게|과|와)(?= )/gu;
-const objActRe=/(?:^|[ ,])([가-힣]{2,4})(?:을|를) +(?:추궁|설득|만나|불러|심문|다그|붙잡|불러 세|막아|도운|구하|의심)/gu;
+const strictObjActRe=/(?:^|[ ,])([가-힣]{2,4})(을|를) +(?:추궁|설득|심문|다그|불러 세|회유|다독)/gu;
+const softObjActRe=/(?:^|[ ,])([가-힣]{2,4})(을|를) +(?:만나|만났|붙잡)/gu;
+const raNonPersonRe=/^(?:몰라|아니라|달라|빨라|골라|올라|잘라|불러|흘러|언제라|어디라|누구라|뭐라|아무라|혹시라|설마라|잠시라|이제라|하루라|단서라|소리라|노화라|호라)$/;
+const raAdnomAfter='사실|소식|말|것|이름|별명|현상|시간|생각|기억|소문|이유|조건|존재|인물|사람|곳|장소|명령|지시|요구|요청|경고|충고|조언|부탁|전언|신호|쪽지|규정|조항|소리|목소리|외침|비명|말씀';
 for(const sent of sentences){
 const unquoted=sent.replace(/“[^”]*”|"[^"]*"|‘[^’]*’/g,' ');
 for(const rm of unquoted.matchAll(raRe)){
 const tok=rm[1];
-if(EV3_STOP_NAMES.has(tok)||/(?:해보라|살펴보라|돌아보라|쳐다보라|지켜보라|바라보라|마라|하라|달라|주라)$/.test(tok))continue;
+if(isNonPersonToken3(tok)||/(?:해보라|살펴보라|돌아보라|쳐다보라|지켜보라|바라보라|마라|하라|달라|주라|더라|이라)$/.test(tok))continue;
+if(tok.length>=3&&/(?:기라|이라)$/.test(tok))continue;
+if(raNonPersonRe.test(tok))continue;
 const escTok=tok.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-const asPerson=new RegExp('(?:^|[ ,])'+escTok+'(?:가|는|은|도|에게|의|와|과)(?=[ ,]|$)','u').test(unquoted);
-const asQuote=new RegExp('[가-힣](?:을|를|도|만|해|어|아)? *'+escTok+'(?:고|며|는|니|던|[ ,.!?]|$)','u').test(unquoted);
+const asPerson=new RegExp('(?:^|[ ,])'+escTok+'(?:가|은|에게|의|와|과)(?=[ ,]|$)|(?:^|[ ,])'+escTok+'는(?=[ ,]|$)(?!\\s*(?:'+raAdnomAfter+'))','u').test(unquoted);
+const asQuote=new RegExp('(?:[가-힣](?:을|를|도|만|해|어|아)? *'+escTok+'(?:고|며|니|던|[ ,.!?]|$)|(?:^|[ ,])'+escTok+'(?:고|며|도|니|던)(?=[ ,.!?]|$)|(?:^|[ ,])'+escTok+'는\\s*(?:'+raAdnomAfter+'))','u').test(unquoted);
 if(asPerson&&!asQuote){
 confirmed.add(tok);bump(tok,2)
 }else if(!asPerson&&asQuote){
@@ -2499,22 +2604,30 @@ reason:'조사·서술어만으로 인명인지 인용·명령 표현인지 확�
 }
 for(const m of unquoted.matchAll(subRe)){
 const cand=m[1],josa=m[2];
-if(EV3_STOP_NAMES.has(cand)||EV3_ABSTRACT_NON_PLACES.has(cand)||quoteExcluded.has(cand))continue;
-if(isVerbOrPredicateToken3(cand))continue;
-if(/(?:아지|어지|아치|어치|러지|너지|라지|오르|내리|흐르|몰리|열리|닫히|잠기|꺼지|켜지|울리|들리|보이|쌓이|섞이|흔들리|떠나|남기|숨기|감추|밝히|찾으|잡으|막으|다가오|밀려오|불어오|솟아오|가라앉|타오르|사라지)$/.test(cand))continue;
+if(!hasValidParticleHarmony3(cand,josa))continue;
+const after=unquoted.slice(m.index+m[0].length).trim();
+if(quoteExcluded.has(cand)||isNonPersonToken3(cand,josa,after))continue;
 if(confirmed.has(cand)){bump(cand,1);continue}
 if([...confirmed].some(c=>c.endsWith(cand)||cand.endsWith(c)))continue;
-const after=unquoted.slice(m.index+m[0].length).trim();
+if((josa==='는'||josa==='은')&&/[가-힣]+(?:을|를)\s*$/.test(unquoted.slice(0,m.index)))continue;
 if(/^(?:발견됐|비어 있|열리지|울리지|적혀 있|남아 있|사라졌|잠겨 있|부족했|없었|있었|들렸|도착하|쏟아지|몰아치|내리|불|불어|치|깔리|번지|멈추|끊기|꺼지|켜지|무너지|갈라지|흔들리)/.test(after))continue;
-if(josa==='는'&&/^(?:밤|새벽|아침|저녁|날|순간|북쪽|남쪽|동쪽|서쪽|등대|다리|대교|마을|거리|바다|하늘|방|곳|중|사이|동안|바람|비|눈|소리|길|사실|경고|소식|신호|이유|말|것)(?=[ ,.!?]|에서|으로|에|의|을|를|$)/.test(after))continue;
-if(/([가-힣]*(?:도면|설계도|원본|부본|보관함|허가서|신청서|열쇠|봉투|지도|종소리|방호벽|경보|연락선|태엽|상자|우편낭|출입증|승차권|엽서|귀환선|신호|좌표|열차|산소|발광핵))$/.test(cand))continue;
-if(josa==='에게'||/(?:가져갔|가져가|받았|건넸|건네|요청|말했|말한|물었|찾았|확인|대조|열었|내려가|내려갔|맞섰|맞선|원했|필요|들고|쥐고|쥔|약속|일하는|모은|기록|오른|발견|쓴다|부탁|추궁|설득)/.test(after)){
+if(josa==='는'&&/^(?:밤|새벽|아침|저녁|날|순간|북쪽|남쪽|동쪽|서쪽|등대|다리|대교|마을|거리|바다|하늘|방|곳|중|사이|동안|바람|비|눈|소리|길|사실|경고|소식|신호|이유|말|것|조건|보고|제안|지시|명령|질문)(?=[ ,.!?]|에서|으로|에|의|을|를|$)/.test(after))continue;
+if(nonItemGuard.test(cand))continue;
+if(josa==='에게'||humanPredRe.test(after)){
 confirmed.add(cand);bump(cand,2)
 }
 }
-for(const m of unquoted.matchAll(objActRe)){
-const cand=m[1];
-if(EV3_STOP_NAMES.has(cand)||EV3_ABSTRACT_NON_PLACES.has(cand)||quoteExcluded.has(cand)||isVerbOrPredicateToken3(cand))continue;
+for(const m of unquoted.matchAll(strictObjActRe)){
+const cand=m[1],josa=m[2];
+if(!hasValidParticleHarmony3(cand,josa))continue;
+if(quoteExcluded.has(cand)||isNonPersonToken3(cand,josa)||nonItemGuard.test(cand))continue;
+if(confirmed.has(cand)){bump(cand,1);continue}
+if(![...confirmed].some(c=>c.endsWith(cand)||cand.endsWith(c))){confirmed.add(cand);bump(cand,2)}
+}
+for(const m of unquoted.matchAll(softObjActRe)){
+const cand=m[1],josa=m[2];
+if(!hasValidParticleHarmony3(cand,josa))continue;
+if(quoteExcluded.has(cand)||!isLikelyKoName(cand)||nonItemGuard.test(cand))continue;
 if(confirmed.has(cand)){bump(cand,1);continue}
 if(![...confirmed].some(c=>c.endsWith(cand)||cand.endsWith(c))){confirmed.add(cand);bump(cand,2)}
 }
@@ -2529,16 +2642,27 @@ if(re.test(fullText)){
 if(![...confirmed].some(c=>c!==compact&&(c.includes(compact)||compact.includes(c)))){confirmed.add(compact);bump(compact,2)}
 }
 }
-const ev3NameSyl='서윤민지연은하현수나경채도주유해정진아승우가보태세시성준동다소예혜재이린리온설한새봄가람누리솔빛별원훈석철영희호빈율결담란미순옥숙자혁환규찬건겸강산용웅범표선숙정윤후식만길덕복';
-const isLikelyKoName=w=>w.length>=2&&w.length<=3&&[...w].every(ch=>ev3NameSyl.includes(ch))&&!/[하되다]$/.test(w)&&!isVerbOrPredicateToken3(w);
-for(const m of fullText.matchAll(/(?:^|[ ,“‘'"(])([가-힣]{2,3})(?:은|는|이|가|에게)(?=\s)/gu)){
-const c=m[1];
-if(EV3_STOP_NAMES.has(c)||EV3_ABSTRACT_NON_PLACES.has(c)||quoteExcluded.has(c)||usedRoles.has(c))continue;
+const koCandStats=new Map();
+for(const m of fullText.matchAll(/(?:^|[ ,“‘'"(])([가-힣]{2,3})(은|는|이|가|에게)(?=\s)/gu)){
+const c=m[1],josa=m[2];
+if(!hasValidParticleHarmony3(c,josa))continue;
+const after=fullText.slice(m.index+m[0].length).trim();
+if(quoteExcluded.has(c)||usedRoles.has(c)||isNonPersonToken3(c,josa,after))continue;
 if(c.endsWith('라')&&!confirmed.has(c))continue;
-if(!isLikelyKoName(c))continue;
-if(/([가-힣]*(?:원본|부본|보관함|허가서|신청서|열쇠|봉투|지도|태엽|상자|승차권|엽서|귀환선|열차|산소|발광핵))$/.test(c))continue;
-if(confirmed.has(c)){bump(c,1);continue}
-if(![...confirmed].some(x=>x.includes(c)||c.includes(x))){confirmed.add(c);bump(c,1)}
+if(!isLikelyKoName(c)||nonItemGuard.test(c))continue;
+const prevAcc=(josa==='는'||josa==='은')&&/[가-힣]+(?:을|를)\s*$/.test(fullText.slice(Math.max(0,m.index-24),m.index));
+if(prevAcc)continue;
+if(josa==='는'&&/^(?:밤|새벽|아침|저녁|날|순간|사실|경고|소식|신호|이유|말|것|조건|보고|제안|지시|명령|질문)(?=[ ,.!?]|에서|으로|에|의|을|를|$)/.test(after))continue;
+let st=koCandStats.get(c);
+if(!st){st={hits:0,dative:false,humanPred:false};koCandStats.set(c,st)}
+st.hits++;
+if(josa==='에게')st.dative=true;
+if(humanPredRe.test(after))st.humanPred=true
+}
+for(const [c,st] of koCandStats.entries()){
+if(!(st.dative||st.hits>=2||st.humanPred))continue;
+if(confirmed.has(c)){bump(c,st.hits);continue}
+if(![...confirmed].some(x=>x.includes(c)||c.includes(x))){confirmed.add(c);bump(c,st.hits)}
 }
 let list=[...confirmed];
 if(isLong&&list.length>16){
@@ -4972,12 +5096,15 @@ if(!persons.length){
 const tally=new Map();
 const sample=s.slice(0,16000);
 const rolePersonAllow=new Set(['남편','아내','언니','오빠','누나','동생','어머니','아버지','엄마','아빠','여왕','폐하','전하','왕자','공주','시녀장']);
-for(const m of sample.matchAll(/(?:^|[\s,“‘])([가-힣]{2,4})(?:은|는|이|가|에게|한테|께|아|야|의|과|와)(?=[\s,.!?”’]|$)/gu)){
-const cand=m[1];
-if(TF3_COMMON_NOUN_NO_PERSON.has(cand)&&!(!isPlot&&rolePersonAllow.has(cand)))continue;
+for(const m of sample.matchAll(/(?:^|[\s,“‘])([가-힣]{2,4})(은|는|이|가|에게|한테|께|아|야|의|과|와)(?=[\s,.!?”’]|$)/gu)){
+const cand=m[1],josa=m[2];
+const allowRole=!isPlot&&rolePersonAllow.has(cand);
+if(typeof hasValidParticleHarmony3==='function'&&!hasValidParticleHarmony3(cand,josa))continue;
+if(TF3_COMMON_NOUN_NO_PERSON.has(cand)&&!allowRole)continue;
+if(typeof isNonPersonToken3==='function'&&isNonPersonToken3(cand,josa)&&!allowRole)continue;
 if(/(?:했다|였다|있다|없다|된다|같다|면서|에서|으로|부터|까지)$/.test(cand))continue;
-if(globalDocFreq&&(globalDocFreq.get(cand)||0)>14&&!(!isPlot&&rolePersonAllow.has(cand)))continue;
-if(!globalDocFreq&&typeof stopNames!=='undefined'&&stopNames.has(cand)&&!(!isPlot&&rolePersonAllow.has(cand)))continue;
+if(globalDocFreq&&(globalDocFreq.get(cand)||0)>14&&!allowRole)continue;
+if(!globalDocFreq&&typeof stopNames!=='undefined'&&stopNames.has(cand)&&!allowRole)continue;
 tally.set(cand,(tally.get(cand)||0)+1)
 }
 const minHits=isPlot?1:3;
@@ -9110,14 +9237,14 @@ openNew(b)
 }catch{toast('원고를 읽지 못했습니다. TXT, Markdown 또는 Posty JSON인지 확인해 주세요.')}
 };
 function guide(){
-modal('사용 가이드',`<p class="meta">Posty v3.0.9</p><h3>시놉시스 140자~20만자 · 세 모델 비교 · 사건 구상</h3><p>Posty 3 집필실에서는 <b>140자~20만자(200,000자)</b> 시놉시스를 직접 작성하거나 TXT·Markdown·Posty JSON 파일 끌어놓기·불러오기·이어 붙이기·내 서재 가져오기로 입력할 수 있습니다. Transformer, 내장 세계 상태, 가중치 분기 선택, 2모델·3모델 비교 초안을 생성한 뒤 나란히 보기 또는 넓게 읽기로 비교하고, 8인 독자 평가서로 점검하거나 한 편을 새 원고로 열어 퇴고하세요.</p>
+modal('사용 가이드',`<p class="meta">Posty v3.0.10</p><h3>시놉시스 140자~20만자 · 세 모델 비교 · 사건 구상</h3><p>Posty 3 집필실에서는 <b>140자~20만자(200,000자)</b> 시놉시스를 직접 작성하거나 TXT·Markdown·Posty JSON 파일 끌어놓기·불러오기·이어 붙이기·내 서재 가져오기로 입력할 수 있습니다. Transformer, 내장 세계 상태, 가중치 분기 선택, 2모델·3모델 비교 초안을 생성한 뒤 나란히 보기 또는 넓게 읽기로 비교하고, 8인 독자 평가서로 점검하거나 한 편을 새 원고로 열어 퇴고하세요.</p>
 <h3>분량과 배율</h3><p>기본은 <b>6장 · 3,000자 · 1배</b>입니다. 1장부터 36장, 초단편(5,000자), 단편(120,000자)에 1~384배(연구 모드 최대 1,536배)를 적용합니다. 2⅓배와 2⅔배는 비활성입니다.</p>
 <h3>세 모델과 추가 학습</h3><p>① 내장 모델은 세계 상태 시뮬레이션과 5단계 문체·사건 전환 통계로 장면을 자율 전개하고, ② 가중치 모델은 작품별 910분포와 20자 반복 감점으로 후보 분기 중 최고점 한 편을 고르며, ③ Posty Transformer(664,705 매개변수 · 160문맥 RoPE · 어휘 8,192개)는 시놉시스 5단계 핵심 단서와 문맥 복사를 혼합해 다음 토큰을 직접 예측합니다. <b>추가 학습</b> 화면에서 기본 40편(가중치 170)과 순차 528편 현황을 확인하고, 소장 도서(+1.0)·개인 원고(+10.0) 파일(.txt·.md·.epub·.html·.posty.json) 또는 다음 순번 원고를 세 모델에 동시에 반영할 수 있습니다.</p>
 <h3>독자 평가서와 백업</h3><p>집필 결과 카드나 편집 화면에서 평가서를 누르면 8가지 독자 관점으로 분석합니다. 내 서재에서 여러 편을 함께 비교하거나 TXT, Markdown, DOCX, Posty JSON 백업 파일을 관리할 수 있습니다.</p>
 <div class="row"><button class="outline normal" data-cmd="import">원고 가져오기</button><button class="outline normal" data-cmd="blank">빈 원고 열기</button></div><p class="meta">Ctrl 또는 ⌘ + Enter로 집필 · Ctrl 또는 ⌘ + S로 저장 · Ctrl 또는 ⌘ + H로 찾아 바꾸기 · Esc로 집중 모드 종료</p>`)
 }
 function settingsPanel(){
-modal('환경 설정',field('theme','화면 모드',`<select id="theme">${options([['light','밝게'],['dark','어둡게'],['system','기기와 동일하게']],state.theme)}</select>`)+field('spacing','편집기 줄 간격',`<select id="spacing">${options([[1.6,'좁게'],[1.8,'보통'],[2,'넓게'],[2.3,'아주 넓게']],state.spacing)}</select>`)+`<p class="meta">Posty v3.0.9 · 인터넷 연결 없이 이 기기에서 실행됩니다. 자동 저장은 현재 브라우저의 저장 공간을 사용합니다.</p>`,()=>{
+modal('환경 설정',field('theme','화면 모드',`<select id="theme">${options([['light','밝게'],['dark','어둡게'],['system','기기와 동일하게']],state.theme)}</select>`)+field('spacing','편집기 줄 간격',`<select id="spacing">${options([[1.6,'좁게'],[1.8,'보통'],[2,'넓게'],[2.3,'아주 넓게']],state.spacing)}</select>`)+`<p class="meta">Posty v3.0.10 · 인터넷 연결 없이 이 기기에서 실행됩니다. 자동 저장은 현재 브라우저의 저장 공간을 사용합니다.</p>`,()=>{
 state.theme=$('theme').value;state.spacing=+$('spacing').value;save();theme();top();applyFont()
 },'적용')
 }
