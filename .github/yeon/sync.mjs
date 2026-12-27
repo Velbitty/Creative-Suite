@@ -146,7 +146,14 @@ try{
   console.log('Checking',repo,sha);
   const load=snapshot(repo,sha,path.join(temp,id));
   const required=[entry,...(id==='analog-soul'?[]:icons),...(id==='posity'?['negative-printer.html']:[])];
+  if(id==='posty')required.push('information.html');
   const {revision,selected,pinned}=checkRelease(load,repo,sha,required);
+  if(id==='posty'){
+    // Verify the original release first, then point the guide's launch links at the Suite.
+    const guide=selected.get('information.html').toString();
+    assert(guide.includes('id="panel-manual"'),'Posty product manual is missing');
+    selected.set('information.html',Buffer.from(guide.replaceAll('href="./index.html"','href="./studio.html" target="_blank" rel="noopener"')));
+  }
   for(const [name,b] of selected){
     const file=id+'/'+(name===entry?out:name);
     allowed.add(file);
@@ -169,6 +176,10 @@ try{
  const withVersions=replaceOnce(homepage,'const releaseVersions='+JSON.stringify(previous)+';','const releaseVersions='+JSON.stringify(catalog)+';');
  if(withVersions!==homepage||JSON.stringify(updated)!==JSON.stringify(initial))stageRoot(withVersions,initial,updated);
  checkHtml('index.html');
+ checkHtml('posty/information.html');
+ assert(homepage.includes('./posty/information.html#manual'));
+ assert(line(read('sw.js'),'manuals').includes('posty/information.html'));
+ assert(line(read('posty/sw.js'),'FILES').includes('information.html'));
  for(const [id,[repo,entry,out=entry]] of Object.entries(apps)){
   const file=id+'/'+out;
   const studio=read(id+'/studio.html');
