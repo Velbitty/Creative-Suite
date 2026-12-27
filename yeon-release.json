@@ -1,11 +1,11 @@
 {
   "illustracy": {
     "repo": "Illustracy",
-    "commit": "1339c534db73083bc19f590ac21f72e906e7568c",
-    "revision": "b7ba870112272244",
+    "commit": "5257abcfe87611e0a66532f8f1cdcf5501e1ca0e",
+    "revision": "8c5c741b43e1aa9d",
     "entry": "illustracy.html",
-    "sha256": "0d3ba2bff6e9c9a3457cbdd713b6f6abe7b3a19f57acb862db780fa0b5662775",
-    "version": "v0.61g;0_1[20]"
+    "sha256": "bdde77709f37cc6c8b74a40757ed5f19978e7a42cf21b419223072d6e82be3a6",
+    "version": "v0.62a;6_15[1]"
   },
   "posity": {
     "repo": "Scanner",
