@@ -25,11 +25,11 @@
   },
   "posty": {
     "repo": "Posty",
-    "commit": "f99349c8e2d6230fe2c85a2dc561d4ef43762274",
-    "revision": "89a172dac1fa6520",
+    "commit": "e28dfa8301566d1e619157d563539c8559e96841",
+    "revision": "f77aed6e1864b930",
     "entry": "app.html",
-    "sha256": "6e07bcd74fbfde3147436fd707fd0ba45c0f108d4da43e52ba7bdd8a8bfcab0e",
-    "version": "v3.0.35"
+    "sha256": "a110fa98b6042cafd4286ee56fbc1905e75df80117f20f1378f52cc271d63d81",
+    "version": "v3.0.36"
   },
   "analog-soul": {
     "repo": "efx",
