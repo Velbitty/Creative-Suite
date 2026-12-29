@@ -2,11 +2,11 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="posty-version" content="3.0.36">
+<meta name="posty-version" content="3.0.38">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; manifest-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; worker-src 'self' blob:; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'self'">
-<title>Posty v3.0.36 — AI 소설 집필실</title>
+<title>Posty v3.0.38 — AI 소설 집필실</title>
 <!-- Velvitty launch screen -->
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -1204,7 +1204,7 @@ const AXIS_CALIB_1758=[
 [0.87173,0.048034],[0.834396,0.062076],[0.89179,0.052703],
 [0.863494,0.066343],[0.882206,0.043058],[0.896727,0.032419]
 ];
-const SCORE_DIST_1758=[7.9688,8.4583,8.7083,8.8854,9.0625];
+const SCORE_DIST_1758=[7.5625,8.4583,8.7083,8.875,9.0625];
 const PANEL_AXES_3=['몰입감','인과관계','구성','박진감','재미','문장력'];
 const STAGE_LABELS_3=['발단','전개','위기','절정','결말'];
 const PERSONA_LENS_1758=[
@@ -1238,6 +1238,12 @@ const oxy=/(?:뜨거운|따뜻한)\s*추위|(?:차가운|차갑던)\s*(?:체온|
 if(oxy)return oxy;
 const taut=/한\s*약속을\s*약속대로|단서를\s*단서로\s*삼아|놓아\s*버린\s*기회가\s*놓친\s*기회|(낮은\s*목소리로)\s+[^.!?“”\n]{1,36}\1|(뒤늦게)\s+[^.!?“”\n]{1,28}\2|(?:입술을\s*(?:굳게\s*)?)?다물고\s*(?:[^.!?“”\n]{0,16}\s)?입을\s*다물었|(?:손끝을|발걸음을|손목을|걸음을)\s*멈추고\s*(?:[^.!?“”\n]{0,16}\s)?멈췄|(?:기우뚱한|어정쩡한|불안한|굳은|흐트러진)\s+(?:자세|표정|모습)\s+달라지지\s+않았/.exec(raw);
 if(taut)return taut;
+const gram=/[가-힣]{1,10}[을를]\s+(?:앞뒤를\s*맞추니|앞뒤를\s*맞춰\s*보니|기록을\s*훑자|순서를\s*맞추니|한\s*줄씩\s*따지자)|(?:견주어\s*보니|맞대어\s*보니|대조해\s*보니|따져\s*본\s*결과|짚어\s*본\s*결과|살펴본\s*결과)\s+[가-힣0-9\s]{1,22}(?:[을를]\s*따져\s*보니|[을를]\s*고려하면)|(?:사정|소재|빈칸|가능성|근거|기준|한계|차이|순서|절차|경계|원칙|이유|목적|조건|결과|여부|방식|선택|문제)[은는]\s*솔직하지\s*못했/u.exec(raw);
+if(gram)return gram;
+if(!/거울|유리|창문|화면|사진|영상/u.test(raw)){
+const selfCam=/(?:등진\s+내\s+(?:입가|눈가|표정|얼굴)[은는이가]|너머로\s+내\s+(?:눈가|이마|입가|얼굴|표정|뺨)[이가]\s*(?:드러났|얼핏\s*보였|빛을\s*받았))/u.exec(raw);
+if(selfCam)return selfCam;
+}
 for(const m of raw.matchAll(/(?:^|\s)([가-힣]{2,16})\s+\1(?=[\s,.!?“”"']|$)/g)){
 const tok=m[1];
 if(REDUPLICATIVE_OK_3.test(tok))continue;
@@ -1496,7 +1502,40 @@ if(sfUnit&&clashUnit)break;
 }
 if(sfUnit&&clashUnit)ontologyIssue={before:sfUnit,u:clashUnit,term:clashTerm};
 }
-return {issue:propIssue,clock:clockIssue,ontology:ontologyIssue};
+let lockedSpaceIssue=null;
+const lockedRooms=new Map();
+const unlockRe=/(?:문을\s*열|잠금을\s*풀|봉인을\s*풀|열고\s*들어|안으로\s*들어|열렸|열어\s*두|잠금이\s*풀|해제)/;
+const timeResetRe=/(?:다음\s*날|이튿날|며칠\s*뒤|며칠\s*후|하루\s*뒤|그날\s*밤)/;
+for(const u of units){
+const s=u.raw.normalize('NFC');
+if(timeResetRe.test(s)){lockedRooms.clear();continue}
+if(u.speech||u.question||exception.test(s))continue;
+if(unlockRe.test(s)){
+for(const k of [...lockedRooms.keys()]){
+const head=k.split(/\s+/).at(-1);
+if(s.includes(k)||s.includes(head)||/문이\s*열렸|잠금이\s*풀|봉인을\s*풀/.test(s))lockedRooms.delete(k);
+}
+}
+for(const [roomFull,info] of [...lockedRooms.entries()]){
+if(u.i-info.u.i>20){lockedRooms.delete(roomFull);continue}
+const roomHead=roomFull.split(/\s+/).at(-1);
+const escFull=roomFull.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const escHead=roomHead.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const insideRe=new RegExp(`(?:${escFull}|${escHead})\\s+(?:안쪽|구석|한가운데|창가|벽면|탁자|바닥)(?:에서|으로|에|의|을|를|이|가|만)?`,'u');
+const hit=insideRe.exec(s);
+if(hit&&!/문\s*안쪽/.test(s.slice(Math.max(0,hit.index-4),hit.index+hit[0].length+4))){
+lockedSpaceIssue??={before:info.u,u,room:roomFull,term:hit[0].trim()};
+break
+}
+}
+if(lockedSpaceIssue)break;
+const lm=s.match(/(?:^|[\s,])([가-힣]{2,10}(?:\s+[가-힣]{2,10})?)\s*문[이은]\s*(?:굳게\s*)?잠겨\s*있었다/u);
+if(lm){
+const rName=lm[1].trim();
+if(!/^(?:현관|방|앞|뒷|옆|안|바깥|철|나무|유리)$/.test(rName))lockedRooms.set(rName,{u});
+}
+}
+return {issue:propIssue,clock:clockIssue,ontology:ontologyIssue,lockedSpace:lockedSpaceIssue};
 }
 function scorePanelAxes3(parsed,world,local=false){
 const {units,paragraphs,stages,nounTrack,n,duplicateRate,limited,reusedTrigrams,trigramTotal}=parsed;
@@ -1647,10 +1686,10 @@ const skelEnd1=/(?:말라고 했다|달라고 했다|기로 했다|겠다고 했
 const skelEnd2=/(?:했다|됐다|였다|졌다|혔다|났다|았다|었다|렸다|췄다|쥐었다|웠다|는다|있다|없다|겠다|이다|다|까|요)$/;
 const skelCounts=new Map(), skelQueue=[], narrStems=new Map();
 let skelTotal=0, skelReused=0, narrCount=0, clicheCount=0, hollowCount=0, deferralCount=0, treatiseCount=0;
-const clicheRe=/(?:되짚어 보니|정면으로 맞물렸다|어떤 변수를 남겼을까|어떤 변수를 만들까|확인하기로 했다|함구하기로 했다|맡은 몫을|(?:^|“)우선 [가-힣]|(?:^|“)먼저 [가-힣])/;
-const hollowRe=/(?:어떤 선택을 했는지 [^.!?]{0,18}말했다|얼마나 더 기다릴 수 있는지 [^.!?]{0,18}말했다|스스로 선택한 길을 걸어 나가기로 했다|두고 한 일은 [^.!?]{1,34}는 일이었다)/;
+const clicheRe=/(?:되짚어 보니|정면으로 맞물렸다|어떤 변수를 남겼을까|어떤 변수를 만들까|확인하기로 했다|함구하기로 했다|맡은 몫을|(?:^|“)우선 [가-힣]|(?:^|“)먼저 [가-힣]|물음에\s+[^.!?]{1,32}부터\s+꺼냈다|거둔\s+건\s+[^.!?]{1,28}두고\s+내렸던\s+결론이었다|주먹을\s+쥐고\s+발끝을\s+세웠다|(?:^|\s)(?:마감이\s+다가오자|시한을\s+앞둔)\s+[가-힣]{1,6}[은는이가])/;
+const hollowRe=/(?:어떤 선택을 했는지 [^.!?]{0,18}말했다|얼마나 더 기다릴 수 있는지 [^.!?]{0,18}말했다|스스로 선택한 길을 걸어 나가기로 했다|두고 한 일은 [^.!?]{1,34}는 일이었다|“[가-힣\s]{1,26}[은는이가]\s*(?:기억나요|분명해요|알아요|생각나요|조금은\s*알아요|기억에\s*아직\s*남아\s*있어요)\.”)/;
 const deferRe=/(?:함구하기로 했다|답을 못 해요|다음에 할게요|잠시 미뤄요|결정을 미룰게요|미뤄 둔 약속|미뤄 둔 일|유예한 약속|입 밖에 내지 않기로)/;
-const treatiseRe=/(?:정당성|자율성|거부권|결정권|기회의 평등|권력의 근거|침묵할 자유|번복할 자유|사랑의 여러 모습|애정과 집착|우연과 필연)/;
+const treatiseRe=/(?:정당성|자율성|거부권|결정권|기회의 평등|권력의 근거|침묵할 자유|번복할 자유|사랑의 여러 모습|애정과 집착|우연과 필연|지속\s*가능성|책임\s*소재|감정에\s*이름을\s*붙|입장을\s*정리하는\s*일|외로움\s*얘기를\s*꺼냈)/;
 for(const u of units){
 const s=u.raw.normalize('NFC');
 const toks=s.match(/[가-힣0-9A-Za-z]+/g)||[];
@@ -1695,8 +1734,8 @@ const topStems=Array.from(narrStems.values()).sort((a,b)=>b-a);
 const top2Share=((topStems[0]||0)+(topStems[1]||0))/narrCount;
 stemExcess=clip3((top2Share-.22)*4.0);
 }
-clicheExcess=clip3((clicheCount/n-.030)*8.5);
-hollowExcess=clip3((hollowCount/n)*18);
+clicheExcess=clip3((clicheCount/n-.011)*35);
+hollowExcess=clip3((hollowCount/n-.0015)*90);
 if(deferralCount>=4)deferralExcess=clip3((deferralCount/n-.012)*14);
 if(n>=100){
 const treatiseEx=clip3((treatiseCount/n-.018)*12);
@@ -1709,6 +1748,46 @@ retDrop=clip3((.25-retained)*4);
 driftExcess=clip3(treatiseEx+.65*retDrop);
 }
 }
+let maskedDupExcess=0;
+if(n>=60){
+const subjFreq=new Map(), relFreq=new Map();
+const nonPerson=/^(?:나|너|우리|그것|이것|저것|여기|거기|저기|모두|아무|누구|무엇|시간|순간|자리|바닥|소리|시선|얼굴|손끝|어깨|눈빛|마음|생각|기억|사실|대답|물음|말끝|입술|목소리|숨결|문턱|구석|안쪽|바깥|창가|벽면|탁자|그림자|발소리|숨소리|말소리|옷자락|손바닥|눈동자|손가락|발걸음)$/;
+for(const u of units){
+if(u.speech)continue;
+const s=u.raw.normalize('NFC');
+for(const m of s.matchAll(/(?:^|[\s,])([가-힣]{2,3})(?:은|는|이|가)(?=\s)/gu)){
+const w=m[1];
+if(GENERIC_NOUN_3.test(w)||nonPerson.test(w)||w.endsWith('없'))continue;
+subjFreq.set(w,(subjFreq.get(w)||0)+1);
+}
+for(const m of s.matchAll(/(?:^|[\s,])([가-힣]{2,3})(?:에게|의|과|와)(?=\s)/gu)){
+const w=m[1];
+if(GENERIC_NOUN_3.test(w)||nonPerson.test(w)||w.endsWith('없'))continue;
+relFreq.set(w,(relFreq.get(w)||0)+1);
+}
+}
+const absNonActor=/^(?:근거|권한|기대|판단|기회|예상|예측|해석|흔적|사이|조건|원칙|기준|절차|가능성|사정|결과|문제|의견|입장|선택|변화|이유|목적|차이|한계|범위|여지|의미|사실|약속|기록|문서|서류|장치|신호|경보|통로)$/;
+const actorNames=[...subjFreq.entries()].filter(([w,c])=>c>=6&&(relFreq.get(w)||0)>=2&&!absNonActor.test(w)).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([w])=>w);
+const nameAlt=[...actorNames,'나는','내가','내게','나와','내'].sort((a,b)=>b.length-a.length).map(a=>a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+const maskRe=new RegExp(`(?:^|(?<=[\\s,“]))(?:${nameAlt})(?:은|는|이|가|에게|의|과|와|을|를)?(?=\\s|$|[,.!?])`,'gu');
+const maskedCounts=new Map(), maskedQueue=[];
+let maskedNarr=0, maskedRepeats=0;
+for(const u of units){
+if(u.speech||u.len<18)continue;
+maskedNarr++;
+const mk=u.key.replace(maskRe,'<인물>');
+if((maskedCounts.get(mk)||0)>0)maskedRepeats++;
+maskedCounts.set(mk,(maskedCounts.get(mk)||0)+1);
+maskedQueue.push(mk);
+if(maskedQueue.length>500){
+const oldMk=maskedQueue.shift();
+const left=(maskedCounts.get(oldMk)||0)-1;
+if(left<=0)maskedCounts.delete(oldMk);else maskedCounts.set(oldMk,left);
+}
+}
+const maskedDupRate=maskedRepeats/Math.max(1,maskedNarr);
+maskedDupExcess=clip3((maskedDupRate-.0072)*65);
+}
 const d0=avg3([Number(opening.some(u=>u.obstacle||u.turn||u.question)),Number(opening.some(u=>u.beat||u.concrete)),Number(opening.some(u=>u.len<=32))]);
 const d1=.34*friction+.44*engagement+.22*alternation;
 const d2=clip3((.36*enacted+.34*(1-idle)+.30*progress)*(1-.28*deferralExcess));
@@ -1718,9 +1797,9 @@ const d5=.30*rise+.36*risk+.20*engagement+.14*interior;
 const d6=.34*exchange+.30*dialogueShare+.36*voiceRich;
 const d7=.58*tangible+.24*(1-ungrounded)+.18*sensoryAction;
 const d8=.42*prose.style+.30*rhythmContrast+.28*readable;
-const d9=1-clip3(.28*echoSyntax+.26*repeatedPhrase+.26*dupPenalty+.26*skeletonExcess+.18*stemExcess+.20*clicheExcess);
+const d9=1-clip3(.28*echoSyntax+.26*repeatedPhrase+.26*dupPenalty+.26*skeletonExcess+.18*stemExcess+.20*clicheExcess+.30*maskedDupExcess);
 const dims=[d0,d1,d2,d3,d4,d5,d6,d7,d8,d9];
-const p0=(world.issue||world.clock||world.ontology)?1:0;
+const p0=(world.issue||world.clock||world.ontology||world.lockedSpace)?1:0;
 const p1=clip3(doubleCount*4.8/Math.max(12,Math.sqrt(n)*4.5)+(doubleCount/n)*2);
 const glossP=clip3((abstractRate-.16)*3.8);
 const expoP=avg3([glossP,clip3((expositionRate-STRUCTURE_NORMS_1758.exposition[4])*4.2),clip3((abstractRun.length-3)/5)]);
@@ -1728,7 +1807,7 @@ const figP=clip3((simileRate-.10)*5.5);
 const empP=clip3((inflatedRate-.06)*5);
 const vagP=clip3((vagueRate-.065)*5);
 const p2=clip3(.52*expoP+.22*glossP+.16*figP+.38*empP+.28*vagP+.48*hollowExcess+.35*driftExcess);
-const p3=clip3(.55*dupPenalty+.30*repeatedPhrase+.22*echoSyntax+.32*sameSubject+.35*padding+.55*skeletonExcess+.42*stemExcess+.52*clicheExcess);
+const p3=clip3(.55*dupPenalty+.30*repeatedPhrase+.22*echoSyntax+.32*sameSubject+.35*padding+.55*skeletonExcess+.42*stemExcess+.52*clicheExcess+.65*maskedDupExcess);
 const p4=clip3(.42*idle+.30*soft+.28*ungrounded+.55*deferralExcess+.38*driftExcess);
 const rawAxisSignals=[
 .24*d0+.24*d1+.20*d2+.16*d7+.16*d6,
@@ -1738,13 +1817,15 @@ const rawAxisSignals=[
 .26*d6+.24*d1+.18*d5+.16*d7+.16*d4,
 .42*d8+.30*d9+.28*d7
 ];
+const defectLoad=.70*p0+1.40*Math.max(0,p1-.18)+.90*Math.max(0,p2-.18)+1.10*Math.max(0,p3-.18);
+const compoundBreak=defectLoad>.85?(defectLoad-.85)*1.85:0;
 const hardPenalty=[
-.95*p0+.85*p1+2.50*p2+2.10*p3+1.15*p4,
-2.20*p0+.45*p1+2.20*p2+1.85*p3+.95*p4,
-.95*p0+.45*p1+2.15*p2+1.75*p3+1.30*p4,
-.65*p0+.50*p1+2.20*p2+2.20*p3+1.75*p4,
-.85*p0+.70*p1+2.40*p2+2.15*p3+1.40*p4,
-.45*p0+3.20*p1+2.65*p2+2.45*p3+.75*p4
+1.45*p0+1.85*p1+2.50*p2+2.10*p3+1.15*p4+compoundBreak,
+2.50*p0+1.55*p1+2.20*p2+1.85*p3+.95*p4+compoundBreak,
+1.40*p0+1.45*p1+2.15*p2+1.75*p3+1.30*p4+compoundBreak,
+1.15*p0+1.50*p1+2.20*p2+2.20*p3+1.75*p4+compoundBreak,
+1.35*p0+1.75*p1+2.40*p2+2.15*p3+1.40*p4+compoundBreak,
+.95*p0+3.40*p1+2.65*p2+2.45*p3+.75*p4+compoundBreak
 ];
 const axisBase=rawAxisSignals.map((sig,k)=>{
 const [mu,sd]=AXIS_CALIB_1758[k];
@@ -1756,6 +1837,7 @@ const reliability=(1-.68*duplicateRate)*(limited?.78:1);
 const unrounded=PERSONA_LENS_1758.map(p=>
 axisBase.map((baseVal,k)=>baseVal+1.25*(dims[p.dims[k]]-lensMeans[k])+p.bias[k])
 );
+const globalPen=p0+p1+p2+p3;
 if(!local&&prose.windows.length>=2){
 const winScores=prose.windows.map(part=>{
 const subText=part.map(u=>u.raw).join('\n');
@@ -1770,7 +1852,9 @@ for(let k=0;k<6;k++){
 if(!blendW[k])continue;
 const sorted=winScores.map(m=>m[i][k]).sort((a,b)=>a-b);
 const sceneVal=.70*avg3(sorted)+.30*avg3(sorted.slice(0,Math.ceil(sorted.length/3)));
+if(sceneVal<unrounded[i][k]||globalPen<1.2){
 unrounded[i][k]+=coverage*blendW[k]*(sceneVal-unrounded[i][k]);
+}
 }
 }
 }
@@ -1867,7 +1951,7 @@ return {stageProfile,benchmarks};
 function buildPersonaReviews3(parsed,world,scoring,stageProfile){
 const {units,paragraphs,chapterChars,stages,n,notableRepeated}=parsed;
 const {unrounded,reliability,rawMetrics,motif,weakestBlock,talkRun,abstractRun,unbroken,pressure,reacts,alters,near,rate,maxRun,penalties}=scoring;
-const {issue,clock,ontology}=world;
+const {issue,clock,ontology,lockedSpace}=world;
 const first=units[0], last=units[n-1];
 const point=units[Math.floor(n*.6)];
 const cite=(u,a='')=>'「'+excerpt3(u,a,34)+'」';
@@ -2028,6 +2112,14 @@ return [strength,sU,ontology.u,
 `‘${ontology.term}’을 현재 무대에 맞는 시설·조명·출입 구조로 고치거나, 이질적 공간이 공존해야 할 설정상 까닭을 앞 문단에 먼저 밝혀 주세요.`,
 ontology.term,'high','세계관·배경 충돌',
 ['‘'+ontology.term+'’이 작품의 시대·공간 배경과 어긋나지 않는지 확인합니다.','작품 무대에 맞는 건축·소품 어휘로 통일합니다.']];
+}
+if(lockedSpace){
+mark(lockedSpace.u);
+return [strength,sU,lockedSpace.u,
+`${lockedSpace.before.chapter}장 ${lockedSpace.before.line}행에서 ‘${lockedSpace.room}’ 문이 잠겨 있다고 서술한 직후, 해제·출입 과정 없이 내부 표현(‘${lockedSpace.term}’)이 이어져 공간 연속성이 깨집니다.`,
+`‘${lockedSpace.room}’ 문을 여는 절차·출입 동작을 먼저 넣거나, 잠금이 풀리기 전까지는 ‘${lockedSpace.room} 문 앞’처럼 바깥 위치로 장면을 맞춰 주세요.`,
+lockedSpace.term,'high','공간 연속성',
+[lockedSpace.before.chapter+'장 '+lockedSpace.before.line+'행의 잠금 상태와 현재 장면의 위치 표기를 대조합니다.','잠금 해제·진입 장면이 없다면 내부 묘사(‘'+lockedSpace.term+'’)를 문 바깥 시점으로 고칩니다.']];
 }
 if(thinTurn){
 const u=thinTurn; mark(u);
@@ -2301,7 +2393,7 @@ skeptic:`투고 심사 기준으로 문장 청결도와 중복을 꼼꼼히 따�
 const feedbackMap={
 web:`갈등→반응 연동률 ${pctFmt(rawMetrics.react)}(1,758편 3:2 중앙 ${pctFmt(N.react[2])}, 상위 ${100-pRea}%), 행동·선택 밀도 ${pctFmt(rawMetrics.action)}(중앙 ${pctFmt(N.action[2])}). 중후반 긴장 변화폭은 ${rawMetrics.rise>=0?'+':''}${Math.round(rawMetrics.rise*100)}%p입니다.`,
 critic:`감각·구체 정박률 ${pctFmt(rawMetrics.tangible)}(1,758편 3:2 중앙 ${pctFmt(N.tangible[2])}, 상위 ${100-pTan}%), 해설·추상 비율 ${pctFmt(rawMetrics.exposition)}(중앙 ${pctFmt(N.exposition[2])}, 청정도 ${pExp}백분위)으로 측정됐습니다.`,
-genre:`인과·연결률 ${pctFmt(rawMetrics.causal)}(1,758편 3:2 중앙 ${pctFmt(N.causal[2])}, 상위 ${100-pCau}%), 시각·소품 충돌 ${(clock?1:0)+(issue?1:0)}건. ${clock||issue?'사실 정합성 교정이 최우선입니다.':'인과 사슬의 기본 정합성은 안정적입니다.'}`,
+genre:`인과·연결률 ${pctFmt(rawMetrics.causal)}(1,758편 3:2 중앙 ${pctFmt(N.causal[2])}, 상위 ${100-pCau}%), 시각·소품·공간 충돌 ${(clock?1:0)+(issue?1:0)+(ontology?1:0)+(lockedSpace?1:0)}건. ${clock||issue||ontology||lockedSpace?'사실·공간 정합성 교정이 최우선입니다.':'인과 사슬의 기본 정합성은 안정적입니다.'}`,
 teen:`대화 비중 ${pctFmt(rawMetrics.dialogue)}(1,758편 3:2 중앙 ${pctFmt(N.dialogue[2])}, 분포 ${pDlg}백분위), 갈등→반응 연동률 ${pctFmt(rawMetrics.react)}. 대사와 표정·행동 지문의 엇갈린 호흡을 살리면 캐릭터 매력이 배가됩니다.`,
 editor:`5단계 긴장 추이(발단 ${stageProfile[0].tensionPct}% → 전개 ${stageProfile[1].tensionPct}% → 위기 ${stageProfile[2].tensionPct}% → 절정 ${stageProfile[3].tensionPct}% → 결말 ${stageProfile[4].tensionPct}%), 행동 밀도 ${pctFmt(rawMetrics.action)}(상위 ${100-pAct}%).`,
 commuter:`문장 호흡 변주율 ${pctFmt(rawMetrics.rhythmStep)}(1,758편 3:2 중앙 ${pctFmt(N.rhythmStep[2])}, 상위 ${100-pRhy}%), 65자 초과 장문 비율 ${(rawMetrics.longSent*100).toFixed(1)}%(중앙 ${(N.longSent[2]*100).toFixed(1)}%).`,
@@ -3829,7 +3921,11 @@ const EV3_NON_PERSON_NOUNS=new Set([
 '몬스터','마수','왕국','제국','공국','영지','백작령','변경','길드','던전','미궁','성벽','서고',
 '시계','회중시계','손목시계','벽시계','인장','편지','일지','장부','명부','수첩','노트','사진','그림','암호',
 '계약서','무전기','배터리','전력','전기','통신','무전','막차','첫차','운행','탈선','누출','고장','수리','복구',
-'진범','범행','용의선','증거','실마리','진실','비밀','차이','학생','일기장','일기','범인','용의자'
+'진범','범행','용의선','증거','실마리','진실','비밀','차이','학생','일기장','일기','범인','용의자',
+'눈금','바늘','수위','수위계','계기','계기판','표시등','경고등','스위치','버튼','레버','밸브','배관',
+'수로','제방','둑','농경지','논밭','저수지','농업용수','용수','식수','물자국',
+'가동','작동','운전','정지','중단','재개','차단','전원','전지','센서','회로','모터','팬','부품',
+'시민','주민','군중','인파'
 ]);
 const EV3_ROLE_NOUNS=[
 '현장 기사','심사 담당자','심사역','당직자','관리자','관리인','감독관','수습 수리공','수리공','우체국 직원','등대지기','기사단장',
@@ -3840,9 +3936,23 @@ const EV3_ROLE_NOUNS=[
 const EV3_ABSTRACT_NON_PLACES=new Set([
 '진실','사실','현실','과실','손실','상실','부실','성실','절실','확실','진상','입장','주장','긴장','심장','보장','연장','위장','포장','가장','성장','등장','퇴장','출장',
 '시선','직선','곡선','최선','우선','전선','혼선','개선','일선','예방','해방','일방','쌍방','모방','결국','당국','시국','파국',
-'최소','감소','취소','요소','장소','주소','미소','호소','비교','외교','종교','조교','애교'
+'최소','감소','취소','요소','장소','주소','미소','호소','비교','외교','종교','조교','애교',
+'고장','오작동','지장','파장','동작','작동','가동','중단','소실','유실','분실','망실','차질','해소','말소','축소',
+'산소','질소','탄소','수소','배선','회선','노선','동선','탈선','단선','행방','처방','개방','내역','영역','역할','방역','검역',
+'소장','과장','실장','팀장','국장','서장','단장','관장','원장','대장','반장','선장','회장','부장','차장','사장','교장','촌장','역장'
 ]);
 const EV3_CONTAINER_NON_PLACES=/(?:보관함|우편함|서류함|사물함|공구함|도면함|투표함|열쇠함|약함|상자|가방|봉투|우편낭|수첩|대장|기록부|일기장|일기|일지|장부|원본|부본|사본|허가서|신청서|열쇠|태엽|발광핵|장치|차단기|출입증|인장|시계|회중시계|손목시계|벽시계|편지|엽서|계약서|명부|출입명부|배터리|무전기|사진|암호|마석|성물|유물)$/;
+function isNonPlaceToken3(cand,josa='',afterContext='',beforeContext=''){
+const v=String(cand||'').trim();
+if(!v)return true;
+if(EV3_ABSTRACT_NON_PLACES.has(v)||EV3_CONTAINER_NON_PLACES.test(v))return true;
+if(/(?:고장|오작동|장애|파손|정전|누수|침수|폭우|가뭄|충격|오류|원인|이유|결과|문제|조건|방법|방식|수동|자동|비상|단독|직접|임시|대신)$/u.test(v))return true;
+if(josa==='으로'||josa==='로'){
+if(/^\s*(?:인해|인한|말미암아|멈췄|멈추|멎었|끊겼|끊기|꺼졌|꺼지|정지|중단|마비|파손|파괴|붕괴|고장|오작동|지연|실패|작동하지|가동되지|전환|바뀌|변하)/u.test(afterContext))return true;
+if(/(?:센서|전원|기계|장치|회로|배선|부품|시스템)\s*$/u.test(beforeContext))return true;
+}
+return false
+}
 const EV3_TWO_SYL_VERBS_DA=new Set([
 '먹다','걷다','뛰다','쉬다','열다','닫다','찾다','잡다','놓다','넣다','빼다','쓰다','끄다','켜다','펴다',
 '가다','오다','보다','주다','하다','되다','내다','서다','타다','파다','차다','자다','나다','읽다','듣다',
@@ -4059,7 +4169,9 @@ if(!cm||!hasValidParticleHarmony3(cm[1],cm[2])||isNonPersonToken3(cm[1],cm[2])||
 checkAfter=after.slice(cm[0].length).trimStart()
 }
 }
-const localAfter=checkAfter.replace(/^,\s*/,'').split(/[.;!?]|(?:(?:(?<![다라냐자])고|며|(?<=[었았였하되가오나리히기치지렵쉽])자|지만|는데|으나),?\s+(?=[가-힣]{2,6}(?:은|는|이|가)[ ,]))/u)[0];
+let localAfter=checkAfter.replace(/^,\s*/,'').split(/[.;!?]|(?:(?:(?<![다라냐자])고|며|(?<=[었았였하되가오나리히기치지렵쉽])자|지만|는데|으나),?\s+(?=[가-힣]{2,6}(?:은|는|이|가)[ ,]))/u)[0];
+const subEndM=localAfter.match(/^([^.;!?]*?(?:보이|들리|열리|닫히|잠기|멈추|끊기|꺼지|켜지|새|넘|차|빠지|흐르|남|드러나|가동되|작동하)(?:도록|게|지 않도록|지 않게))(?:\s|$)/u);
+if(subEndM)localAfter=subEndM[1];
 if(nonHumanEventAdnomRe.test(localAfter))continue;
 const restricted=isLikelyKoName(cand)&&/^[가-힣]+ 없이는 .+(?:넘길|건넬|사용할|열|쓸) 수 없/u.test(localAfter);
 const knowledge=cognition.test(localAfter);
@@ -4105,7 +4217,9 @@ if(!isLikelyKoName(c)||nonItemGuard.test(c)||detectedItemHeads.has(c))continue;
 const prevAcc=(josa==='는'||josa==='은')&&/[가-힣]+(?:을|를)\s*$/.test(fullText.slice(Math.max(0,m.index-24),m.index));
 if(prevAcc)continue;
 if(josa==='는'&&/^(?:밤|새벽|아침|저녁|날|순간|사실|경고|소식|신호|이유|말|것|조건|보고|제안|지시|명령|질문)(?=[ ,.!?]|에서|으로|에|의|을|를|$)/.test(after))continue;
-const localAfter=after.replace(/^,\s*/,'').split(/[;]|(?:(?:(?<![다라냐자])고|며|(?<=[었았였하되가오나리히기치지렵쉽])자|지만|는데|으나),?\s+(?=[가-힣]{2,6}(?:은|는|이|가)[ ,]))/u)[0];
+let localAfter=after.replace(/^,\s*/,'').split(/[;]|(?:(?:(?<![다라냐자])고|며|(?<=[었았였하되가오나리히기치지렵쉽])자|지만|는데|으나),?\s+(?=[가-힣]{2,6}(?:은|는|이|가)[ ,]))/u)[0];
+const subEndM2=localAfter.match(/^([^.;!?]*?(?:보이|들리|열리|닫히|잠기|멈추|끊기|꺼지|켜지|새|넘|차|빠지|흐르|남|드러나|가동되|작동하)(?:도록|게|지 않도록|지 않게))(?:\s|$)/u);
+if(subEndM2)localAfter=subEndM2[1];
 if(nonHumanEventAdnomRe.test(localAfter))continue;
 let st=koCandStats.get(c);
 if(!st){st={hits:0,dative:false,humanPred:false};koCandStats.set(c,st)}
@@ -4146,6 +4260,7 @@ const bumpItem=(raw,w=1)=>{items.add(raw);itemFreq.set(raw,(itemFreq.get(raw)||0
 for(const sent of sentences){
 for(const m of sent.matchAll(EV3_ITEM_PATTERNS[0])){
 if(m.index>0&&/[가-힣]/u.test(sent[m.index-1]))continue;
+if(/^\s*대신(?:\s|,|$)/u.test(sent.slice(m.index+m[0].length)))continue;
 const mod=(m[1]||'').trim();
 const head=(m[2]||'').trim();
 const isActorParticle=[...charSet].some(c=>mod.startsWith(c)&&/^(?:에게서|한테서|로부터|에게|한테|께|은|는|이|가|도|과|와|의)$/.test(mod.slice(c.length)));
@@ -4156,6 +4271,7 @@ const raw=(mod&&!badMod.test(mod)&&!isAdnominalVerb&&!isConnectiveMod&&!EV3_STOP
 if(raw.length>=2&&raw.length<=14&&!charSet.has(raw)&&!badItem.test(raw))bumpItem(raw,3)
 }
 for(const m of sent.matchAll(EV3_ITEM_PATTERNS[1])){
+if(/^\s*대신(?:\s|,|$)/u.test(sent.slice(m.index+m[0].length)))continue;
 const raw=m[1].trim().replace(/^(?:잠긴|봉인된|낡은|빈|꺼진|감춘|숨긴|증명할|확인할|대조할|고칠|찾을) +/,'').trim();
 if(!raw||raw.length>14||charSet.has(raw)||badItem.test(raw)||/^(?:이|그것|이것|저것|일|것)$/u.test(raw))continue;
 if(EV3_STOP_NAMES.has(raw)&&!/원본|부본|허가서|신청서|승차권|엽서|좌표|귀환선|발광핵|장치|차단기/.test(raw))continue;
@@ -4187,24 +4303,32 @@ if(!keepSet.has(cn))aliasMap.delete(al)
 }
 return {items:canonical,aliasMap}
 }
+const EV3_COMPOUND_PLACE_MOD=/^(?:북부|남부|동부|서부|중앙|지하|상층|하층|비상|보조|임시|외곽|산골|옛|해저|정비|연결|보안|통신)$/;
 function extractPlaces3(clean,sentences,genreOrList,characters=[],forceGenreSpaces=false,excludedItems=[]){
 const places=[];
 const charSet=new Set(characters);
 const itemSet=new Set(excludedItems);
-const addPlace=p=>{
+const addPlace=(p,josa='',afterContext='',beforeContext='')=>{
 const v=String(p||'').trim();
 if(!v||v.length<2||v.length>12)return;
-if(EV3_ABSTRACT_NON_PLACES.has(v)||EV3_CONTAINER_NON_PLACES.test(v)||charSet.has(v)||itemSet.has(v))return;
+if(isNonPlaceToken3(v,josa,afterContext,beforeContext)||charSet.has(v)||itemSet.has(v))return;
 if(/^(?:그곳|이곳|저곳|여기|거기|어디|자신|상대|모두|하루|내일|오늘)$/.test(v))return;
+const subIdx=places.findIndex(x=>x!==v&&v.endsWith(' '+x)&&clean.includes(v));
+if(subIdx>=0){places[subIdx]=v;return}
 if(!places.some(x=>x===v||x.includes(v)||v.includes(x)))places.push(v);
 };
-const knownPlaces=['산골 기차역','기차역','지하철역','정류장','우체국','등대','관측소','격납고','동력실','제어실','중계실','정착촌','정거장','탐사선','우주선','연구소','재래시장','편의점','카페','아파트','경비실','옥상','학교','교실','학생회실','동아리실','도서실','기숙사','병원','방송국','창고','사무실','공방','도서관','시계탑','기록실','선착장','종탑','던전','길드','영주관','궁궐','객잔'];
-const compoundPlaceMod=/^(?:북부|남부|동부|서부|중앙|지하|상층|하층|비상|보조|임시|외곽|산골|옛)$/;
+const knownPlaces=['산골 기차역','기차역','지하철역','정류장','우체국','등대','관측소','격납고','동력실','제어실','중계실','기계실','통제실','관리실','상황실','발전실','배수실','보관실','해저 기지','저수지','제방','수로','대피소','정착촌','정거장','탐사선','우주선','연구소','재래시장','편의점','카페','아파트','경비실','옥상','학교','교실','학생회실','동아리실','도서실','기숙사','병원','방송국','창고','사무실','공방','도서관','시계탑','기록실','선착장','종탑','던전','길드','영주관','궁궐','객잔'];
 for(const sent of sentences){
 if(places.length>=12)break;
-for(const m of sent.matchAll(/(?:([가-힣]{1,4}) +)?([가-힣]{1,6}(?:실|소|장|탑|교|다리|부두|창고|방|국|역|선|기지|등대|마을|섬|광장|복도|서고|공방|관측소|격납고|회랑|관문|성채|궁궐|객잔))(?:에서|으로|로|에|의|을|를| +아래| +앞| +뒤)/gu)){
-const cand=(m[1]&&compoundPlaceMod.test(m[1]))?`${m[1]} ${m[2]}`:m[2];
-addPlace(cand);
+for(const m of sent.matchAll(/([가-힣]{1,6}(?:실|소|장|탑|교|다리|부두|창고|방|국|역|선|기지|등대|마을|섬|광장|복도|서고|공방|회랑|관문|성채|궁궐|객잔)|[가-힣]{0,4}(?:관측소|격납고|통로|기계실|동력실|통제실|관리실|기록실|중계실|대피소))(에서|으로|로|에|의|을|를| +아래| +앞| +뒤)/gu)){
+const rawBefore=sent.slice(Math.max(0,m.index-22),m.index);
+const modM=rawBefore.match(/([가-힣]{1,4})( +)$/u);
+const hasMod=Boolean(modM&&EV3_COMPOUND_PLACE_MOD.test(modM[1]));
+const cand=hasMod?`${modM[1]} ${m[1]}`:m[1];
+const josa=(m[2]||'').trim();
+const afterCtx=sent.slice(m.index+m[0].length,m.index+m[0].length+28);
+const beforeCtx=hasMod?rawBefore.slice(0,rawBefore.length-modM[0].length):rawBefore.slice(-16);
+addPlace(cand,josa,afterCtx,beforeCtx);
 if(places.length>=12)break
 }
 }
@@ -4313,7 +4437,7 @@ if(!subject&&characters.length===1)subject=characters[0];
 return {subject,target,explicit}
 }
 function splitEventClauses3(sent){
-return sent.split(/(?<=(?:하지만|는데|으나|지만|자|고))(?<![다라냐자]고),?\s+(?![가-힣]+(?:다는|라는|냐는|자는)\s)(?=[가-힣]{2,6}(?:은|는|이|가)\s)/u)
+return sent.split(/(?<=(?:하지만|는데|으나|지만|고|(?<!책임|담당|관리|기술|연구|당직|목격|관계|실종|생존|보호|근무|작성|소유|소지|설계|감독|진행|안내|대표|노동|제보|후보|신청|승인|수신|발신|운전|희생|피해|가해|동행|참석|참가|관찰|점검|보관|기|학|환|독|화|저|필|타|상|의|탁|액|글|숫|그림)자))(?<![다라냐자]고),?\s+(?![가-힣]+(?:다는|라는|냐는|자는)\s)(?=[가-힣]{2,6}(?:은|는|이|가)\s)/u)
 .map(x=>x.trim()).filter(Boolean)
 }
 function parseEventWorld3(plot,seed=1,rawOptions=null){
@@ -4336,6 +4460,9 @@ const {items,aliasMap}=extractItems3(rawSentences,characters);
 const places=extractPlaces3(clean,rawSentences,settingGenres,characters,explicitGenres&&activeGenres.length===1&&settingGenres.length===1,items);
 const deadlineM=clean.match(/(마지막 *(?:밤|배|열차|기회|날)|남은 *[가-힣]+은 *[가-힣0-9]+뿐|내일 *(?:출발|출항|아침|저녁)?|출항할 *때|사라지기 *전|날이 *밝기 *전|시한|자정 *전(?:까지|에)?|새벽 *전(?:까지|에)?|[가-힣0-9]+ *(?:분|시간) *(?:안에|뒤에|내에|전까지))/u);
 const deadline=deadlineM?deadlineM[1].replace(/\s+/g,' ').trim():'';
+const lockedPlaceSet=new Set(places.filter(p=>new RegExp('(?:잠긴|잠겨\\s*있는|잠겨\\s*있던|굳게\\s*닫힌)\\s+(?:[가-힣]+\\s+)?'+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'u').test(clean)));
+const unlockedInitPlaces=places.filter(p=>!lockedPlaceSet.has(p));
+const initPlacePool=unlockedInitPlaces.length?unlockedInitPlaces:places;
 const profiles=new Map();
 characters.forEach((c,idx)=>{
 const role=roleMap.get(c)||(EV3_ROLE_NOUNS.includes(c)?c:'');
@@ -4351,7 +4478,7 @@ permitted:new Set(),
 prohibited:new Set(),
 knownFacts:new Set(),
 unknowns:new Set(),
-location:places[idx%places.length]||places[0]
+location:initPlacePool[idx%initPlacePool.length]||places[0]
 })
 });
 const holderOf=new Map();
@@ -4387,7 +4514,7 @@ for(const it of items){
 const escIt=it.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 holdMatchers.set(it,characters.map(ch=>({
 ch,
-re:new RegExp(escIt+'(?:을|를)? *(?:쥔|가진|보관한|소지한|맡은|감춘|숨긴|챙긴) *(?:[가-힣]+ *)?'+ch.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'u')
+re:new RegExp(escIt+'(?:을|를)? *(?:쥔|가진|보관한|소지한|맡은|감춘|숨긴|챙긴) *(?:[가-힣]+ +){0,3}'+ch.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'u')
 })))
 }
 clauses.forEach((sent,idx)=>{
@@ -4404,11 +4531,25 @@ const object=transfer||takeOut||handoverDue||/(?:열었|사용했)(?:다|고|지
 const deictic=/^(?:이|그것|이것|저것)$/u.test(object)||/(?:^|\s)(?:그걸|이걸|그 물건을)(?:\s|$)/u.test(sent);
 const item=deictic?(plotBeats.at(-1)?.explicitItem||''):aliasMap.get(object)||object||resolveItem3(sent,items,aliasMap);
 if(item)explicit.explicitItem=item;
-const placeM=sent.match(/([가-힣]{1,6}(?:실|소|장|탑|교|다리|부두|창고|방|국|역|선|기지|등대|광장))(?:에서|으로|로|에)/u);
-const matchedPlace=(placeM&&!EV3_ABSTRACT_NON_PLACES.has(placeM[1])&&!EV3_CONTAINER_NON_PLACES.test(placeM[1]))?placeM[1]:'';
-const loc=matchedPlace||(prof?.location||places[0]);
-if(matchedPlace&&prof)prof.location=matchedPlace;
-if(item&&!itemPlace.has(item))itemPlace.set(item,loc);
+let matchedPlace='',matchedLocked=false;
+for(const pm of sent.matchAll(/([가-힣]{1,6}(?:실|소|장|탑|교|다리|부두|창고|방|국|역|선|기지|등대|광장|저수지|제방|수로)|[가-힣]{0,4}(?:관측소|격납고|통로|기계실|동력실|통제실|관리실|기록실|중계실|대피소))(에서|으로|로|에)/gu)){
+const rawBefore=sent.slice(Math.max(0,pm.index-22),pm.index);
+const modM=rawBefore.match(/([가-힣]{1,4})( +)$/u);
+const hasMod=Boolean(modM&&EV3_COMPOUND_PLACE_MOD.test(modM[1]));
+const cand=hasMod?`${modM[1]} ${pm[1]}`:pm[1];
+const afterCtx=sent.slice(pm.index+pm[0].length,pm.index+pm[0].length+28);
+const beforeCtx=hasMod?rawBefore.slice(0,rawBefore.length-modM[0].length):rawBefore.slice(-16);
+if(!isNonPlaceToken3(cand,pm[2],afterCtx,beforeCtx)){
+matchedPlace=cand;
+matchedLocked=lockedPlaceSet.has(cand)||/(?:잠긴|잠겨\s*있는|잠겨\s*있던|굳게\s*닫힌)\s*$/u.test(beforeCtx);
+break
+}
+}
+const unlockedHere=/(?:문을\s*열었|잠금을\s*풀었|봉인을\s*풀었|열고\s*들어갔|안으로\s*들어갔)/u.test(sent);
+const lockedMatch=Boolean(matchedPlace&&matchedLocked&&!unlockedHere);
+const loc=(matchedPlace&&!lockedMatch)?matchedPlace:(prof?.location||initPlacePool[0]||places[0]);
+if(matchedPlace&&!lockedMatch&&prof)prof.location=matchedPlace;
+if(item&&!itemPlace.has(item))itemPlace.set(item,matchedPlace||loc);
 if(!explicit.hearsay&&!isStatementSentence(sent)&&holdVerbRe.test(sent)){
 for(const it of items){
 if(!sent.includes(it))continue;
@@ -4514,8 +4655,17 @@ for(const hm of (holdMatchers.get(item)||[])){
 if(sent.includes(hm.ch)&&hm.re.test(sent)){holder=hm.ch;break}
 }
 }
+const epistemicDiscover=beatKind==='discover'&&!holdVerbRe.test(sent)&&(
+/(?:흔적|사실|정황|자국|물자국|교신|신호|기록|모습|것|걸|줄)[을를]\s*발견/u.test(sent)||
+/(?:다는|라는|었는지|았는지)\s+[가-힣]+[을를]\s*발견/u.test(sent)||
+(typeof isHandheldPortable3==='function'&&!isHandheldPortable3(null,item))
+);
+if(epistemicDiscover){
+profiles.get(holder)?.knownFacts.add(`${item} 관련 흔적·단서 인지`)
+}else{
 setHolder(item,holder);
 profiles.get(holder)?.knownFacts.add(`${item} 확보 및 상태 인지`)
+}
 }else if(/비어 *있었|빈 *보관함|사라졌|없었다/.test(sent)&&!/(?:수\s*없|없이는|방법이 없|권한이 없|허가가 없)/u.test(sent)){
 beatKind='absence';
 if(!holderOf.has(item))globalUnknowns.push(`${item}의 현재 소재 미확인`);
@@ -4536,6 +4686,12 @@ kind:beatKind,
 goal:prof&&prof.needs.size?[...prof.needs].at(-1):(item?`${item} 확인`:'상황 타개')
 }))
 });
+for(let i=1;i<plotBeats.length;i++){
+const prevRaw=(plotBeats[i-1].raw||'').trim();
+if(/[가-힣]자$/u.test(prevRaw)&&!/다[.!?…]?$/u.test(prevRaw)){
+plotBeats[i].joinedRaw=prevRaw+' '+(plotBeats[i].raw||'').trim()
+}
+}
 markAvailability3(clauses,plotBeats,characters);
 const primaryItem=items[0]||'핵심 단서';
 for(const [name,p] of profiles.entries()){
@@ -4666,10 +4822,15 @@ addCrisis(mod?`${mod} ${head}`:head)
 }
 }
 const goalTerms=[];
-const addGoal=t=>{const v=cleanSpineTerm(t);if(v&&!goalTerms.includes(v)&&goalTerms.length<8)goalTerms.push(v)};
+const opNounStop=/^(?:가동|작동|운행|운전|중단|정지|재개|차단|유지|복구|복원|수리)$/u;
+const addGoal=t=>{const v=cleanSpineTerm(t);if(v&&!opNounStop.test(v)&&!goalTerms.includes(v)&&goalTerms.length<8)goalTerms.push(v)};
 for(const sent of rawSentences){
-for(const m of sent.matchAll(/(?:([가-힣]{2,4})\s+)?([가-힣]{2,6})(?:을|를)\s*(?:꺼내려|찾으려|복구하|지키려|구하|되찾|열려|대조하려|확인하려|막으려|보내야|살려야|고치려|복원하)/gu)){
+for(const m of sent.matchAll(/([가-힣]{2,8})의\s+(?:가동|작동|운행|운전)[을를]\s*(?:막|멈추|중단|차단|지키|유지)/gu)){
+addGoal(m[1].trim())
+}
+for(const m of sent.matchAll(/(?:([가-힣]{2,4})\s+)?([가-힣]{2,6})(?:을|를)\s*(?:꺼내려|찾으려|복구하|지키려(?!면)|구하|되찾|열려|대조하려|확인하려|막으려|보내야|살려야|고치려|복원하)/gu)){
 const head=m[2].trim();
+if(opNounStop.test(head))continue;
 const mod=m[1]&&/^(?:예비|보조|비상|긴급|원본|사본|마지막|남은|숨은)$/.test(m[1])?m[1]:'';
 addGoal(mod?`${mod} ${head}`:head)
 }
@@ -5344,7 +5505,9 @@ const A=ev3FormatActor(step.actor||lead,lead,pov);
 const partnerName=(step.target&&step.target!==step.actor)?step.target:(world.characters.find(c=>c.name!==step.actor)?.name||'상대');
 const B=ev3FormatActor(partnerName,lead,pov);
 const item=step.item||world.items[0]||'단서';
-const place=step.place||sim.locations.get(step.actor)||world.places[0]||'현장';
+const rawPlace=step.place||sim.locations.get(step.actor)||world.places[0]||'현장';
+const isLockedInPlot=p=>Boolean(p&&new RegExp('(?:잠긴|잠겨\\s*있는|굳게\\s*닫힌)\\s+(?:[가-힣]+\\s+)?'+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'u').test(world.plot||''));
+const place=isLockedInPlot(rawPlace)?((world.places||[]).find(p=>p&&!isLockedInPlot(p))||(rawPlace+' 문 앞')):rawPlace;
 const polite=world.characters.find(c=>c.name===step.actor)?.polite!==false;
 const partnerPolite=world.characters.find(c=>c.name===partnerName)?.polite!==false;
 const settingGenres=Array.isArray(world.settingGenres)&&world.settingGenres.length?world.settingGenres:(Array.isArray(world.activeGenres)&&world.activeGenres.length?world.activeGenres:[world.genre||'일상']);
@@ -5441,7 +5604,7 @@ const propFocuses=isConcise?[
 ]:[
 `시선이 자연스레 ${titleMotif?jo(titleMotif,'이')+' 걸린 ':''}${jo(item,'이')} 놓여 있어야 할 자리로 향했다.`,
 `지금 두 사람 사이에 걸린 문제는 결국 ${gp.stakeTerm} 앞에서 ${jo(item,'을')} 어떻게 다루느냐에 모여 있었다.`,
-`${world.deadline?jo(world.deadline,'이')+' 가까워질수록 ':'시간이 흐를수록 '}${item}에 얽힌 선후 관계를 미뤄 둘 수 없었다.`,
+`${world.deadline?jo(String(world.deadline).replace(/\s*(?:전|안|이내)(?:까지|에)?$|(?:까지|에)$/u,'').trim()||world.deadline,'이')+' 가까워질수록 ':'시간이 흐를수록 '}${item}에 얽힌 선후 관계를 미뤄 둘 수 없었다.`,
 isDocItem
 ?`종이 가장자리에 남은 ${item}의 대조 흔적 하나가 앞선 설명과 미묘하게 어긋나 있었다.`
 :`${toolObj} 비춰 보자 표면에 남은 ${item}의 맞물림 흔적이 앞선 설명과 미묘하게 어긋나 있었다.`,
@@ -5776,8 +5939,11 @@ const splitAction=isDocItem?`${itemObj} 나란히 펼쳐 맞췄다`:`${itemObj} 
 const compareAction=isDocItem?`현장 수치와 끝까지 대조해`:`현장 조건에 직접 맞춰 보며`;
 const ef0=world.endingFacts?.[0]||item;
 const ef1=world.endingFacts?.[1]||world.places?.[0]||place;
+const canCarryEnd=typeof isHandheldPortable3==='function'?Boolean(isHandheldPortable3(world,item)&&holderAfter===step.actor):false;
 const endCloseByMode=ending==='열린 결말'
+?(canCarryEnd
 ?`${A.S} 정리한 ${itemObj} 품에 챙긴 채 ${gp.spaces[0]||place} 너머에서 다시 반짝인 낯선 신호를 바라보았다. ${titleMotif?jo(titleMotif,'을')+' 둘러싼 ':''}진짜 질문은 이제 막 다음 장을 열려 하고 있었다.`
+:`${A.S} 눈앞의 ${itemObj} 끝까지 확인한 뒤 ${gp.spaces[0]||place} 너머에서 다시 반짝인 낯선 신호를 바라보았다. ${titleMotif?jo(titleMotif,'을')+' 둘러싼 ':''}진짜 질문은 이제 막 다음 장을 열려 하고 있었다.`)
 :ending==='원문'
 ?`${A.S} ${B.W} 함께 시놉시스의 마지막 매듭이던 ${jo(ef0,'과')} ${ef1} 정황을 끝까지 맞춰 마침표를 찍었다. 모든 사실이 제자리에 놓이며 오늘의 선택이 분명한 결말로 닫혔다.`
 :`${A.S} 제자리를 찾은 ${itemObj} 갈무리한 뒤 ${B.W} 함께 달라진 ${place}의 풍경을 둘러보았다. ${titleMotif?jo(titleMotif,'이')+' 남긴 ':'치열했던 선택의 '}여운 위로 비로소 다음 날을 맞는 고요한 숨결이 내려앉았다.`;
@@ -5954,6 +6120,10 @@ title:picked.title.replace(/^분기 [ABC0-9]+ · /,''),
 text:sceneParagraphs.join('\n\n').normalize('NFC').trim()
 }
 }
+const POSTY3_FIXED_EQUIPMENT_RE=/(?:배수\s*장치|환기\s*장치|정화\s*장치|제어\s*장치|냉각\s*장치|안전\s*장치|통신\s*장치|통신\s*장비|환기\s*팬|안테나|제어반|차단기|수위계|계기판|발전기|펌프|밸브|전원|(?:보조|주|중앙|동력)\s*발광핵)$/u;
+const POSTY3_HANDHELD_RE=/(?:전지|배터리|열쇠|손전등|랜턴|등불|무전기|전화기|녹음기|설계도|도면|지도|동의서|문서|허가서|신청서|계약서|명부|사본|원본|부본|장부|기록부|수첩|편지|쪽지|엽서|악보|악기|바이올린|태엽|부품|톱니|나사|사진|필름|그림|반지|시계|회중시계|손목시계|상자|가방|봉투|노트|책|카드|도장|인장|출입증|승차권|목걸이|잔|병|테이프|발광핵|마석|성물|유물|약병|검|단검)$/u;
+const POSTY3_ABSTRACT_ENTITY_RE=/(?:일|것|점|바|수|때|시각|시간|시점|기한|순서|차례|방법|방식|방도|요청|부탁|소식|전언|소문|단서|실마리|흔적|기억|약속|사실|문제|사정|이유|까닭|근거|의견|이견|뜻|의도|진심|마음|가능성|위험|손해|대가|책임|몫|권리|자유|범위|부분|대목|경계|차이|간격|관계|선택|결정|운명|진실|목소리|통신|신호|무전|연주|연주회|공연|노래|작곡|출항|증언|경고|사과|고백|답장|누명|좌표|사고|수리|모험|마법|봉인|귀환|실종|비밀|고장|시합|답변|거래|증거|상처|동의|제보|공사|편집|지원금|산소|원인|결과|계획|내용|조건|규칙|기준|절차|과정|상황|상태|현상|감정|기분|태도|입장|피해|의무|권한|자격|판단|합의|맹세|거짓|혐의|오해|갈등|위기|사건|질문|정보|데이터|암호|번호|기록|가동|작동|정지|중단|재개|운전|운행|차단|개방|복구|복원|보수|수위|전원)$/u;
+const POSTY3_LANDMARK_ENTITY_RE=/(?:건물|마을|재개발|철거|고향|동네|등대|바다|파도|태풍|부두|선착장|역|창고|기록실|복도|방|집|다리|길|골목|광장|무대|성문|망루|서고|인쇄소|장소|구역|현장|통로|난간|옥상|마당|정원|교실|계단|농경지|논밭|제방|둑|수로|저수지|기계실|관리실|통제실|상황실|대피소|산길|기지)$/u;
 function classifyEntity3(world,rawItem){
 const item=String(rawItem||'').trim();
 const parts=item?item.split(/\s+/u):[];
@@ -5976,14 +6146,26 @@ const heldInWorld=Boolean(
 );
 const placeInWorld=Boolean(Array.isArray(world?.places)&&world.places.includes(item));
 const speechInWorld=Boolean(Array.isArray(world?.plotBeats)&&world.plotBeats.some(b=>b?.item===item&&['statement','report','promise','goal','condition'].includes(b?.kind||b?.anchor?.kind)));
-const portableRe=/(?:설계도|도면|지도|동의서|문서|허가서|신청서|계약서|명부|사본|원본|부본|장부|기록부|수첩|편지|쪽지|엽서|무전기|전화기|녹음기|악보|악기|바이올린|태엽|열쇠|부품|장치|톱니|나사|배터리|사진|필름|그림|반지|시계|상자|가방|봉투|노트|책|카드|도장|목걸이|잔|병|등불|랜턴|테이프|발광핵)$/u;
-const abstractRe=/(?:일|것|점|바|수|때|시각|시간|시점|기한|순서|차례|방법|방식|방도|요청|부탁|소식|전언|소문|단서|실마리|흔적|기억|약속|사실|문제|사정|이유|까닭|근거|의견|이견|뜻|의도|진심|마음|가능성|위험|손해|대가|책임|몫|권리|자유|범위|부분|대목|경계|차이|간격|관계|선택|결정|운명|진실|목소리|통신|신호|무전|연주|연주회|공연|노래|작곡|출항|증언|경고|사과|고백|답장|누명|좌표|사고|수리|모험|마법|봉인|귀환|실종|비밀|고장|시합|답변|거래|증거|상처|동의|제보|공사|편집|지원금|산소|원인|결과|계획|내용|조건|규칙|기준|절차|과정|상황|상태|현상|감정|기분|태도|입장|피해|의무|권한|자격|판단|합의|맹세|거짓|혐의|오해|갈등|위기|사건|질문|정보|데이터|암호|번호|기록)$/u;
-const landmarkRe=/(?:건물|마을|재개발|철거|고향|동네|등대|바다|파도|태풍|부두|선착장|역|창고|기록실|복도|방|집|다리|길|골목|광장|무대|성문|망루|서고|인쇄소|장소|구역|현장|통로|난간|옥상|마당|정원|교실|계단)$/u;
+const portableRe=/(?:설계도|도면|지도|동의서|문서|허가서|신청서|계약서|명부|사본|원본|부본|장부|기록부|수첩|편지|쪽지|엽서|무전기|전화기|녹음기|악보|악기|바이올린|태엽|열쇠|부품|장치|톱니|나사|배터리|전지|손전등|사진|필름|그림|반지|시계|상자|가방|봉투|노트|책|카드|도장|목걸이|잔|병|등불|랜턴|테이프|발광핵)$/u;
 let kind='neutral_entity';
-if(portableRe.test(head)||heldInWorld)kind='portable_object';
-else if(abstractRe.test(head)||speechInWorld)kind='abstract_or_event';
-else if(landmarkRe.test(head)||placeInWorld)kind='spatial_landmark';
+if(POSTY3_LANDMARK_ENTITY_RE.test(head)||placeInWorld)kind='spatial_landmark';
+else if(POSTY3_ABSTRACT_ENTITY_RE.test(head))kind='abstract_or_event';
+else if(POSTY3_FIXED_EQUIPMENT_RE.test(item))kind='neutral_entity';
+else if(portableRe.test(head)||heldInWorld)kind='portable_object';
+else if(speechInWorld)kind='abstract_or_event';
 return {item,parts,head,hasSibling,kind}
+}
+function isHandheldPortable3(world,rawItem){
+const item=String(rawItem||'').trim();
+if(!item)return false;
+const parts=item.split(/\s+/u);
+const head=parts.at(-1)||'';
+if(POSTY3_FIXED_EQUIPMENT_RE.test(item)||POSTY3_ABSTRACT_ENTITY_RE.test(head)||POSTY3_LANDMARK_ENTITY_RE.test(head))return false;
+if(Array.isArray(world?.places)&&world.places.includes(item))return false;
+if(POSTY3_HANDHELD_RE.test(head))return true;
+if(world?.holders&&(typeof world.holders.has==='function'?world.holders.has(item):Object.prototype.hasOwnProperty.call(world.holders,item)))return true;
+if(Array.isArray(world?.plotBeats)&&world.plotBeats.some(b=>b?.item===item&&['transfer','take_out','possess'].includes(b?.kind||b?.anchor?.kind)))return true;
+return false;
 }
 function safeItemRef3(world,rawItem,grounded=false,rng=null){
 const info=classifyEntity3(world,rawItem);
@@ -5991,13 +6173,22 @@ if(!grounded||info.parts.length<3||info.hasSibling||info.kind!=='portable_object
 if(/(?:원본|사본|부본|초안|정본|열쇠|신청서|허가서|동의서|계약서|기록부|명부|문서|장부|수첩|편지|쪽지|사진|필름|부품|장치)$/u.test(info.head))return info.item;
 return rng&&rng()<0.5?'그 '+info.head:info.head
 }
-function entityContextFrames3(place,itemRef,kind='neutral_entity'){
-const base=[
+function entityContextFrames3(place,itemRef,kind='neutral_entity',canTouch=false){
+const exterior=/(?:문\s*앞|문턱\s*바깥|철문\s*곁)$/u.test(place);
+const base=exterior?[
+place+'에서',place+'에 서서',place+' 쪽에서'
+]:[
 place+' 안쪽에서',place+' 창가에서',place+' 구석에서',
 place+' 한쪽에서',place+' 벽면 앞에서',place+' 문간에서'
 ];
 if(!itemRef)return base;
 if(kind==='portable_object'){
+if(!canTouch){
+return [...base,
+jo(itemRef,'을')+' 두고',jo(itemRef,'을')+' 놓고',
+jo(itemRef,'에')+' 관해',jo(itemRef,'을')+' 떠올리며'
+]
+}
 const sheet=/(?:설계도|도면|지도|문서|편지|쪽지|엽서|수첩|장부|기록부|명부|신청서|허가서|동의서|계약서|사본|원본|부본|악보|책|노트|사진)/u.test(itemRef);
 return [...base,
 itemRef+' 앞에서',jo(itemRef,'을')+' 눈앞에 두고',
@@ -6018,7 +6209,7 @@ jo(itemRef,'에')+' 관해',jo(itemRef,'을')+' 되짚으며',jo(itemRef,'을')+
 ]
 }
 return [...base,
-jo(itemRef,'을')+' 두고',jo(itemRef,'을')+' 살피며',
+jo(itemRef,'을')+' 두고',jo(itemRef,'을')+' 떠올리며',
 jo(itemRef,'에')+' 관해',jo(itemRef,'을')+' 놓고'
 ]
 }
@@ -6091,6 +6282,14 @@ const place=step.place||'이곳';
 const item=step.item||focus;
 const entInfo=classifyEntity3(world,item);
 const itemCore=safeItemRef3(world,item,!step.fresh&&!step.anchor,rng);
+const canTouch=Boolean(item&&isHandheldPortable3(world,item)&&meta.law?.state?.(item)!=='gone'&&meta.law?.holder?.(item)===actor);
+const exteriorPlace=/(?:문\s*앞|문턱\s*바깥|철문\s*곁)$/u.test(place);
+const placeSpots=exteriorPlace?[place+'에서',place+'에 서서',place+' 한쪽에서',place+' 곁에서']:[place+' 안쪽에서',place+' 창가에서',place+' 구석에서',place+' 벽면 곁에서'];
+const charSlot=person=>{
+const nm=person?.N==='나'?lead:(person?.N||actor);
+const idx=(world.characters||[]).findIndex(c=>c.name===nm);
+return idx>=0?idx%3:0
+};
 const {kind,phase=0,subject}=step;
 const hidden=kind!=='wait_out'&&(step.hidden||['withhold','wait','shield','protect','postpone'].includes(kind));
 const speaking=pair&&!hidden&&['inquire','challenge','confide','answer','admit','bargain','share','volunteer'].includes(kind);
@@ -6109,13 +6308,13 @@ account:['처음에 누가 한 말인지','어디서 말이 달라졌을지','�
 risk:['무엇부터 지켜야 할지','어디까지 버틸 수 있는지','무슨 대가를 치르게 될지','누구에게 위험할지'],
 trace:['어느 쪽부터 살펴야 할지','어디서 놓쳤을지','무엇을 더 찾아야 할지','무심코 지나친 게 무엇인지'],
 absence:['기다려도 좋을지','누구에게 먼저 물어야 할지','어느 쪽으로 수소문할지','아직 만날 길이 있을지'],
-debt:['무엇으로 갚을지','어디까지 감당할 수 있을지','어떻게 나누어야 공평할지','도움을 청해도 될지'],
+debt:['무엇으로 갚을지','어디까지 감당할 수 있는지','어떻게 나누어야 공평할지','도움을 청해도 될지'],
 voice:['어떤 말부터 꺼낼지','얼마나 솔직해져도 좋을지','이대로 말을 아껴도 될지','먼저 밝혀야 할 게 무엇인지'],
 choice:['제일 후회할 일이 무엇일지','어느 쪽을 남겨 두어야 할지','포기할 수 있는 게 무엇인지','다른 길로 가도 될지']
 };
 const tempo=()=>pick(['천천히','잠시','조심스럽게','말없이','가만히','슬며시','머뭇거리며','조용히']);
 const turn=()=>pick(['곧장','그제야','문득','반 박자 늦게','예상과 달리','새삼','금세']);
-const relation=()=>pick(entityContextFrames3(place,itemCore,entInfo.kind));
+const relation=()=>pick(entityContextFrames3(place,itemCore,entInfo.kind,canTouch));
 const weigh=()=>pick(['눈썹을 좁히고 고개를 돌렸다','입술을 굳게 다물고 시선을 내렸다','손끝으로 소매를 매만지며 숨을 골랐다','한 걸음 멈춰 서서 바닥을 내려다보았다','손바닥을 폈다가 다시 주먹을 쥐었다','어깨를 굳힌 채 창가 쪽으로 시선을 옮겼다']);
 const reflect=()=>{
 const first=pick(tension[0]),second=pick(tension[1]);
@@ -6142,7 +6341,7 @@ return pick(options)
 };
 const scrutiny=()=>{
 const part=pick(material[1]),movement=pick(material[2]);
-const itemCue=entInfo.kind==='portable_object'?`${jo(itemCore,'을')} 앞에 두자`:`${jo(itemCore,'을')} 떠올리자`;
+const itemCue=canTouch?`${jo(itemCore,'을')} 앞에 두자`:`${jo(itemCore,'을')} 떠올리자`;
 return pick([
 `${A.S} ${movement} ${jo(part,'을')} ${pick(['손끝으로 짚어 보았다','눈으로 좇았다','차례로 가늠했다','똑바로 겨누었다'])}.`,
 `${itemCue} ${A.S} ${jo(part,'이')} ${pick(['달라졌는지 확인하려 발을 멈췄다','그대로인지 살피려고 몸을 기울였다','어긋나 있진 않을지 눈을 가늘게 떴다','무엇을 가리키는지 숨을 죽였다'])}.`,
@@ -6159,7 +6358,7 @@ pressure:['가늘게 떨렸다','한 번 끊겼다','낮게 가라앉았다','�
 doubt:['낮게 가라앉았다','유난히 또렷했다','조심스러웠다','잠시 흔들렸다'],
 relief:['조금 풀렸다','느릿해졌다','밝아졌다','부드러워졌다']
 }[tone]||['달라졌다']);
-const line=pick([jo(itemCore,'을')+' 말할 때',itemCore+' 얘기가 나오자',jo(itemCore,'이')+' 입에 오르자',place+' 안쪽에서 말을 꺼낼 때']);
+const line=pick([jo(itemCore,'을')+' 말할 때',itemCore+' 얘기가 나오자',jo(itemCore,'이')+' 입에 오르자',(exteriorPlace?place+'에서':place+' 안쪽에서')+' 말을 꺼낼 때']);
 const manner=pick(['입술을 축이고 숨을 골랐다','낮은 목소리로 속도를 늦췄다','시선을 내리고 뜸을 들였다','목소리를 낮추고 숨결을 고르게 했다','어깨를 펴고 속도를 늦췄다']);
 const breakAt=pick(['첫 음절이 끝날 즈음','중간에 한 번','말을 잇기 직전에','끝마디를 앞두고','말을 꺼내기에 앞서']);
 const listen=pick(['몸을 기울였다','한 발 다가섰다','귀를 기울였다','고개를 옆으로 기울였다','손끝을 멈추고 시선을 들었다','입술을 달싹였다']);
@@ -6196,7 +6395,7 @@ return pick([
 };
 const demonstration=()=>{
 const move=pick(material[2]);
-const topic=pick([jo(itemCore,'을')+' 두고',itemCore+' 문제로',place+' 안쪽에서',place+' 창가에서']);
+const topic=pick([jo(itemCore,'을')+' 두고',itemCore+' 문제로',placeSpots[0],placeSpots[1]]);
 const pace=pick(['중간에 한 번','잠시','두어 번','아주 천천히','한순간','문득']);
 const halt=pick(['손끝을 멈췄다','숨결을 골랐다','고개를 갸웃했다','입술을 오므렸다','시선을 옮겼다']);
 const options=[
@@ -6232,7 +6431,7 @@ const gp=(typeof resolvePlaceFixture3==='function'?resolvePlaceFixture3(place,ra
 const fixture=gp?.fixture&&(!rawGp?.fixture||gp.fixture!==rawGp.fixture||world.plot?.includes(gp.fixture.split(' ')[0]))?gp.fixture:'문틀';
 const observe=()=>{
 const [gesture,detail]=pick([
-[['손을 펴는','손을 내리는','손목을 돌리는','손을 거두는'],['손등','손목 안쪽','엄지손톱','손가락 마디']],
+[['손을 펴는','손을 내리는','손목을 돌리는','손을 거두는'],['손목 안쪽','엄지손톱','손가락 마디','손바닥']],
 [['팔을 뻗는','팔짱을 끼는','두 팔을 내리는','팔꿈치를 올리는'],['소매 끝','옷깃','어깨선','팔꿈치']],
 [['몸을 돌리는','몸을 숙이는','상체를 기울이는','한 발 물러서는'],['옷자락','옷깃','어깨','소매 끝']]
 ]);
@@ -6261,10 +6460,12 @@ options.push(`${amb}. ${A.I} ${movement} ${pause} ${shape}.`)
 }
 if(speaking){
 const boundary=pick(['고개를 들자','몸을 한쪽으로 기울이자','잠깐 멈칫하자','한 호흡 쉬자']);
-options.push(
-`${A.I} ${boundary} ${B.P} 시선이 ${light}에서 ${A.P} ${jo(pick(['얼굴','입가','눈','옆얼굴']),'로')} 옮겨 갔다.`,
-`${jo(light,'을')} 등진 ${A.P} ${jo(pick(['입가','눈가','표정']),'은')} ${pick(['그늘에 묻혔다','분간하기 어려웠다','잘 보이지 않았다'])}.`
-)
+options.push(`${A.I} ${boundary} ${B.P} 시선이 ${light}에서 ${A.P} ${jo(pick(['얼굴','입가','눈','옆얼굴']),'로')} 옮겨 갔다.`);
+if(A.N==='나'){
+options.push(`${jo(light,'을')} 등지고 서자 맞은편 ${B.P} 눈길이 내 얼굴 언저리에서 잠시 머뭇거렸다.`);
+}else{
+options.push(`${jo(light,'을')} 등진 ${A.P} ${jo(pick(['입가','눈가','표정']),'은')} ${pick(['그늘에 묻혔다','분간하기 어려웠다','잘 보이지 않았다'])}.`);
+}
 }
 }else if(gp){
 const light=gp.lightProp||'희미한 불빛';
@@ -6318,7 +6519,7 @@ doubt:[['팔짱을 낀 채','눈썹을 치켜올리고','아랫입술을 깨물�
 const face=pick(after);
 if(brief)return `${person.S} ${face}.`;
 const pose=pick(before);
-const context=pick([place+' 안쪽에서',place+' 창가에서',jo(itemCore,'을')+' 두고',place+' 한쪽에서']);
+const context=pick([placeSpots[0],placeSpots[1],jo(itemCore,'을')+' 두고',placeSpots[2]]);
 const options=[
 `${context} ${person.S} ${pose} ${face}.`,
 `${person.S} ${pose.startsWith('느긋하게 ')?'':tempo()+' '}${pose} ${face}.`
@@ -6345,15 +6546,30 @@ return pick([
 ])
 };
 const deadline=()=>{
-const remaining=pick(['남은 시간','마감까지 남은 시간','시한까지 남은 시간']);
+const dlRaw=String(world.deadline||'').trim().replace(/까지$/,'');
+const dlPoint=dlRaw.replace(/\s*(?:전|안|이내|안에)$/u,'').trim();
+const dlCue=dlPoint&&!/(?:시간|분|일|날|사흘|나흘|닷새|주)$/.test(dlPoint)?`${dlPoint}까지`:(dlRaw?`${dlRaw}에`:pick(['약속된 시각까지','정한 시각까지']));
+const remaining=pick([`${dlCue} 남은 시간`,'남은 시간','허락된 시간']);
 if(interior)return pick([
 `${A.S} ${relation()} ${jo(remaining,'을')} 가늠하려고 손끝을 멈췄다.`,
-`${A.I} ${jo(itemCore,'을')} 두고 ${pick(['망설이는','서두르는','순서를 고르는','앞뒤를 따지는'])} 사이에도 ${jo(remaining,'은')} 줄어들었다.`
+`${A.I} ${jo(itemCore,'을')} 두고 ${pick(['망설이는','서두르는','순서를 고르는','앞뒤를 따지는'])} 사이에도 ${jo(remaining,'은')} 줄어들었다.`,
+`${dlCue} 여유가 많지 않다는 걸 의식하며 ${A.S} 다음 순서를 머릿속으로 당겼다.`,
+`${A.S} 시계 쪽을 한 번 흘겨본 뒤 ${jo(remaining,'을')} 계산하듯 입술을 달싹였다.`
 ]);
 const hurry=pick(['손에 힘을 주고','어깨를 움츠리며','한쪽 발을 내밀고','소매를 걷어붙이고','허리를 펴고']);
+const act1=pick(['걸음을 재촉했다','움직임을 서둘렀다','속도를 높였다']);
+const act2=pick(['짧게 숨결을 내쉬었다','급히 고개를 돌렸다','빠르게 주위를 살폈다']);
 return pick([
-`마감이 다가오자 ${A.S} ${hurry} ${pick(['걸음을 재촉했다','움직임을 서둘렀다','속도를 높였다'])}.`,
-`시한을 앞둔 ${A.S} ${hurry} ${pick(['짧게 숨결을 내쉬었다','급히 고개를 돌렸다','빠르게 주위를 살폈다'])}.`
+`${dlCue} 남은 시간이 줄어들자 ${A.S} ${hurry} ${act1}.`,
+`초침이 한 칸 더 넘어가자 ${A.S} ${hurry} ${act2}.`,
+`여유가 빠듯해지자 ${A.S} 한 박자 앞당겨 ${act1}.`,
+`${A.S} 시각을 확인하고는 망설임을 접은 채 ${act1}.`,
+`늦어지면 돌이킬 수 없다는 듯 ${A.S} ${hurry} ${act2}.`,
+`${dlPoint?`${jo(dlPoint,'이')} 가까워지자`:'시간이 빠듯해지자'} ${A.S} 반 발짝 앞으로 나서며 ${act1}.`,
+`남은 시간이 빠듯한 탓에 ${A.S} 숨을 고를 틈도 없이 ${act2}.`,
+`시간에 쫓긴 ${A.S} 바닥을 한 번 딛고는 곧장 ${act1}.`,
+`지체할 틈이 없다는 듯 ${A.S} ${hurry} 다음 동작으로 옮겨 갔다.`,
+`분초가 아까운 듯 ${A.S} 시선을 앞으로 고정한 채 ${act1}.`
 ])
 };
 const levity=()=>{
@@ -6439,6 +6655,8 @@ return brief.length?pick(brief):cands[1]
 };
 const varied=step.extended||meta.revising||meta.longForm;
 const impulse=(person=A)=>{
+const slot=charSlot(person);
+const pressBrace=slot===0?'주먹을 쥐고 발끝을 세웠다':slot===1?'소매 끝을 쥐고 턱을 당겼다':'두 발을 단단히 딛고 어깨를 낮췄다';
 const [appearance,act]=pick({
 trust:[
 ['눈썹 끝이 펴졌다','맞잡은 두 손을 풀었다'],['입술가에 웃음이 번졌다','손바닥을 펴 보였다'],
@@ -6446,32 +6664,47 @@ trust:[
 ['손에 힘이 풀렸다','창가 쪽으로 시선을 옮겼다'],['입술선이 풀렸다','한 걸음 옆으로 비켰다']
 ],
 pressure:[
-['손등에 힘줄이 섰다','손톱으로 손바닥을 눌렀다'],['턱과 어깨가 굳었다','입술을 꽉 깨물었다'],
+[slot===1?'손목에 힘줄이 섰다':'손마디에 힘줄이 섰다','손톱으로 손바닥을 눌렀다'],['턱과 어깨가 굳었다','입술을 꽉 깨물었다'],
 ['숨결이 가빠졌다','낮게 숨결을 뱉었다'],['눈가가 미세하게 떨렸다','한 손으로 반대쪽 손목을 감쌌다'],
-['손끝이 차갑게 식었다','주먹을 쥐고 발끝을 세웠다'],['목덜미가 굳어졌다','어깨를 당겨 숨결을 죽였다']
+['손끝이 차갑게 식었다',pressBrace],['목덜미가 굳어졌다','어깨를 당겨 숨결을 죽였다']
 ],
 relief:[
 ['어깨에서 힘이 빠졌다','고개를 뒤로 젖혔다'],['입술 사이로 숨이 새었다','뺨을 손바닥으로 감쌌다'],
 ['어깨가 천천히 내려갔다','두 팔을 가볍게 털었다'],['숨결이 고르게 돌아왔다','손끝을 가볍게 털었다'],
-['미간의 주름이 펴졌다','손등을 쓸어내렸다'],['발에 힘이 풀렸다','창가 너머 빛을 바라보았다']
+['미간의 주름이 펴졌다','손목을 쓸어내렸다'],['발에 힘이 풀렸다','창가 너머 빛을 바라보았다']
 ],
 doubt:[
 ['눈썹 사이에 주름이 잡혔다','손끝으로 콧등을 문질렀다'],['한쪽 눈썹이 올라갔다','손가락으로 턱 끝을 매만졌다'],
 ['입술이 비뚜름해졌다','한 손으로 턱을 짚었다'],['시선이 바닥으로 비껴갔다','검지로 입술을 짚었다'],
-['눈동자가 멈춰 섰다','고개를 기울여 옆을 살폈다'],['어깨가 살짝 틀어졌다','손등으로 소매 끝을 눌렀다']
+['눈동자가 멈춰 섰다','고개를 기울여 옆을 살폈다'],['어깨가 살짝 틀어졌다','손끝으로 소매 끝을 눌렀다']
 ]
 }[tone]||[['손가락이 움찔했다','손을 거뒀다']]);
-const who=person.P+' '+appearance;
+const selfMap={
+'눈썹 끝이 펴졌다':'굳어 있던 미간에 힘이 풀렸다',
+'입술가에 웃음이 번졌다':'긴장이 풀리며 입꼬리가 저절로 올라갔다',
+'눈동자가 누그러졌다':'시야에 서려 있던 날이 조금 누그러졌다',
+'입술선이 풀렸다':'꽉 물고 있던 어금니에서 힘이 빠졌다',
+'눈가가 미세하게 떨렸다':'눈꺼풀 안쪽이 미세하게 떨렸다',
+'미간의 주름이 펴졌다':'찌푸리고 있던 미간이 천천히 펴졌다',
+'눈썹 사이에 주름이 잡혔다':'미간에 저절로 힘이 들어갔다',
+'한쪽 눈썹이 올라갔다':'나도 모르게 고개가 갸웃해졌다',
+'입술이 비뚜름해졌다':'아랫입술 안쪽에 이가 닿았다',
+'눈동자가 멈춰 섰다':'시선이 한곳에 그대로 굳었다'
+};
+const visApp=person.N==='나'&&selfMap[appearance]?selfMap[appearance]:appearance;
+const who=person.N==='나'&&selfMap[appearance]?visApp:(person.P+' '+visApp);
 if(compact)return pick([who,person.S+' '+act])+'.';
 const beat=pick(['반 박자 늦게','잠시 뒤','그 찰나','그사이','짧은 숨 뒤','곧이어']);
-const spot=pick([place+' 안쪽에서',place+' 창가에서',place+' 구석에서',place+' 문턱 옆에서',place+' 바닥을 짚고',entInfo.kind==='portable_object'?jo(itemCore,'을')+' 눈앞에 두고':jo(itemCore,'을')+' 두고']);
+const spot=pick(exteriorPlace
+?[place+'에서',place+' 곁에서',place+' 한쪽에서',canTouch?jo(itemCore,'을')+' 눈앞에 두고':jo(itemCore,'을')+' 두고']
+:[place+' 안쪽에서',place+' 창가에서',place+' 구석에서',place+' 문턱 옆에서',place+' 바닥을 짚고',canTouch?jo(itemCore,'을')+' 눈앞에 두고':jo(itemCore,'을')+' 두고']);
 const leadAct=pick(['한 손을 내리다 말고','잠깐 멈춰 서서','옆을 돌아보다가','몸을 반쯤 돌려','발끝을 돌리다 말고','어깨를 기울이며','시선을 거두다가','고개를 숙인 채']);
 const options=varied?[
 `${spot} ${beat} ${who}.`,
 `${spot} ${person.S} ${leadAct} ${act}.`,
 `${person.S} ${leadAct} ${beat} ${act}.`,
 `${place}에 서늘한 기척이 번지자 ${who}.`,
-`${jo(itemCore,'을')} 짚던 ${person.S} ${beat} ${act}.`
+canTouch?`${jo(itemCore,'을')} 짚던 ${person.S} ${beat} ${act}.`:`${jo(itemCore,'을')} 떠올리던 ${person.S} ${beat} ${act}.`
 ]:[
 beat+' '+who+'.',
 person.S+' '+leadAct+' '+act+'.',
@@ -6488,9 +6721,11 @@ return pick(options)
 };
 const closeup=()=>{
 const light=pick(['빛','희미한 빛','옅은 그늘','그림자','창가 빛','낮은 불빛']);
-const part=pick(['손등','뺨','어깨','이마','목덜미','손바닥','눈가','소매 끝']);
+const part=A.N==='나'
+?pick(['손바닥','소매 끝','손목','구두코'])
+:pick(['손목','뺨','어깨','이마','목덜미','손바닥','눈가','소매 끝']);
 const motion=pick(['고개를 돌리자','옆으로 기울자','자세를 고치자','발을 옮길 때마다','한 걸음 비키자','어깨를 틀자']);
-const spot=pick([place+' 안쪽에서',place+' 창가에서',place+' 구석에서',place+' 벽면 곁에서']);
+const spot=pick(placeSpots);
 const options=[
 `${spot} ${A.P} ${part}에 ${pick(['비스듬히','얼핏','가늘게','잠깐'])} ${jo(light,'이')} 걸렸다.`,
 `${A.I} ${motion} ${part} 위로 ${jo(light,'이')} ${pick(['지나갔다','흘렀다','비쳤다','번졌다'])}.`,
@@ -6498,10 +6733,21 @@ const options=[
 `${spot} ${A.P} ${pick(['두 팔','손가락','벌어진 손끝'])} 사이로 ${pick(['희미한 빛이 샜다','가느다란 빛줄기가 비쳤다','서늘한 빛이 들어왔다'])}.`,
 `${A.S} ${pick(['빛이 드는 쪽을 향해','눈가에 손을 대고','이마에 손을 얹은 채'])} ${pick(['한쪽 눈을 감았다','눈썹을 찌푸렸다','눈을 가늘게 떴다'])}.`
 ];
-if(pair)options.push(
-`${A.P} ${pick(['어깨','팔','손등'])} 너머로 ${B.P} ${jo(part,'이')} ${pick(['드러났다','얼핏 보였다','빛을 받았다'])}.`,
+if(pair){
+if(B.N==='나'){
+const otherPart=pick(['어깨','뺨','눈가','소매 끝','턱선']);
+options.push(
+`${B.P} ${pick(['어깨','팔','소매'])} 너머로 ${A.P} ${jo(otherPart,'이')} ${pick(['드러났다','얼핏 보였다','빛을 받았다'])}.`,
+`${A.I} ${motion} ${A.P} ${otherPart}에 드리운 그늘이 ${pick(['옮겨 갔다','얕아졌다','짙어졌다'])}.`
+);
+}else{
+const bPart=pick(['어깨','뺨','눈가','이마','손목','소매 끝']);
+options.push(
+`${A.P} ${pick(['어깨','팔','소매'])} 너머로 ${B.P} ${jo(bPart,'이')} ${pick(['드러났다','얼핏 보였다','빛을 받았다'])}.`,
 `${B.I} ${motion} ${A.P} ${part}에 드리운 그늘이 ${pick(['옮겨 갔다','얕아졌다','짙어졌다'])}.`
 );
+}
+}
 return pick(options)
 };
 const smallSound=()=>{
@@ -6513,7 +6759,7 @@ const [cause,noise]=pick([
 ]);
 const sound=noise+' 소리';
 const texture=pick(['희미하게','유난히 선명하게','짧게','가까스로','낮게','또렷하게']);
-const spot=pick([place+' 안쪽에서',place+' 구석에서',place+' 문턱 옆에서',place+' 바닥 위로']);
+const spot=pick(exteriorPlace?[place+'에서',place+' 곁에서',place+' 한쪽에서',place+' 바닥 위로']:[place+' 안쪽에서',place+' 구석에서',place+' 문턱 옆에서',place+' 바닥 위로']);
 const options=[
 `${A.I} ${cause} 동안 ${jo(sound,'이')} ${texture} 들렸다.`,
 `${spot} ${jo(sound,'이')} ${pick(['들려왔고 ','아주 작게 났고 ','번졌고 '])}${A.S} ${cause} 손짓을 멈췄다.`,
@@ -6529,7 +6775,7 @@ return pick(options)
 const distance=()=>{
 const space=pick(['한 걸음','반 발짝','한 뼘','딱 한 발','두 걸음']);
 const side=pick(['왼쪽','오른쪽','옆','뒤쪽']);
-const spot=pick([place+' 안쪽에서',place+' 창가에서',place+' 한가운데서',place+' 벽면 앞에서']);
+const spot=pick(exteriorPlace?[place+'에서',place+' 곁에서',place+' 한쪽에서',place+' 앞에서']:[place+' 안쪽에서',place+' 창가에서',place+' 한가운데서',place+' 벽면 앞에서']);
 return pick([
 `${spot} ${A.W} ${B.N} 사이가 ${space} ${pick(['좁아졌다','벌어졌다','가까워졌다'])}.`,
 `${B.I} ${space} ${pick(['물러서자','다가서자','비키자'])} ${A.S} ${pick(['제자리에 섰다','한쪽 발을 거뒀다','어깨를 틀었다'])}.`,
@@ -6556,6 +6802,14 @@ return pick([
 const interval=()=>{
 const [one,two]=rng()<0.5?[A,B]:[B,A];
 const side=pick(['왼편','오른편','옆']);
+const twoSlot=charSlot(two);
+const handHabit=twoSlot===0
+?one.D+' 내밀었던 손을 '+two.S+' '+pick(['반쯤 거뒀다','손바닥이 위로 가게 뒤집었다','천천히 오므렸다'])+'.'
+:twoSlot===1
+?one.I+' 가까이 다가서자 '+two.S+' 팔짱을 푼 채 반 발짝 물러섰다.'
+:one.P+' 눈짓을 받은 '+two.S+' 쥐었던 주먹을 풀고 옆으로 비켰다.';
+const placeIn=exteriorPlace?place+' 너머':place+' 안쪽';
+const placeOut=exteriorPlace?place+' 주변':place+' 바깥';
 return pick([
 one.I+' 손을 뻗다 멈춘 곳에 '+two.P+' 시선이 '+pick(['머물렀다','한발 늦게 가 닿았다','잠시 묶였다'])+'.',
 two.P+' 등 너머를 살피려고 '+one.S+' '+jo(side,'로')+' 목을 빼고 '+pick(['발뒤꿈치를 들었다','허리를 곧추세웠다','눈을 가늘게 떴다'])+'.',
@@ -6563,34 +6817,40 @@ one.P+' 손가락이 '+pick(['두 개','세 개','하나씩'])+' 접히는 동�
 '마디를 세며 '+one.I+' 손가락을 까딱일 때마다 '+two.P+' 시선도 따라 움직였다.',
 two.I+' 몸을 틀어 비워 둔 자리에 '+one.P+' '+pick(['한쪽 발이','오른발이','왼발이'])+' 들어왔다.',
 '서로를 향해 돌아선 두 사람 가운데 먼저 '+pick(['눈을 깜박인','발을 뗀','팔을 내린'])+' 쪽은 '+jo(one.N,'이었다')+'.',
-one.D+' 내밀었던 손을 '+two.S+' '+pick(['반쯤 거뒀다','손바닥이 위로 가게 뒤집었다','천천히 오므렸다'])+'.',
+handHabit,
 two.P+' '+jo(side,'로')+' 기운 '+one.P+' 어깨가 '+pick(['잠시 뒤에야','짧은 숨 뒤에','아주 느리게'])+' 제자리로 돌아왔다.',
 one.W+' '+two.P+' 시선이 '+pick(['허공에서','서로의 어깨 너머로','발치에서'])+' 엇갈렸다.',
 two.I+' 옆으로 비킨 뒤에도 '+one.S+' '+pick(['정면을 향한 채였다','기우뚱한 자세를 미처 고치지 못했다','두 발을 모으고 서 있었다'])+'.',
-one.I+' 한 걸음 안쪽으로 들어서자 '+two.S+' 문턱 쪽으로 시선을 옮겨 '+place+' 바깥 기척을 살폈다.',
+one.I+' 한 걸음 안쪽으로 들어서자 '+two.S+' 문턱 쪽으로 시선을 옮겨 '+placeOut+' 기척을 살폈다.',
 two.I+' 숨을 고르는 사이 '+one.S+' '+jo(itemCore,'이')+' 놓인 방향을 향해 천천히 몸을 틀었다.',
 one.P+' 발소리가 '+place+' 바닥에 울리자 '+two.S+' 말없이 팔짱을 풀고 앞쪽을 돌아보았다.',
-two.I+' 턱으로 '+place+' 안쪽을 가리키자 '+one.S+' 곧장 고개를 돌려 그 방향을 훑었다.',
+two.I+' 턱으로 '+placeIn+'을 가리키자 '+one.S+' 곧장 고개를 돌려 그 방향을 훑었다.',
 one.S+' 어깨를 곧게 세우고 한 박자 기다렸고, '+two.S+' 그제야 잡았던 손잡이에서 힘을 뺐다.',
 two.P+' 그림자가 벽면 위로 길게 넘어간 뒤에야 '+one.S+' 바닥에 두었던 시선을 들어 올렸다.',
 one.I+' 벽면에 등을 기대자 '+two.S+' 두 걸음 떨어진 자리에 서서 '+jo(itemCore,'을')+' 눈으로 좇았다.',
 two.S+' 말없이 손목을 들어 시각을 확인했고, '+one.S+' 그 움직임을 보고 걸음을 한 박자 앞당겼다.',
-one.I+' 고개를 비스듬히 기울이자 '+two.S+' 반대로 상체를 숙이며 '+place+' 안쪽 틈새를 들여다보았다.',
-two.P+' 시선이 '+one.P+' 손등에 잠시 머물렀다가 곧장 '+place+' 출입구 쪽으로 옮겨 갔다.'
+one.I+' 고개를 비스듬히 기울이자 '+two.S+' 반대로 상체를 숙이며 '+placeIn+' 틈새를 들여다보았다.',
+two.P+' 시선이 '+one.P+' 손목에 잠시 머물렀다가 곧장 '+place+' 출입구 쪽으로 옮겨 갔다.'
 ])
 };
 const friction=()=>{
 const hand=pick(['오른손','왼손','한 손']);
 const finger=pick(['검지','엄지','가운뎃손가락']);
+const aSlot=charSlot(A);
+const palmMark=aSlot===2
+?'손톱에 눌린 '+A.P+' 손바닥에 '+pick(['짧은','얕은','희미한'])+' 초승달 자국이 남았다.'
+:aSlot===0
+?A.P+' '+hand+' 마디가 하얗게 질렸다가 서서히 풀렸다.'
+:A.S+' 깍지 낀 두 손을 풀며 손목을 천천히 돌렸다.';
 const details=[
 A.P+' '+hand+'에 쥐어져 있던 옷자락이 '+pick(['구겨진 채로','맥없이','주름을 남기고'])+' 풀려났다.',
 A.I+' 두 팔을 앞으로 뻗자 '+pick(['등판','어깨','팔꿈치'])+' 쪽 옷감이 팽팽해졌다.',
-'손톱에 눌린'+' '+A.P+' 손바닥에 '+pick(['짧은','얕은','희미한'])+' 초승달 자국이 남았다.',
-A.S+' '+jo(hand,'로')+' 반대쪽 손등을 '+pick(['꾹 눌렀다 놓았다','손목까지 쓸어내렸다','둥글게 문질렀다'])+'.',
+palmMark,
+A.S+' '+jo(hand,'로')+' 반대쪽 손목을 '+pick(['꾹 눌렀다 놓았다','팔목까지 쓸어내렸다','둥글게 문질렀다'])+'.',
 '접힌 부분을 따라'+' '+A.P+' '+finger+' 끝이 '+pick(['소매를 훑었다','옷자락을 더듬었다','느리게 미끄러졌다'])+'.',
 A.P+' '+finger+'에 하얗게 눌린 자리가 '+pick(['천천히','금세','조금씩'])+' 제 빛깔을 되찾았다.',
-'힘을 줄 때마다'+' '+A.P+' '+pick(['손목 안쪽','손등','팔뚝'])+'에 힘줄이 도드라졌다.',
-A.I+' 깍지를 풀자 '+pick(['마디마다','손가락 사이에','손등에'])+' 붉은 자국이 드러났다.',
+'힘을 줄 때마다'+' '+A.P+' '+pick(['손목 안쪽','팔뚝','손마디'])+'에 힘줄이 도드라졌다.',
+A.I+' 깍지를 풀자 '+pick(['마디마다','손가락 사이에','손바닥에'])+' 붉은 자국이 드러났다.',
 '한 번에 펴지지 않는 소매 끝을 '+A.S+' '+jo(finger,'로')+' '+pick(['다시 밀어 올렸다','조심스레 폈다','한 번 더 눌렀다'])+'.',
 A.P+' 발이 바닥을 비스듬히 밀며 '+pick(['사각','스윽','슥'])+' 소리를 냈다.'
 ];
@@ -6788,7 +7048,7 @@ turns:[
 ["{을} 두고 겉으로 내비친 태도와 속마음이 달랐다",[["겉으로 드러낸 태도를 되짚는 일","겉으로 드러낸 태도를 되짚었다"],["{에} 대한 속마음을 털어놓는 일","{에} 대한 속마음을 털어놓았다"],["본심을 감춘 까닭만 설명하는 일","본심을 감춘 까닭만 설명했다"],["마음을 밝힐 때를 스스로 정하는 일","마음을 밝힐 때를 스스로 정했다"]]],
 ["{에} 관해서는 서로 기대하는 바가 달랐다",[["상대가 무엇을 기대했는지 묻는 일","상대가 무엇을 기대했는지 물었다"],["{을} 두고 저마다 품은 바람을 비교하는 일","{을} 두고 저마다 품은 바람을 비교했다"],["감당할 수 없는 기대를 거절하는 일","감당할 수 없는 기대를 거절했다"],["서로 받아들일 만한 선을 제시하는 일","서로 받아들일 만한 선을 제시했다"]]],
 ["{을} 둘러싼 침묵이 예상 밖의 오해를 낳았다",[["침묵을 어떻게 받아들였는지 확인하는 일","침묵을 어떻게 받아들였는지 확인했다"],["말을 아낀 이유를 밝히는 일","말을 아낀 이유를 밝혔다"],["{에} 관해 잘못 짐작한 부분을 바로잡는 일","{에} 관해 잘못 짐작한 부분을 바로잡았다"],["더 말하고 싶지 않은 부분을 분명히 하는 일","더 말하고 싶지 않은 부분을 분명히 했다"]]],
-["{에} 대한 두 가지 마음이 서로 맞서고 있었다",[["서로 어긋나는 감정에 이름을 붙이는 일","서로 어긋나는 감정에 이름을 붙였다"],["{을} 두고 어느 마음을 따를지 정하는 일","{을} 두고 어느 마음을 따를지 정했다"],["두 마음이 함께 생긴 이유를 살피는 일","두 마음이 함께 생긴 이유를 살폈다"],["어느 쪽도 억누르지 않고 받아들이는 일","어느 쪽도 억누르지 않고 받아들였다"]]],
+["{에} 대한 두 가지 마음이 서로 맞서고 있었다",[["안도와 불안처럼 서로 엇갈리는 마음을 숨기지 않고 털어놓는 일","안도와 불안처럼 서로 엇갈리는 마음을 숨기지 않고 털어놓았다"],["{을} 두고 어느 마음을 따를지 정하는 일","{을} 두고 어느 마음을 따를지 정했다"],["두 마음이 함께 생긴 이유를 살피는 일","두 마음이 함께 생긴 이유를 살폈다"],["어느 쪽도 억누르지 않고 받아들이는 일","어느 쪽도 억누르지 않고 받아들였다"]]],
 ["{을} 바라보는 데 예전의 상처가 영향을 미쳤다",[["상처가 지금의 판단에 남긴 영향을 가늠하는 일","상처가 지금의 판단에 남긴 영향을 가늠했다"],["{에} 대한 생각을 지난 경험과 구분하는 일","{에} 대한 생각을 지난 경험과 구분했다"],["되풀이하고 싶지 않은 일을 밝히는 일","되풀이하고 싶지 않은 일을 밝혔다"],["상처를 들추지 않고 지금의 감정만 전하는 일","상처를 들추지 않고 지금의 감정만 전했다"]]],
 ["{에} 관한 짐작이 차츰 확신으로 굳어 있었다",[["무엇을 근거로 확신했는지 따지는 일","무엇을 근거로 확신했는지 따졌다"],["당연하게 여긴 전제를 의심해 보는 일","당연하게 여긴 전제를 의심해 보았다"],["{을} 달리 해석할 가능성을 인정하는 일","{을} 달리 해석할 가능성을 인정했다"],["확인하지 못한 부분에 대한 단정을 거두는 일","확인하지 못한 부분에 대한 단정을 거두었다"]]],
 ["{을} 대하는 태도가 상대의 반응에 따라 달라졌다",[["반응에 따라 무엇이 달라졌는지 살피는 일","반응에 따라 무엇이 달라졌는지 살폈다"],["{에} 관한 자신의 입장을 먼저 밝히는 일","{에} 관한 자신의 입장을 먼저 밝혔다"],["상대의 반응을 의식한 이유를 고백하는 일","상대의 반응을 의식한 이유를 고백했다"],["상대의 뜻과 무관하게 지킬 한계를 정하는 일","상대의 뜻과 무관하게 지킬 한계를 정했다"]]],
@@ -7230,7 +7490,7 @@ trust:{
 '1:0':'상대에게 뭘 기대했는지 묻는 일','1:1':'각자의 바람을 비교하는 일',
 '1:2':'감당 못 할 기대를 거절하는 일','1:3':'서로 수긍할 선을 제시하는 일',
 '2:0':'침묵을 어찌 봤는지 확인하는 일','2:2':'잘못된 짐작을 바로잡는 일',
-'2:3':'더는 말하기 싫은 대목을 밝히는 일','3:0':'엇갈리는 감정에 이름을 붙이는 일',
+'2:3':'더는 말하기 싫은 대목을 밝히는 일','3:0':'엇갈리는 두 속내를 털어놓는 일',
 '3:1':'어느 마음을 따를지 정하는 일','3:2':'두 마음이 함께 든 까닭을 살피는 일',
 '3:3':'둘 다 억누르지 않고 받아들이는 일','4:0':'상처가 판단에 준 영향을 짚는 일',
 '4:1':'지금 생각과 옛 경험을 가리는 일','4:2':'반복하고 싶지 않은 일을 밝히는 일',
@@ -7562,13 +7822,36 @@ if(beat.hearsay)return {kind:'report',item};
 if(beat.handoverDue)return null;
 const premise=premise3(sent,beat,item);
 if(premise)return premise;
-if(/(?:지 못했|지 않았|려 했지만|실패했|아니었|지 못한|할 수 없었|시도했|려다)/.test(sent))return null;
+if(/(?:지 못했|지 않았|려 했지만|실패했|아니었|지 못한|할 수 없었|시도했|려다|(?:^|\s)(?:못|안)\s*[가-힣]+(?:했|됐|였|았|었|났|췄|졌|겼|렸)다?)/u.test(sent))return null;
 if(beat.kind==='statement')return {kind:'promise',item};
 if(beat.kind==='take_out'||beat.kind==='transfer')return {kind:beat.kind,item};
+const advStop=/^(?:결국|끝내|이미|모두|전부|다시|곧|바로|직접|몰래|먼저|아직|결코|갑자기|스스로|혼자|함께|같이|방금|그만|일부만|완전히|모조리|잠시|금세|겨우|그제야|곧바로|서둘러|조심스레)$/u;
+const joinCompoundNP=(mod,head)=>{
+const h=(head||'').trim(),m=(mod||'').trim();
+if(!m||advStop.test(m)||/[은는이가을를에의로도만와과]$/.test(m)||/(?:에서|으로|에게|한테|부터|까지|처럼|대로)$/.test(m))return h;
+if(/(?:고|며|서|자|니|던|는|한|된|긴|진|린|춘|할|될)$/.test(m)&&!/^(?:예비|보조|비상|대체|원본|사본|부본|배수|환기|정화|제어|냉각|안전|통신|주|새|마지막|남은)$/.test(m))return h;
+return m+' '+h
+};
+const partialRestore=/(?:일부만|일부분만|반만|임시로|잠시만)/u.test(sent);
+const state=sent.match(/(?:^|\s)(?:([가-힣A-Za-z0-9]{1,8})\s+)?([가-힣A-Za-z0-9]{1,12})(?:을|를|이|가)\s*(?:(?:모두|전부|완전히|끝내|결국|일부만|임시로)\s*)*(소진했다|소진됐다|소진되었다|폐기했다|폐기됐다|폐기되었다|소멸했다|파괴됐다|파괴되었다|복구됐다|복구되었다|복원됐다|복원되었다|보충됐다|보충되었다)[.!]?$/u);
+if(state){
+const isRestore=/복구|복원|보충/.test(state[3]);
+if(!(isRestore&&partialRestore)){
+return {kind:isRestore?'restore':'consume',item:joinCompoundNP(state[1],state[2]),predicate:state[3]}
+}
+}
+const activeSent=sent.replace(/(?:(?:[가-힣A-Za-z0-9]{1,8}\s+)?[가-힣A-Za-z0-9]{1,10}[을를]\s+[가-힣]{1,8}는\s+대신\s+)/gu,'');
+const locCleanSent=activeSent.replace(/(?:(?:[가-힣A-Za-z0-9]{1,8}\s+)?[가-힣A-Za-z0-9]{1,10}\s+(?:옆|앞|뒤|위|아래|안|밖|근처|주변|속|밑|너머|건너편)(?:에서|에|으로|로)|[가-힣A-Za-z0-9]{2,10}에서)\s+/gu,' ');
+const acq=locCleanSent.match(/(?:^|\s)(?:([가-힣A-Za-z0-9]{1,8})\s+)?([가-힣A-Za-z0-9]{1,12})(?:을|를)\s*(?:(?:직접|먼저|곧바로|서둘러|조심스레|다시|함께|겨우|끝내)\s+)*(?:꺼냈다|꺼내\s*왔다|챙겼다|챙겨\s*들었다|손에\s*넣었다|회수했다|가져왔다|되찾았다)[.!]?$/u);
+if(acq){
+const acqItem=joinCompoundNP(acq[1],acq[2]);
+if(acqItem&&!/^(?:말|이야기|얘기|화제|목소리|숨|기억|생각|마음|결심|용기|시간|여유|걸음|발걸음|고개|시선|눈길|손|팔|계획|일|것)$/u.test(acqItem)&&
+(typeof isHandheldPortable3!=='function'||isHandheldPortable3(null,acqItem))){
+return {kind:'possess',item:acqItem}
+}
+}
 if(beat.kind==='possess'&&/(?:받았다|가지고 있었다|쥐고 있었다|소지했다|보관했다|손에 넣었다)/u.test(sent))
 return {kind:'possess',item};
-const state=sent.match(/([가-힣]{1,12})(?:을|를|이|가)\s*(?:모두\s*|전부\s*)?(소진했다|소진됐다|폐기했다|소멸했다|파괴됐다|복구됐다|복원됐다|보충됐다)[.!]?$/u);
-if(state)return {kind:/복구|복원|보충/.test(state[2])?'restore':'consume',item:state[1],predicate:state[2]};
 const performed=sent.match(/([가-힣]{1,12})(?:을|를)\s*(열었다|사용했다)[.!]?$/u);
 if(performed)return {kind:performed[2]==='열었다'?'open':'use',item:performed[1]};
 if(/대조|맞춰|비교/.test(sent)&&terms.length>=2)return {kind:'compare',item:terms[0],other:terms[1]};
@@ -7613,10 +7896,10 @@ default:return ''
 }
 }
 function narrativeBeat3(sent,beat){
-const matter=/(?:신청서|동의서|인쇄소|서명|공사|철거|제보|설계도 원본|설계도|사본|원본|명부|도장|증언|계약서|약속|단서|부탁|경고|진술|지문|허가서|소문|사과|고백|답장|전화|소식|편지|편집|무대|연주회|연주|악보|쪽지|누명|악기|공연|바이올린|신호|무전기|좌표|배터리|태풍|목소리|발광핵|열쇠|태엽|산소|사진|엽서|수첩|지원금|선택|기억|진실|사고|수리|모험|마법|봉인|귀환|실종|구조 요청|비밀|출항|필름|고향|고장|시합|답변|거래|증거|상처|동의)/gu;
+const matter=/(?:신청서|동의서|인쇄소|서명|공사|철거|제보|설계도 원본|설계도|사본|원본|명부|도장|증언|계약서|약속|단서|부탁|경고|진술|지문|허가서|소문|사과|고백|답장|전화|소식|편지|편집|무대|연주회|연주|악보|쪽지|누명|악기|공연|바이올린|신호|무전기|좌표|배터리|태풍|목소리|(?:보조|예비|비상|주)\s*발광핵|발광핵|(?:보조|예비|비상)\s*(?:전원|전지)|전원|전지|열쇠|태엽|산소|사진|엽서|수첩|지원금|선택|기억|진실|사고|모험|마법|봉인|귀환|실종|구조 요청|비밀|출항|필름|고향|시합|답변|거래|증거|상처|동의)/gu;
 const terms=[...new Set(sent.match(matter)||[])].slice(0,5);
 const obj=sent.match(/(?:^|\s)([가-힣]{2,9})(?:을|를)(?=\s)/u)?.[1];
-if(obj&&!terms.some(t=>t.endsWith(obj))&&!/^(?:사람|방법|마지막|자신|마음|생각|고개|무엇|시선|그것|이것|시간|누군가)$/.test(obj)&&!terms.includes(obj))terms.push(obj);
+if(obj&&!terms.some(t=>t.endsWith(obj))&&!/^(?:사람|방법|마지막|자신|마음|생각|고개|무엇|시선|그것|이것|시간|누군가|가동|작동|운행|정지|중단|재개|고장|오작동|복구|복원|수리|소진|파괴|차단|사용|해제|회복|보충|걸음|발걸음|손길|눈길|숨결)$/u.test(obj)&&!terms.includes(obj))terms.push(obj);
 const subject=/허가|허락|동의|반출|금지|건네|인계/.test(sent)?'access'
 :/실종|행방|떠나|사라진 사람|사라진 아이/.test(sent)?'absence'
 :/시한|마감|출항|늦|자정/.test(sent)?'time'
@@ -8582,18 +8865,228 @@ return p
 }
 return {commit,pressure,rhythm,join}
 }
+function normCompact3(s){return String(s||'').normalize('NFC').replace(/\s+/gu,'').trim()}
+function splitQual3(s){
+const clean=String(s||'').normalize('NFC').replace(/\s+/gu,' ').trim();
+if(!clean)return [];
+const sp=clean.split(' ');
+if(sp.length>=2)return sp;
+const m=clean.match(/^(배수|환기|정화|제어|냉각|안전|통신|비상|보조|예비|대체|원본|사본|부본|주|새)([가-힣]{2,})$/u);
+return m?[m[1],m[2]]:sp
+}
+function sameEntity3(target,candidate,allTargets=[]){
+const t=String(target||'').normalize('NFC').replace(/\s+/gu,' ').trim();
+const c=String(candidate||'').normalize('NFC').replace(/\s+/gu,' ').trim();
+if(!t||!c)return false;
+if(normCompact3(t)===normCompact3(c))return true;
+const tq=splitQual3(t),cq=splitQual3(c);
+if(tq.length>=2&&cq.length>=2){
+return tq.at(-1)===cq.at(-1)&&tq.slice(0,-1).join('')===cq.slice(0,-1).join('')
+}
+const genericHead=/^(?:장치|설비|기계|전원|시스템|장비|팬|경보|문|실|창고|가동|작동|부위|부분|일|것)$/u;
+if(tq.length>=2&&cq.length===1){
+const head=cq[0];
+if(genericHead.test(head)||tq.at(-1)!==head)return false;
+const tc=normCompact3(t);
+const others=(allTargets||[]).filter(x=>x&&normCompact3(x)!==tc&&splitQual3(x).at(-1)===head);
+return others.length===0
+}
+if(tq.length===1&&cq.length>=2){
+const head=tq[0];
+if(genericHead.test(head)||cq.at(-1)!==head)return false;
+const cc=normCompact3(c);
+const others=(allTargets||[]).filter(x=>x&&normCompact3(x)!==cc&&splitQual3(x).at(-1)===head);
+return others.length===0
+}
+return false
+}
+function sameGate3(gate,candidate){
+const strip=s=>normCompact3(String(s||'').replace(/\s*(?:출입문|잠금장치|잠금|문)$/u,''));
+const g=strip(gate),c=strip(candidate);
+return Boolean(g&&c&&g===c)
+}
+function extractOutcomeEvents3(raw,beat,prevCtx){
+if(!raw||beat?.hearsay||beat?.kind==='statement'||isReported3(raw))return [];
+const trimmed=raw.trim();
+if(!trimmed)return [];
+if(/^[“"「]/u.test(trimmed)||/”(?:라고|고)\s*(?:말|전|외|물|했)/u.test(trimmed))return [];
+if(/(?:거짓이었|오보였|사실이 아니었|소문이었|소문을 들었|소문이 퍼졌|착각이었)/u.test(trimmed))return [];
+if(/(?:멈추면|끊기면|꺼지면|고장 나면|고장나면|하면|다면)\s+[^.!?]+다[.!]?$/u.test(trimmed)&&!/(?:사실을 확인하고|것을 확인하고)/u.test(trimmed))return [];
+if(/(?:하려고 했다|려 했다|려던|예정이었다|계획이었다)[.!]?$/u.test(trimmed)&&!/(?:취소했다|포기했다|단념했다|그만두었다)/u.test(trimmed))return [];
+const cleaned=trimmed.replace(/(?:(?:[가-힣A-Za-z0-9]{1,8}\s+)?[가-힣A-Za-z0-9]{1,10}[을를]\s+[가-힣]{1,8}는\s+대신\s+)/gu,'');
+const sentActor=beat?.explicitActor||'';
+if(/(?:비상\s*정지|정지)\s*(?:스위치|버튼|레버|차단기)[을를]\s*(?:사용했다|눌렀다|내렸다|당겼다|작동시켰다)[.!]?$/u.test(cleaned)){
+if(prevCtx){prevCtx.causeActor=sentActor||beat?.actor||'';prevCtx.causeAt=beat?.idx??-99}
+}
+const advStop=/^(?:결국|끝내|이미|모두|전부|다시|곧|바로|직접|몰래|먼저|아직|결코|갑자기|스스로|혼자|함께|같이|방금|그만|일부만|일부분만|반만|임시로|잠시만|완전히|모조리|잠시|금세|겨우|그제야|곧바로|서둘러|조심스레|정상|계속|못|안|중인|한밤중에|십|분|뒤|그|이|저|덕분에)$/u;
+const nonActorHead=/^(?:배수|환기|보조|비상|예비|누수|수위|기계실|관리실|통제실|창고|시민들|주민들|배수장치|환기장치|손전등|배터리|전원|전지|장치|경보|물|불|십|잠시|한밤중|그|이|저)$/u;
+const bodyOrSpeech=/^(?:걸음|발걸음|발길|손|손끝|말|이야기|얘기|화제|목소리|숨|호흡|시선|고개|눈길|기억|생각|마음|결심|용기|시간|여유|계획|일|것)$/u;
+const cleanNP=(mod,head)=>{
+const h=(head||'').trim().replace(/^(?:잠긴|고장\s*난|오작동한)\s+/u,'').trim();
+const m=(mod||'').trim();
+if(!m||advStop.test(m)||/[은는이가을를에의로도만와과]$/.test(m)||/(?:에서|으로|에게|한테|부터|까지|처럼|대로)$/.test(m))return h;
+if(/(?:고|며|서|자|니|던|는|한|된|긴|진|린|춘|할|될|인)$/.test(m)&&!/^(?:예비|보조|비상|대체|원본|사본|부본|배수|환기|정화|제어|냉각|안전|통신|주|새|마지막|남은|누수|수위|구조)$/u.test(m))return h;
+return m+' '+h
+};
+let clauseCauseActor=(/(?:그 덕분에|덕분에|그 결과|이로써)/u.test(cleaned)&&prevCtx?.causeActor&&(beat?.idx-prevCtx.causeAt<=1))?prevCtx.causeActor:'';
+const clauses=cleaned.split(/(?<=(?:누르자|당기자|내리자|올리자|끊자|닫자|열자|끄자|켜자|차단하자|작동하자|멈추자|확인하고|발견하고|열고)),?\s+/u).map(x=>x.trim()).filter(Boolean);
+const events=[];
+for(const cl of clauses){
+if(/(?:누르자|당기자|내리자|올리자|끊자|닫자|열자|끄자|켜자|차단하자|작동하자)$/u.test(cl)){
+const am=cl.match(/^([가-힣]{2,4})[은는이가]\s/u);
+if(am&&!nonActorHead.test(am[1]))clauseCauseActor=am[1];
+continue
+}
+const isRestart=/(?:다시|재가동|재개)/u.test(cl);
+const isFault=/(?:고장|오작동|파손|파괴|누수|단선|정전)/u.test(cl);
+const isDestroyed=/파괴/u.test(cl);
+const partial=/(?:일부만|일부분만|반만|임시로|잠시만)/u.test(cl);
+const percM=cl.match(/(?:^|\s)((?:(?:예비|보조|비상|대체|배수|환기|정화|제어|냉각|안전|통신|주)\s+)?[가-힣A-Za-z0-9]{2,12})[이가]\s*(고장\s*난|고장난|멈춘|꺼진|끊긴|파괴된|부서진|작동하지\s*않는|가동되지\s*않는)\s*(?:것을|걸|사실을)\s*(?:확인|발견|보|봤|알아)/u);
+if(percM){
+events.push({type:'device_stopped',target:percM[1].trim(),isFault:/고장|파괴|부서/.test(percM[2]),isDestroyed:/파괴/.test(percM[2]),causeActor:null});
+continue
+}
+const argCore=cl
+.replace(/(?:(?:[가-힣A-Za-z0-9]{1,8}\s+)?[가-힣A-Za-z0-9]{1,10}\s+(?:옆|앞|뒤|위|아래|안|밖|근처|주변|속|밑|너머|건너편)(?:에서|에|으로|로)|[가-힣A-Za-z0-9]{2,10}에서)\s+/gu,' ')
+.replace(/^(?:그 덕분에|덕분에|그 결과|이로써|결국|끝내|마침내|십\s*분\s*뒤|잠시\s*뒤|한밤중에|곧바로)\s+/gu,'')
+.trim();
+const negPost=/(?:지\s*못했|지\s*않았|수\s*없었|실패했|불발됐)(?:다|고|지만|는데)?[.!]?$/u.test(argCore);
+const negPre=/(?:^|\s)(?:못|안)\s*[가-힣]+(?:했|됐|였|았|었|났|췄|졌|겼|렸)(?:다|고|지만|는데)?[.!]?$/u.test(argCore);
+const negated=negPost||negPre;
+const clActorM=argCore.match(/^([가-힣]{2,4})(?:은|는|이|가)\s+/u);
+const clActor=(clActorM&&!nonActorHead.test(clActorM[1])&&!clActorM[1].endsWith('들'))?clActorM[1]:(sentActor||'');
+const gateM=argCore.match(/(?:^|\s)([가-힣A-Za-z0-9]{2,10}(?:\s+(?:출입문|잠금장치|잠금|문))?)(?:을|를|이|가|의\s+잠금이)\s*(?:(?:못|안)\s+)?(?:열었다|열렸다|풀렸다|개방됐다|열고|열지\s*못했다|열리지\s*않았다|풀리지\s*않았다)[.!]?$/u);
+if(gateM){
+events.push({type:negated?'gate_blocked':'gate_opened',target:gateM[1].trim(),actor:clActor});
+continue
+}
+const resM=argCore.match(/(?:^|\s)([가-힣A-Za-z0-9]{2,10})[을를]\s+(.+?)(?:에|하는\s*데)\s*(쓰기로\s*했다|쓰지\s*않기로\s*했다|사용하지\s*않기로\s*했다|썼다|사용했다|쓰지\s*못했다|사용하지\s*못했다)[.!]?$/u);
+if(resM){
+const verb=resM[3],purpose=resM[2].trim();
+if(/쓰지\s*않기로|사용하지\s*않기로/.test(verb))events.push({type:'resource_decision',target:resM[1],chosenUse:'',declinedUse:purpose,actor:clActor});
+else if(/쓰기로/.test(verb))events.push({type:'resource_decision',target:resM[1],chosenUse:purpose,declinedUse:'',actor:clActor});
+else if(/못했다/.test(verb))events.push({type:'resource_use_failed',target:resM[1],purpose,actor:clActor});
+else if(!negated)events.push({type:'resource_used',target:resM[1],purpose,actor:clActor});
+continue
+}
+const abanM=argCore.match(/(?:^|\s)(?:([가-힣A-Za-z0-9]{1,8})\s+)?([가-힣A-Za-z0-9]{2,12})[을를]\s*(?:(?:꺼내려던|꺼내는|찾으려던|찾는|고치려던|막으려던|지키려던)\s+(?:계획|일)[을를]\s+)?(?:포기했다|취소했다|단념했다|그만두었다)[.!]?$/u);
+if(abanM&&!negated){
+events.push({type:'goal_abandoned',target:cleanNP(abanM[1],abanM[2]),actor:clActor});
+continue
+}
+const destM=argCore.match(/(?:^|\s)(?:([가-힣A-Za-z0-9]{1,8})\s+)?([가-힣A-Za-z0-9]{1,12})[을를이가]\s*(?:(?:모두|전부|완전히|끝내|결국)\s*)*(?:소진했다|소진됐다|소진되었다|폐기했다|폐기됐다|폐기되었다|소멸했다|파괴됐다|파괴되었다|부서졌다|못\s*쓰게\s*됐다)[.!]?$/u);
+if(destM&&!negated){
+events.push({type:'item_destroyed',target:cleanNP(destM[1],destM[2]),actor:clActor,isDestroyed:/파괴|부서/.test(argCore)});
+continue
+}
+const acqM=argCore.match(/(?:^|\s)(?:([가-힣A-Za-z0-9]{1,8})\s+)?([가-힣A-Za-z0-9]{1,12})[을를]\s*(?:(?:직접|먼저|곧바로|서둘러|조심스레|다시|함께|겨우|끝내|못|안)\s+)*(?:꺼냈다|꺼내\s*왔다|꺼내지\s*못했다|챙겼다|챙겨\s*들었다|챙기지\s*못했다|찾았다|찾아냈다|찾지\s*못했다|확보했다|확보하지\s*못했다|회수했다|가져왔다|가져오지\s*못했다|되찾았다|손에\s*넣었다)[.!]?$/u);
+if(acqM){
+const acqTarget=cleanNP(acqM[1],acqM[2]);
+if(acqTarget&&!bodyOrSpeech.test(acqTarget)){
+events.push({type:negated?'item_acquire_failed':'item_acquired',target:acqTarget,actor:clActor,locked:/잠금/.test(cl)});
+continue
+}
+}
+const recM=argCore.match(/(?:^|\s)(?:([가-힣A-Za-z0-9]{1,8})\s+)?([가-힣A-Za-z0-9]{1,12})[을를이가]\s*(?:(?:일부만|일부분만|반만|임시로|잠시만|다시|완전히|끝내|결국|못|안)\s+)*(?:복구됐다|복구되었다|복구했다|복구되지\s*않았다|복구하지\s*못했다|복원됐다|복원되었다|수리됐다|수리되었다|수리했다|수리하지\s*못했다|고쳤다|고치지\s*못했다|해결됐다|해결되었다)[.!]?$/u);
+if(recM){
+const recTarget=cleanNP(recM[1],recM[2]);
+if(recTarget){
+events.push({type:negated?'repair_failed':'device_recovered',target:recTarget,partial,actor:clActor});
+continue
+}
+}
+if(/(?:가동|작동|운행)[을를]\s*(?:재개하지\s*못했다|다시\s*켜지\s*못했다|지키지\s*못했다|유지하지\s*못했다)[.!]?$/u.test(argCore)){
+events.push({type:'repair_failed',target:'',isRestartFail:true,actor:clActor});
+continue
+}
+if(/(?:가동|작동|운행)[을를]\s*(?:막지\s*못했다|멈추지\s*못했다|중단하지\s*못했다|차단하지\s*못했다)[.!]?$/u.test(argCore)){
+events.push({type:'stop_failed',target:'',actor:clActor});
+continue
+}
+const stopPossM=argCore.match(/(?:^|\s)(?:([가-힣A-Za-z0-9]{1,8})\s+)?([가-힣A-Za-z0-9]{2,12})의\s+(?:가동|작동|운행|전원)[을를]\s*(?:(?:못|안)\s+)?(?:중단했다|멈췄다|멈추었다|차단했다|껐다|정지시켰다|막았다|막지\s*못했다|멈추지\s*못했다|중단하지\s*못했다|차단하지\s*못했다)[.!]?$/u);
+if(stopPossM){
+const dev=cleanNP(stopPossM[1],stopPossM[2]);
+events.push(negated?{type:'stop_failed',target:dev,actor:clActor}:{type:'device_stopped',target:dev,isFault:false,isDestroyed:false,causeActor:clActor||clauseCauseActor||null});
+continue
+}
+const nonOpM=argCore.match(/(?:^|\s)(?:([가-힣A-Za-z0-9]{1,8})\s+)?([가-힣A-Za-z0-9]{2,12})[이가은는]\s*(?:(?:(?:[가-힣]{1,8}\s+)?[가-힣]{2,10}(?:으로|로)|결국|끝내|다시)\s+)*(?:작동하지\s*않았다|가동되지\s*않았다|돌아가지\s*않았다)[.!]?$/u);
+if(nonOpM){
+const dev=cleanNP(nonOpM[1],nonOpM[2]);
+if(dev&&!bodyOrSpeech.test(dev)){
+events.push({type:'device_stopped',target:dev,isFault:true,isDestroyed:false,causeActor:clauseCauseActor||null});
+continue
+}
+}
+const stopSubjM=argCore.match(/(?:^|\s)(?:([가-힣A-Za-z0-9]{1,8})\s+)?([가-힣A-Za-z0-9]{2,12})[이가은는]\s*(?:(?:(?:[가-힣]{1,8}\s+)?[가-힣]{2,10}(?:으로|로)|(?:가동|작동|운행)[을를]|다시|결국|끝내|갑자기|결코|못|안)\s+)*(?:멈췄다|멈추었다|멎었다|정지했다|중단됐다|중단되었다|꺼졌다|끊겼다|고장\s*났다|고장났다|멈추지\s*않았다|정지하지\s*않았다)[.!]?$/u);
+if(stopSubjM){
+const dev=cleanNP(stopSubjM[1],stopSubjM[2]);
+if(dev&&!bodyOrSpeech.test(dev)&&dev!==clActor){
+if(negated)events.push({type:'device_still_running',target:dev});
+else events.push({type:'device_stopped',target:dev,isFault:isFault||/고장/.test(argCore),isDestroyed:false,causeActor:isFault?null:(clauseCauseActor||null)});
+continue
+}
+}
+const runM=argCore.match(/(?:^|\s)(?:([가-힣A-Za-z0-9]{1,8})\s+)?([가-힣A-Za-z0-9]{2,12})[이가은는]\s*(?:(?:정상|다시|계속|곧바로|결국|마침내|한밤중에|십\s*분\s*뒤)\s+)*(?:가동됐다|가동되었다|재가동됐다|재가동되었다|작동했다|작동됐다|재개됐다|재개되었다|물을\s*빼냈다)[.!]?$/u);
+if(runM&&!negated){
+const dev=cleanNP(runM[1],runM[2]);
+if(dev&&!bodyOrSpeech.test(dev)){
+events.push({type:'device_running',target:dev,isNormal:/정상/.test(argCore),isRestart:isRestart||/재가동|재개/.test(argCore),isOngoing:/계속/.test(argCore)});
+continue
+}
+}
+if(/(?:응답|대답|회신|연락|통신|무전|교신|신호)/u.test(argCore)&&!negated&&!/(?:거짓|가짜|없었|실패)/u.test(argCore)&&
+/(?:들었다|돌아왔다|받았다|복구됐다|재개됐다|닿았다|대답했다|응답했다|연결됐다)[.!]?$/u.test(argCore)){
+events.push({type:'comm_restored'})
+}
+}
+return events
+}
 function storyPressure3(b){
 const line=b.raw||'';
-if(line.length>360||b.hearsay||b.kind==='statement'||isReported3(line)||/[“”<>"]|(?:오보|오작동|훈련|모의|가짜|꿈이었다|지 않았|거짓|해제됐다)/u.test(line))return null;
+if(line.length>360||b.hearsay||b.kind==='statement'||isReported3(line)||/[“”<>"]|(?:경보[가이]?\s*오작동|오작동\s*경보|오보|훈련|모의|가짜|꿈이었다|거짓|해제됐다)/u.test(line))return null;
 const alarm=line.match(/(?:^|\s)((?:(?![가-힣]+(?:에서|에|은|는|이|가) )[가-힣]{2,8} ){0,2}(?:경보|경보음|사이렌))(?:이|가) (?:울렸|울린|울리기 시작했|터졌|퍼졌)다[.!]?$/u);
 const fail=line.match(/(?:^|\s)((?:(?:주|보조|비상|예비|중앙|제\d+) )?[가-힣A-Za-z0-9]{2,14})[이가] (?:((?:자정|정오|일몰|일출|해 질 무렵|새벽(?: [가-힣0-9]+ 시)?|[가-힣0-9]{1,4} ?시)(?: 전(?:에)?|까지)?) )?(꺼지면|멈추면|끊기면|고장 나면|떨어지면|다하면|바닥나면|무너지면) ((?:[가-힣A-Za-z0-9]{1,9} ){0,2}[가-힣A-Za-z0-9]{1,12}?)(?:까지|도|마저|이|가) (멈춘|멎는|꺼진|끊긴|무너진|중단된|정지한|마비된)다(?:[.!]?$|는 (?:사실|걸|것))/u);
-const intent=line.match(/(?:^|\s)((?:(?:예비|대체|마지막|유일한|남은|보조|비상|새|원본) )?[가-힣A-Za-z0-9]{2,15})[을를] (꺼내|찾아내|구해|되찾|찾|고치|살리|바꾸|교체하|복원하|막|보존하|지키|옮기|확보하)(?:으?려(?:고)? (?:한|했)다|(?:아|어)?야 (?:한|했)다|기로 했다)[.!]?$/u);
 const gate=line.match(/(?:잠긴|잠겨 있는|잠겨 있던|굳게 닫힌) ((?:[가-힣0-9]{1,7} )?[가-힣0-9]{1,12})에서 /u);
+const deadline=line.match(/(해가 뜰 때까지|해 질 무렵까지|일몰 전(?:에|까지)?|일출 전(?:에|까지)?|자정 전(?:에|까지)?|정오 전(?:에|까지)?|새벽까지|저녁까지|밤새|[가-힣0-9]{1,4}\s*시(?: 전(?:에)?|까지)?)/u)?.[1]||'';
+const negIntent=/(?:지\s*않으려|지\s*않기로|하지\s*않으려|않기로\s*했다)/u.test(line);
+let item='',verb='',polarity='',targetDevice='';
+if(!negIntent){
+const stopPoss=line.match(/(?:^|\s)((?:(?:배수|환기|정화|제어|냉각|안전|통신)\s+)?[가-힣A-Za-z0-9]{2,14})의\s+(?:가동|작동|운행)[을를]\s*(막|멈추|중단하|차단하|정지시키)(?:으?려(?:고)? (?:한|했)다|(?:아|어)?야 (?:한|했)다|기로 했다)[.!]?$/u);
+const maintPoss=line.match(/(?:^|\s)((?:(?:배수|환기|정화|제어|냉각|안전|통신)\s+)?[가-힣A-Za-z0-9]{2,14})의\s+(?:가동|작동|운행)[을를]\s*(지키|유지하|계속하|보존하)(?:으?려(?:고)? (?:한|했)다|(?:아|어)?야 (?:한|했)다|기로 했다)[.!]?$/u);
+const noStop=line.match(/(?:^|\s)((?:(?:배수|환기|정화|제어|냉각|안전|통신)\s+)?[가-힣A-Za-z0-9]{2,14})[이가]\s*멈추지\s*않게\s*하(?:려(?:고)? (?:한|했)다|야 (?:한|했)다|기로 했다)[.!]?$/u);
+const stopDir=line.match(/(?:^|\s)(?:(?:가동|작동)\s+중인\s+)?((?:(?:배수|환기|정화|제어|냉각|안전|통신)\s+)?[가-힣A-Za-z0-9]{2,14})[을를]\s*(멈추|정지시키|중단하|차단하|끄|막)(?:으?려(?:고)? (?:한|했)다|(?:아|어)?야 (?:한|했)다|기로 했다)[.!]?$/u);
+const maintDir=line.match(/(?:^|\s)((?:(?:배수|환기|정화|제어|냉각|안전|통신)\s+)?[가-힣A-Za-z0-9]{2,14})[을를]\s*(?:계속\s+)?(가동하|작동시키|유지하)(?:려(?:고)? (?:한|했)다|(?:아|어)?야 (?:한|했)다|기로 했다)[.!]?$/u);
+const repDir=line.match(/(?:^|\s)((?:(?:배수|환기|정화|제어|냉각|안전|통신|보조|비상|주)\s+)?[가-힣A-Za-z0-9]{2,14})[을를]\s*(고치|수리하|복구하|복원하|살리|교체하|바꾸)(?:으?려(?:고)? (?:한|했)다|(?:아|어)?야 (?:한|했)다|기로 했다)[.!]?$/u);
+const genDir=line.match(/(?:^|\s)((?:(?:예비|대체|마지막|유일한|남은|보조|비상|새|원본|배수|환기|정화|제어)\s+)?[가-힣A-Za-z0-9]{2,15})[을를]\s*(꺼내|찾아내|구해|되찾|찾|보존하|지키|옮기|확보하|가져오|챙기)(?:으?려(?:고)? (?:한|했)다|(?:아|어)?야 (?:한|했)다|기로 했다)[.!]?$/u);
+if(stopPoss){item=stopPoss[1];targetDevice=stopPoss[1];verb=stopPoss[2];polarity='stop'}
+else if(maintPoss){item=maintPoss[1];targetDevice=maintPoss[1];verb=maintPoss[2];polarity='maintain'}
+else if(noStop){item=noStop[1];targetDevice=noStop[1];verb='유지하';polarity='maintain'}
+else if(stopDir){item=stopDir[1];targetDevice=stopDir[1];verb=stopDir[2];polarity='stop'}
+else if(maintDir){item=maintDir[1];targetDevice=maintDir[1];verb=maintDir[2];polarity='maintain'}
+else if(repDir){item=repDir[1];targetDevice=repDir[1];verb=repDir[2];polarity='repair'}
+else if(genDir){
+item=genDir[1];verb=genDir[2];
+const isFixed=typeof POSTY3_FIXED_EQUIPMENT_RE!=='undefined'&&POSTY3_FIXED_EQUIPMENT_RE.test(item);
+if(isFixed&&(verb==='지키'||verb==='보존하')){targetDevice=item;polarity='maintain'}
+else polarity='acquire'
+}
+}
+const drain=line.match(/(?:^|[,\s])(?:(?:오작동한|고장\s*난)\s+)?((?:(?:배수|환기|정화|제어|냉각|안전|통신|보조|비상)\s+)?[가-힣A-Za-z0-9]{2,14})[이가]\s+(?:(?![가-힣A-Za-z0-9]+[이가]\s)[^,;.!?])*?([가-힣A-Za-z0-9]{2,12})(?:까지|도|마저|을|를)\s*(?:빼내고|유출하고|흘려보내고|소모하고|삼키고|위협하고)\s*있었다[.!]?$/u);
+const shield=line.match(/(?:^|[,\s])((?:(?:배수|환기|정화|제어|냉각|안전|통신|보조|비상)\s+)?[가-힣A-Za-z0-9]{2,14})[이가을를]\s+(?:(?![가-힣A-Za-z0-9]+[이가]\s)[^,;.!?])*?(?:빼야|가동해야|작동해야|돌려야|유지해야)\s+([가-힣A-Za-z0-9]{2,12})[이가]\s*(?:잠기지|터지지|무너지지|마비되지|끊기지)\s*않는다/u);
+const stakeThreat=drain?{device:drain[1].trim(),asset:drain[2].trim(),polarity:'stop'}:shield?{device:shield[1].trim(),asset:shield[2].trim(),polarity:'maintain'}:null;
 const allocation=b.anchor?.kind==='resource'&&line.match(/(?:^|\s)([가-힣A-Za-z0-9]+)[을를] (?:[가-힣]+ ){0,2}[가-힣]+에 쓸지/u);
-if(!alarm&&!fail&&!intent&&!allocation)return null;
+if(!item&&allocation){item=allocation[1];polarity='allocate'}
+if(!alarm&&!fail&&!item&&!allocation&&!stakeThreat)return null;
 const risk=fail&&{actor:b.actor,at:b.idx,cause:fail[1],limit:fail[2]||'',when:fail[3],affected:fail[4],consequence:fail[5]+'다'};
-return {alarm:alarm?.[1],risk,gate:gate?.[1],item:intent?.[1]||allocation?.[1],verb:intent?.[2],
-use:allocation?{...b.anchor,item:allocation[1]}:null,actor:b.actor}
+return {alarm:alarm?.[1],risk,stakeThreat,gate:gate?.[1],item:item||undefined,targetDevice:targetDevice||undefined,verb:verb||undefined,
+polarity:polarity||undefined,deadline,use:allocation?{...b.anchor,item:allocation[1]}:null,actor:b.actor}
+}
+function isEssentialStoryBeat3(b){
+if(!b)return false;
+const raw=(b.joinedRaw||b.raw||'').trim();
+if(!b.joinedRaw&&/[가-힣]자$/u.test(raw)&&!/다[.!?…]?$/u.test(raw))return false;
+if(storyPressure3(b))return true;
+return /(?:복구|복원|회복|해제|고장|수리|응답|대답|회신|파괴|보충|사용|소진|폐기|되찾|열었|열렸|꺼냈|꺼내지|챙겼|썼다|쓰지|찾았다|받았다|넘겼|포기|취소|쓰기로|가동|작동|중단|잠금|교체|실패|멈췄|멈추었|멈추지|멈추면|멎었|정지했|끊겼|꺼졌|차단했|막지|재개|스위치|버튼|빼냈|말랐다|떨어지지|높아졌|낮아졌|유지됐)/u.test(raw)
 }
 function storyOpeningEnd3(points){
 if(!points[0]?.alarm&&!points[0]?.risk)return 0;
@@ -8601,14 +9094,24 @@ let next=points.slice(1,4).findIndex(p=>p?.item);
 if(next<0)next=points.slice(1,4).findIndex(p=>p?.risk);
 return next<0?0:next+1
 }
-function createPlotThread3(beats,lead,law){
+function createPlotThread3(beats,lead,law,allPlaces=[]){
 const points=beats.map(storyPressure3);
 const opening=storyOpeningEnd3(points);
 const tasks=[],seen=new Set(),threads=[],facts=new Map();
-let alarm='',risk=null,visits=0,resolved=0,closed=false;
-const isDone=(name,t)=>name&&(t.includes(name)||name.includes(' ')&&t.includes(name.split(' ').at(-1))&&!/^(?:예비|보조|비상|대체|주|새) /u.test(name))&&!/(?:지 못|지 않|하면|다면|려다|거짓|약속|겠다고|예정|들었다|소문|(?:못|안) (?:열|찾|썼|꺼|챙|사용|복구))/u.test(t)&&
-/(?:복구|복원|해제|해결|교체|수리|구출|구조|확보|가동|폐기|파괴|소진|취소|포기)(?:했|됐|하였|되었)다[.!]?$|(?:찾았다|꺼냈다|열었다|열렸다|돌아왔다|작동했다|멈췄다|포기했다|넘겼다|챙겼다|썼다|사용했다|받았다|가져왔다|꺼내 왔다|보냈다)[.!]?$/u.test(t);
+const initialGates=new Set(points.map(p=>p?.gate).filter(Boolean));
+const prevCtx={causeActor:'',causeAt:-99};
+let alarm='',risk=null,stakeThreat=null,visits=0,resolved=0,closed=false;
+const isPosResolved=t=>['achieved','satisfied_external','decided','used'].includes(t.status);
+const recomputeResolved=()=>{resolved=threads.filter(isPosResolved).length};
 const usable=(v,a)=>v&&law.state(v)!=='gone'&&(!law.holder(v)||law.holder(v)===a);
+const isLockedPlace=p=>{
+if(!p)return false;
+const matchGate=g=>Boolean(g&&(sameGate3(g,p)||p.includes(g)||g.includes(p)));
+if(threads.some(t=>t.gate&&t.unlocked&&matchGate(t.gate)))return false;
+if(threads.some(t=>t.gate&&!t.unlocked&&matchGate(t.gate)))return true;
+for(const g of initialGates)if(matchGate(g))return true;
+return false
+};
 const add=(t,part,subject,focus,question,news,task,deed,result)=>{
 const key=[t.actor,focus].join('|');
 if(seen.has(key)||tasks.length>=48)return;
@@ -8616,31 +9119,135 @@ seen.add(key);
 const evidence=Object.freeze([focus,news,task]);
 tasks.push(Object.freeze({thread:t.id,part,subject,focus,question,news,task,deed,result,evidence,item:t.item,actor:t.actor}))
 };
-function introduce(i,step,text){
-const b=beats[i],p=points[i],raw=b.raw||'';
-if(!b.hearsay&&b.kind!=='statement'&&!isReported3(raw)&&!/[“”]/u.test(raw)&&text.includes(storyFactLine3(b))){
+function allTrackedTargets(){
+const out=[];
 for(const t of threads){
-if(t.done)continue;
-if(isDone(t.item,raw)||isDone(t.risk?.affected,raw)||isDone(t.risk?.cause,raw)||
-(t.use&&raw.includes(t.item)&&/(?:썼다|사용했다|쓰기로 했다|쓰지 않기로 했다)[.!]?$/u.test(raw))){
-t.done=true;resolved++;
+if(t.item)out.push(t.item);
+if(t.targetDevice)out.push(t.targetDevice);
+if(t.risk?.affected)out.push(t.risk.affected);
+if(t.risk?.cause)out.push(t.risk.cause)
+}
+return out
+}
+function applyEvent(ev){
+const allTargets=allTrackedTargets();
+if(ev.type==='comm_restored'){alarm='';return}
+if(alarm&&(ev.type==='device_stopped'||ev.type==='device_recovered')&&sameEntity3(alarm,ev.target,allTargets)){alarm=''}
+for(const t of threads){
+const dev=t.targetDevice||t.risk?.affected||'';
+if(ev.type==='gate_opened'&&t.gate&&sameGate3(t.gate,ev.target)){t.unlocked=true}
+if(t.polarity==='acquire'){
+if(ev.type==='item_acquired'&&sameEntity3(t.item,ev.target,allTargets)){
+if(!ev.actor||ev.actor===t.actor){
+t.status='achieved';t.creditActor=t.actor;t.failReason='';t.holderActor=t.actor;t.done=true
+}else{
+const actorHasGoal=threads.some(o=>o!==t&&o.actor===ev.actor&&sameEntity3(o.item,t.item,allTargets));
+if(actorHasGoal){t.status='satisfied_external';t.creditActor=ev.actor;t.holderActor=ev.actor;t.done=true}
+else{t.status='acquired_other';t.holderActor=ev.actor;t.done=true}
+}
+}else if(ev.type==='item_acquire_failed'&&sameEntity3(t.item,ev.target,allTargets)&&(!ev.actor||ev.actor===t.actor)){
+t.status='failed';t.failReason='locked_or_blocked';t.done=true
+}else if(ev.type==='item_destroyed'&&sameEntity3(t.item,ev.target,allTargets)){
+t.status='failed';t.failReason='item_gone';t.holderActor='';t.done=true
+}else if(ev.type==='goal_abandoned'&&sameEntity3(t.item,ev.target,allTargets)&&(!ev.actor||ev.actor===t.actor)){
+t.status='failed';t.failReason='abandoned';t.done=true
+}else if(t.risk?.affected&&sameEntity3(t.risk.affected,ev.target,allTargets)){
+if(ev.type==='device_stopped'||ev.type==='item_destroyed'){
+t.riskState=ev.isDestroyed?'destroyed':'materialized';
+if(t.status==='satisfied_external'){t.status='violated'}
+t.done=true
+}else if(ev.type==='device_recovered'){
+if(ev.partial){
+t.riskState='partial';
+if(t.status!=='achieved'&&t.status!=='failed')t.status='partial';
+t.done=true
+}else{
+t.riskState='recovered';
+if(t.status!=='achieved'&&t.status!=='failed')t.status='satisfied_external';
+t.done=true;
 if(t.risk===risk)risk=null
 }
-if(t.gate&&raw.includes(t.gate.split(' ').at(-1))&&!/(?:지 못|못 |안 |않|려다)/u.test(raw)&&/(?:열었다|열렸다|잠금이 풀렸다)[.!]?$/u.test(raw))t.unlocked=true
+}else if(ev.type==='device_running'&&t.riskState==='materialized'&&ev.isNormal){
+t.riskState='recovered';
+if(t.status!=='achieved'&&t.status!=='failed')t.status='satisfied_external';
+t.done=true
+}else if(ev.type==='repair_failed'){
+t.repairFailed=true
 }
-if(alarm&&/(?:응답|대답|회신|연락|통신|무전|교신|신호)/u.test(raw)&&!/(?:않|못|거짓|가짜|없었|실패)/u.test(raw)&&
-/(?:들었다|돌아왔다|받았다|복구됐다|재개됐다|닿았다|대답했다|응답했다|연결됐다)[.!]?$/u.test(raw))alarm='';
-if(alarm&&(isDone(alarm,raw)||isDone(alarm.split(' ')[0],raw)&&/복구|재개|돌아왔다/u.test(raw)))alarm='';
-if(risk&&(isDone(risk.affected,raw)||isDone(risk.cause,raw)))risk=null;
+}else if(t.risk?.cause&&sameEntity3(t.risk.cause,ev.target,allTargets)){
+if(ev.type==='device_stopped'||ev.type==='item_destroyed'){
+t.causeFailed=true
+}else if(ev.type==='device_recovered'&&!ev.partial){
+t.causeFailed=false;t.riskState='recovered';
+if(t.status==='active'||t.status==='violated')t.status='satisfied_external';
+t.done=true;
+if(t.risk===risk)risk=null
+}
+}
+}else if(t.polarity==='stop'){
+if(ev.type==='device_stopped'&&dev&&sameEntity3(dev,ev.target,allTargets)){
+t.wasStopped=true;t.restartedAfterStop=false;
+if(ev.causeActor===t.actor){t.status='achieved';t.creditActor=t.actor;t.externalFault=false}
+else{t.status='satisfied_external';t.creditActor=ev.causeActor||null;t.externalFault=!!ev.isFault}
+t.done=true
+}else if(ev.type==='device_running'&&dev&&sameEntity3(dev,ev.target,allTargets)){
+t.status='violated';t.restartedAfterStop=!!t.wasStopped;t.done=true
+}else if(ev.type==='stop_failed'&&(!ev.target||sameEntity3(dev,ev.target,allTargets))&&(!ev.actor||ev.actor===t.actor)){
+t.status='failed';t.failReason='stop_failed';t.done=true
+}else if(ev.type==='goal_abandoned'&&(!ev.target||sameEntity3(dev,ev.target,allTargets))&&(!ev.actor||ev.actor===t.actor)){
+t.status='failed';t.failReason='abandoned';t.done=true
+}
+}else if(t.polarity==='maintain'){
+if((ev.type==='device_stopped'||ev.type==='item_destroyed')&&dev&&sameEntity3(dev,ev.target,allTargets)){
+t.status='violated';t.externalFault=!!ev.isFault;t.done=true
+}else if((ev.type==='device_running'||(ev.type==='device_recovered'&&!ev.partial))&&dev&&sameEntity3(dev,ev.target,allTargets)){
+t.status='achieved';t.ongoingWatch=true;t.done=true
+}else if(ev.type==='repair_failed'&&ev.isRestartFail){
+if(t.status==='violated')t.repairFailed=true
+}else if(ev.type==='goal_abandoned'&&(!ev.target||sameEntity3(dev,ev.target,allTargets))&&(!ev.actor||ev.actor===t.actor)){
+t.status='failed';t.failReason='abandoned';t.done=true
+}
+}else if(t.polarity==='repair'){
+if(ev.type==='device_recovered'&&dev&&sameEntity3(dev,ev.target,allTargets)){
+t.status=ev.partial?'partial':'achieved';t.done=true
+}else if(ev.type==='repair_failed'&&(!ev.target||sameEntity3(dev,ev.target,allTargets))){
+t.status='failed';t.failReason='repair_failed';t.done=true
+}
+}else if(t.polarity==='allocate'){
+if(ev.type==='item_destroyed'&&sameEntity3(t.item,ev.target,allTargets)){
+t.status='failed';t.failReason='item_gone';t.done=true
+}else if(ev.type==='resource_use_failed'&&sameEntity3(t.item,ev.target,allTargets)){
+t.status='failed';t.failReason='use_failed';t.failedUse=ev.purpose;t.done=true
+}else if(ev.type==='resource_used'&&sameEntity3(t.item,ev.target,allTargets)){
+t.status='used';t.chosenUse=ev.purpose;t.done=true
+}else if(ev.type==='resource_decision'&&sameEntity3(t.item,ev.target,allTargets)){
+t.status='decided';t.chosenUse=ev.chosenUse;t.declinedUse=ev.declinedUse;t.done=true
+}
+}
+}
+if(risk&&ev.type==='device_recovered'&&!ev.partial&&(sameEntity3(risk.affected,ev.target,allTargets)||sameEntity3(risk.cause,ev.target,allTargets)))risk=null;
+recomputeResolved()
+}
+function introduce(i,step,text){
+const b=beats[i],p=points[i],raw=b.joinedRaw||b.raw||'';
+const factLine=storyFactLine3(b);
+if(factLine&&!b.hearsay&&b.kind!=='statement'&&!isReported3(raw)&&!/^[“"「]/u.test(raw.trim())&&text.includes(factLine)){
+const evs=extractOutcomeEvents3(raw,b,prevCtx);
+for(const ev of evs)applyEvent(ev)
 }
 if(!p)return;
 if(p.alarm&&text.includes(p.alarm))alarm=p.alarm;
 if(p.risk&&text.includes(p.risk.affected))risk=p.risk;
+if(p.stakeThreat&&text.includes(p.stakeThreat.device))stakeThreat=p.stakeThreat;
 if(!p.item||!text.includes(p.item)||p.actor!==step.actor||threads.length>=24)return;
 if(!b.explicitActor&&/^[가-힣]{2,4}[은는] /u.test(raw)&&!raw.startsWith(jo(step.actor,'은')+' '))return;
 const linked=p.risk||(risk&&b.idx===risk.at+1&&p.actor===risk.actor&&!p.use?risk:null);
-const t={...p,risk:linked,id:threads.length,actor:step.actor,done:false,start:i,alarm};
+const t={...p,risk:linked,id:threads.length,actor:step.actor,done:false,status:'active',riskState:'none',failReason:'',creditActor:null,holderActor:'',start:i,alarm};
+if(t.polarity==='acquire'&&/^(?:지키|보존하|구해|살리)$/u.test(t.verb||'')&&stakeThreat&&sameEntity3(stakeThreat.asset,t.item)){
+t.polarity=stakeThreat.polarity;t.targetDevice=stakeThreat.device
+}
 threads.push(t);
+recomputeResolved();
 const obj=jo(t.item,'을'),sub=jo(t.item,'이');
 if(t.risk){
 const {cause,limit,when,affected,consequence}=t.risk;
@@ -8651,8 +9258,9 @@ add(t,.22,'risk',affected+'의 작동 여부',jo(affected,'은')+' 얼마나 더
 '멈추기 전에 나타날 징후를 찾는 일',affected+'에서 소리가 날 때마다 종이에 짧은 금을 그었다','다음 소리가 늦어지면 곧바로 알 수 있었다');
 add(t,.56,'time',cause+'의 상태',jo(cause,'이')+' 아까와 같은 상태일까',jo(cause,'이')+' '+when+' 기다릴 여유가 없었다',
 '변화를 알아차릴 수 있게 시각을 남기는 일',jo(cause,'을')+' 마지막으로 본 시각을 손등에 적었다','이제 얼마나 지났는지 짐작에 기댈 필요가 없었다');
+const altPlace=(allPlaces||[]).find(pl=>pl&&pl!==b.place&&(!t.gate||!sameGate3(t.gate,pl))&&!isLockedPlace(pl));
 if(limit&&/^(?:꺼내|구해|찾|되찾|확보하|옮기)$/u.test(t.verb))add(t,.87,'choice',affected+'에 남은 시간',limit+' 무엇부터 살려야 할까',jo(affected,'을')+' 지키려면 돌아오는 시간까지 필요했다',
-'두 번 움직일 계획을 한 번으로 줄이는 일','두 번째로 들를 곳을 지웠다',obj+' 가져올 시간이 조금 더 생겼다')
+'두 번 움직일 계획을 한 번으로 줄이는 일',altPlace?'먼저 들르려던 '+altPlace+' 쪽 동선을 지웠다':'두 번째로 들를 경유지를 지웠다',obj+' 가져올 시간이 조금 더 생겼다')
 }
 if(t.gate&&t.verb==='꺼내'){
 const gate=t.gate;
@@ -8690,31 +9298,82 @@ if(s.phase===2){
 if(s.partner&&s.kind==='share'&&!meta.styles.includes('절제'))return {action:A.S+' '+B.D+' '+q.task.replace(/는 일$/u,'')+'자고 했다.'};
 return {action:A.S+' '+q.task.replace(/는 일$/u,'')+'기로 했다.'}
 }
-if(s.phase===3)return {action:(s.kind==='cooperate'?A.W+' '+B.S:A.S)+' '+q.deed+'.',outcome:q.result+'.'};
+if(s.phase===3){
+const prevTrace=threads[q.thread]?.lastTrace;
+const linkPrefix=prevTrace&&prevTrace!==q.focus?jo(prevTrace,'을')+' 확인한 뒤 ':'';
+return {action:linkPrefix+(s.kind==='cooperate'?A.W+' '+B.S:A.S)+' '+q.deed+'.',outcome:q.result+'.'}
+}
 }
 function active(present){
 const live=threads.filter(t=>!t.done&&present.includes(t.actor)&&usable(t.item,t.actor)&&(t.risk||t.use));
 return live.find(t=>t.risk)||live[0]
 }
+const needsLanding=t=>!isPosResolved(t)||t.riskState==='materialized'||t.riskState==='destroyed';
+function closingThread(present){
+const cands=threads.filter(t=>present.includes(t.actor)&&needsLanding(t));
+if(!cands.length)return null;
+return cands.find(t=>t.status==='violated'||t.status==='failed'||t.riskState==='materialized'||t.riskState==='destroyed')
+||cands.find(t=>t.risk||t.use)||cands[0]
+}
+function closingActor(present){
+const ct=closingThread(present);
+if(ct)return ct.actor;
+const achieved=threads.find(t=>t.status==='achieved'&&t.creditActor&&present.includes(t.creditActor));
+if(achieved)return achieved.creditActor;
+return null
+}
 function finish(s,meta){
 if(meta.ending==='원문'||s.hidden||law.conditionFor(s.actor))return null;
-const t=active([s.actor]);
+const t=closingThread([s.actor]);
 if(!t)return null;
 const A=ev3FormatActor(t.actor,lead,meta.pov),obj=jo(t.item,'을');
 const {risk:r,gate,use}=t;
 let action='',cost='';
 if(use){
 const {need,other}=use;
-if(law.pending(t.item,'use',t.actor).length)return null;
+if(t.status==='failed'&&t.failReason==='item_gone'){
+action=A.S+' 다 쓴 '+obj+' 내려놓았다. 더는 전력이 남아 있지 않았다.';
+cost=jo(need,'도')+' '+other+' 복원도 이제 '+t.item+' 없이 다른 방도를 찾아야 했다.'
+}else if(t.status==='failed'&&t.failReason==='use_failed'){
+action=A.S+' '+obj+' '+(t.failedUse||need)+'에 쓰지 못한 채 손을 내렸다.';
+cost=jo(t.failedUse||need,'은')+' 막혔고, '+other+' 복원 역시 다시 따져 보아야 했다.'
+}else{
+if(law.pending(t.item,'use',t.actor).length||law.state(t.item)==='gone')return null;
 const priority=/(?:구조|응급|대피|긴급|생명|치료)/u.test(need);
 const first=priority?need:other+' 복원',second=priority?other+' 복원':need;
 action=A.S+' '+obj+' '+first+'에 먼저 쓰기로 했다.';
 cost=jo(second,'은')+' 그 뒤에 남는 양에 달려 있었다.'
-}else if(r){
+}
+}else if(t.polarity==='acquire'&&r){
 const time=r.limit?r.limit+' ':'';
-if(gate&&!t.unlocked&&t.verb==='꺼내'){
+const targetFmt=s.partner?ev3FormatActor(s.target,lead,meta.pov):null;
+const who=targetFmt?targetFmt.D+' ':'';
+const withPartner=targetFmt?targetFmt.W+' 함께 ':'';
+if(t.failReason==='item_gone'){
+action=jo(t.item,'은')+' 더는 쓸 수 없는 상태였다. '+A.S+' 빈손으로 돌아섰다.';
+cost=t.riskState==='materialized'||t.riskState==='destroyed'
+?jo(r.affected,'도')+' 이미 멈춰 선 만큼, '+A.S+' 대체 전원과 대피 경로부터 '+withPartner+'확인했다.'
+:A.S+' '+obj+' 쓸 수 없게 됐다는 사실을 '+who+'전하고 '+time+jo(r.affected,'이')+' 멈출 경우에 대비해 물러설 길부터 열었다.'
+}else if(t.failReason==='abandoned'){
+action=A.S+' '+obj+' 확보하려던 계획을 접었다.';
+cost=t.riskState==='materialized'||t.riskState==='destroyed'
+?jo(r.affected,'이')+' 이미 멈춘 상황에서 '+A.S+' 남은 인원이 빠져나갈 길부터 챙겼다.'
+:time+jo(r.affected,'이')+' 멈추기 전에 다른 대책을 세워야 했다.'
+}else if(t.status==='acquired_other'&&t.holderActor){
+action=jo(t.holderActor,'이')+' 먼저 '+obj+' 챙겨 둔 상태였다.';
+cost=A.S+' '+jo(t.holderActor,'에게')+' 다가가 '+time+jo(r.affected,'에')+' 연결할 순서부터 맞췄다.'
+}else if(t.riskState==='materialized'||t.riskState==='destroyed'){
+action=gate&&!t.unlocked
+?jo(gate,'의')+' 잠금은 끝내 풀리지 않았고, '+jo(r.affected,'도')+' 이미 멈춰 선 뒤였다.'
+:jo(r.affected,'은')+' 이미 '+(t.riskState==='destroyed'?'파괴돼 기능을 잃은':'멈춰 선')+' 뒤였다. '+A.S+' 급히 다음 조치를 찾았다.';
+cost=gate&&!t.unlocked
+?A.S+' '+obj+' 꺼내지 못했다는 사실부터 '+who+'알리고, 멈춰 선 '+r.affected+'로 번질 피해에 대비해 차단과 대피 동선부터 챙겼다.'
+:A.S+' 멈춰 선 '+r.affected+' 대신 버틸 우회 수단과 물러설 길부터 '+withPartner+'확인했다.'
+}else if(t.riskState==='partial'||t.status==='partial'){
+action=jo(r.affected,'은')+' 일부만 복구된 채 불안정하게 돌아가고 있었다.';
+cost=A.S+' 완전히 안심할 수 없다는 점을 '+who+'짚으며 '+time+obj+' 확보할 방도를 놓지 않았다.'
+}else if(gate&&!t.unlocked&&t.verb==='꺼내'){
 action=jo(gate,'의')+' 잠금은 풀리지 않았다. '+A.S+' 더는 문을 밀지 않았다.';
-const who=s.partner?ev3FormatActor(s.target,lead,meta.pov).D+' ':'';
 cost=A.S+' '+obj+' 꺼내지 못했다는 말부터 '+who+'전했다. '+time+jo(r.affected,'이')+' 멈출 경우에 대비해 돌아갈 길부터 비워 두었다.'
 }else{
 action=A.S+' '+jo(r.affected,'을')+' 먼저 지키기로 했다.';
@@ -8725,6 +9384,33 @@ if(alarm&&alarm===t.alarm){
 cost+=/통신|연락|무전/u.test(alarm)?' '+A.S+' '+alarm+' 이후 누가 어디로 갔는지 적어 두었다. 또 연락이 끊겨도 서로 찾을 수 있게.':
 ' '+jo(alarm,'이')+' 울린 시각을 적어 뒤에 올 사람이 볼 수 있게 남겼다.'
 }
+}else if(t.polarity==='stop'){
+const dev=t.targetDevice||t.item,dl=t.deadline?t.deadline+' ':'';
+if(t.restartedAfterStop){
+action=jo(dev,'이')+' 다시 가동되면서 '+dl+'세워 둔 저지선이 무너졌다.';
+cost=A.S+' 한 번 멈춰 세웠던 '+jo(dev,'을')+' 다시 차단할 방법을 찾아 곧바로 몸을 돌렸다.'
+}else if(t.status==='violated'||t.status==='failed'){
+action=jo(dev,'은')+' 끝내 멈추지 않았고, '+A.S+' 가동을 막지 못했다.';
+cost=A.S+' 계속 돌아가는 '+dev+' 앞에서 피해를 줄일 다음 방도를 급히 따졌다.'
+}else{
+action=A.S+' '+dl+jo(dev,'의')+' 가동을 멈출 수단을 아직 확보하지 못했다.';
+cost=jo(dev,'이')+' 계속 돌아가는 사이 '+A.S+' 수위 변화를 놓치지 않으려 시선을 굳혔다.'
+}
+}else if(t.polarity==='maintain'){
+const dev=t.targetDevice||t.item;
+if(t.status==='violated'){
+action=jo(dev,'이')+' 끝내 멈춰 서면서 유지하려던 방어선이 흔들렸다.';
+cost=t.repairFailed
+?A.S+' 가동을 재개하지 못한 채 불어나는 수위에 맞설 대피와 보강 수단부터 살폈다.'
+:A.S+' 멈춘 '+jo(dev,'을')+' 다시 돌릴 방도와 제방을 지킬 대책을 급히 찾았다.'
+}else{
+action=A.S+' '+jo(dev,'의')+' 가동이 끊기지 않도록 자리를 떠나지 않았다.';
+cost=jo(dev,'이')+' 멈추는 순간을 막기 위해 '+A.S+' 수위와 작동음을 끝까지 살폈다.'
+}
+}else if(t.polarity==='repair'){
+const dev=t.targetDevice||t.item;
+action=t.status==='partial'?jo(dev,'은')+' 일부만 수리된 채 남아 있었다.':A.S+' '+jo(dev,'을')+' 끝내 완전히 고치지 못했다.';
+cost=A.S+' 남은 결함을 짚으며 '+jo(dev,'을')+' 대신할 응급 방도를 살폈다.'
 }else return null;
 const close=meta.ending==='열린 결말'?A.S+' 돌아서다 걸음을 멈췄다.':
 meta.merged?'한동안 고요한 여운과 바람만 남았다.':s.place+' 위로 고요한 숨결이 내려앉았다.';
@@ -8732,13 +9418,13 @@ return {finish:action,ending:cost+' '+close}
 }
 function commit(s,text){
 if(s.fresh)introduce(s.index,s,text);
-if(s.thread&&s.phase===3&&text.includes(s.thread.deed)){facts.set(s.thread,s.revision);visits++}
-if(s.kind==='aftermath_close')closed=threads.some(t=>!t.done&&t.actor===s.actor&&text.includes(t.item))
+if(s.thread&&s.phase===3&&text.includes(s.thread.deed)){facts.set(s.thread,s.revision);if(threads[s.thread.thread])threads[s.thread.thread].lastTrace=s.thread.focus;visits++}
+if(s.kind==='aftermath_close')closed=threads.some(t=>needsLanding(t)&&t.actor===s.actor&&(text.includes(t.item)||(t.targetDevice&&text.includes(t.targetDevice))||(t.risk?.affected&&text.includes(t.risk.affected))))
 }
-return {points,opening,commit,next,act,finish,active,report:()=>({goals:threads.length,visits,resolved,closed})}
+return {points,opening,commit,next,act,finish,active,closingActor,isLockedPlace,report:()=>({goals:threads.length,visits,resolved,closed})}
 }
 function createNarrative3(world,sim,options,seed,target,timeline=storyWorldTimeline3(world)){
-const ignored=/^(?:하루|이틀|사흘|나흘|닷새|엿새|며칠|아침|저녁|그날|시각|어느새|마침내|언젠가|마지막|그때|그동안|오늘|어제|내일|그곳|모래|방향|태양|아무도|바람|누구|처음|어디|흔적|기억|사건|단서|시작|사람|이름|서로|자신|아무|누군가|모두|방법|목소리|기회|문제|마을|상대|사정|사실|소식|비밀|순간|이유|결과|마지막)$/;
+const ignored=/^(?:하루|이틀|사흘|나흘|닷새|엿새|며칠|아침|저녁|그날|시각|어느새|마침내|언젠가|마지막|그때|그동안|오늘|어제|내일|그곳|모래|방향|태양|아무도|바람|누구|처음|어디|흔적|기억|사건|단서|시작|사람|이름|서로|자신|아무|누군가|모두|방법|목소리|기회|문제|마을|상대|사정|사실|소식|비밀|순간|이유|결과|마지막|고장|오작동|가동|작동|운행|정지|중단|재개|수리|복구)$/;
 const genericTopicRe=/^(?:단서|봉인|기록|흔적|사건|사고|문제|진실|비밀|시험|차이|조작|누출|발견|점검)$/;
 const articles=new Set(world.plotBeats.flatMap(b=>[b.anchor?.requires,...(['confirm','revoke'].includes(b.anchor?.kind)?[b.anchor.item]:[])]).filter(Boolean));
 const active=world.characters.map(c=>c.name).filter(n=>!ignored.test(n)&&!articles.has(n)||n===world.explicitLead);
@@ -8752,7 +9438,7 @@ const include=new Set(regular),sourceIndex=new Map();
 const frameFor=new Map(),essential=new Set();
 if(source.length<=32&&source.some(b=>{const p=storyPressure3(b);return p&&(p.alarm||p.risk||p.use)})){
 for(const b of source){
-if(storyPressure3(b)||/(?:복구|복원|회복|해제|고장|수리|응답|대답|회신|파괴|보충|사용|소진|되찾|열었|열렸|꺼냈|챙겼|썼다|찾았다|받았다|넘겼| 포기|쓰기로|가동|중단|잠금|교체|실패)/u.test(b.raw||'')){
+if(isEssentialStoryBeat3(b)){
 include.add(b);essential.add(b)
 }
 }
@@ -8826,7 +9512,7 @@ const a=ev3FormatActor(name,lead,options.pov);
 return [a.S,a.I,a.D,a.W]
 }).concat([...new Set([...topics,...concreteItems])].map(item=>jo(item,'을')));
 const law=createStoryWorldLaw3(),policy=createNarrativePolicy3();
-const arc=createPlotThread3(beats,lead,law);
+const arc=createPlotThread3(beats,lead,law,world.places);
 const prose=createCausalProse3(world,options,lead,beats,law,target);
 const archive=createNarrativeMemory3(target,[...cast,...world.items,...topics,...locations,...beats.flatMap(beat=>beat.terms||[])],starters);
 const recalls=[],tested=new Set();
@@ -8923,7 +9609,7 @@ const primary=present.includes(beat.actor)?beat.actor:present[0];
 const gathering=target>=120000&&present.includes(lead)&&present.length>1;
 const returnToLead=gathering&&final&&!fresh;
 const core=arc.active(present);
-const focusActor=final&&options.ending!=='원문'&&!timeline.frames.at(-1)?.decision&&core?.actor;
+const focusActor=final&&options.ending!=='원문'&&!timeline.frames.at(-1)?.decision&&arc.closingActor(present);
 const due=(!open&&!pending&&!fresh&&!final)?arc.next(present,charsSoFar/target):null;
 const thread=open?.thread||due;
 const actor=open?.owner||pending?.owner||thread?.actor||focusActor||(returnToLead?lead:null)||(!fresh&&present.includes(last?.nextActor)&&last.nextActor)||primary;
@@ -8976,7 +9662,10 @@ const focus=open?.focus||revisit?.focus||(pending?'미뤄 둔 약속':evidence?.
 const route=open?.route||(final?'ending':thread?(partner&&rng()<.52?'exchange':'action'):fresh||pending?'exchange':revisit?'revisit':
 evidence||!partner||rng()<0.43?'action':trust<=0||stage>=2||rng()<0.45?'verify':'exchange');
 const recall=open?.recall||revisit;
-const scenePlace=open?.place||pending?.place||(fresh||spinePlaces.length<=1?locations[index]:choice(spinePlaces,rng));
+const openPlaces=spinePlaces.filter(p=>!arc.isLockedPlace(p));
+const placePool=openPlaces.length?openPlaces:spinePlaces;
+const rawPlace=open?.place||pending?.place||(fresh||placePool.length<=1?locations[index]:choice(placePool,rng));
+const scenePlace=arc.isLockedPlace(rawPlace)?(placePool[0]&&!arc.isLockedPlace(placePool[0])?placePool[0]:rawPlace+' 문 앞'):rawPlace;
 const withholdCap=Math.max(2,Math.floor(target/60000));
 const withholdBlocked=urgent||causal.withheld>=withholdCap||(revision-(recent.get('withhold')??-50)<16);
 const postponeBlocked=urgent||causal.deferred>=withholdCap;
@@ -9007,8 +9696,9 @@ const deed=thread?.deed||pattern?.deed||STORY_DEEDS3[subject][slot];
 const assignment=phase===2?(pending?.task||evidence?.[2]||normalTask):null;
 if(assignment?.includes('혼자'))allowed=allowed.filter(kind=>kind!=='share');
 const anchor=fresh&&beat.anchor&&(
-['missing','condition','confirm','revoke','consume','restore','possess'].includes(beat.anchor.kind)||beat.actor===actor&&
-(beat.anchor.kind!=='transfer'||partner&&beat.target===other)
+['missing','condition','confirm','revoke','consume','restore'].includes(beat.anchor.kind)||
+(beat.anchor.kind==='possess'&&(!beat.explicitActor||beat.explicitActor===actor))||
+beat.actor===actor&&(beat.anchor.kind!=='transfer'||partner&&beat.target===other)
 )?Object.freeze({...beat.anchor}):null;
 const list=allowed.map(kind=>{
 const answering=['answer','withhold','admit'].includes(kind);
@@ -9223,7 +9913,7 @@ abstractChoices:variants.size,distinctActions:actions.size,distinctChoices:signa
 steps:revision,worldLaw:law.report(),policy:policy.report(),prose:prose.report(),threads:arc.report(),causal:{...causal,outstanding:promises-settled},sample:trace.map(row=>({...row}))}
 }
 function render(step,meta,rng){
-const style={...meta,longForm:target>=120000,briefLine:rng()<(meta.styles.includes('단문 압축')?0.65:0.36)};
+const style={...meta,law,isLockedPlace:arc.isLockedPlace,longForm:target>=120000,briefLine:rng()<(meta.styles.includes('단문 압축')?0.65:0.36)};
 const salt=voices[step.index].contextTag;
 if(salt)rng=seeded([rng(),salt,step.kind,step.focus,step.revision].join('|'));
 const revisionStyle={...style,revising:true};
@@ -9491,10 +10181,14 @@ const [rawTerm,query]=s.focus==='미뤄 둔 약속'?pick([
 const grounded=Boolean(meta.focusGrounded);
 const term=rawTerm.split(/\s+/u).length>=3?compactTerm3(rawTerm,rng,grounded,'bare'):rawTerm;
 const itemRef=safeItemRef3(world,s.item,Boolean(meta.itemGrounded)&&!s.fresh&&!s.anchor,rng);
-const topic=/(?:말|얘기|이야기)$/u.test(itemRef)
+const dlClean=String(world.deadline||'').trim().replace(/\s*(?:전|안|이내)(?:까지|에)?$/u,'').trim();
+const goalTerm=world.storySpine?.goalTerms?.[0]||'';
+const replyMismatch=s.phase===1&&['answer','admit','withhold'].includes(s.kind)&&Boolean(itemRef)&&!String(s.focus||'').includes(itemRef);
+const topic=replyMismatch?''
+:/(?:말|얘기|이야기)$/u.test(itemRef)
 ?pick([jo(itemRef,'에')+say(' 관해서인데요, ',' 관해서인데, '),jo(itemRef,'을')+say(' 두고 말인데요, ',' 두고 말인데, ')])
 :pick([itemRef+say(' 말인데요, ',' 말인데, '),itemRef+say(' 얘긴데요, ',' 얘긴데, '),itemRef+' 쪽 얘기인데요, ']);
-return {pick,say,polite,brief,term,query,topic,itemRef,rng,me:say('제가','내가'),my:say('제','내')}
+return {pick,say,polite,brief,term,query,topic,itemRef,rng,me:say('제가','내가'),my:say('제','내'),dlClean,goalTerm,replyMismatch}
 }
 function inflectProspectiveStem3(stem){
 const s=String(stem||'').trim();
@@ -9567,7 +10261,7 @@ const ps=pastStem(vStem,false);
 return ps+(polite?'어요.':'어.')
 }
 function reviseSpeech3(s,meta,voice){
-const {term,pick,say,polite,brief,my,me,itemRef,rng}=voice;
+const {term,pick,say,polite,brief,my,me,itemRef,rng,dlClean,goalTerm,replyMismatch}=voice;
 const {kind,task,place}=s;
 const item=itemRef||s.item;
 const terse=brief||meta.briefLine;
@@ -9575,7 +10269,7 @@ const F=jo(term,'은'),G=jo(term,'이'),O=jo(term,'을'),I=jo(item,'은');
 const choice=(short,long)=>pick(terse?short:long);
 const when=pick(['지금','이번에','우선','먼저']);
 const side=pick(['여기서','지금','오늘','당장']);
-const about=pick([formatTalkTopic3(item,'얘기'),formatTalkTopic3(term,'얘기')]);
+const about=replyMismatch?formatTalkTopic3(term,'얘기'):pick([formatTalkTopic3(item,'얘기'),formatTalkTopic3(term,'얘기')]);
 const pending=s.focus==='미뤄 둔 약속';
 const rawDuty=task?.endsWith(' 일')?task.slice(0,-2)+' 건':task?jo(task,'은'):'';
 const tPol=task?classifyTaskPolarity3(task):'execute';
@@ -9590,6 +10284,7 @@ const facet=axis&&!pending?compactTerm3(pick(coopAct?axis[0]:pick(axis)),rng,tru
 const cue=s.extended?pick(['','','','','','','','','',place?place+'에서 ':'','방금 ','지금 ']):'';
 const facetLead=s.extended&&facet&&facet!==term&&cue===''?pick([joSafe3(facet,'과')+' 견주면 ',jo(facet,'을')+' 보면 ','']):'';
 const lead=cue||facetLead;
+const urgentStake=(s.urgent||s.tone==='pressure')&&Boolean(dlClean||goalTerm);
 switch(kind){
 case 'inquire':
 if(pending)return choice([
@@ -9602,22 +10297,34 @@ lead+F+' '+say('며칠쯤 더 필요하세요?','며칠쯤 더 필요해?'),
 lead+I+' '+say('기한을 언제로 둘까요?','기한을 언제로 둘까?'),
 (place?place+'에서 ':'')+about+' '+say('언제쯤 마무리될까요?','언제쯤 마무리될까?')
 ]);
+if(urgentStake&&rng()<0.20){
+const stakes=[];
+if(dlClean)stakes.push(dlClean+' 전까지 '+F+' '+say('정리해야 하니 아는 대로 들려주세요.','정리해야 하니 아는 대로 들려줘.'));
+if(goalTerm)stakes.push(jo(goalTerm,'을')+' 확보하려면 '+O+' '+say('먼저 짚어야 하니 바로 알려 주세요.','먼저 짚어야 하니 바로 알려 줘.'));
+if(stakes.length)return pick(stakes)
+}
 return choice([
-F+' '+say('어떻게 보세요?','어떻게 봐?'),
-about+' '+say('들으셨어요?','들었어?'),
-O+' '+say('아시나요?','알아?'),
-'혹시 '+G+' '+say('떠오르세요?','떠올라?'),
-F+' '+say('어디서 들으셨어요?','어디서 들었어?')
+F+' '+say('어떻게 보시는지 들려주세요.','어떻게 보는지 말해 줘.'),
+about+' '+say('아는 대로 짚어 봐요.','아는 대로 짚어 보자.'),
+O+' '+say('확인하신 대목이 있나요?','확인한 대목이 있어?'),
+F+' '+say('어디서 들으셨는지 알려 주세요.','어디서 들었는지 알려 줘.'),
+F+' '+say('어떻게 보세요?','어떻게 봐?')
 ],[
-lead+jo(item,'을')+' 두고 '+O+' '+say('누가 얘기했나요?','누가 얘기했어?'),
-lead+G+' '+say('궁금해서 그러는데, 혹시 아는 대목이 있으세요?','궁금해서 그러는데, 혹시 아는 대목이 있어?'),
-lead+about+'부터 '+say('잠깐 여쭤볼게요, 기억나세요?','잠깐 물을게, 기억나?'),
+lead+jo(item,'을')+' 두고 '+O+' '+say('누가 꺼냈는지 들려주세요.','누가 꺼냈는지 들려줘.'),
+lead+G+' '+say('걸려서 그러니 아는 대목부터 짚어 주세요.','걸려서 그러니 아는 대목부터 짚어 줘.'),
+lead+about+'부터 '+say('차례대로 들려주세요.','차례대로 들려줘.'),
 lead+O+' '+say('어떤 뜻으로 받아들이셨어요?','어떤 뜻으로 받아들였어?'),
-lead+'제일 궁금한 건 '+jo(term,say('인데, 어디까지 아세요?','인데, 어디까지 알아?'))
+lead+'제일 궁금한 건 '+jo(term,say('인데, 어디까지 확인하셨어요?','인데, 어디까지 확인했어?'))
 ]);
 case 'challenge':
+if(urgentStake&&rng()<0.18){
+const stakes=[];
+if(dlClean)stakes.push(dlClean+'까지 여유가 없는데 '+O+' '+say('이대로 넘길 순 없어요.','이대로 넘길 순 없어.'));
+if(goalTerm)stakes.push(jo(goalTerm,'이')+' 걸린 일인데 '+F+' '+say('분명히 짚고 가죠.','분명히 짚고 가자.'));
+if(stakes.length)return pick(stakes)
+}
 return choice([
-O+' '+say('빼도 될까요?','빼도 될까?'),
+O+' '+say('빼고 넘어갈 순 없어요.','빼고 넘어갈 순 없어.'),
 F+' '+say('어떡하죠?','어떡하지?'),
 term+'부터 '+say('짚어야죠.','짚어야지.'),
 G+' '+say('걸리지 않으세요?','걸리지 않아?')
@@ -9631,10 +10338,10 @@ jo(item,'을')+' 두고 '+O+' '+pick(['빠뜨린','건너뛴'])+' 까닭을 '+sa
 case 'confide':
 return choice([
 G+' '+say('맘에 걸려요.','맘에 걸려.'),
-F+' '+say('두고두고 생각나요.','두고두고 생각나.'),
+F+' '+say('두고두고 남아요.','두고두고 남아.'),
 about+'만 '+say('나오면 불안해요.','나오면 불안해.'),
 O+' '+say('어쩌면 좋죠?','어쩌면 좋지?'),
-G+' '+say('자꾸 떠올라서요.','자꾸 떠올라서.')
+G+' '+say('자꾸 걸려서요.','자꾸 걸려서.')
 ],[
 lead+G+' '+say('이렇게 오래 마음에 남을 줄 몰랐어요.','이렇게 오래 마음에 남을 줄 몰랐어.'),
 lead+'진작 '+O+' '+say('혼자 고민해 왔어요.','혼자 고민해 왔어.'),
@@ -9644,17 +10351,17 @@ lead+jo(item,'을')+' 떠올리면 '+G+' '+say('먼저 걸려요.','먼저 걸�
 ]);
 case 'answer':
 return choice([
-F+' '+me+' '+say('알죠.','알지.'),
-O+' '+say('말씀하시는 거죠?','말하는 거지?'),
-jo(about,'이라')+'면 '+say('기억나죠.','기억나지.'),
-term+'부터 '+say('짚을게요.','짚을게.'),
-G+' '+say('생각나요.','생각나.')
+F+' '+say('방금 대조해 보니 앞뒤가 갈렸어요.','방금 대조해 보니 앞뒤가 갈렸어.'),
+O+' '+say('어디서 어긋났는지 짚어 봤어요.','어디서 어긋났는지 짚어 봤어.'),
+jo(about,'이라')+'면 '+say('남은 기록부터 보여 드릴게요.','남은 기록부터 보여 줄게.'),
+term+'부터 '+say('기록과 맞춰 짚을게요.','기록과 맞춰 짚을게.'),
+G+' '+say('직접 확인한 대목부터 꺼낼게요.','직접 확인한 대목부터 꺼낼게.')
 ],[
-lead+F+' '+my+' 기억에 '+say('아직 남아 있어요.','아직 남아 있어.'),
-lead+jo(item,'을')+' 두고는 '+O+' '+say('먼저 말씀드려야겠네요.','먼저 말해야겠네.'),
-lead+'기억나는 대목은 '+jo(term,say('이에요','이야'))+'.',
-lead+jo(about,'이라')+'면 '+me+' '+say('아는 데까지 들려드리죠.','아는 데까지 들려줄게.'),
-jo(item,'을')+' 짚어 가다 보니 '+G+' '+say('가장 먼저 떠올랐어요.','가장 먼저 떠올랐어.')
+lead+F+' '+say('직접 대조해 둔 차례가 남아 있어요.','직접 대조해 둔 차례가 남아 있어.'),
+lead+(replyMismatch?'':jo(item,'을')+' 두고는 ')+O+' '+say('먼저 말씀드려야겠네요.','먼저 말해야겠네.'),
+lead+'가장 먼저 걸린 대목은 '+jo(term,say('이에요','이야'))+'.',
+lead+jo(about,'이라')+'면 '+me+' '+say('확인한 차례대로 들려드리죠.','확인한 차례대로 들려줄게.'),
+replyMismatch?(F+' '+say('확인한 순서대로 짚어 보니 앞뒤가 엇갈렸어요.','확인한 순서대로 짚어 보니 앞뒤가 엇갈렸어.')):(jo(item,'을')+' 짚어 가다 보니 '+G+' '+say('제일 먼저 걸렸어요.','제일 먼저 걸렸어.'))
 ]);
 case 'admit':
 return choice([
@@ -9664,8 +10371,8 @@ F+' '+say('말을 아꼈죠.','말을 아꼈지.'),
 jo(about,'은')+' '+say('못 꺼냈어요.','못 꺼냈어.')
 ],[
 lead+about+'만 나오면 '+me+' '+say('입을 다물었어요.','입을 다물었어.'),
-lead+F+' '+say('왜 그렇게 입이 안 떨어지던지요.','왜 그렇게 입이 안 떨어지던지.'),
-lead+jo(item,'을')+' 두고 '+F+' '+say('솔직하지 못했어요.','솔직하지 못했어.'),
+lead+F+' '+say('선뜻 입이 안 떨어졌어요.','선뜻 입이 안 떨어졌어.'),
+lead+O+' 두고 '+me+' '+say('솔직하지 못했어요.','솔직하지 못했어.'),
 lead+'차마 못 꺼낸 대목이 '+jo(term,say('이에요','이야'))+'.',
 (place?place+'에서도 ':'')+O+' '+me+' '+say('끝내 꺼내지 못했어요.','끝내 꺼내지 못했어.')
 ]);
@@ -9673,15 +10380,15 @@ case 'crosscheck':
 return choice([
 F+' '+say('일치하나요?','일치해?'),
 O+' '+say('대조해 봐요.','대조해 보자.'),
-about+'도 '+say('맞나요?','맞아?'),
+about+'도 '+say('맞는지 맞춰 봐요.','맞는지 맞춰 보자.'),
 term+'부터 '+say('맞춰 보죠.','맞춰 보자.'),
 G+' '+say('다른가요?','달라?')
 ],[
-lead+G+' '+my+' 기억과 '+say('같은지 궁금해요.','같은지 궁금해.'),
-lead+O+' '+say('각자 기억한 대로 말해 봐요.','각자 기억한 대로 말해 보자.'),
+lead+G+' '+my+' 기록과 '+say('같은지 대조해 봐요.','같은지 대조해 보자.'),
+lead+O+' '+say('각자 확인한 대로 말해 봐요.','각자 확인한 대로 말해 보자.'),
 lead+about+'에서 '+say('갈리는 곳이 있나 보죠.','갈리는 곳이 있나 보자.'),
 lead+'한쪽씩 '+O+' '+say('짚어 보면 어때요?','짚어 보면 어때?'),
-jo(item,'을')+' 앞에 두고 '+F+' '+say('서로 맞춰 봐요.','서로 맞춰 보자.')
+jo(item,'을')+' 두고 '+F+' '+say('서로 맞춰 봐요.','서로 맞춰 보자.')
 ]);
 case 'withhold':
 return choice([
@@ -9692,8 +10399,8 @@ say('조금만 시간을 주세요.','조금만 시간을 줘.')
 ],[
 lead+O+' '+side+' '+say('밝히긴 힘들어요.','밝히긴 힘들어.'),
 lead+F+' '+me+' '+say('준비되면 말해도 될까요?','준비되면 말해도 될까?'),
-lead+jo(about,'은')+' '+say('아직 마음의 준비가 안 됐어요.','아직 마음의 준비가 안 됐어.'),
-jo(item,'을')+' 두고 '+F+' '+side+' '+say('조금 더 아껴 둘게요.','조금 더 아껴 둘게.')
+lead+jo(about,'은')+' '+say('아직 정리할 시간이 필요해요.','아직 정리할 시간이 필요해.'),
+(replyMismatch?'':jo(item,'을')+' 두고 ')+F+' '+side+' '+say('조금 더 아껴 둘게요.','조금 더 아껴 둘게.')
 ]);
 case 'volunteer':
 if(!task)return '';
@@ -9706,6 +10413,12 @@ lead+me+' '+actFor()+say('게요.','게.'),
 (duty?duty+' ':'')+lead+me+' '+actFor()+say('게요.','게.'),
 lead+O+' 두고 '+me+' '+actFor()+say('게요.','게.')
 ]);
+if(urgentStake&&rng()<0.18){
+const stakes=[];
+if(dlClean)stakes.push(dlClean+' 전에 끝내야 하니 '+me+' '+say('먼저 움직일게요.','먼저 움직일게.'));
+if(goalTerm)stakes.push(jo(goalTerm,'을')+' 놓치기 전에 '+me+' '+say('직접 맡을게요.','직접 맡을게.'));
+if(stakes.length)return pick(stakes)
+}
 return choice([
 me+' '+say('맡죠.','맡지.'),
 I+' '+my+' '+say('몫으로 해요.','몫으로 하자.'),
@@ -9714,7 +10427,7 @@ when+' '+me+' '+say('해 보죠.','해 볼게.'),
 jo(about,'은')+' '+me+' '+say('맡을게요.','맡을게.')
 ],[
 lead+O+' 두고 '+me+' '+say('먼저 나설게요.','먼저 나설게.'),
-lead+F+' '+say('제게 맡겨 보실래요?','내게 맡겨 볼래?'),
+lead+F+' '+say('제게 맡겨 주세요.','내게 맡겨 줘.'),
 lead+I+' '+me+' '+say('직접 해 보고 싶어요.','직접 해 보고 싶어.'),
 lead+'다른 사람 찾을 것 없이 '+O+' 두고 '+say('제가 맡죠.','내가 맡을게.'),
 lead+me+' '+actFor()+say('게요.','게.'),
@@ -9731,14 +10444,20 @@ lead+'함께 '+actFor()+say('까요?','까?'),
 (duty?duty+' ':'')+lead+say('둘이 같이 ','둘이 같이 ')+actFor()+say('까요?','까?'),
 lead+O+' 두고 같이 '+actFor()+say('까요?','까?')
 ]);
+if(urgentStake&&rng()<0.18){
+const stakes=[];
+if(dlClean)stakes.push(dlClean+' 전까지 시간이 빠듯하니 '+say('둘이 나눠 맡죠.','둘이 나눠 맡자.'));
+if(goalTerm)stakes.push(jo(goalTerm,'을')+' 챙길 틈을 벌어야 하니 같이 '+say('나서죠.','나서자.'));
+if(stakes.length)return pick(stakes)
+}
 return choice([
 I+' '+say('둘이 맡죠.','둘이 맡자.'),
 term+'부터 '+say('같이 해요.','같이 하자.'),
-when+' '+say('좀 거들어 주실래요?','좀 거들어 줄래?'),
-say('저랑 나눠 하실래요?','나랑 나눠 할래?'),
+when+' '+say('좀 거들어 주세요.','좀 거들어 줘.'),
+say('저랑 나눠 맡죠.','나랑 나눠 맡자.'),
 F+' '+say('함께할까요?','함께할까?')
 ],[
-lead+I+' '+say('어떻게 나눠 맡으면 좋을까요?','어떻게 나눠 맡으면 좋을까?'),
+lead+I+' '+say('어떻게 나눠 맡으면 좋을지 정해요.','어떻게 나눠 맡으면 좋을지 정하자.'),
 lead+'혹시 '+F+' '+say('같이 해 주실 수 있어요?','같이 해 줄 수 있어?'),
 lead+'둘이 '+O+' '+say('맡는 건 어때요?','맡는 건 어때?'),
 lead+me+' '+say('먼저 할 테니 좀 거들어 주세요.','먼저 할 테니 좀 거들어 줘.'),
@@ -9792,7 +10511,7 @@ lead+I+' '+O+' 두고 '+say('대가가 컸죠.','대가가 컸지.'),
 lead+'아깝지만 '+O+' '+say('택했어요.','택했어.'),
 lead+O+' 두고 '+me+' '+say('감수한 일이에요.','감수한 일이야.'),
 lead+jo(item,'을')+' 위해 '+O+' '+say('끝내 골랐죠.','끝내 골랐지.'),
-(duty?duty+' ':'')+lead+F+' '+say('놓치기 싫어 다른 쪽을 접었어요.','놓치기 싫어 다른 쪽을 접었어.')
+(duty?duty+' ':'')+lead+O+' '+say('지키려고 다른 쪽을 접었어요.','지키려고 다른 쪽을 접었어.')
 ]);
 case 'make_good':
 if(!task)return '';
@@ -9842,7 +10561,7 @@ if(meta.revising&&rng()<0.54){
 const option=reviseSpeech3(s,meta,speaker);
 if(option)return '“'+option+'”'
 }
-const {pick,say,polite,brief,term,query,topic,itemRef,me,my}=speaker;
+const {pick,say,polite,brief,term,query,topic,itemRef,me,my,dlClean,goalTerm,replyMismatch}=speaker;
 const itemUse=itemRef||item;
 const about=meta.focusGrounded&&(brief||focus.split(/\s+/u).length>=3||rng()<0.65)?term:focus;
 const F=jo(about,'은'),G=jo(about,'이'),O=jo(about,'을'),T=jo(itemUse,'을');
@@ -9859,22 +10578,35 @@ const shortTask=longTask?((s.pattern&&STORY_BRIEF_TASKS3[s.pattern.subject]?.[s.
 const predTail=longTask?extractTaskPredicate3(shortTask):task;
 const duty=!rawDuty?'':longTask?pick([predTail.endsWith(' 일')?predTail.slice(0,-2)+' 건':jo(predTail,'은'),'그 일은','방금 말한 건','이번 건은',...(tPol==='execute'?['맡을 몫은']:[])]):rawDuty;
 const actFor=()=>narrativeDuty3(longTask?predTail:task);
+const urgentStake=(s.urgent||s.tone==='pressure')&&Boolean(dlClean||goalTerm);
 if(meta.briefLine){
 const bTerm=meta.focusGrounded&&s.extended&&rng()<0.38?resolveAnaphora3(focus,rng,true):term;
 const bCue=s.extended?pick(['','','','','','','','','',place?place+' 쪽 ':'','방금 ','지금 ']):'';
 const subject=jo(bTerm,'은'),object=jo(bTerm,'을'),nom=jo(bTerm,'이');
 const pastTaskSay=task&&tPol!=='execute'?inflectTaskPastSay3(task,polite):'';
+if(urgentStake&&['inquire','challenge','volunteer','share'].includes(kind)&&(tPol==='execute'||!['volunteer','share'].includes(kind))&&rng()<0.20){
+const stakes=[];
+if(dlClean&&kind==='inquire')stakes.push(dlClean+' 전까지 '+subject+say(' 확인해야 해요.',' 확인해야 해.'));
+if(goalTerm&&kind==='inquire')stakes.push(jo(goalTerm,'을')+' 챙기려면 '+object+say(' 먼저 짚어 주세요.',' 먼저 짚어 줘.'));
+if(dlClean&&kind==='challenge')stakes.push(dlClean+'까지 시간이 없는데 '+object+say(' 넘길 순 없어요.',' 넘길 순 없어.'));
+if(goalTerm&&kind==='challenge')stakes.push(jo(goalTerm,'이')+' 걸렸는데 '+subject+say(' 확인하고 가죠.',' 확인하고 가자.'));
+if(dlClean&&kind==='volunteer')stakes.push(dlClean+' 전에 '+me+say(' 먼저 움직일게요.',' 먼저 움직일게.'));
+if(goalTerm&&kind==='volunteer')stakes.push(jo(goalTerm,'을')+' 확보할 때까지 '+me+say(' 맡을게요.',' 맡을게.'));
+if(dlClean&&kind==='share')stakes.push(dlClean+' 전까지 '+say('둘이 나눠 맡죠.','둘이 나눠 맡자.'));
+if(goalTerm&&kind==='share')stakes.push(jo(goalTerm,'을')+' 두고 '+say('같이 움직이죠.','같이 움직이자.'));
+if(stakes.length)return '“'+pick(stakes)+'”'
+}
 const phrases={
 inquire:[
-bCue+subject+say(' 기억나요?',' 기억나?'),bCue+subject+say(' 어떻게 됐어요?',' 어떻게 됐어?'),
-bCue+subject+say(' 어때요?',' 어때?'),bCue+object+say(' 보셨어요?',' 봤어?'),
-bCue+subject+say(' 아세요?',' 알아?'),bCue+object+say(' 들으셨나요?',' 들었어?'),
+bCue+subject+say(' 확인한 대로 알려 주세요.',' 확인한 대로 알려 줘.'),bCue+subject+say(' 어떻게 됐어요?',' 어떻게 됐어?'),
+bCue+object+say(' 먼저 짚어 주세요.',' 먼저 짚어 줘.'),bCue+object+say(' 보셨어요?',' 봤어?'),
+bCue+subject+say(' 아시는 대로 말해 주세요.',' 아는 대로 말해 줘.'),bCue+object+say(' 들으셨나요?',' 들었어?'),
 bCue+nom+say(' 확인됐어요?',' 확인됐어?')
 ],
 challenge:[
 bCue+subject+say(' 어떡하실래요?',' 어떡할래?'),bCue+subject+say(' 어쩔 거예요?',' 어쩔 거야?'),
 bCue+nom+say(' 맞나요?',' 맞아?'),bCue+object+say(' 뺄 건가요?',' 뺄 거야?'),
-bCue+subject+say(' 설명되나요?',' 설명돼?'),bCue+subject+say(' 확실합니까?',' 확실해?')
+bCue+subject+say(' 설명되나요?',' 설명돼?'),bCue+subject+say(' 확실한가요?',' 확실해?')
 ],
 confide:[
 bCue+subject+say(' 좀 걸려요.',' 좀 걸려.'),bCue+subject+say(' 걱정이에요.',' 걱정이야.'),
@@ -9882,14 +10614,14 @@ bCue+nom+say(' 자꾸 남아요.',' 자꾸 남아.'),bCue+nom+say(' 신경 쓰�
 bCue+subject+say(' 마음에 걸리네요.',' 신경이 쓰이네.'),bCue+subject+say(' 놓이기 어렵네요.',' 놓이기 어렵네.')
 ],
 answer:[
-bCue+subject+say(' 기억나요.',' 기억나.'),bCue+subject+say(' 분명해요.',' 분명해.'),
-bCue+subject+say(' 알아요.',' 알아.'),bCue+object+say(' 봤어요.',' 봤어.'),
-bCue+subject+say(' 확인했어요.',' 확인했어.'),bCue+object+say(' 직접 들었어요.',' 직접 들었어.')
+bCue+subject+say(' 방금 대조해 봤어요.',' 방금 대조해 봤어.'),bCue+subject+say(' 앞뒤 차례가 남아 있어요.',' 앞뒤 차례가 남아 있어.'),
+bCue+object+say(' 기록에서 먼저 짚었어요.',' 기록에서 먼저 짚었어.'),bCue+object+say(' 현장에서 봤어요.',' 현장에서 봤어.'),
+bCue+subject+say(' 방금 확인했어요.',' 방금 확인했어.'),bCue+object+say(' 직접 들었어요.',' 직접 들었어.')
 ],
 admit:[
 bCue+object+say(' 숨겼어요.',' 숨겼어.'),bCue+subject+say(' 못 꺼냈어요.',' 못 꺼냈어.'),
 bCue+object+say(' 아꼈어요.',' 아꼈어.'),bCue+object+say(' 빼놓았어요.',' 빼놓았어.'),
-bCue+subject+say(' 말 못 했어요.',' 말 못 했어.'),bCue+subject+say(' 감췄습니다.',' 감췄어.')
+bCue+subject+say(' 말 못 했어요.',' 말 못 했어.'),bCue+object+say(' 감췄어요.',' 감췄어.')
 ],
 crosscheck:[
 bCue+subject+say(' 맞아요?',' 맞아?'),bCue+object+say(' 확인했어요?',' 확인했어?'),
@@ -9943,7 +10675,7 @@ bCue+object+say(' 안 옮길게요.',' 안 옮길게.'),bCue+subject+say(' 여�
 ],
 shield:[
 bCue+subject+say(' 안 꺼냈어요.',' 안 꺼냈어.'),bCue+subject+say(' 지켰어요.',' 지켰어.'),
-bCue+object+say(' 덮어 두었어요.',' 덮어 뒀어.'),bCue+subject+say(' 묻어 뒀습니다.',' 묻어 뒀어.'),
+bCue+object+say(' 덮어 두었어요.',' 덮어 뒀어.'),bCue+subject+say(' 묻어 뒀어요.',' 묻어 뒀어.'),
 bCue+object+say(' 지키고 있어요.',' 지키고 있어.'),bCue+subject+say(' 입 다물었어요.',' 입 다물었어.')
 ],
 postpone:[
@@ -9954,7 +10686,7 @@ bCue+object+say(' 잠시 두죠.',' 잠시 두자.'),bCue+subject+say(' 기한�
 sacrifice:[
 bCue+subject+say(' 감수할게요.',' 감수할게.'),bCue+object+say(' 택했어요.',' 택했어.'),
 bCue+object+say(' 끝내 골랐어요.',' 끝내 골랐어.'),bCue+subject+say(' 떠안을게요.',' 떠안을게.'),
-bCue+object+say(' 양보했습니다.',' 양보했어.'),bCue+subject+say(' 제 몫으로 두죠.',' 내 몫으로 두자.')
+bCue+object+say(' 양보했어요.',' 양보했어.'),bCue+subject+say(' 제 몫으로 두죠.',' 내 몫으로 두자.')
 ],
 make_good:pastTaskSay?[
 bCue+say('말씀드린 대로 ','말한 대로 ')+pastTaskSay,
@@ -9962,8 +10694,8 @@ bCue+subject+' '+say('약속대로 지켰어요.','약속대로 지켰어.'),
 bCue+me+' '+say('직접 ','직접 ')+pastTaskSay
 ]:[
 bCue+subject+say(' 마쳤어요.',' 마쳤어.'),bCue+object+say(' 끝냈어요.',' 끝냈어.'),
-bCue+object+say(' 매듭지었어요.',' 매듭지었어.'),bCue+subject+say(' 마무리했습니다.',' 마무리했어.'),
-bCue+object+say(' 다 챙겼어요.',' 다 챙겼어.'),bCue+subject+say(' 해냈습니다.',' 해냈어.')
+bCue+object+say(' 매듭지었어요.',' 매듭지었어.'),bCue+subject+say(' 마무리했어요.',' 마무리했어.'),
+bCue+object+say(' 다 챙겼어요.',' 다 챙겼어.'),bCue+subject+say(' 해냈어요.',' 해냈어.')
 ],
 cooperate:pastTaskSay?[
 bCue+'함께 '+pastTaskSay,
@@ -9998,24 +10730,36 @@ if(kind==='share'&&!task?.includes('혼자'))return '“'+(rng()<0.6?jo(itemUse,
 let text;
 switch(kind){
 case 'inquire':
+if(urgentStake&&rng()<0.20){
+const stakes=[];
+if(dlClean)stakes.push(dlClean+' 전까지 시간이 없으니 '+query+' '+say('바로 들려주세요.','바로 말해 줘.'));
+if(goalTerm)stakes.push(jo(goalTerm,'을')+' 확보해야 하니 '+O+' '+say('먼저 짚어 봐요.','먼저 짚어 보자.'));
+if(stakes.length){text=pick(stakes);break}
+}
 text=brief?pick([
-query+' '+say('아세요?','알아?'),
+query+' '+say('바로 들려주세요.','바로 들려줘.'),
 F+' '+say('어떻게 됐어요?','어떻게 됐어?'),
-O+' '+say('기억하세요?','기억해?')
+O+' '+say('확인한 대로 짚어 주세요.','확인한 대로 짚어 줘.')
 ]):pick([
-prefix+query+' '+say('좀 알려 주실래요?','좀 알려 줄래?'),
+prefix+query+' '+say('지금 들려주세요.','지금 들려줘.'),
 query+' '+say('여쭤봐도 될까요?','물어봐도 될까?'),
-T+' 떠올리면 '+G+' '+say('생각나세요?','생각나?'),
-prefix+G+' 궁금한데 '+voice+' '+say('들려주시겠어요?','들려줄래?'),
+T+' 떠올리면 '+G+' '+say('어떻게 이어지는지 짚어 봐요.','어떻게 이어지는지 짚어 보자.'),
+prefix+G+' 걸려서 그러니 '+voice+' '+say('들려주세요.','들려줘.'),
 query+' '+say('짐작이라도 가세요?','짐작이라도 가?'),
 prefix+O+' '+first+' '+say('확인해 보셨어요?','확인해 봤어?')
 ]);
 break;
 case 'challenge':
+if(urgentStake&&rng()<0.18){
+const stakes=[];
+if(dlClean)stakes.push(dlClean+' 전까지 시간이 빠듯한데 '+O+' '+say('그냥 넘길 순 없어요.','그냥 넘길 순 없어.'));
+if(goalTerm)stakes.push(jo(goalTerm,'이')+' 걸린 문제인데 '+query+' '+say('분명히 짚어 주세요.','분명히 짚어 줘.'));
+if(stakes.length){text=pick(stakes);break}
+}
 text=pick([
 prefix+F+' '+say('어떻게 설명하실 거예요?','어떻게 설명할 거야?'),
 O+' 빼고도 '+T+' '+say('설명할 수 있어요?','설명할 수 있어?'),
-query+' '+say('분명히 말씀해 주시겠어요?','분명히 말해 줄래?'),
+query+' '+say('분명히 말씀해 주세요.','분명히 말해 줘.'),
 prefix+O+' 두고 '+say('그냥 넘어갈 수 있나요?','그냥 넘어갈 수 있어?'),
 query+' '+say('따져 봐야 하지 않겠어요?','따져 봐야 하지 않겠어?')
 ]);
@@ -10037,17 +10781,17 @@ F+' '+me+' '+say('먼저 입을 열 때까지 기다려 주세요.','먼저 입�
 time+' '+O+' '+say('묻지 말아 주세요.','묻지 말아 줘.'),
 query+' '+time+' '+say('말 못 해요.','말 못 해.'),
 O+' 말하려면 '+say('제게도','나한테도')+' '+pick(['용기가','생각할 시간이','마음의 준비가'])+' '+say('필요해요.','필요해.'),
-T+' 두고는 '+time+' '+say('답을 미뤄도 될까요?','답을 미뤄도 될까?')
+(replyMismatch?F+' ':T+' 두고는 ')+time+' '+say('답을 미뤄도 될까요?','답을 미뤄도 될까?')
 ]);
 break;
 case 'answer':
 text=pick([
-prefix+F+' '+pick(['분명히','아직도','또렷하게','꽤 자세히'])+' '+say('기억해요.','기억해.'),
+prefix+F+' '+say('확인한 순서대로 짚어 드릴게요.','확인한 순서대로 짚어 줄게.'),
 query+' '+me+' '+voice+' '+say('말씀드릴게요.','얘기할게.'),
-O+' '+say('물으신','물은')+' 거라면 '+say('조금은 알아요.','조금은 알아.'),
-T+' 떠올리면 '+G+' 가장 '+say('먼저 생각나요.','먼저 생각나.'),
+O+' '+say('물으신','물은')+' 거라면 '+say('어긋난 대목부터 보여 드릴게요.','어긋난 대목부터 보여 줄게.'),
+replyMismatch?(G+' '+say('기록과 대조해 둔 대목이 있어요.','기록과 대조해 둔 대목이 있어.')):(T+' 맞춰 보니 '+G+' 가장 '+say('먼저 걸렸어요.','먼저 걸렸어.')),
 prefix+F+' '+me+' '+voice+' '+say('설명해 볼게요.','설명해 볼게.'),
-query+' '+say('제 기억부터 말씀드려도 될까요?','내가 기억하는 대로 말해도 될까?')
+query+' '+say('확인한 차례부터 말씀드릴게요.','확인한 차례부터 말할게.')
 ]);
 break;
 case 'admit':
@@ -10056,7 +10800,7 @@ prefix+F+' '+me+' '+pick(['차마','선뜻','그동안'])+' '+say('말씀을 못
 O+' '+pick(['숨긴 건','말하지 않은 건','빼고 말한 건'])+' '+my+' '+say('잘못이에요.','잘못이야.'),
 query+' '+say('사실대로 다 말하지 못했어요.','사실대로 다 말하지 못했어.'),
 F+' '+pick(['어떻게','어디서부터','무슨 말로'])+' 꺼내야 할지 '+say('모르겠더라고요.','모르겠더라.'),
-T+' 얘기하면서 '+O+' '+say('일부러 빼놓았어요.','일부러 빼놓았어.'),
+(replyMismatch?'아까 ':T+' 얘기하면서 ')+O+' '+say('일부러 빼놓았어요.','일부러 빼놓았어.'),
 F+' '+me+' 숨겼지만 이제는 '+voice+' '+say('말씀드릴게요.','말할게.')
 ]);
 break;
@@ -10735,6 +11479,9 @@ const gp=typeof resolvePlaceFixture3==='function'?resolvePlaceFixture3(place,raw
 const gLight=gp?.lightProp||'희미한 불빛';
 const entInfo=classifyEntity3(world,item);
 const itemRef=safeItemRef3(world,item,!s.fresh&&!s.anchor&&rng()<0.55,rng);
+const canTouch=Boolean(item&&typeof isHandheldPortable3==='function'&&isHandheldPortable3(world,item)&&meta.law?.state?.(item)!=='gone'&&meta.law?.holder?.(item)===s.actor);
+const exteriorPlace=/(?:문\s*앞|문턱\s*바깥|철문\s*곁)$/u.test(place)||Boolean(meta.isLockedPlace?.(place));
+const otherIn1p=Boolean(pov&&/^(?:1p|1인칭)/i.test(pov)&&A.N!=='나');
 const focusSurf=focus==='미뤄 둔 약속'?pick(['미룬 약속','유예한 약속','뒤로 미룬 일','미뤄 둔 일','유예한 일','남겨 둔 약속']):focus;
 const [rawTerm,query]=STORY_SPEECH3[focus]||[focusSurf,focusSurf+' 얘기가 어떻게 된 건지'];
 const narGrounded=!s.fresh&&s.phase>=1;
@@ -10742,8 +11489,11 @@ const term=focus==='미뤄 둔 약속'?focusSurf:compactTerm3(rawTerm,rng,narGro
 const point=narGrounded?term:focusSurf;
 const focusLead=(s.phase===0||s.fresh||!meta.revising)?focusSurf:point;
 const issue=jo(focusLead,'을'),topic=jo(itemRef,'을');
-const context=pick([
-...entityContextFrames3(place,itemRef,entInfo.kind),
+const context=pick(exteriorPlace?[
+...entityContextFrames3(place,itemRef,entInfo.kind,canTouch),
+place+'에서',place+' 곁에서',place+' 입구에서'
+]:[
+...entityContextFrames3(place,itemRef,entInfo.kind,canTouch),
 place+' 한가운데서',place+' 벽가에서',place+' 탁자에서',
 place+' 입구에서',place+' 복도에서',place+' 창틀에서',place+' 서가에서'
 ]);
@@ -10761,10 +11511,22 @@ const goalAnchor=world.storySpine?.goalTerms?.[0]||world.items?.find(t=>t&&t!=='
 const crisisAnchor=world.storySpine?.crisisTerms?.[0]||'';
 const deadlineCue=world.deadline?world.deadline+' ':'';
 const after=s.cause?jo(s.cause,'을')+' 품은 채 ':'';
+const closePlace=exteriorPlace&&!/(?:문\s*앞|바깥|곁)$/u.test(place)?place+' 문 앞':place;
+const heldByActor=meta.law?.heldBy?.(s.actor)||[];
+const matchedHeld=goalAnchor&&meta.law&&meta.law.state(goalAnchor)!=='gone'
+?(meta.law.holder(goalAnchor)===s.actor?goalAnchor:heldByActor.find(h=>sameEntity3(goalAnchor,h,world.items)&&meta.law.state(h)!=='gone')):'';
+const canHold=Boolean(matchedHeld&&typeof isHandheldPortable3==='function'&&isHandheldPortable3(world,matchedHeld));
+const rawTarget=crisisAnchor||goalAnchor;
 const tail=ending==='열린 결말'?jo(goalAnchor,'을')+' 두고 끝내 묻지 못한 말이 남았다. '+A.S+' 돌아서다 걸음을 멈췄다.'
-:ending==='원문'?jo(goalAnchor,'을')+' 둘러싼 마지막 선택은 '+A.P+' 몫이었다. '+A.S+' 그날 내린 결정을 끝내 번복하지 않았다.'
-:meta.merged?place+'에 고요한 여운과 바람이 머무는 가운데 '+A.S+' '+jo(goalAnchor,'을')+' 손에 쥔 채 다음 자리를 향해 발걸음을 옮겼다.'
-:A.S+' '+jo(goalAnchor,'을')+' 단단히 챙겨 쥔 채 자리를 떠났고, '+place+' 위로 고요한 숨결이 내려앉았다.';
+:ending==='원문'?(deadlineCue
+?deadlineCue+jo(rawTarget,'을')+' 두고 내린 선택은 '+A.P+' 몫이었다. '+A.S+' 끝내 그 결정을 번복하지 않았다.'
+:jo(rawTarget,'을')+' 둘러싼 마지막 선택은 '+A.P+' 몫이었다. '+A.S+' 그날 내린 결정을 끝내 번복하지 않았다.')
+:meta.merged?(canHold
+?closePlace+'에 고요한 여운과 바람이 머무는 가운데 '+A.S+' '+jo(matchedHeld,'을')+' 손에 쥔 채 다음 자리를 향해 발걸음을 옮겼다.'
+:closePlace+'에 고요한 여운과 바람이 머무는 가운데 '+A.S+' 눈앞의 현장을 갈무리하고 다음 자리를 향해 발걸음을 옮겼다.')
+:(canHold
+?A.S+' '+jo(matchedHeld,'을')+' 단단히 챙겨 쥔 채 자리를 떠났고, '+closePlace+' 위로 고요한 숨결이 내려앉았다.'
+:A.S+' '+closePlace+'에 남은 흔적을 뒤로한 채 자리를 떠났고, '+closePlace+' 위로 고요한 숨결이 내려앉았다.');
 const final=s.resolution;
 const taskSummary=final?.pattern&&final.task===final.pattern.task
 ?abstractTask3(final.task,final.pattern,rng):final?.task;
@@ -10788,7 +11550,11 @@ finish=closer.S+' '+jo(final.item,'을')+' 두고 '+final.deed+'.'
 }else if(final?.kind==='uphold'&&final.recall?.task){
 finish=closer.S+' '+jo(final.recall.task,'을')+' 계속 맡기로 했다.'
 }
-const settleAir=/(?:관측|기지|격납|동력|기계|제어|지하|벙커|함교|선실|우주|연구|실험|서버|냉각|밀실)/u.test(place)?place+' 안쪽의 공기만 낮게 가라앉아 있었다. ':place+' 안팎의 기척이 천천히 가라앉았다. ';
+const settleAir=exteriorPlace
+?closePlace+' 주변의 기척이 천천히 가라앉았다. '
+:/(?:관측|기지|격납|동력|기계|제어|지하|벙커|함교|선실|우주|연구|실험|서버|냉각|밀실)/u.test(closePlace)
+?closePlace+' 안쪽의 공기만 낮게 가라앉아 있었다. '
+:closePlace+' 안팎의 기척이 천천히 가라앉았다. ';
 return {opening,finish,ending:A.S+' '+after+'천천히 숨을 내쉬며 몸을 돌렸다. '+settleAir+tail}
 }
 const interval=s.urgent
@@ -10829,7 +11595,7 @@ return pastStem(inflectVolitionalStem3(wording),false)+'다'
 };
 const hookNext=()=>{
 const paths=[
-A.S+' '+topic+' 놓고 '+query+' 생각했다.',
+A.S+' '+topic+' 놓고 '+query+(otherIn1p?' 가늠하는 눈치였다.':' 생각했다.'),
 A.S+' '+jo(viewpoint,'에서')+' 눈을 떼지 못했다. '+query+' 아직 알 수 없었다.',
 query+' 알아보려고 '+A.S+' '+jo(viewpoint,'을')+' 다시 들여다봤다.',
 A.P+' 시선이 '+jo(viewpoint,'에')+' 멎었다. '+query+' 가늠하기 어려웠다.',
@@ -10850,7 +11616,9 @@ const fact=pastFact(news);
 if(!fact)return '';
 if(s.familiar)return pick([
 observer.S+' '+fact+'다는 사실을 기억하고 있었다.',
-jo(itemRef,'을')+' 보자 '+observer.D+' '+fact+'던 일이 떠올랐다.',
+canTouch
+?(jo(itemRef,'을')+' 보자 '+observer.D+' '+fact+'던 일이 떠올랐다.')
+:(jo(itemRef,'을')+' 떠올리자 '+observer.D+' '+fact+'던 일이 스쳐 지나갔다.'),
 fact+'다는 점은 '+observer.I+' 이미 알고 있었다.'
 ]);
 return pick([
@@ -10858,7 +11626,7 @@ news+'.',
 observer.S+' '+fact+'다는 걸 알아차렸다.',
 jo(viewpoint,'을')+' 다시 보니 '+news+'.',
 observer.P+' 눈에 '+jo(viewpoint,'이')+' 들어왔다. '+news+'.',
-topic+' 살펴보던 '+observer.S+' '+fact+'다는 데서 멈칫했다.'
+(canTouch?topic+' 살펴보던 ':topic+' 두고 생각하던 ')+observer.S+' '+fact+'다는 데서 멈칫했다.'
 ])
 }
 if(s.route==='revisit'){
@@ -10877,7 +11645,9 @@ const variants=[
 A.S+' '+jo(earlier.item,'을')+' 보고 '+memory+'던 때를 떠올렸다.',
 before+' '+A.I+' '+memory+'던 까닭은 무엇이었을까?',
 A.S+' '+context+' '+shared+stem+'기로 했던 순간을 떠올렸다.',
-before+' '+A.S+' '+shared+stem+'기로 마음먹었다. '+query+' 궁금해서였다.',
+otherIn1p
+?(before+' '+A.S+' '+shared+stem+'기로 나섰던 일을 되짚었다. '+query+' 확인하려는 기색이었다.')
+:(before+' '+A.S+' '+shared+stem+'기로 마음먹었다. '+query+' 궁금해서였다.'),
 A.S+' '+memory+'을 때와 지금이 어떻게 다른지 살폈다.'
 ];
 if(fact)variants.push(
@@ -10900,9 +11670,18 @@ const grounds=fact?fact+'다는 사실만으로 ':'';
 action=pick(changed?[
 A.S+' '+review+' 판단이 성급했다고 인정했다.',
 prior+' '+A.S+' '+query+' 처음부터 다시 묻기로 했다.',
-A.I+' 거둔 건 '+check+' 두고 내렸던 결론이었다.',
+A.S+' '+check+' 두고 세웠던 가정을 그 자리에서 접었다.',
 A.S+' '+review+' 이유를 하나씩 대다 말을 멈췄다. 처음부터 잘못 짚었다.',
-A.S+' '+grounds+jo(point,'을')+' '+pick(['단정하기에는 이르다고 보았다.','섣불리 판단한 걸 후회했다.','속단했다고 시인했다.','판단할 수 있을까 의심했다.'])
+A.S+' '+grounds+jo(point,'을')+' '+pick(['단정하기에는 이르다고 보았다.','섣불리 판단한 걸 후회했다.','속단했다고 시인했다.','판단할 수 있을까 의심했다.']),
+A.S+' '+prior+' 먼저 잡았던 순서를 뒤집어 처음부터 다시 맞추기로 했다.',
+A.S+' '+check+' 서둘러 단정했던 앞선 말을 거두어 들였다.',
+prior+' '+A.S+' '+jo(point,'을')+' 둘러싼 전제를 다시 고쳐 잡았다.',
+A.S+' '+review+' 방향을 접고 '+jo(point,'부터')+' 새로 짚기로 했다.',
+A.S+' '+jo(point,'에')+' 매어 두었던 첫 판단을 지우고 원점으로 돌렸다.',
+A.S+' '+grounds+'앞서 내린 단정을 미련 없이 물렸다.',
+prior+' '+A.S+' 섣불리 넘겨짚은 대목을 고치기로 했다.',
+A.S+' '+review+' 쪽을 포기하고 '+jo(point,'을')+' 다시 살피기로 했다.',
+A.S+' '+check+' 가볍게 보았던 첫 판단을 그 자리에서 바로잡았다.'
 ]:[
 A.S+' '+review+' 이유를 이제도 분명히 댈 수 있었다.',
 prior+' '+A.S+' 지금도 '+shared+stem+'겠다고 했다.',
@@ -10919,14 +11698,14 @@ const actor=together?A.W+' '+B.S:A.S;
 const test=pick(['처음부터','기억에 기대지 않고','차례를 거슬러','한 대목씩','서두르지 않고']);
 action=pick([
 actor+' '+query+' '+test+' 확인했다.',
-actor+' '+topic+' 살피며 '+query+' 다시 따졌다.',
+actor+' '+(canTouch?topic+' 살피며 ':topic+' 두고 ')+query+' 다시 따졌다.',
 jo(viewpoint,'을')+' 발견한 '+actor+' '+query+' 비교해 보았다.',
 together?A.S+' '+B.D+' '+query+' 처음부터 말해 달라고 했다.':
 A.S+' '+jo(viewpoint,'부터')+' '+test+' 훑었다.'
 ]);
 const seen=pastFact(recap(s,news));
 turn=seen?pick([
-seen+'다는 얘기가 어디까지 맞는지 '+A.S+' 직접 확인하고 싶었다.',
+seen+'다는 얘기가 어디까지 맞는지 '+A.S+(otherIn1p?' 직접 확인하려 나섰다.':' 직접 확인하고 싶었다.'),
 jo(viewpoint,'은')+' '+seen+'다는 '+pick(['말을 뒷받침할까?','얘기와도 맞을까?','말과 어디서 어긋날까?']),
 '', ''
 ]):'';
@@ -10938,10 +11717,10 @@ A.S+' '+jo(viewpoint,'에서')+' 눈을 떼지 않았다.',
 A.S+' '+jo(viewpoint,'을')+' 보다가 '+pick(['걸음을 멈췄다.','잠시 멈춰 섰다.','고개를 기울였다.']),
 A.S+' '+jo(viewpoint,'을')+' 보며 '+query+' 가늠했다.',
 query+' 알아낼 단서가 '+jo(viewpoint,'에')+' 있을까?',
-A.I+' '+jo(viewpoint,'에')+' 주목한 건 '+query+' 알고 싶어서였다.',
+A.I+' '+jo(viewpoint,'에')+' 주목한 건 '+query+(otherIn1p?' 가려내려는 듯했다.':' 알고 싶어서였다.'),
 A.P+' 눈에 '+jo(viewpoint,'이')+' 들어왔다.',
 A.S+' '+context+' '+query+' 생각하다 문득 고개를 들었다.',
-topic+' 보던 '+A.S+' '+check+' 떠올렸다.'
+(canTouch?topic+' 보던 ':topic+' 두고 헤아리던 ')+A.S+' '+check+' 떠올렸다.'
 ]);
 turn=finding()
 }else if(s.phase===0){
@@ -11002,7 +11781,9 @@ jo(item,'에')+' 관한 말이 '+place+'에서 '+A.P+' 입을 통해 흘러나�
 place+'에서 '+A.S+' '+jo(item,'을')+' 두고 말문을 열었다.'
 ]):A.S+' '+place+'에서 '+formatTalkTopic3(item,'얘기')+'부터 시작했다.';
 if(sceneIndex===0){
-const openAir=gLight+' 아래 '+place+' 안쪽 공기가 낮게 가라앉아 있었다.';
+const openAir=exteriorPlace
+?(gLight+' 아래 '+place+' 주변 공기가 낮게 가라앉아 있었다.')
+:(gLight+' 아래 '+place+' 안쪽 공기가 낮게 가라앉아 있었다.');
 setting=setting?openAir+' '+setting:openAir
 }
 }
@@ -11027,7 +11808,9 @@ const spoken=kind==='answer'||kind==='admit';
 if(kind==='answer')action=pick([
 `${A.S} ${manner} ${B.D} ${check} 아는 대로 설명했다.`,
 `${jo(point,'은')} 어땠느냐는 말에 ${A.S} ${viewpoint}부터 ${pick(['들려주었다','이야기했다','꺼냈다'])}.`,
-`${B.P} 물음에 ${A.S} ${manner} ${jo(itemRef,'에')} 남은 ${jo(viewpoint,'부터')} ${pick(['짚어 주었다','차례로 설명했다','꺼내 보였다'])}.`,
+canTouch
+?`${B.P} 물음에 ${A.S} ${manner} ${jo(itemRef,'에')} 남은 ${jo(viewpoint,'부터')} ${pick(['짚어 주었다','차례로 설명했다','꺼내 보였다'])}.`
+:`${B.P} 물음에 ${A.S} ${manner} ${joSafe3(point,'과')} 맞물린 ${jo(viewpoint,'부터')} ${pick(['짚어 주었다','차례로 설명했다','꺼내 놓았다'])}.`,
 `${A.S} ${check} 두고 ${B.D} ${pick(['조심스레 대답했다','말을 골라 답했다','앞뒤를 맞춰 가며 대답했다'])}.`,
 `${context} ${A.S} ${check} 짚어 가며 ${B.P} 질문에 답했다.`
 ]);
@@ -11035,7 +11818,9 @@ else if(kind==='admit')action=pick([
 `${A.S} ${manner} ${B.D} ${check} 숨겨 온 이유를 밝혔다.`,
 `${B.P} 앞에서 ${jo(point,'은')} 왜 말하지 않았을까. ${A.S} ${interval} 그 까닭을 털어놓았다.`,
 `${A.S} ${context} ${B.D} 숨결을 고르고 ${jo(formatTalkTopic3(point,'얘기'),'을')} 털어놓았다.`,
-`${B.P} 앞에서 ${A.S} ${manner} ${jo(itemRef,'의')} ${jo(viewpoint,'을')} 빼두었던 사실을 ${pick(['인정했다','숨김없이 밝혔다','털어놓았다'])}.`,
+canTouch
+?`${B.P} 앞에서 ${A.S} ${manner} ${jo(itemRef,'의')} ${jo(viewpoint,'을')} 빼두었던 사실을 ${pick(['인정했다','숨김없이 밝혔다','털어놓았다'])}.`
+:`${B.P} 앞에서 ${A.S} ${manner} ${jo(point,'에서')} ${jo(viewpoint,'을')} 빼두었던 사실을 ${pick(['인정했다','숨김없이 밝혔다','털어놓았다'])}.`,
 `${A.S} ${check} 더는 감추지 않았다. ${B.D} ${viewpoint}부터 이야기를 시작했다.`
 ]);
 else if(kind==='infer')action=pick([
@@ -11088,7 +11873,7 @@ A.I+' '+B.D+' 손을 내밀었다. 함께 '+stem+'자는 뜻이었다.'
 if(kind==='volunteer')action=pick([
 ahead+A.S+' 직접 '+stem+'기로 했다.',
 A.S+' '+manner+' '+stem+'겠다고 나섰다.',
-A.S+' '+focusOn+stem+'기로 마음먹었다.',
+A.S+' '+focusOn+stem+(otherIn1p?'기로 나섰다.':'기로 마음먹었다.'),
 jo(task,'은')+' '+A.I+' 하겠다고 했다.',
 A.I+' 나섰다. '+because+stem+'겠다는 뜻이었다.'
 ]);
@@ -11331,7 +12116,7 @@ return null
 }
 const report=()=>({universalPrinciples:8,conditions:conditions.size,blocked,transitions:moves,observations,returns,unavailable:states.size,nonExecutedSpeech,
 active:[...conditions.keys()].filter(k=>pending(...k.split('|')).length).length});
-return {assess,permits,commit,known,pending,conditionFor,report,holder:item=>holders.get(norm(item)),location:item=>locations.get(norm(item)),actorLocation:name=>actorLocations.get(name),state:item=>states.get(norm(item))}
+return {assess,permits,commit,known,pending,conditionFor,report,holder:item=>holders.get(norm(item)),heldBy:actor=>[...holders.entries()].filter(([,v])=>v===actor).map(([k])=>k),location:item=>locations.get(norm(item)),actorLocation:name=>actorLocations.get(name),state:item=>states.get(norm(item))}
 }
 function storyWorldTimeline3(world){
 const beats=world.plotBeats||[],law=createStoryWorldLaw3();
@@ -11679,8 +12464,9 @@ uncertain:choices.filter(c=>c.kind==='act'&&c.permission==='uncertain').length,
 discoveries:choices.reduce((n,c)=>n+c.discoveries.length,0)}
 }
 function storyFactLine3(beat){
-const raw=(beat.raw||'').trim();
+const raw=(beat.joinedRaw||beat.raw||'').trim();
 if(!raw||raw.length>220||/[<>]/u.test(raw))return '';
+if(!beat.joinedRaw&&/[가-힣]자$/u.test(raw)&&!/다[.!?…]?$/u.test(raw))return '';
 return /[.!?…][”’"]?$/u.test(raw)?raw:raw.replace(/(?:었|았|했|넸|줬|겼)(?:지만|고)$/u,x=>x[0]+'다').replace(/,$/u,'')+'.'
 }
 function createNarrativePolicy3(){
@@ -11765,22 +12551,27 @@ finish=actor(resource.actor).S+' '+jo(resource.item,'을')+' 쓰기 전에 '+jo(
 return {...p,finish}
 }
 const r={...p};
+const exteriorPlace=/(?:문\s*앞|문턱\s*바깥|철문\s*곁)$/u.test(s.place||'')||Boolean(meta.isLockedPlace?.(s.place));
 if(s.fresh){
 const source=sources.get(beats[s.index]?.idx);
 const absent=beats[s.index]?.absent||[];
 if(source&&!delivered.has(source)&&!world.titleMotifs?.length&&!absent.some(n=>source.includes(n))&&
 (partner||!/(?:물었|대답|전했|말했|제안|건넸)/u.test(source))&&(!s.anchor||source.includes(s.anchor.item))){
-r.ground=source;r.setting=meta.sceneIndex===0?s.place+' 안쪽 공기가 낮게 가라앉아 있었다.':''
+r.ground=source;r.setting=meta.sceneIndex===0?(exteriorPlace?s.place+' 주변 공기가 낮게 가라앉아 있었다.':s.place+' 안쪽 공기가 낮게 가라앉아 있었다.'):''
 }
 }
 if(!partner){r.before='';r.after='';r.reply=null}
 if(s.hidden||s.recall)return r;
 const k=s.pattern,topic=s.item,term=k?.term||s.focus,focus=s.focus;
 const entInfo=classifyEntity3(world,topic);
+const canTouch=Boolean(topic&&typeof isHandheldPortable3==='function'&&isHandheldPortable3(world,topic)&&law?.state?.(topic)!=='gone'&&law?.holder?.(topic)===s.actor);
 const topicRef=safeItemRef3(world,topic,!s.fresh&&!s.anchor&&rng()<0.55,rng);
 const termRef=compactTerm3(term,rng,!s.fresh&&s.phase>=1,'bare');
-const context=pick([
-...entityContextFrames3(s.place,topicRef,entInfo.kind),
+const context=pick(exteriorPlace?[
+...entityContextFrames3(s.place,topicRef,entInfo.kind,canTouch),
+jo(termRef,'을')+' 놓고',s.place+'에서',s.place+' 곁에서'
+]:[
+...entityContextFrames3(s.place,topicRef,entInfo.kind,canTouch),
 s.place+' 벽면 옆에서',s.place+' 탁자 앞에서',
 jo(termRef,'을')+' 놓고',s.place+'에서'
 ]);
@@ -11789,55 +12580,92 @@ const test=pick([
 '살폈다','살펴보았다','되짚었다','따져 봤다','검토했다','확인했다','가늠했다','하나씩 짚어 갔다',
 '점검했다','대조했다','헤아렸다','훑어보았다','들여다보았다','추려 보았다','가려냈다','견주어 보았다'
 ]);
-const cLead=pick([
-'대조해 보니 ','확인해 보니 ','살펴본 결과 ','맞춰 본 결과 ','짚어 본 결과 ','견주어 보니 ',
-'따져 본 결과 ','확인했더니 ','차례로 살피자 ','앞뒤를 맞추니 ','기록을 훑자 ','한 줄씩 따지자 ',
-'순서를 맞추니 ','거듭 살피자 ','맞대어 보니 ','다시 가늠하자 ','하나씩 맞추자 ','점검해 보니 '
+const transLead=pick([
+'대조해 보니 ','확인해 보니 ','살펴본 결과 ','맞춰 본 결과 ','짚어 본 결과 ','따져 본 결과 ',
+'차례로 살피자 ','거듭 살피자 ','맞대어 보니 ','다시 가늠하자 ','하나씩 맞춰 보자 ','점검해 보니 '
+]);
+const clauseLead=pick([
+'앞뒤를 맞춰 보니 ','기록을 훑어보니 ','한 줄씩 따져 보니 ','순서를 맞춰 보니 ',
+'차례를 되짚어 보니 ','단서를 견주어 보니 '
 ]);
 if(s.observed&&s.news&&!s.familiar&&(s.evidence||k)){
 const speaks=['admit','answer'].includes(s.kind);
 const alternatives=k?[s.news,STORY_SHORT_REPORT3[s.subject][k.t],...STORY_BRIEF_FINDINGS3[s.subject][k.t]]:[s.news];
 const news=pick(alternatives);
 const hasFrame=/(?:을 두고|를 두고|을 놓고|를 놓고)/.test(news)||news.includes(topic)||news.includes(term);
+const newsHasLead=/^(?:[가-힣0-9]+\s+){0,3}[가-힣0-9]+(?:을|를)\s*(?:따져\s*보니|고려하면|감안하면|살펴보니|비교해\s*보니|두고|놓고)/u.test(news);
+const impersonalNews=/(?:건\s*아니었다|것은\s*아니었다|수\s*없었다|법이었다|마련이었다)$/u.test(news);
+const safeCleanOutcome=()=>pick([
+context+' '+news+'.',
+A.S+' '+turn+' '+news+'는 점을 짚어 냈다.',
+jo(topicRef,'을')+' 두고 보니 '+news+'.',
+s.place+'에서 '+A.S+' '+news+'는 정황을 '+turn+' 붙들었다.'
+]);
 if(speaks){
-r.action=pick([A.S+' '+context+' '+B.D+' 대답했다.',jo(topicRef,'을')+' 두고 '+A.P+' 입에서 '+turn+' 대답이 나왔다.',
-A.S+' '+jo(termRef,'을')+' 입에 올리다가 '+B.W+' 눈을 맞췄다.',B.P+' 물음에 '+A.S+' '+jo(termRef,'부터')+' 꺼냈다.']);
+r.action=pick([
+A.S+' '+context+' '+B.D+' 대답했다.',
+jo(topicRef,'을')+' 두고 '+A.P+' 입에서 '+turn+' 대답이 나왔다.',
+A.S+' '+jo(termRef,'을')+' 입에 올리다가 '+B.W+' 눈을 맞췄다.',
+B.P+' 질문을 받은 '+A.S+' '+jo(termRef,'을')+' '+turn+' 짚었다.',
+A.S+' '+B.D+' 몸을 돌리며 '+jo(termRef,'에')+' 관한 답을 이었다.',
+context+' '+A.S+' 숨결을 고른 뒤 '+B.D+' 말을 건넸다.',
+B.P+' 시선을 받아 낸 '+A.S+' '+jo(termRef,'을')+' 낮게 언급했다.',
+A.S+' 잠시 말을 고르다 '+jo(termRef,'에')+' 닿는 대목부터 짚어 주었다.',
+B.I+' 대답을 기다리자 '+A.S+' '+turn+' 입을 열었다.',
+jo(termRef,'에')+' 관한 물음이 끝나기도 전에 '+A.S+' '+B.D+' 마주 답했다.',
+A.S+' '+B.P+' 얼굴을 한 번 살피고는 '+jo(termRef,'을')+' 또박또박 짚었다.',
+context+' '+A.P+' 낮은 목소리가 '+jo(termRef,'을')+' 향해 곧장 이어졌다.',
+B.P+' 말이 멈추자 '+A.S+' '+turn+' '+jo(termRef,'에')+' 관한 사정을 풀어냈다.',
+A.S+' 고개를 끄덕이며 '+B.D+' '+jo(termRef,'을')+' 차례대로 설명했다.'
+]);
 if(speak){
 r.before='';
+const speakerPolite=world.characters.find(c=>c.name===s.actor)?.polite!==false;
 const hasPast=news.length>=2&&((news.charCodeAt(news.length-2)-0xAC00)%28===20);
-const politeEnd=s.extended&&hasPast&&!/(?:있|없|겠)$/u.test(news.slice(0,-1))?pick(['습니다.','더군요.','거든요.','더라고요.']):'습니다.';
+const politeEnd=hasPast
+?(speakerPolite?pick(['어요.','거든요.','죠.','네요.']):pick(['어.','거든.','지.','네.']))
+:/(?:있|없)다$/u.test(news)
+?(speakerPolite?pick(['어요.','거든요.','네요.','죠.']):pick(['어.','거든.','네.','지.']))
+:/(?:는|ㄴ)다$/u.test(news)
+?(speakerPolite?'다고요.':'다고.')
+:(speakerPolite?pick(['거든요.','네요.','죠.']):pick(['거든.','네.','지.']));
 const leads=s.extended?[
 '','','','','','','','','',
 s.place&&!news.includes(s.place)?s.place+'에서 ':'',
 !news.includes(termRef)?termRef+' 쪽은 ':'',
 !news.includes(topicRef)?topicRef+' 쪽은 ':'',
-'앞뒤를 맞추니 '
+newsHasLead?'':'앞뒤를 맞추니 '
 ]:[''];
 const lead=s.extended?pick(leads):'';
 const qBody=news.replace(/다$/u,politeEnd);
 const qCand='“'+lead+qBody+'”';
 r.after=qCand.length<=74?qCand:'“'+qBody+'”';
+const lookSpot=exteriorPlace?pick(['문 쪽을','바깥쪽을','바닥을','문틀 쪽을']):pick(['문 쪽을','바깥쪽을','탁자 모서리를','바닥을','벽면 쪽을']);
 r.outcome=(r.reply||r.after.length<26)?(hasTangibleOrAction3(p.outcome)&&!p.outcome.includes(news.slice(0,-1))?p.outcome:
-`${pick([A,B]).S} ${pick(['입술을 다물고','숨결을 고르고','손끝을 멈추고','눈썹을 좁히며','어깨를 펴며','고개를 들고'])} ${s.place} ${pick(['문 쪽을','바깥쪽을','탁자 모서리를','바닥을','벽면 쪽을'])} 살피며 ${jo(termRef,'을')} 다시 짚었다.`):'';
+`${pick([A,B]).S} ${pick(['입술을 다물고','숨결을 고르고','손끝을 멈추고','눈썹을 좁히며','어깨를 펴며','고개를 들고'])} ${s.place} ${lookSpot} 살피며 ${jo(termRef,'을')} 다시 짚었다.`):'';
 if((r.after.length<26||r.reply)&&!hasTangibleOrAction3(r.response)){
 r.response=hasTangibleOrAction3(p.response)?p.response:hasTangibleOrAction3(p.intro)?p.intro:(A.S+' 입술을 다물고 '+B.P+' 얼굴을 살폈다.')
 }
-}else r.outcome=s.extended?pick([A.S+' '+turn+' '+news+'는 걸 알아차렸다.',A.S+' '+turn+' '+news+'는 걸 확인했다.',A.S+' '+jo(termRef,'을')+' '+cLead+news+'.']):A.S+' '+jo(termRef,'을')+' '+cLead+news+'.'
+}else r.outcome=(newsHasLead||impersonalNews)
+?safeCleanOutcome()
+:(s.extended?pick([A.S+' '+turn+' '+news+'는 걸 알아차렸다.',A.S+' '+turn+' '+news+'는 걸 확인했다.',A.S+' '+jo(termRef,'을')+' '+transLead+news+'.',context+' '+clauseLead+news+'.']):A.S+' '+jo(termRef,'을')+' '+transLead+news+'.')
 }else{
-r.outcome=hasFrame
+r.outcome=(newsHasLead||impersonalNews)
+?safeCleanOutcome()
+:hasFrame
 ?pick(s.extended?[
 A.S+' '+turn+' '+news+'는 걸 알아차렸다.',
 A.S+' 손끝을 멈추며 '+news+'는 점을 짚어 냈다.',
 s.place+'에서 '+A.S+' '+news+'는 정황을 '+turn+' 붙들었다.'
-]:[A.S+' '+cLead+news+'.',A.S+' '+turn+' '+news+'는 걸 알아차렸다.',A.S+' 손끝을 멈추며 '+news+'는 점을 짚어 냈다.'])
+]:[A.S+' '+clauseLead+news+'.',A.S+' '+turn+' '+news+'는 걸 알아차렸다.',A.S+' 손끝을 멈추며 '+news+'는 점을 짚어 냈다.'])
 :pick(s.extended?[
-context+' '+cLead+news+'.',
-jo(termRef,'을')+' '+cLead+news+'.',
+context+' '+clauseLead+news+'.',
+jo(termRef,'을')+' '+transLead+news+'.',
 A.S+' '+turn+' '+news+'는 걸 알아차렸다.',
-jo(topicRef,'을')+' 놓고 '+cLead+news+'.',
-s.place+'에서 '+A.I+' '+cLead+news+'.'
-]:[jo(topicRef,'을')+' '+cLead+news+'.',context+' '+cLead+news+'.',jo(termRef,'을')+' '+cLead+news+'.',
-A.S+' '+turn+' '+news+'는 걸 알아차렸다.',jo(topicRef,'을')+' 놓고 '+cLead+news+'.'])
+jo(topicRef,'을')+' 놓고 '+clauseLead+news+'.',
+s.place+'에서 '+A.I+' '+clauseLead+news+'.'
+]:[jo(topicRef,'을')+' '+transLead+news+'.',context+' '+clauseLead+news+'.',jo(termRef,'을')+' '+transLead+news+'.',
+A.S+' '+turn+' '+news+'는 걸 알아차렸다.',jo(topicRef,'을')+' 놓고 '+clauseLead+news+'.'])
 }
 }else if(s.phase===4&&k){
 const subject=s.kind==='crosscheck'&&partner?A.W+' '+B.S:A.S;
@@ -12168,10 +12996,10 @@ const mannerFront=text.match(/^([가-힣]{2,5}[은는이가]) (잠깐 멈칫하�
 if(mannerFront&&plot.includes(mannerFront[1].slice(0,-1))){
 offer(mannerFront[2]+' '+mannerFront[1]+' '+mannerFront[3])
 }
-const opened=text.match(/^(.+[가-힣])부터 꺼냈다\.$/u);
+const opened=text.match(/^([\s\S]*?(?:^|[.!?]\s+))([^.!?“”]+[가-힣])부터 꺼냈다\.$/u);
 if(opened){
-const isTalk=/(?:말|얘기|이야기)$/u.test(opened[1]);
-for(const rep of isTalk?['부터 말문을 열었다.','부터 먼저 짚었다.']:['부터 말문을 열었다.',' 이야기부터 꺼냈다.',' 얘기부터 시작했다.','부터 먼저 짚었다.'])offer(opened[1]+rep)
+const isTalk=/(?:말|얘기|이야기)$/u.test(opened[2]);
+for(const rep of isTalk?['부터 말문을 열었다.','부터 먼저 짚었다.']:['부터 말문을 열었다.',' 이야기부터 꺼냈다.',' 얘기부터 시작했다.','부터 먼저 짚었다.'])offer(opened[1]+opened[2]+rep)
 }
 for(const m of text.matchAll(/([가-힣]+)([을를]) (두고|놓고)(?= )/gu)){
 for(const tail of [' 두고',' 놓고']){
@@ -15887,9 +16715,10 @@ const prefix=[],suffix=[];
 while(introducedFacts<timeline.frames.length){
 const f=timeline.frames[introducedFacts],beat=premiseWorld.plotBeats[introducedFacts];
 const openingFact=linkOpening&&introducedFacts<=linkOpening&&introducedFacts<(timeline.closingFrom??timeline.frames.length);
+const essentialFact=Boolean(linkOpening&&introducedFacts>linkOpening&&typeof isEssentialStoryBeat3==='function'&&isEssentialStoryBeat3(beat));
 if(!end&&!openingFact&&(introducedFacts>=timeline.closingFrom||introducedFacts*target>=until*timeline.frames.length))break;
 const fact=storyFactLine3(beat);
-if((f.source||openingFact)&&fact&&!acceptedThisSeg.includes(fact))(introducedFacts>=timeline.closingFrom?suffix:prefix).push(fact);
+if((f.source||openingFact||essentialFact)&&fact&&!acceptedThisSeg.includes(fact))(introducedFacts>=timeline.closingFrom?suffix:prefix).push(fact);
 if(f.decision)suffix.push(f.decision);
 if(f.reaction)(f.decision?suffix:prefix).push(f.reaction);
 introducedFacts++
@@ -18366,7 +19195,7 @@ openNew(b)
 }catch{toast('원고를 읽지 못했습니다. TXT, Markdown 또는 Posty JSON인지 확인해 주세요.')}
 };
 function guide(){
-modal('사용 가이드',`<p class="meta">Posty v3.0.36 · 3종 오프라인 도움말 문서 (쉬운말 시작 가이드 · 제품 설명서 · 개발자 논고)</p>
+modal('사용 가이드',`<p class="meta">Posty v3.0.38 · 3종 오프라인 도움말 문서 (쉬운말 시작 가이드 · 제품 설명서 · 개발자 논고)</p>
 <div class="guideCards">
 <a class="guideCard" href="${infoUrl3('easy')}" target="_blank" rel="noopener"><b>쉬운말 시작 가이드 <span>↗</span></b><span>처음 쓰는 분을 위한 4단계 안내, 세 작가·연출가 비유, 상황별 설정 처방전</span></a>
 <a class="guideCard" href="${infoUrl3('manual')}" target="_blank" rel="noopener"><b>제품 설명서 <span>↗</span></b><span>6가지 집필 모드, 15장르·13문체·7시점·3맺음, 배율·사건 구상·추가 학습 전체 명세</span></a>
@@ -18376,7 +19205,7 @@ modal('사용 가이드',`<p class="meta">Posty v3.0.36 · 3종 오프라인 도
 <div class="row"><button class="outline normal" data-cmd="import">원고 가져오기</button><button class="outline normal" data-cmd="blank">빈 원고 열기</button></div><p class="meta">Ctrl 또는 ⌘ + Enter로 집필 · Ctrl 또는 ⌘ + S로 저장 · Ctrl 또는 ⌘ + H로 찾아 바꾸기 · Esc로 집중 모드 종료</p>`,null,'',true)
 }
 function settingsPanel(){
-modal('환경 설정',field('theme','화면 모드',`<select id="theme">${options([['light','밝게'],['dark','어둡게'],['system','기기와 동일하게']],state.theme)}</select>`)+field('spacing','편집기 줄 간격',`<select id="spacing">${options([[1.6,'좁게'],[1.8,'보통'],[2,'넓게'],[2.3,'아주 넓게']],state.spacing)}</select>`)+`<p class="meta">Posty v3.0.36 · 인터넷 연결 없이 이 기기에서 실행됩니다. 자동 저장은 현재 브라우저의 저장 공간을 사용합니다.</p>`,()=>{
+modal('환경 설정',field('theme','화면 모드',`<select id="theme">${options([['light','밝게'],['dark','어둡게'],['system','기기와 동일하게']],state.theme)}</select>`)+field('spacing','편집기 줄 간격',`<select id="spacing">${options([[1.6,'좁게'],[1.8,'보통'],[2,'넓게'],[2.3,'아주 넓게']],state.spacing)}</select>`)+`<p class="meta">Posty v3.0.38 · 인터넷 연결 없이 이 기기에서 실행됩니다. 자동 저장은 현재 브라우저의 저장 공간을 사용합니다.</p>`,()=>{
 state.theme=$('theme').value;state.spacing=+$('spacing').value;save();theme();top();applyFont(true)
 },'적용')
 }
