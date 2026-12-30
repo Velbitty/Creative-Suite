@@ -2,11 +2,11 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="posty-version" content="3.0.41">
+<meta name="posty-version" content="3.0.42">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; manifest-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; worker-src 'self' blob:; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'self'">
-<title>Posty v3.0.41 — AI 소설 집필실</title>
+<title>Posty v3.0.42 — AI 소설 집필실</title>
 <!-- Velvitty launch screen -->
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -1204,7 +1204,7 @@ const AXIS_CALIB_1758=[
 [0.87173,0.048034],[0.834396,0.062076],[0.89179,0.052703],
 [0.863494,0.066343],[0.882206,0.043058],[0.896727,0.032419]
 ];
-const SCORE_DIST_1758=[6.9479,7.9896,8.4896,8.8333,9.0208];
+const SCORE_DIST_1758=[6.9479,7.9896,8.4688,8.8021,9];
 const PANEL_AXES_3=['몰입감','인과관계','구성','박진감','재미','문장력'];
 const STAGE_LABELS_3=['발단','전개','위기','절정','결말'];
 const PERSONA_LENS_1758=[
@@ -1475,7 +1475,7 @@ return x;
 }
 for(const p of opt.carryIn||[]){
 if(!units.length||!p?.id||ids.has(p.id))continue;
-const f={purpose:p.purpose,inside:p.inside,due:p.due,deadline:p.deadline,advisory:p.advisory,requiredActor:p.requiredActor,exhaustive:p.exhaustive};
+const f={purpose:p.purpose,inside:p.inside,due:p.due,deadline:p.deadline,advisory:p.advisory,requiredActor:p.requiredActor,route:p.route,exhaustive:p.exhaustive};
 if(p.kind==='secret'&&p.target&&p.fact)Object.assign(f,{target:p.target,fact:p.fact,holder:p.holder||''});
 else if((p.kind==='goal'||p.kind==='trace')&&p.object)Object.assign(f,{object:p.object,action:p.action});
 else continue;
@@ -1485,18 +1485,22 @@ let props=[],factFocus=null,person=null,dialog=null,documentFocus=null,seq=0,las
 const recent=m=>m&&seq-m.seq<=2;
 const adverb=/^(?:그|이|저|후|이후|이윽고|다음에|나중에|그러고는|곧이어|이미|다시|또|끝내|결국|마침내|먼저|드디어|직접|겨우|무사히|모두|함께|완전히|누군가|누군가가|아직|잠시|곧|막|정말|분명|어제|오늘|하지만|그런데|이제|바로|몰래|그동안|고장난|고장\s*난|잠긴|사라진|남은|고장난|벌써)$/u;
 function phrase(left){
-const tokens=left.replace(/고장 난/g,'고장난').replace(/(?:^| )[^ ]+(?:자마자|르자|잇자|치자|추자|보자|되자|서자|자)(?= (?:그 |이 )?[^ ]+)/gu,(w,i,full)=>{
+let begin=0;
+for(const m of left.matchAll(/(?:^| )[^ ]+[을를] [가-힣]+(?:어|아|고|여|아서|어서|으며|며) (?=[^ ]+)/gu))begin=m.index+m[0].length;
+const tokens=left.slice(begin)
+.replace(/([가-힣0-9_-]+)에 (?:있는|놓인|설치된|위치한|쌓인|쌓여 있는|갇힌|걸린|매달린|모인|묻힌|남겨진|세워진|보관된) /gu,'$1의 ')
+.replace(/고장 난/g,'고장난').replace(/(?:^| )[^ ]+(?:자마자|르자|잇자|치자|추자|보자|되자|서자|자)(?= (?:그 |이 )?[^ ]+)/gu,(w,i,full)=>{
 return /[을를] $/u.test(full.slice(0,i+1))&&!/(?:상자|의자|환자|명사|사용자|관계자)$/u.test(w)?' 이미':w;
 }).split(/\s+/u), out=[];
 for(let j=tokens.length-1;j>=0&&out.length<5;j--){
 const a=tokens[j];
 if(out.length&&/^(?:그|이|해당)$/.test(a)){out.unshift(a);break}
 if(!a)continue;
-if(out.length&&(/(?:하면|으면|주면|다면|려면|에게|한테|에서|까지|으로|처럼|하고|다가|면서|지만|에는|[은는이가을를에와과도])$/u.test(a)&&!/(?:붉은|검은|작은|낡은|같은|새로운|[0-9]호기|비상|예비|보조|주|전기|정비|공기|대기|환기|통신기)$/u.test(a)||adverb.test(a)||/[,;:]/.test(a)))break;
+if(out.length&&(/(?:하면|으면|주면|다면|려면|에게서|한테서|로부터|에게|한테|께|에서|까지|으로|처럼|하고|다가|면서|지만|에는|[은는이가을를에와과도])$/u.test(a)&&!/(?:붉은|검은|작은|낡은|같은|새로운|[0-9]호기|비상|예비|보조|주|전기|정비|공기|대기|환기|통신기)$/u.test(a)||adverb.test(a)||/[,;:]/.test(a)))break;
 out.unshift(a);
 }
 const core=out.join(' ').replace(/^[,;:]+/,'');
-return core.replace(/^.*(?:보니|하니|하자|리자|갈자|놓자|넣자|주자|내자|받자|자마자|했더니|았더니|었더니) /u,'').replace(/^(?:.* )?(?:[가-힣]+(?:에서|으로|하자|하니|다가|자마자|고서|여서|에다|로)|[가-힣]*(?:잃어버린|사라진|과열된|과부하된|정지된|꺼진|중단된|부러진|무너진|쓰러진|끊어진|갇힌|끊긴|놓인|있는|놓은|있던|중인|고장난|손상된|파손된|삭제된|실종된|분실된|분실한|훼손된|찾던)) /u,'');
+return core.replace(/^.*(?:보니|하니|하자|리자|갈자|놓자|넣자|주자|내자|받자|자마자|했더니|았더니|었더니) /u,'').replace(/^(?:.* )?(?:[가-힣]+(?:에서|으로|하자|하니|다가|자마자|고서|여서|에다|로)|[가-힣]*(?:힌|혀진|혀있던|잃어버린|사라진|과열된|과부하된|정지된|꺼진|중단된|부러진|무너진|쓰러진|끊어진|갇힌|끊긴|놓인|있는|놓은|있던|중인|고장난|손상된|파손된|삭제된|실종된|분실된|분실한|훼손된|찾던)) /u,'');
 }
 function resolveObject(raw){
 const generic=/^(?:그것|이것|저것|그거|그 안|그 속|그 장치|그 물건|해당 장치|해당 물건|그 안쪽|그 내부|그곳|그걸|이를|그 기계)$/u;
@@ -1511,7 +1515,7 @@ const matches=[...(byHead.get(head(base))||[])].filter(t=>t.object.endsWith(' '+
 if(matches.length===1&&matches[0].object!==base&&props.some(p=>recent(p)&&p.value===base))
 return {values:[matches[0].object],weak:false,indirect:true};
 }
-if(ref&&identities.get(head(base))?.size===1&&props.some(p=>recent(p)&&p.value===[...identities.get(head(base))][0]))
+if(ref&&base===head(base)&&identities.get(head(base))?.size===1&&props.some(p=>recent(p)&&p.value===[...identities.get(head(base))][0]))
 return {values:[...identities.get(head(base))],weak:false,indirect:true};
 if(alias.has(base))return {values:alias.get(base)?[alias.get(base)]:[],weak:!alias.get(base)};
 const h=head(base);
@@ -1536,21 +1540,65 @@ const intent=[
 ['find','되찾으|찾으|발견하'],['remove','치우|제거하|철거하'],['take','꺼내|빼내|반출하'],
 ['get','확보하|회수하|가져오|손에 넣으|구하'],['stop','막으|멈추|중단하|정지시키|끄'],
 ['open','열|열쇠로 열|개방하|해제하'],['close','닫으|잠그|봉쇄하'],
-['start','가동하|켜|작동시키'],['protect','지키|보호하'],['save','구출하|구조하'],['evacuate','대피시키|피신시키|대피하|피신하'],['transport','이송하'],['raise','세우'],['send','보내|전송하']
+['start','가동하|켜|작동시키'],['protect','지키|보호하'],['save','구출하|구조하'],['evacuate','대피시키|피신시키|대피하|피신하'],['transport','이송하'],['raise','세우'],['send','보내|전송하|발송하'],
+['deliver','전달하|건네|넘기|제출하|배달하|인계하'],['receive','받으|건네받으|돌려받으|전달받으|발급받으|교부받으|지급받으|인수하|수령하'],['collect','받아오|받아가']
 ];
-const stems=new Map(), duties=new Map();
+const stems=new Map(), duties=new Map(), nominal=new Map();
 for(const [key,list] of intent)for(const stem of list.split('|')){
 const root=stem.replace(/으$/u,'');
 stems.set(stem,key);stems.set(root,key);
-const ending=root.endsWith('시키')?root.slice(0,-1)+'켜':root.endsWith('하')?root.slice(0,-1)+'해':
+const last=root.charCodeAt(root.length-1);
+if((last-0xac00)%28===8)nominal.set(root.slice(0,-1)+String.fromCharCode(last-8),key);
+const ending=key==='receive'&&root.endsWith('받')?root+'아':root.endsWith('시키')?root.slice(0,-1)+'켜':root.endsWith('하')?root.slice(0,-1)+'해':
 ({고치:'고쳐',켜:'켜',끄:'꺼',열:'열어',닫:'닫아',막:'막아',찾:'찾아',되찾:'되찾아',
-꺼내:'꺼내',빼내:'빼내',가져오:'가져와',지키:'지켜',세우:'세워',치우:'치워',멈추:'멈춰',잠그:'잠가',보내:'보내'})[root];
+꺼내:'꺼내',빼내:'빼내',가져오:'가져와',지키:'지켜',세우:'세워',치우:'치워',멈추:'멈춰',잠그:'잠가',보내:'보내',건네:'건네',넘기:'넘겨',받아오:'받아와',받아가:'받아가'})[root];
 if(ending)duties.set(ending,key);
 }
-const goalRE=/(?:^|\s)([가-힣A-Za-z0-9_-]+)[을를]\s*(?:(?:다시|모두|전부|전원|남김없이|반드시|꼭|직접|스스로|혼자서)\s+)*([가-힣]{1,10}?)(려고?\s*(?:했|한|하|나섰|결심)|기로\s*(?:했|한|하|결심|마음먹)|야\s*(?:했|한|하)|는\s*것(?:이었|이다|입니다))/gu;
+const qualifier=/(?:(?:다시|모두|전부|전원|남김없이|반드시|꼭|직접|스스로|혼자서)\s+){0,4}/u;
+const oblique=/(?:(?:(?![가-힣A-Za-z0-9_-]+[을를]\s)[가-힣A-Za-z0-9_-]{1,16}\s+){0,2}[가-힣A-Za-z0-9_-]+(?:에게서|한테서|로부터|에게|한테|께|에|으로|로)\s+)?/u;
+const goalRE=new RegExp(/(?:^|\s)([가-힣A-Za-z0-9_-]+)[을를]\s*/u.source+
+qualifier.source+oblique.source+qualifier.source+
+/((?:받아 )?[가-힣]{1,10}?)(려고?\s*(?:했|한|하|나섰|결심)|기로\s*(?:했|한|하|결심|마음먹)|야\s*(?:했|한|하)|는\s*것(?:이었|이다|입니다))/u.source,'gu');
 const productive=/(?:^|\s)([가-힣A-Za-z0-9_-]+)[을를] (?:다시 )?([가-힣]{2,8})하려(?:고)? (?:했|한|하)/gu;
+const completions=new Map();
+const resulting=new Map();
+const resultsByStem=new Map([['말리','말랐'],['녹이','녹았'],['얼리','얼었'],['식히','식었'],
+['데우','데워졌'],['세우','섰'],['펼치','펼쳐졌'],['움직이','움직였'],['낮추','낮아졌'],['높이','높아졌']]);
+function goalStem(stem){
+if(stem.length<2||!/^[가-힣]+$/u.test(stem))return;
+const base=stem.slice(0,-1), end=stem.at(-1);
+const syllable=end.charCodeAt(0)-0xac00;
+const onset=syllable-syllable%588;
+const forms=end==='하'?['했','하였']:
+syllable%588===20*28?[String.fromCharCode(0xac00+onset+6*28+20),end+'었']:
+syllable%588===13*28?[String.fromCharCode(0xac00+onset+14*28+20),end+'었']:[];
+if(!forms.length)return;
+for(const form of forms)completions.set(base+form,'동사/'+stem);
+if(resultsByStem.has(stem))resulting.set(resultsByStem.get(stem),'동사/'+stem);
+return '동사/'+stem;
+}
+function routeOf(text,action){
+if(!['send','deliver','receive','collect','transport','evacuate'].includes(action))return '';
+const suffix=(action==='receive'||action==='collect')?
+/(?:^| )([가-힣A-Za-z0-9_-]+?)(에게서|한테서|로부터)(?= |$)/gu:
+/(?:^| )([가-힣A-Za-z0-9_-]+?)(에게|한테|께|에|으로|로)(?= |$)/gu;
+let place='',direction='';
+for(const m of text.matchAll(suffix)){
+if(/^(?:직접|스스로|바로|따로|실제로|그대로|제대로|일부러|모두|동시에|이후에|전에|후에|뒤에|다음에|나중에|마침내|끝내|시간에)$/u.test(m[0].trim())||
+/^(?:(?:[0-9]+|[한두세네열]|다섯|여섯|일곱|여덟|아홉)[시분초월일년]|시|분|초|밤|오전|오후|저녁|아침|자정|정오|새벽|낮|때)$/u.test(m[1])&&m[2]==='에')continue;
+if(m[2]==='에'&&/^(?: 있는| 놓인| 설치된| 위치한) /u.test(text.slice(m.index+m[0].length)))continue;
+const dest=phrase(text.slice(0,m.index+m[0].length-m[2].length));
+if(/에게|한테|께|로부터/u.test(m[2]))return dest;
+if(m[2]==='에')place=dest;
+else direction=dest;
+}
+return place||direction;
+}
 const roots=new Set();
-for(const x of ledger)if(x.action?.startsWith('하다/'))roots.add(x.action.slice(3));
+for(const x of ledger){
+if(x.action?.startsWith('하다/'))roots.add(x.action.slice(3));
+if(x.action?.startsWith('동사/'))goalStem(x.action.slice(3));
+}
 const actions=[
 ['restore',/복구(?:했|됐|되었|시켰)|수리(?:했|됐|되었)|고쳤|복원했|(?:수리|복구|복원)(?:돼|되어) 있(?:었|다)|정상화(?:됐|했)|되살렸|정상으로 돌아왔|다시 (?:작동했|돌아갔|가동됐|돌기 시작했|돌아가기 시작했|움직였|살아났)/u],
 ['remove',/치웠|제거했|제거됐|철거했|철거됐/u],['take',/꺼냈|꺼내 왔|(?:꺼내|빼내)(?= (?:[^.!? ]+ ){0,6}(?:놓았|내려놨|올렸|옮겼|건넸|보관했|전달했|주었|줬다|넣었))|빼냈|반출했|밖으로 (?:들고|가지고) 나왔/u],['find',/되찾았|찾아냈|찾았|발견했/u],
@@ -1558,9 +1606,12 @@ const actions=[
 ['stop',/멈췄|멈추었|멈춰 섰|정지했|정지시켰|중단했|중단됐|막았|(?<![가-힣])(?:껐|꺼졌)/u],
 ['open',/열었|열렸|개방했|해제했|풀렸/u],['close',/닫았|닫혔|잠갔|잠겼|봉쇄했/u],
 ['start',/가동했|가동됐|작동시켰|작동했|(?<![가-힣])(?:켰|켜졌)/u],['protect',/지켰|보호했/u],
-['save',/구출했|구조했/u],['evacuate',/(?:대피|피신)(?:시켰|시킨 것이 확인됐|했)/u],['transport',/이송(?:했|됐)/u],['raise',/세웠|세워졌/u],['send',/보냈|전송했|전송됐/u],['damage',/고장 ?났|망가졌|파손됐|고장 ?났다|부서졌|잃어버렸|분실했/u]
+['save',/구출했|구조했/u],['evacuate',/(?:대피|피신)(?:시켰|시킨 것이 확인됐|했)/u],['transport',/이송(?:했|됐)/u],['raise',/세웠|세워졌/u],['send',/보냈|(?:전송|발송)(?:했|됐)/u],
+['deliver',/(?<![가-힣])(?:(?:전달|제출|배달|인계)(?:했|됐)|건넸|넘겼)/u],
+['collect',/(?<![가-힣])받아 ?(?:왔|갔)/u],
+['receive',/(?<![가-힣])(?:(?:건네|돌려|전달|발급|교부|지급)?받았|(?:수령|인수)했)/u],['damage',/고장 ?났|망가졌|파손됐|고장 ?났다|부서졌|잃어버렸|분실했/u]
 ];
-const compatible=(a,b)=>a===b||({get:['take'],start:['restore'],restore:['start']})[a]?.includes(b);
+const compatible=(a,b)=>a===b||({get:['take','receive','collect'],receive:['collect'],send:['deliver'],start:['restore'],restore:['start']})[a]?.includes(b);
 const opposite={restore:['damage','stop'],open:['close'],close:['open'],start:['stop','damage'],stop:['start','restore'],find:['damage'],get:['damage']};
 const modal=/(?:했|였|왔|졌|됐|렸|았|었|췄|켰|쳤)(?:느냐는|냐고|다고 (?:둘러댔|속였|부인했)|다는 (?:증언|진술|주장)을 (?:부인|일축|거부))|[?？]|꿈(?:속|에서)|상상|회상|기억 속|전날|어제|과거에|지난주|과거의|떠올렸|거짓말|허풍|착각|척했|척 했|다(?:고|는) (?:믿|생각|추측|소문|가정|주장|거짓)|(?:았|었|했|됐|졌|쳤|냈|렸|췄)(?:다면|을|더라면|다지만|다는 말|다고 하|다고 들)|더라면|었어도|가정하|줄 알았|적이 없|일지도|수도 있|사실이 아니|게 아니|것은 아니|것이 아니|지 않을까|을 텐데/u;
 const P=/([가-힣A-Za-z0-9_-]+?)(에게서|한테서|에게|한테|께)(?:는|도|만)?(?=\s|$)/gu;
@@ -1679,7 +1730,7 @@ return;
 if(blocked)return;
 if(sent&&/^(?:느냐|는지|냐|다는 (?:소문|증언|주장|진술|말|거짓말|생각)|다고 (?:둘러|속였|거짓|믿|주장|했|부인|전해)|을지도|을 리|을까|다며)/u.test(s.slice(sent.index+sent[0].length)))return;
 if(!sent&&!learned&&!quote){
-const record=s.match(/(?:다고|라고) ([가-힣A-Za-z0-9_-]+)(?:에|에는) (?:썼|적었|남겼|기록했)/u);
+const record=s.match(/(?:다고|라고|(?:다는|라는) (?:사실|내용|소식)[을를]) ([가-힣A-Za-z0-9_-]+)(?:에|에는) (?:썼|적었|남겼|기록했)/u);
 if(record)documentFocus={seq,name:record[1],fact:factText(s.slice(0,record.index),actor),author:actor};
 const pair=s.match(/(?:^| )([가-힣A-Za-z0-9_-]+)(?:와|과) (?:단둘이|둘만|둘이서|마주|함께)/u);
 if(pair&&byPerson.has(pair[1])){
@@ -1714,6 +1765,11 @@ if(receiver&&byPerson.has(receiver[1]))targets=[receiver[1]];
 let fact=factText(body,quote&&!sent||/^(?:알려졌|전해졌|공개됐)/u.test(sent?.[0]||'')?'':actor);
 let unclear=false;
 if(acquisition&&recent(documentFocus)&&s.split(' ').some(w=>w===documentFocus.name+'을'||w===documentFocus.name+'를')&&/(?:읽었다|읽었고|읽었다가)/u.test(s)&&!/(?:겉|봉투|제목|일부|첫 줄|만 |다른 )/u.test(s)){
+const doc=argument(s.slice(0,s.indexOf('읽었')));
+const label=doc.replace(/^(?:그|이|해당) /u,'');
+const source=s.match(/(?:^| )([^ ]+?)(?:이|가|께서) (?:보낸|쓴|남긴|작성한|적은|건넨|준) /u);
+const sameSource=source&&source[1]===documentFocus.author;
+if((!source&&label===documentFocus.name)||(sameSource&&label===source[0].trim()+' '+documentFocus.name))
 fact=documentFocus.fact;
 }
 if(fact==='@'){
@@ -1729,7 +1785,9 @@ if(possible.length===1)fact=possible[0].fact;else{fact='';unclear=true}
 else {
 const threads=targets.length===1?[...(byPerson.get(targets[0])||[])].filter(t=>pending(t)&&t.holder===actor):[];
 const only=threads.length===1?threads[0]:null;
-if(only&&actor&&factFocus&&factFocus.value===only.fact&&/^자신[이가] /u.test(only.fact)&&only.u.chapter===u.chapter&&
+const personal=only&&(/^자신[이가] /u.test(only.fact)||
+/[을를] 했$/u.test(only.fact)&&!/(?:^| )[^ ]+[이가은는] /u.test(only.fact));
+if(personal&&actor&&factFocus?.value===only.fact&&only.u.chapter===u.chapter&&
 /(?:고백했|자백했|인정했|털어놓았|털어놨)/u.test(s))fact=only.fact;
 else {fact='';unclear=true}
 }
@@ -1801,8 +1859,13 @@ continue;
 }
 if(kind==='goal'&&action&&!compatible(x.action,action))continue;
 if(!pending(x)&&!(x.status==='reversed'&&outcome==='achieved'))continue;
+if(kind==='goal'&&(x.requiredActor||x.route)){
+const actor=x.requiredActor&&actorOf(clause);
+const route=x.route&&routeOf(clause,x.action);
+if(x.requiredActor&&actor!==x.requiredActor&&(actor||outcome==='achieved'))continue;
+if(x.route&&route!==x.route&&(route||outcome==='achieved'))continue;
+}
 if(kind==='goal'&&outcome==='achieved'){
-if(x.requiredActor&&actorOf(u.raw)!==x.requiredActor)continue;
 if(x.exhaustive&&/(?:^| )(?:일부|절반|반만|몇 (?:명|개|대)|[0-9]+(?:명|개|대)?만|[가-힣]+ (?:명|개|대)만)(?:만|을|를|씩|이라도|이나|은|이|가|도)?(?= |$)/u.test(clause)){
 state(x,'attempted',u,'전체 목표 중 일부분만 완료');continue;
 }
@@ -1825,7 +1888,7 @@ if(!/(?:흔적|자국|증거|발견했|알아챘|확인했|보았다|봤다|목�
 const mark=s.match(breach);
 if(!mark||!/(?:흔적|자국|증거)|(?:발견했|알아챘|확인했|보았다|봤다|목격했|보였다)/u.test(s.slice(mark.index+mark[0].length)))return '';
 let left=s.slice(0,mark.index).trim();
-const part=left.match(/(?:^| )([^,.]{1,72}?)(?:의 |에서 |에 달린 |에 붙은 | )(?:밑면의 |윗면의 |입구의 )?(?:문|밀봉 부분|봉인 테이프|봉인|봉인끈|봉인지|봉인띠|봉인선|자물쇠|잠금장치|잠금쇠|덮개|뚜껑|테이프|걸쇠|봉인 스티커)(?:[이가을를은는])(?: |$)/u);
+const part=left.match(/(?:^| )([^,.]{1,72}?)(?:의 |에서 |에 달린 |에 붙은 | )(?:밑면의 |윗면의 |입구의 )?(?:문|밀봉 부분|봉인 테이프|봉인|봉인끈|봉인지|봉인띠|봉인선|자물쇠|잠금장치|잠금쇠|지퍼|단추|빗장|경첩|버클|덮개|뚜껑|테이프|걸쇠|봉인 스티커)(?:[이가을를은는])(?: |$)/u);
 if(part)return phrase(part[1].replace(/의$/u,'').replace(/ (?:밑면|윗면|입구)$/u,''));
 if(!/(?:흔적|자국|증거)/u.test(s))return '';
 if(/의$/u.test(left))return phrase(left.slice(0,-1));
@@ -1933,21 +1996,32 @@ return;
 if(status)updateObj(raw,'trace',null,u,status,status==='unknown'?'미확인 명시':'내부 관찰');
 }
 const ignored=/^(?:사실|마음|생각|기억|이유|답|말|이야기|길|방법|기회|시간|자리|숨|눈|손|고개|발걸음|목소리|표정|쪽|것|수|일|대목|예측|방향|지점|태도|결론|단서|가능성|근거|원인|순서)$/u;
-const retrospective=(s,m)=>/^(?:는지|는가|는 (?:것|이유|까닭|방법)| (?:이유|까닭|사정|근거|기억|과거|대목|순간)|던|다는 (?:얘기|말|기억|소문|사실)|다고 (?:말|회상|기억)|려던|지만 (?:곧 |바로 )?(?:포기|철회|단념)|던가)/u.test(s.slice(m.index+m[0].length));
+function retrospective(s,m){
+const after=s.slice(m.index+m[0].length);
+if(m[0].endsWith('한')&&/^ (?:결정|계획|결심|방침|약속|선택|합의|명령|지시)(?:[을를은는이가] | 자체를 )(?:[가-힣]+ ){0,2}(?:철회|취소|뒤집|번복|무효화|폐기|거둬들|포기|접었|파기)/u.test(after))return true;
+return /^(?:는지|는가|는 (?:것|이유|까닭|방법)| (?:이유|까닭|사정|근거|기억|과거|대목|순간)|던|다는 (?:얘기|말|기억|소문|사실)|다고 (?:말|회상|기억)|려던|지만 (?:곧 |바로 )?(?:포기|철회|단념)|던가)/u.test(after);
+}
 function goals(s,u){
 for(const m of s.matchAll(goalRE)){
 if(retrospective(s,m))continue;
 const object=phrase(s.slice(0,m.index+(m[0].startsWith(' ')?1:0)+m[1].length));
-if(!object||ignored.test(head(object)))continue;
-if(m[3].startsWith('는')&&!/(목표|목적|과제|임무)(?:는|은|가|이) /u.test(s.slice(0,m.index+1)))continue;
-const a=m[3].startsWith('야')?duties.get(m[2])||stems.get(m[2]):stems.get(m[2]);
+const explicit=m[3].startsWith('는');
+if(explicit&&!/(목표|목적|과제|임무)(?:는|은|가|이) /u.test(s.slice(0,m.index+1)))continue;
+if(!object||ignored.test(head(object))&&!(explicit&&object.includes('의 ')))continue;
+const stem=m[2].replace(' ','');
+const a=m[3].startsWith('야')?duties.get(stem)||stems.get(stem):stems.get(stem)||
+(explicit&&(nominal.get(stem)||goalStem(stem)));
 if(!a)continue;
 const cutoff=deadlineOf(s.slice(0,m.index));
-const requiredActor=/(?:직접|스스로|혼자서|본인이) /u.test(s.slice(0,m.index+m[0].length))?actorOf(s):'';
+const left=s.slice(0,m.index+m[0].length-m[2].length-m[3].length);
+const route=routeOf(left,a);
+const personalAction=a==='receive'||a==='collect'||/(?:직접|스스로|혼자서|본인이) /u.test(left);
+const requiredActor=personalAction?(left.match(/([^ ]+)의 (?:목표|목적|과제|임무)[는은이가] /u)?.[1]||actorOf(left)):'';
 const mental=/^(?:실마리|해법|방안|대책|기준|조건|전제|가정|판단|차이|방법|생각|이유|근거|목표|위치|범위|기억|가설|징후|원인|시점|원칙|예외|까닭|한계|경로|이견|결론|계획|지점|요인|점|의미|자유|약속|책임|희망|신뢰|불안|행복)$/u.test(head(object));
 const exhaustive=/(?:^| )(?:모두|전부|전원|남김없이) /u.test(m[0]);
 const recollected=/(?:^| )(?:당시|그 당시|예전의|그때의|어릴 적|과거의|한때) /u.test(s.slice(0,m.index));
-register('goal',u,{object,action:a,advisory:mental||recollected,deadline:cutoff,requiredActor,exhaustive});
+const figurative=a==='receive'&&/^(?:사랑|인정|존경|관심|도움|위로|격려|상처|충격|영향|감동|고통|스트레스|영감|칭찬|비난|처벌|교육|치료)$/u.test(head(object));
+register('goal',u,{object,action:a,advisory:mental||recollected||figurative,deadline:cutoff,requiredActor,route,exhaustive});
 }
 for(const m of s.matchAll(productive)){
 if(retrospective(s,m))continue;
@@ -1979,7 +2053,7 @@ const op=noun?.[2]||prefix.trim().split(/\s+/).at(-1);
 const a=roots.has(op.replace(/[하되]지?$/u,''))?'하다/'+op.replace(/[하되]지?$/u,''):intent.find(([,pattern])=>pattern.split('|').some(st=>st.length>1&&op.startsWith(st.replace(/[하으]$/u,''))))?.[0];
 const status=cancellation?(/보류|미뤘|미루|연기|다음/.test(cancellation[0])?'deferred':'abandoned'):
 (/끝내|결국|영영|마지막|실패로 끝|실패했|방도가 없|불가능했|끝까지/u.test(s)?'failed':'attempted');
-if(cancellation||a||/실패/.test(s))updateObj(key,'goal',a,u,status,'명시된 포기·유보 또는 실패');
+if(cancellation||a||/실패/.test(s))updateObj(key,'goal',a,u,status,'명시된 포기·유보 또는 실패',prefix);
 return;
 }
 let best;
@@ -1989,6 +2063,12 @@ if(!m||best&&best.end>=m.index+m[0].length)continue;
 if(/^(?:다는|다고|던|다면|을|더라면|는지|다가도|다며|지만은|는 척)/u.test(s.slice(m.index+m[0].length)))continue;
 best={a,i:m.index,end:m.index+m[0].length};
 }
+if(completions.size)for(const m of s.matchAll(/(?:^| )([가-힣]{2,11})(?:다|고|으며|지만|습니다)(?=$|[.!… ])/gu)){
+const i=m.index+(m[0].startsWith(' ')?1:0),end=i+m[1].length;
+const patient=resulting.has(m[1])&&/[이가] (?:(?:이미|완전히|모두|마침내|다) )?$/u.test(s.slice(0,i));
+const a=completions.get(m[1])||(patient&&resulting.get(m[1]));
+if(a&&(!best||best.end<end))best={a,i,end,patient};
+}
 if(roots.size)for(const m of s.matchAll(/(?:^|\s)([가-힣]{2,8})(?:했|됐|되었)(?:다|고|으며|지만|습니다)(?=$|[.!… ])/gu)){
 if(roots.has(m[1]))best={a:'하다/'+m[1],i:m.index};
 }
@@ -1996,12 +2076,17 @@ if(best){
 const prefix=s.slice(0,best.i);
 if(/(?:^| )(?:안|못) $/u.test(prefix))return;
 let obj=argument(prefix);
+const location=obj&&prefix.match(/^(.+?)에서 (?=.+)/u);
+if(location){
+const qualified=phrase(location[1])+'의 '+obj;
+if(identities.get(head(obj))?.has(qualified))obj=qualified;
+}
 if(/(?:확인해 보니|점검해 보니|확인한 결과|대조한 결과|실제로)/u.test(prefix)&&obj===head(obj)){
 const choices=identities.get(obj);
 if(choices?.size===1&&[...(byHead.get(obj)||[])].some(t=>t.kind==='goal'&&compatible(t.action,best.a)&&t.object===props[0]?.value))
 obj=[...choices][0];
 }
-updateObj(obj,'goal',best.a,u,'achieved','목표와 일치하는 결과',prefix);
+updateObj(obj,'goal',best.a,u,'achieved',best.patient?'목표와 일치하는 상태 변화':'목표와 일치하는 결과',prefix);
 }
 }
 const containerHead=/(?:통|함|상자|가방|금고|봉투|용기|장롱|서랍|주머니|박스|바구니|병|단지|궤짝|보따리|꾸러미|캐비닛|보관소|지갑|궤|서류철|주전자|서고|수납장|찬장|항아리|우체통)$/u;
@@ -2012,7 +2097,11 @@ for(const m of s.matchAll(/(?:^|\s)([가-힣A-Za-z0-9_-]+?)([을를와과이가�
 const a=m[1], token=m[0].trim();
 if(/^(?:그것|이것|그|나|내|그녀|이|누군가|우리|것|그거|사실|말|소식|내용|정보|시간|시각|비밀|내용물|안|속|안쪽|내부|흔적|자국|증거|직접|이미|다시|결국|먼저|아직|마침내|그동안)$/u.test(a)||/^(?:붉은|검은|작은|이미|다시|같은|나는|누군가|남은|않은|그대로|이제는|어느|잠긴|무사히|마침내|그녀가|우리의)$/u.test(token))continue;
 if(!/[을를와과]/u.test(m[2])&&!byHead.has(a)&&!alias.has(a)&&!containerHead.test(a))continue;
-const value=phrase(s.slice(0,m.index+m[0].length-1));
+let value=phrase(s.slice(0,m.index+m[0].length-1));
+if(/^(?:자기|자신)의? /u.test(value)){
+const owner=actorOf(s.slice(0,m.index+1));
+if(owner&&!/^(?:그|그녀|자기|자신|누군가)$/u.test(owner))value=value.replace(/^(?:자기|자신)의? /u,owner+'의 ');
+}
 if(!value||ignored.test(head(value))||/^(?:그|이) (?:장치|물건|기계)$/u.test(value))continue;
 const cue=value.replace(/^(그|이|해당) /u,'');
 const uniq=identities.get(head(cue));
@@ -2020,10 +2109,13 @@ const resolved=alias.get(value)||(uniq?.size===1&&cue===head(cue)&&cue!==value?[
 if(byHead.has(a)&&value!==a&&value===cue)index(identities,a,resolved);
 mentions.push({value:resolved,seq,coord:/[와과]/u.test(m[2])});
 }
-const destination=s.match(/^(.+?)에 (?:도착했|도달했|다가갔|접근했|다다랐|가까이 갔)/u);
+const destination=s.match(/^(.+?)(?: (?:앞|옆|뒤|곁|주변|근처|바로 옆|바로 앞|가까이))?에(?:서)? (?:도착했|도달했|다가갔|접근했|다다랐|가까이 갔|섰|멈춰 섰|서 있|앉았|자리 잡았)/u);
 if(destination){
 const value=phrase(destination[1]);
-if(identities.get(head(value))?.has(value))mentions.push({value,seq,coord:false});
+if(byHead.has(head(value))){
+index(identities,head(value),value);
+mentions.push({value,seq,coord:false});
+}
 }
 if(activeContainer&&mentions.some(m=>m.value!==activeContainer.object&&containerHead.test(m.value)))activeContainer.valid=false;
 if(mentions.length){
@@ -2078,7 +2170,7 @@ issues[x.kind]={u,id:x.id,prior:x.prior,...(x.kind==='secret'?{target:x.target,f
 }
 if(pending(x)){
 const {id,kind,volume,object,action,target,holder,fact}=x;
-carryOut.push({id,kind,volume,object,action,target,holder,fact,advisory:x.advisory,deadline:x.deadline,requiredActor:x.requiredActor,exhaustive:x.exhaustive,purpose:x.purpose,inside:x.inside,origin:x.prior||point(x.u),due});
+carryOut.push({id,kind,volume,object,action,target,holder,fact,advisory:x.advisory,deadline:x.deadline,requiredActor:x.requiredActor,route:x.route,exhaustive:x.exhaustive,purpose:x.purpose,inside:x.inside,origin:x.prior||point(x.u),due});
 }
 }
 return {threads:ledger,carryOut,unresolvedGoal:issues.goal,unrevealedConcealment:issues.secret,tamperNoVerify:issues.trace};
@@ -2286,7 +2378,7 @@ const predicates = [
 ['finish', /^(?:끝냈|끝내(?=[가-힣]|$|[.!?…”」])|끝낼|끝낸|마쳤|마치(?:고|는|겠|자|지|다)|마칠|마친|마무리(?:하|할|했|해|한))/u],
 ['process', /^(?:(?:전산|일괄|수리)\s*)?(?:처리|완료)(?:\s*완료)?\s*(?:할|하|했|해|한|된|됐|를|함|$)/u]
 ];
-const candidate=/(?:^|[^\p{L}\p{N}_])([가-힣]{1,12}?)(?:(?:\s*쪽\s*일)(?=$|부터|까지|마저|조차|[은는을를이가도만\s.,!?…”’"」』])|(?:[을를](?:은|는|도|만)?|[은는도만]|(?:까지|마저|조차|부터)(?:도|는|만)?)(?!\s*쪽\s*일)(?=$|[^가-힣]|제가|내가|지켜|맡|해|마쳤|끝냈|처리|담당|완료|수행|배정|마무리))/gu;
+const candidate=/(?:^|[^\p{L}\p{N}_])([가-힣]{1,12}?)(?:(?:\s*쪽\s*일)(?=$|부터|까지|마저|조차|[은는을를이가도만\s.,!?…”’"」』])|(?:[을를](?:은|는|도|만)?|[은는도만에]|(?:까지|마저|조차|부터)(?:도|는|만)?)(?!\s*쪽\s*일)(?=$|[^가-힣]|제가|내가|지켜|맡|해|마쳤|끝냈|처리|담당|완료|수행|배정|마무리))/gu;
 function grounded(head, left, right, prev) {
 const link=new RegExp('(?:^|[^가-힣])'+head+'(?=[을를은는이가도와과]|다(?:[.!?]|$)|였다|라고|[^가-힣]|$)','u');
 const window = prev.slice(-150);
@@ -2316,6 +2408,24 @@ r.n++;
 if(['state','feeling','relation'].includes(kind))r.affect++;
 if(['property','protected'].includes(kind))r.property++;
 profiles.set(ending,r);
+}
+function concreteSuffix(head){
+if(!head.endsWith('함'))return false;
+const root=head.slice(0,-1);
+return physical.test(root)||/(?:수납|우편|서류|공구|적재|수거|용품|물품|투표|배전|발송|수신|보관|배달|반납|문서|사물|분실물|정리|수집|소화|구급|폐기|의견|모금|저장|장비|장신구|보석|재봉|바느질|반지|소품|약품|보급|나사|도구|열쇠|피복|화장품|소지품|복사|포장|전기|배터리|전원|제어|금고|수리|정비|필기|비상|분류|자물쇠|투입|기부|이동)$/u.test(root);
+}
+function stateNoun(head){
+if(head.length<3||head.length>10)return false;
+const end=head.at(-1), profile=profiles.get(end);
+if(/(?:ᅳ|ᅮ)ᆷ$/u.test(end.normalize('NFD'))&&profile?.affect>=2&&profile.affect/profile.n>=.8)return true;
+if(end!=='함'||concreteSuffix(head))return false;
+const stem=head.slice(0,-1),p=profiles.get(stem.at(-1));
+return /^(.)\1$/u.test(stem)||psychHeads.has(stem)||p?.affect>=4&&p.affect/p.n>=.75;
+}
+function mentalDerivative(head){
+if(head.length<3||!/(?:심|감|욕|증|념|함)$/u.test(head))return false;
+const root=head.slice(0,-1);
+return lex.get(root)==='feeling'||!head.endsWith('증')&&psychHeads.has(root);
 }
 function derived(head){
 if(head.length<2 || head.length>9)return null;
@@ -2438,7 +2548,7 @@ if(physical.test(near)&&!experienced.test(near)&&
 if(performed.test(near)&&evidenceOfRole.test(near))return guard('공연에서 담당하는 역할');
 }
 if((op==='delegate'||side)&&!neg.test(scoped)&&performed.test(scoped)&&evidenceOfRole.test(scoped)
-&&/(?:감정|정서|기분)(?:들)?(?:[을를이가]|마다|별로)/u.test(scoped)
+&&/(?:감정|정서|기분)(?:들)?(?:[을를이가]|마다|별로|\s*(?:배역|역할|연기|표현))/u.test(scoped)
 &&['feeling','relation'].includes(sense(head)||derived(head)?.[0]))return guard('같은 범주에서 배역 분담');
 if(op==='delegate'&&!side&&!neg.test(prefix)&&
 /(?:[가-힣]{1,8}극|공연|무대|극단|배역|오디션|뮤지컬)(?:에서|에서는|의|에선|에|은|는)?\s+[^.!?]{0,20}[은는을를]\s+[가-힣]{1,8}(?:이|가|께서)\s*[,，·]\s*$/u.test(prefix)&&
@@ -2608,12 +2718,14 @@ const evidence=affect?'경험 주체와 정서':negPrefix?'부정 접두사와 �
 function check(){
 if(tangible.test(left)||op==='retain')return guard('실물 또는 상태 유지 가능성');
 if(!affect&&/^재[가-힣]{2,}$/u.test(head)&&op==='finish')return guard('되풀이할 수 있는 절차 해석');
-if(!affect&&(/함$/u.test(head)&&(physical.test(head.slice(0,-1))||
-/(?:수납|우편|서류|공구|적재|수거|용품|물품|투표|배전|발송|수신|보관|배달|반납|문서|사물|분실물|정리|수집|소화|구급|폐기|의견|모금|저장)$/u.test(head.slice(0,-1)))||
+if(!affect&&(concreteSuffix(head)||
 /(?:받은|맡은|의뢰된|위임된|배정된|접수된|발주된)\s*$/u.test(left)))return guard('의뢰된 업무나 실물 보관 용도');
 if(!affect&&!directed&&!(relation&&op==='achieve'&&/(?:음|움|성|함)$/u.test(head))&&head.length===2&&!side&&!split&&!counted&&!(desc&&job)&&suffix?.[1]!=='복합 받침 명사형'&&!(gen&&/(?:함|음|움|성)$/u.test(head))&&!(degree&&signal))return guard('짧은 어근의 동형성');
-const unboundAffect=innerRoot.test(head)&&(gen||desc||personal.test(left)||side||job)&&
-op==='delegate'&&!prev.includes(head)&&!performed.test(prev);
+const rooted=mentalDerivative(head);
+const assignment=op==='delegate'||side&&(op==='try'||op==='task');
+const unboundAffect=assignment&&(rooted||innerRoot.test(head)||stateNoun(head))&&
+(gen||desc||poss||side||job||rooted&&path.some(w=>/^(?:내가|제가|우리가|저희가)$/u.test(w)))&&
+!prev.includes(head)&&!performed.test(prev);
 if(!affect&&!unboundAffect&&possibleDomain(head,prev))return guard('구체 업무를 분담한 앞 문장');
 if(op==='finish'&&/^끝/u.test(tail)&&!side&&!descriptive&&
 (suffix?.[1]==='명사형 어미'||/[움음]$/u.test(head))&&!/^끝내\s*(?:두|놓|오|와|줘|주|줄)/u.test(tail))return guard('진행 중인 일의 종식 가능성');
@@ -2631,46 +2743,103 @@ const mentalFields=new Set(('동기 목적 이유 의지 욕심 열망 소망 �
 const innerRoot=/(?:조급|초조|불안|불편|불쾌|민망|허탈|허전|허무|무기력|무력|좌절|상실|외로|안도|불신|열등|억울|당황|긴장|쓸쓸|두려|수치|고독|서운|피로|적막|죄책|낙담|답답|섭섭|어색|참담|무료|실망|초라|슬프|불행|안타까|공포|조마조마|막막|만족|비참|후련|어지러|절망|절박|공허|우울|불쌍|괴로|당혹|압박|부끄러|난감|소외|절실|유쾌|애틋)(?:감|함|움|음|심)$/u;
 const physicalTypes=new Set(['obligation','commitment','protected','relation','feeling','property','psych','achievement','terminable']);
 const instrument=/(?:저울|온도계|측정기|계량기|비커|피펫|스포이트|면봉|핀셋|집게|가위|칼|망치|렌치|스패너|펜치|공구|드라이버|주걱|망|체|밀대|롤러|바늘|스테이플러|수세미|솔|다리미|톱|붓|도끼|송곳|붕대|랩|포장지|신문지|끈|철사|세제|테이프|풀|접착제)(?:[으]?로|에|에서|위에)(?=\s|$)/u;
-const physicalAction=/(?:^|\s)(?:놓아|놓고|놓은|얹어|얹고|물려|물리|돌려|돌리|돌렸|비틀|폈|펴고|펴낸|두드려|두드리|두들겨|치고|휘어|휘었|구겨|끼우|끼웠|재어|재서|재고|재는|재면|묶어|묶었|다듬어|파내|깎아|깎았|다져|부러뜨|비벼|문질러|올리|올려|올렸|재었|잰|달아|달았|쟀|측정|계량|밀어|밀었|눌러|누르|압착|채취|채집|추출|검출|고정|찍어|찍었|찔러|찌르|집어|집었|조이|조였|조여|풀어|뽑|빼내|뽑아|떼어|떼었|잘라|잘랐|자르|토막\s*내|재단|꿰매|꿰맸|포장|밀봉|감쌌|감싸|싸서|쌌|가열|삶아|데쳐|데쳤|다렸|다려|펴서|펼쳐|담그|담갔|담근|담글|채웠|붓|부어|빨아|흡입|주입|소분|절단|분쇄|용접|문질|갈아|섞어|분리|절개|세척|조립|절삭|걸러|녹였|냉동|냉장|건조|분해|부착|박아|뚫|구부|접어|접었|넣어|넣었|끼워|옮겨|꽂아|꽂았|매달|운반)/u;
+const physicalAction=/(?:^|\s)(?:놓아|놓고|놓은|얹어|얹고|물려|물리|돌려|돌리|돌렸|비틀|폈|펴고|펴낸|두드려|두드리|두들겨|치고|휘어|휘었|구겨|끼우|끼웠|재어|재서|재고|재는|재면|묶어|묶었|다듬어|파내|깎아|깎았|다져|부러뜨|비벼|문질러|올리|올려|올렸|재었|잰|달아|달았|쟀|측정|계량|(?:밀|끌)(?:어|었|고|면서|며|겠|지|다가)|눌러|누르|압착|채취|채집|추출|검출|고정|찍어|찍었|찔러|찌르|집어|집었|조이|조였|조여|풀어|뽑|빼내|뽑아|떼어|떼었|잘라|잘랐|자르|토막\s*내|재단|꿰매|꿰맸|포장|밀봉|감쌌|감싸|싸서|쌌|가열|삶아|데쳐|데쳤|다렸|다려|펴서|펼쳐|담그|담갔|담근|담글|채웠|붓|부어|빨아|흡입|주입|소분|절단|분쇄|용접|문질|갈아|섞어|분리|절개|세척|조립|절삭|걸러|녹였|냉동|냉장|건조|분해|부착|박아|뚫|구부|접어|접었|넣어|넣었|끼워|옮겨|꽂아|꽂았|매달|운반)/u;
 const measurePhrase=/(?:\d+(?:[.,]\d+)?\s*(?:[㎏㎎㎜㎝℃ℓ㎖㎞]|(?:m|c|k|μ)?(?:g|l|m)|도|그램|밀리|센티|킬로|리터|근|돈|평|톤|온스|인치|자|푼|척|치|바퀴|겹)|(?:^|[^가-힣])(?:밀리|킬로|마이크로|센티)?(?:그램|미터|리터)|(?:한|두|세|네|다섯|몇)\s*(?:겹|토막|조각|바퀴|근|돈|묶음|봉지|자씩))/iu;
 const materialized=/(?:실체|실물|물질|형체|결정체|응고|구체화|물체|고체|액체|가루|구슬|조각|결정화|변환|형상화|변해|변했|변하|바뀌|바뀌었|바꾸|바꿨|응축|환원|굳어|굳었|빚어|고형화|형태를\s*띠|모양을\s*갖)/u;
 const referenceUse=/(?:제목|편명|작품명|도서명|이름|별명|명칭|소품|표제|코드명|애칭|별칭|상표|책자|부제|인형|조형물|모형|명명|불렀|불렀다|불리는)/u;
 const figure=/(?:비유|은유|의인화|상징|빗대|마치\s|처럼|인\s*양|듯(?:이|한|했다|싶|하)|같았|같은\s*느낌|상상|꿈속|꿈에서|농담|시늉|흉내|(?:^|\s)(?:척하|척했|양하)|가정해|표현|시구|시적|말하자면)/u;
-function inspectHandling(head,kind,left,right,prev){
-if(!kind&&innerRoot.test(head))kind='feeling';
-if(!physicalTypes.has(kind)&&!mentalFields.has(head)&&!(kind==='state'&&!has(head,'procedural')))return;
+const transferStem='(?:끼(?:우|워|웠|울|운)|붙(?:이|여|였|일|인)|넣(?:[었어을은고지]|는|겠)|' +
+'꿰(?:어|었|고|는|겠|지)|꿸|꿴|엮(?:어|었|을|고|은)|절(?:이|여|였|일|인)|매달|걸어|걸었|고정|접합|결합|감아|' +
+'주입|분사|도포|부착|체결|계량|가공|채취|묶어|채워|채웠|삶아|데쳐|데쳤|볶아|씻어|건조|분쇄|압착|녹여|재어|재고|재는|잘라|쟀|잰|잴|' +
+'파(?:서|고|내|낸|냈|는|다가)|칠(?:해|한|했|하)|짜(?:서|내|낸|냈)|' +
+'담(?:아|았|고|는|을|은|겠)|떨어(?:뜨|트)(?:려|렸|리|릴|린)|흘(?:려|렸|리)|조(?:이|여|였|일)|'+
+'나르|날(?:라|랐)|운송|운반|수송|배달|배송|발송|배포|납품|출하|적재|투입|적하|하역|'+
+'(?:실|싣)(?:어|고|겠|지|는|었)|새(?:겨|겼|기)|통과시|꽂(?:아|을|았|고)|박(?:아|았|은|을)|도려내|누비|부어|연결하|연결했)';
+const transferVerb=new RegExp('(?:^|\\s)'+transferStem,'u');
+const motionPattern=new RegExp(physicalAction.source+'|'+transferVerb.source,'gu');
+function motions(clause){
+const events=[];
+for(const m of clause.matchAll(motionPattern)){
+const rest=clause.slice(m.index+m[0].length);
+if(/^(?:기|기구|기계|장치|도구|용|대|물|부|품|통|법|판|기법|실|장|소|계|관|자|공|선|금|기기|기재|대상)(?:으?로|에|에서|[은는이가을를도와과]|의|만|\s|$)/u.test(rest))continue;
+events.push(m);
+}
+return events;
+}
+const numeral=/(?:[0-9]+|(?:열|스물|서른|마흔|쉰|예순|일흔|여든|아흔)?(?:한|두|세|네|다섯|여섯|일곱|여덟|아홉)|열|스무|서른|마흔|쉰|예순|일흔|여든|아흔|여러|몇|수십)/u;
+const counter=/(?:마리|포기|송이|자루|덩이|덩어리|점|장|짝|벌|필|채|뭉치|타래|가닥|올|개비|개|상자|방울|그루|알|근|통|봉|병|포|줄기|부|권|매|묶음|봉지|대|켤레|꾸러미|조각|줄)/u;
+const amount=numeral.source+'\\s*'+counter.source;
+const countedMaterial=new RegExp('(?:^|\\s)'+amount+'(?:씩|을|를|이|가|만|도|에|으로|로|\\s|$)','u');
+const floating=new RegExp('^\\s*'+amount+'[을를](?:\\s+([가-힣]+(?:\\s+[가-힣]+)?))?\\s*$','u');
+const expandedHead=new RegExp('(?:^|[^가-힣])([가-힣]{2,12})(?:\\s+(?:그\\s*)?자체([을를은는에])|(?=\\s+'+amount+'[을를]\\s))','gu');
+const trace=/(?:구멍|자국|흠집|홈|틈|매듭|무늬|글자|금|표식|고리|각인|낙인)/u;
+const markedTrace=new RegExp('^\\s*(?:[가-힣]{1,9}(?:으?로|한|운|은|는|인|란|은색|은빛)\\s+){0,2}(?:'+numeral.source+'\\s*(?:치|자|뼘|센티|밀리|미터)\\s*(?:간격|크기|너비|길이|깊이)의?\\s+)?'+trace.source+'(?:[을를](?:\\s+'+amount+')?|\\s+'+amount+'[을를])\\s*$','u');
+const dispositions='신뢰 만족 행복 안정 평안 공정 확신 유쾌 편안 의욕 호의 이해 자비 동의 정직 친절 정의 관심 성공 성실 희망 기대 공감 존중'.split(' ');
+function inspectHandling(head,kind,left,right,prev,surface=false,emphasis=false,bare=false){
+if(!kind&&(innerRoot.test(head)||stateNoun(head)||mentalDerivative(head)))kind='feeling';
+const owner=personal.test(left.replace(/[‘“"'「『(]/gu,' '))||experientialModifier.test(left);
+const symptom=!kind&&owner&&head.length===2&&head.endsWith('증')&&
+!/(?:발급|신분|물증|보증|인증|입증|공증|증거|영장|자격)/u.test(head+left.slice(-15));
+const privative=!kind&&owner&&emphasis&&/^[불비무미][가-힣]+$/u.test(head)&&
+dispositions.some(stem=>stem===head.slice(1)||head[0]==='불'&&stem.startsWith(head.slice(1)));
+if(symptom||privative)kind='state';
+const weak=!kind&&head.length>=3&&head.endsWith('함')&&!concreteSuffix(head);
+if(!weak&&!physicalTypes.has(kind)&&!mentalFields.has(head)&&!(kind==='state'&&!has(head,'procedural')))return;
 const clause=right.split(/[,;!?。？！“”]/u)[0].slice(0,104);
-const move=physicalAction.exec(clause);
+const actions=motions(clause),move=actions[0];
 if(!move||move.index>45)return;
 const prior=clause.slice(0,move.index),before=left.split(/[,;.!?。？！]/u).at(-1);
-if(/(?:[을를]|하려|려고|려|위해|위한|느라|려는|고자|지만|면서|므로|어서|아서|했다|했고|고|도록|니까|하자|기\s*위해|다면|거나|않고|하며|려면|위하여|대신해|지켜|삼아|기반으로|토대로|바탕으로|극복해|떨쳐|벗어나|위해서|통해|근거로|계기로|앞세워)(?=\s|$)/u.test(prior))return;
+if(surface&&(!markedTrace.test(prior)||!/(?:뚫|파|새|고정|긋|찍|내|칠|박|찔|꽂|절개|도려)/u.test(move[0])))return;
+const medium=/(?:^|\s)(?:글|글귀|글자|책|문장|시|시구|연|단어|말|독백|대사|연설|사연|이야기|소설|설화|기록|전기|수필|드라마|그림|사진|영상|삽화|그림책|만화|상징|연극|공연|노래|가사|악보|영화|시집|작품|시나리오|무대|음악|무용|춤)(?:으?로|에)(?=\s|$)/u;
+if(medium.test(prior)&&/(?:엮|편집|묶|연결|새겨|담|짜|실어|싣|실었|옮겨)/u.test(move[0]))return;
+const countForm=floating.exec(prior.trim());
+const quantified=!!countForm&&(!countForm[1]||countForm[1].split(/\s+/u).every(w=>adverb.test(w)||inflectedAdv.test(w)));
+const scopedPrior=quantified?'':prior;
+if(!surface&&/(?:[을를]|하려|려고|려|위해|위한|느라|려는|고자|지만|면서|므로|어서|아서|했다|했고|고|도록|니까|하자|기\s*위해|다면|거나|않고|하며|려면|위하여|대신해|지켜|삼아|기반으로|토대로|바탕으로|극복해|떨쳐|벗어나|위해서|통해|근거로|계기로|앞세워)(?=\s|$)/u.test(scopedPrior))return;
 if(/(?:[은는]|[을를])\s+(?:일|행위|행동|과정|작업|수단|방법|장치|기계)(?:[은는을를이가]|\s)/u.test(prior))return;
 const following=clause.slice(move.index+move[0].length);
 const different=/(?:^|\s)([가-힣]{1,16})[을를](?=\s)/gu;
-for(const [,n] of following.matchAll(different)){
+const linkedTrace=surface&&actions[1]&&/^(?:꿰|끼|박|붙|고정|조이|조였|조여|조일|꽂|매달|넣)/u.test(actions[1][0].trim());
+for(const m of following.matchAll(different)){
+const n=m[1];
+if(linkedTrace&&m.index+move.index+move[0].length<actions[1].index)continue;
 if(!/(?:두께|깊이|폭|모서리|둘레|너비|질량|무게|양끝|끝|길이|부피|지름|직경|반경|크기|높이|앞면|뒷면|표면|단면|조각|토막|구멍|양|값|치수|온도|밀도|금|면|겹|자국)$/u.test(n)&&
-!/(?:고정|뚫|달아|밀어|자르|잘라|꿰매|찍어|담근|떼어|빼내)/u.test(move[0]))return;
+(surface||!/(?:고정|뚫|달아|자르|잘라|꿰매|찍어|담근|떼어|빼내)/u.test(move[0])))return;
 }
 const manner=/(?:으)?로\s*$/u;
 const proxy=/(?:비유|진심|단위|마음|항상|말|기준|인해|처음|일부러|결과|바탕|실제|근거|이유|도움|의미|목적|말씀|생각|대신|겹|차례|방향|속|앞|뒤|밑|위|옆|쪽|아래|안|사이|틈|조각|토막|단계|회|번|부|정도)(?:으)?로\s*$/u;
 const mannerPhrase=prior.trim().split(/\s+/u).some(w=>manner.test(w)&&!proxy.test(w)&&!/(?:대로|적으로|별로|차례로|순서로|정도로|가지로|안으로|밖으로)$/u.test(w));
 const tool=instrument.test(before.slice(-26))||instrument.test(clause)||mannerPhrase;
 const spatialCount=/(?:한|두|세|네|다섯|열|몇|\d+)\s*(?:개|줄|장|대|층|겹|벌|묶음|칸|켤레|조각|덩이|[가-힣]{1,7}(?=\s+(?:사이|틈)))\s*(?:사이|틈|가운데|안|위|밑|아래|속|옆)(?:에|로|에서)/u.test(prior);
-const measure=spatialCount||measurePhrase.test(clause);
+const freight=/^(?:실|싣|적재)/u.test(move[0].trim())&&/에\s*$/u.test(prior)&&/(?:까지|으로|에)\s/u.test(following)&&/(?:나르|날라|날랐|수송|운송|운반|배달|배송|이송)/u.test(following);
+const measure=spatialCount||measurePhrase.test(clause)||countedMaterial.test(clause);
+const nextAction=actions.slice(1).some(m=>transferVerb.test(m[0]));
+const placement=/(?:병|통|장|실|판|관|상자|그릇|컵|봉지|수조|접시|봉투|용기|솥|잔|통로|시험관)(?:에|마다|당)\s/u.test(prior);
+const depositing=/(?:에|마다|당)\s/u.test(prior)&&/(?:방울|밀리리터|㎖|리터|그램|㎎|㎏)/u.test(prior)&&/^(?:떨어|흘|부어|담|붓|넣|적하|투입)/u.test(move[0].trim());
+const handlingMove=/^(?:담|떨어|흘|붓|부어|넣|투입|적하|배달|배송|발송|배포|납품|출하|하역|수송|운반|판매|포장|싣|실)/u.test(move[0].trim());
+if(symptom&&(!tool||!nextAction||prev.includes(head)))return;
+if(privative&&(!surface||!nextAction||prev.includes(head)))return;
+if(bare&&(!quantified||!handlingMove||!owner))return;
+if(weak&&(!nextAction||!measure||physical.test(prev)||possibleDomain(head,prev)))return;
+const calibrated=surface&&measure&&tool&&countedMaterial.test(prior);
+if(surface&&(!nextAction&&!calibrated||!measure&&!tool&&!emphasis||/(?:손|발|몸|손가락|손끝|주먹|팔|발끝|팔꿈치)(?:으)?로\s/u.test(prior)))return;
 const deniedSubstance=/(?:형체|형상|실체|질량|부피|무게)(?:가|이|조차|도)?\s*없(?:는|던)\s*$/u.test(before);
 const terminal=/(?:시험관|유리판|상자|봉투|용액|부품함|약품|수세미|현상액|오븐|냄비|바구니|봉지|항아리|책상|통|다림판|옷감|안감|유리병|도마|뒷면|앞면|바퀴)(?:에|에서|위에|으로)|(?:두께|질량|크기|길이|무게|부피|온도|지름|폭|양쪽|끝|모서리|가장자리|단면|표면|뒷면|앞면|치수|반지름|깊이|둘레)[를을이가]|(?:가공|담그|꿰맸|접착|고정|절단|문질|잘랐|분리|두드려|두드리|두들겨|얇게|납작|접었|부착|달았|꽂았|깎았|폈다|담글|다렸|동여매|세척|밀봉|데쳤|끼웠|넣었|놓았)/u.test(clause.slice(move.index+1));
 const packing=/(?:[가-힣]*(?:봉지|봉투|캔|병|상자|통|팩|용기|포대|그릇)(?:에|마다|당)|진공|밀봉|포장|소분)/u.test(clause);
-if(!(tool&&(terminal||measure)||measure&&(terminal||packing||deniedSubstance)))return;
+const materialResult=terminal||nextAction||calibrated||depositing||handlingMove&&(placement||quantified);
+if(!(tool&&(materialResult||measure)||measure&&(materialResult||packing||deniedSubstance)||freight||surface&&emphasis&&nextAction))return;
 const mention=prev.includes(head)&&prev.slice(Math.max(0,prev.indexOf(head)-45),prev.indexOf(head)+head.length+55);
 const made=/(?:으)?로\s*(?:만들|만든|빚|지어|변형|구현|가공|변신|변한|변할|바뀐|굳힌|치환)/u;
 const inscription=/(?:에|위에|속에)\s*(?:쓴|새긴|적힌|그려진|인쇄된|각인된|붙인|기록된)\s*$/u;
-const absent=/(?:무형|비물질|추상적|관념적|실체가\s*없는)|(?:형태|형상|물체|형체|실체|실물|물질|무게|부피|질량)(?:[을를이가은는도조차마저]|\s){0,4}(?:전혀\s*|아무\S*\s*)?(?:없|아니|지니지\s*않|갖지\s*않)|(?:로|게)\s*(?:바뀌|굳|변하|만들|되|전환하|바꾸|빚|물질화하)\S{0,3}지\s*(?:못|않)/u;
+const absent=/(?:무형|비물질|추상적|관념적|실체가\s*없는)|(?:형태|형상|물체|형체|실체|실물|물질|무게|부피|질량)(?:[을를이가은는도조차마저]|\s){0,4}(?:전혀\s*|아무\S*\s*)?(?:없|아니|지니지\s*않|갖지\s*않|되(?:지|지는|지도)\s*(?:못|않))|(?:로|게)\s*(?:바뀌|굳|변하|만들|되|전환하|바꾸|빚|물질화하)\S{0,3}지\s*(?:못|않)/u;
 const last=mention&&mention.split(/(?:지만|였으나|었으나|했으나|다가|이후|그런데|그러나)\s+/u).at(-1);
 const change=last&&last!==mention&&!absent.test(last)&&
 (last.includes(head)||!/[가-힣]+[이가은는]\s/u.test(last))&&
 /(?:굳었|굳어|변했|변해|됐|되었|바뀌었|바꿨|결정화|환원했|형상화|얻었|생겼)/u.test(last);
 const tangiblePrior=mention&&(!absent.test(mention)||change);
 if(/(?:으)?로\s*(?:굳은|굳어진|변한|변해\s*버린|바뀐|응고된|결정화된|형상화된|만들어진)\s*$/u.test(before))return;
+const realized=/(?:모이|모여|뭉치|뭉쳐|엉기|엉겨|맺혀|응결|응집|응축|얼어|굳어|결정화|빚어|물질화|변신|변화|변해|녹아|바뀌)[^.!?]{0,25}(?:되는|됐|되었|된다|변한|변했다|바뀌|바뀌었다)/u;
+if(tangiblePrior&&realized.test(mention))return;
 if(inscription.test(before)||made.test(before)||tangiblePrior&&made.test(mention))return;
 if(figure.test(before+clause)||tangible.test(before)||tangiblePrior&&materialized.test(mention)||mention&&referenceUse.test(mention)||
 materialized.test(before)&&before.includes(head)||referenceUse.test(before)&&before.includes(head))return;
@@ -2678,11 +2847,19 @@ if(/(?:가축|정육|쇠고기|소고기|돼지|한우|닭고기|스테이크|�
 if(has(head,'vessel')&&!/(?:리터|㎖|[mμ]l).*?(?:빨아|흡입|주입|소분)/iu.test(clause))return;
 if(grounded(head,before,clause,tangiblePrior?prev:'')||meta.test(right))return;
 if(/(?:지|지는|지도)\s*(?:않|못)|(?:불가능|말이\s*안|수(?:는|도|가|조차)?\s*없|할\s*리|비문|어색|오류)/u.test(clause))return;
-return {hit:true,verdict:'conflict',reason:'추상적 대상을 도구로 가공하거나 물리량으로 계측',head,type:kind||'mental',op:'physical',evidence:[tool&&'도구',measure&&'물리량',(terminal||packing)&&'물리적 조작·결과'].filter(Boolean).join(' · '),path:prior.trim().split(/\s+/).filter(Boolean)};
+return {hit:true,verdict:'conflict',reason:'추상적 대상을 도구로 가공하거나 물리량으로 계측',head,type:kind||'mental',op:'physical',evidence:[tool&&'도구',measure&&'물리량',(materialResult||packing)&&'물리적 조작·결과',surface&&'가공되는 표면',freight&&'적재와 운송'].filter(Boolean).join(' · '),path:prior.trim().split(/\s+/).filter(Boolean)};
 }
 return function inspectAbstractTask3(raw,previous=''){
 const s=String(raw).normalize('NFC'), prev=String(previous).normalize('NFC').slice(-240);
 let best={hit:false,verdict:'none',reason:'연결된 추상 논항 없음'};
+if(s.includes('자체')||countedMaterial.test(s)){
+for(const m of s.matchAll(expandedHead)){
+const head=m[1],start=m.index+m[0].indexOf(head),end=m.index+m[0].length;
+const known=sense(head)||(psychHeads.has(head)?'psych':'');
+const handling=inspectHandling(head,known,s.slice(Math.max(0,start-85),start),s.slice(end,end+128),prev,m[2]==='에',!!m[2],!m[2]);
+if(handling)return {...handling,start};
+}
+}
 for(const m of s.matchAll(candidate)){
 const head=m[1],lead=s.slice(Math.max(0,m.index-60),m.index+1);
 const clauseNoun=/^(?:점|사실|정황)$/u.test(head)&&propositional.test(lead);
@@ -2697,9 +2874,11 @@ return {hit:true,verdict:'conflict',reason:'상태·정서의 물리적 일부�
 }
 const end=m.index+m[0].length,start=m.index+m[0].indexOf(head);
 const side=/쪽\s*일$/u.test(m[0]),left=s.slice(Math.max(0,start-85),start),right=s.slice(end,end+128);
-if(!side&&/[은는을를]$/u.test(m[0])){
-const handling=inspectHandling(head,known,left,right,prev);
+if(!side&&/[은는을를에]$/u.test(m[0])){
+const surface=m[0].endsWith('에');
+const handling=inspectHandling(head,known,left,right,prev,surface);
 if(handling)return {...handling,start};
+if(surface)continue;
 }
 if(!known&&(head.length<2||(!derived(head)&&!ambientState.test(lead)&&!directedReading(head,lead)&&!/(?:률|율|증|병|도)$/u.test(head)&&!/^(?:불|비|무|미)[가-힣]{2,}$/u.test(head)&&!prev.includes(head)&&!experientialModifier.test(s.slice(Math.max(0,m.index-30),m.index+1))&&!/(?:앞|뒤|왼|오른)쪽(?:을|은)/u.test(s.slice(m.index,m.index+128)))))continue;
 const edge=connect(right,side,/[을를]$/u.test(m[0]));
@@ -21571,7 +21750,7 @@ openNew(b)
 }catch{toast('원고를 읽지 못했습니다. TXT, Markdown 또는 Posty JSON인지 확인해 주세요.')}
 };
 function guide(){
-modal('사용 가이드',`<p class="meta">Posty v3.0.41 · 3종 오프라인 도움말 문서 (쉬운말 시작 가이드 · 제품 설명서 · 개발자 논고)</p>
+modal('사용 가이드',`<p class="meta">Posty v3.0.42 · 3종 오프라인 도움말 문서 (쉬운말 시작 가이드 · 제품 설명서 · 개발자 논고)</p>
 <div class="guideCards">
 <a class="guideCard" href="${infoUrl3('easy')}" target="_blank" rel="noopener"><b>쉬운말 시작 가이드 <span>↗</span></b><span>처음 쓰는 분을 위한 4단계 안내, 세 작가·연출가 비유, 상황별 설정 처방전</span></a>
 <a class="guideCard" href="${infoUrl3('manual')}" target="_blank" rel="noopener"><b>제품 설명서 <span>↗</span></b><span>6가지 집필 모드, 15장르·13문체·7시점·3맺음, 배율·사건 구상·추가 학습 전체 명세</span></a>
@@ -21581,7 +21760,7 @@ modal('사용 가이드',`<p class="meta">Posty v3.0.41 · 3종 오프라인 도
 <div class="row"><button class="outline normal" data-cmd="import">원고 가져오기</button><button class="outline normal" data-cmd="blank">빈 원고 열기</button></div><p class="meta">Ctrl 또는 ⌘ + Enter로 집필 · Ctrl 또는 ⌘ + S로 저장 · Ctrl 또는 ⌘ + H로 찾아 바꾸기 · Esc로 집중 모드 종료</p>`,null,'',true)
 }
 function settingsPanel(){
-modal('환경 설정',field('theme','화면 모드',`<select id="theme">${options([['light','밝게'],['dark','어둡게'],['system','기기와 동일하게']],state.theme)}</select>`)+field('spacing','편집기 줄 간격',`<select id="spacing">${options([[1.6,'좁게'],[1.8,'보통'],[2,'넓게'],[2.3,'아주 넓게']],state.spacing)}</select>`)+`<p class="meta">Posty v3.0.41 · 인터넷 연결 없이 이 기기에서 실행됩니다. 자동 저장은 현재 브라우저의 저장 공간을 사용합니다.</p>`,()=>{
+modal('환경 설정',field('theme','화면 모드',`<select id="theme">${options([['light','밝게'],['dark','어둡게'],['system','기기와 동일하게']],state.theme)}</select>`)+field('spacing','편집기 줄 간격',`<select id="spacing">${options([[1.6,'좁게'],[1.8,'보통'],[2,'넓게'],[2.3,'아주 넓게']],state.spacing)}</select>`)+`<p class="meta">Posty v3.0.42 · 인터넷 연결 없이 이 기기에서 실행됩니다. 자동 저장은 현재 브라우저의 저장 공간을 사용합니다.</p>`,()=>{
 state.theme=$('theme').value;state.spacing=+$('spacing').value;save();theme();top();applyFont(true)
 },'적용')
 }
