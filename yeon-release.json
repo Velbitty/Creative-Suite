@@ -33,7 +33,7 @@
   },
   "analog-soul": {
     "repo": "efx",
-    "commit": "c1935c429dac595cf51d38d8237c2c309dac46c1",
+    "commit": "60151b59a1061439c52e661d086691afcb8798f6",
     "revision": "3ea4997571f2ea02",
     "entry": "analog-soul-dsp.html",
     "sha256": "e15ad4c655e85162d25401b9cdb655d0336f0112cd022b1329d04c67db85ad1a",
