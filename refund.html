@@ -21,6 +21,11 @@ section{margin-top:20px;padding:30px 32px}section>p{color:var(--muted);margin-to
 @media(max-width:530px){.wrap{width:calc(100% - 32px)}.tools{gap:12px;font-size:13px}.brand{font-size:18px;gap:6px}.brand img{width:30px;height:30px}.tools button{padding:6px 9px}.intro p,section p,li{font-size:15px}.intro .row{display:block}.date{display:block;margin-top:6px;font-size:13px}.card,section{border-radius:15px}.card{padding:16px;gap:8px}.card h2{font-size:17px}.card .type{font-size:13px;padding:3px 7px}section{padding:20px 17px;margin-top:15px}section h2{font-size:21px}.fields{grid-template-columns:1fr;gap:8px}.result{padding:14px 16px}.summary output{font-size:25px}dl{display:grid}.foot{gap:18px}}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--canvas:#17181d;--paper:#212329;--ink:#f7f8ff;--line:#3c3e4b;--muted:#c4c8d9;--purple:#c0b8ff;--wash:#343055;--panel:#2b2e38}}
 @media print{@page{size:auto;margin:13mm}:root{color-scheme:light;--ink:#111;--muted:#222;--line:#bbb;--purple:#291c74;--paper:white;--canvas:white;--wash:white;--panel:white}.tools,.foot,.brand img,.example{display:none}.wrap{width:100%}.top .wrap{height:34px}.intro,section,.seller{padding:9px 0;margin:0}section{border:0;border-radius:0}.card{padding:8px;gap:4px}.grid{grid-template-columns:repeat(3,1fr)}.card{display:block}.card h2,h3{font-size:12pt;margin-top:6px}h1{font-size:20pt}h2{font-size:14pt}.card .type,.card p,body,.intro p,section p,.muted,.notice,li,.seller{font-size:10pt;line-height:1.55}p,li,.card,dl,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}.line{margin-top:8px;padding-top:10px}.math{padding:0}.notice a{display:none}#rights{break-before:page}a{text-decoration:none;color:black}}
+.support{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:17px 0}
+.support a{display:flex;align-items:center;gap:12px;background:var(--wash);color:var(--purple);border-radius:13px;padding:14px 18px;font-size:19px;font-weight:740;line-height:1.4;text-decoration:none;letter-spacing:-.025em}
+.support a:hover b{text-decoration:underline}.support svg{width:24px;height:24px;flex:none}.support small{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:3px}
+@media(max-width:620px){.support{grid-template-columns:1fr;gap:8px}.support a{font-size:17px;padding:11px 14px}}
+@media print{.support{grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}.support a{color:var(--ink);padding:6px 10px;border:1px solid #ccc;font-size:11pt}.support small{font-size:9pt}.support svg{display:none}}
 </style>
 </head>
 <body id="top">
@@ -75,9 +80,13 @@ section{margin-top:20px;padding:30px 32px}section>p{color:var(--muted);margin-to
 </ul>
 </section>
 <section id="contact" aria-labelledby="contact-title"><h2 id="contact-title">해지와 환불 신청 방법</h2>
+<div class="support">
+<a href="tel:01076019543"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h3l2 5-2 2a14 14 0 0 0 6 6l2-2 5 2v3a2 2 0 0 1-2.2 2A18 18 0 0 1 3 5.2 2 2 0 0 1 5 3Z"/></svg><span><small>전화로 문의하기</small><b>010-7601-9543</b></span></a>
+<a href="mailto:v&#64;yeon.at?subject=%ED%99%98%EB%B6%88%20%EC%8B%A0%EC%B2%AD"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span><small>이메일로 신청하기</small><b>v<span>&#64;</span>yeon.at</b></span></a>
+</div>
 <ol>
-<li><b>자동결제 해지</b> 다음 결제 전에 이용권 관리에서 자동결제 해지를 신청하세요. 이미 승인된 결제의 환불은 따로 요청해 주세요. 앱 삭제나 기기에서 이용권을 지우는 것만으로는 해지되지 않습니다.</li>
-<li><b>환불 요청</b> 결제 내역에 표시된 판매자 문의처로 상품명, 주문번호, 결제일, 결제 금액과 환불 요청 내용을 보내 주세요. 카드 전체 번호, 비밀번호, 인증번호, 이용권 파일이나 의료 정보는 보내지 마세요.</li>
+<li><b>자동결제 해지</b> 다음 결제 전에 이용권 관리에서 자동결제 해지를 신청하세요. 관리 화면을 열 수 없다면 전화나 이메일로 해지를 요청할 수 있습니다. 이미 승인된 결제의 환불은 따로 요청해 주세요. 앱 삭제나 기기에서 이용권을 지우는 것만으로는 해지되지 않습니다.</li>
+<li><b>환불 요청</b> 위 전화번호나 이메일로 상품명, 주문번호, 결제일, 결제 금액과 환불 요청 내용을 알려 주세요. 카드 전체 번호, 비밀번호, 인증번호, 이용권 파일이나 의료 정보는 보내지 마세요.</li>
 <li><b>처리 결과 안내</b> 신청 시각을 기준으로 이용 기간, 공제 근거, 환불 예정액을 안내합니다. 환불이 완료되면 해당 이용권의 사용을 중단하고 내려받은 이용권 파일은 삭제해 주세요.</li>
 </ol>
 <h3 class="line">환불 수단과 처리 기한</h3>
@@ -86,7 +95,8 @@ section{margin-top:20px;padding:30px 32px}section>p{color:var(--muted);margin-to
 </main>
 <footer class="wrap seller"><h2>판매자 정보</h2>
 <dl><div><dt>상호</dt><dd>연이</dd></div><div><dt>대표자</dt><dd>김응연</dd></div><div><dt>사업자등록번호</dt><dd>211-78-00569</dd></div>
-<div><dt>사업장 소재지</dt><dd>충청북도 청주시 서원구 1순환로1137번길 80</dd></div><div><dt>업종</dt><dd>전자상거래 소매업</dd></div></dl>
+<div><dt>사업장 소재지</dt><dd>충청북도 청주시 서원구 1순환로1137번길 80</dd></div><div><dt>업종</dt><dd>전자상거래 소매업</dd></div>
+<div><dt>고객센터</dt><dd><a href="tel:01076019543">010-7601-9543</a></dd></div><div><dt>이메일</dt><dd><a href="mailto:v&#64;yeon.at">v<span>&#64;</span>yeon.at</a></dd></div></dl>
 <div class="foot"><span>© 2026 연이 · Yeony Pro Creative Suite</span><a href="#top">맨 위로 ↑</a></div></footer>
 <script>
 'use strict';
