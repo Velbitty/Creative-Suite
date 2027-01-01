@@ -1,6 +1,6 @@
 /* Install bundle. Cache only named application assets, never user requests. */
 'use strict';
-const VERSION = "7b0822901fd21dc9";
+const VERSION = "e24649e257ca3778";
 const APP = "suite-macguard";
 const FILES = ["app.html","apple-touch-icon.png","howto.html","manifest.json","manifest.webmanifest","pwa-icon-192.png","pwa-icon-512.png","pwa-icon-maskable.png","pwa.js","studio.html"];
 const MODELS = {};

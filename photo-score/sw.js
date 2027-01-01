@@ -1,6 +1,6 @@
 /* Install bundle. Cache only named application assets, never user requests. */
 'use strict';
-const VERSION = "9a51dab4753cc89b";
+const VERSION = "c48a842ddd666540";
 const APP = "suite-photo-score";
 const FILES = ["app.html","apple-touch-icon.png","manifest.webmanifest","manual.html","pwa-icon-192.png","pwa-icon-512.png","pwa-icon-maskable.png","pwa.js","studio.html"];
 const MODELS = {};

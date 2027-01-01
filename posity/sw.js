@@ -1,6 +1,6 @@
 /* Install bundle. Cache only named application assets, never user requests. */
 'use strict';
-const VERSION = "2a3b0dcfd9c90b2c";
+const VERSION = "c7a994cdb7c18c01";
 const APP = "suite-posity";
 const FILES = ["apple-touch-icon.png","information.html","manifest-pro.webmanifest","manifest.webmanifest","negative-printer.html","posity.html","pro-icon-192.png","pro-icon-512.png","pwa-icon-192.png","pwa-icon-512.png","pwa-icon-maskable.png","reference-icon-192.png","reference-icon-512.png","studio.html"];
 const MODELS = {};
@@ -13,7 +13,7 @@ const shellURLs = [...files.keys()];
 const entry = files.has(asset('index.html')) ? 'index.html' : 'studio.html';
 const models = new Map(Object.entries(MODELS).map(([file,meta])=>[asset(file),meta]));
 // Embedded at build time. Only cache the declared static URLs for this scope.
-const ESTIMATES = {"apple-touch-icon.png":1635,"information.html":2837114,"manifest-pro.webmanifest":681,"manifest.webmanifest":699,"negative-printer.html":5529,"posity.html":387706,"pro-icon-192.png":7173,"pro-icon-512.png":35820,"pwa-icon-192.png":1830,"pwa-icon-512.png":5555,"pwa-icon-maskable.png":4918,"reference-icon-192.png":2211,"reference-icon-512.png":6445,"studio.html":56625};
+const ESTIMATES = {"apple-touch-icon.png":1635,"information.html":2837114,"manifest-pro.webmanifest":681,"manifest.webmanifest":699,"negative-printer.html":5529,"posity.html":387706,"pro-icon-192.png":7173,"pro-icon-512.png":35820,"pwa-icon-192.png":1830,"pwa-icon-512.png":5555,"pwa-icon-maskable.png":4918,"reference-icon-192.png":2211,"reference-icon-512.png":6445,"studio.html":56624};
 const MiB = 1024 * 1024;
 const isFull = e => e?.name === 'QuotaExceededError' || e?.code === 'space';
 function spaceError(required, free) {

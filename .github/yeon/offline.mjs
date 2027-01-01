@@ -5,7 +5,7 @@ import vm from 'node:vm';
 // Run the Suite's own service workers against a memory-only network and offline cache.
 // The imported app HTML and model files are data, never executed in CI.
 export async function verifyOffline(id,entry){
-  const base='https://yeon.pro/', dir=id?id+'/':'', scope=base+dir;
+  const base='https://yeon.at/', dir=id?id+'/':'', scope=base+dir;
   const handlers={}, data=new Map();
   const self={location:new URL(scope+'sw.js'),registration:{scope},clients:{claim:async()=>{}},
     addEventListener:(type,fn)=>handlers[type]=fn,skipWaiting:async()=>{}};

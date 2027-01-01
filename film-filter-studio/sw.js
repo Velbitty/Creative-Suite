@@ -1,6 +1,6 @@
 /* Install bundle. Cache only named application assets, never user requests. */
 'use strict';
-const VERSION = "5394e9a2a34af2d7";
+const VERSION = "cc68885244203c46";
 const APP = "suite-film-filter-studio";
 const FILES = ["app.html","apple-touch-icon.png","manifest.webmanifest","manual.html","pwa-icon-192.png","pwa-icon-512.png","pwa-icon-maskable.png","pwa.js","studio.html"];
 const MODELS = {};

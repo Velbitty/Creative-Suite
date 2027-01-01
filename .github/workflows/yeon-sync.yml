@@ -1,5 +1,5 @@
-name: Verify and deploy yeon.pro
-run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.scheduled_check && 'Cloudflare · Verify and deploy yeon.pro' || github.event_name == 'schedule' && 'GitHub schedule · Verify and deploy yeon.pro' || github.event.head_commit.message || 'Verify and deploy yeon.pro' }}
+name: Verify and deploy yeon.at
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.scheduled_check && 'Cloudflare · Verify and deploy yeon.at' || github.event_name == 'schedule' && 'GitHub schedule · Verify and deploy yeon.at' || github.event.head_commit.message || 'Verify and deploy yeon.at' }}
 on:
   push:
     branches: [main]
@@ -69,3 +69,35 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash .github/yeon/publish.sh
+      - name: Check the public Suite, app links and nickname routes after a deployment change
+        if: ${{ !cancelled() && github.event_name == 'push' }}
+        timeout-minutes: 3
+        run: |
+          node --input-type=module <<'NODE'
+          import {setTimeout as sleep} from 'node:timers/promises';
+          const base='https://yeon.at';
+          const checks=new Map();
+          for (const path of ['/', '/play/', '/refund.html']) {
+            checks.set(base+path, async r=>r.status===200 && (await r.text()).includes('rel="canonical" href="'+base+path+'"'));
+          }
+          for (const kind of ['team','guest']) {
+            checks.set(base+'/api/'+kind+'-number', async r=>r.status===200 && (await r.json()).ok===true);
+          }
+          for (const name of ['illustracy','scanner','chordity','posty','efx','upscaly']) {
+            checks.set('https://'+name+'.yeon.at/'+(name==='efx'?'analog-soul-dsp.html':''), async r=>r.status===200);
+          }
+          checks.set('http://yeon.at/play/?open=posty',async r=>[301,308].includes(r.status) && r.headers.get('location')===base+'/play/?open=posty');
+          for (let attempt=0; attempt<6 && checks.size; attempt++) {
+            if (attempt) await sleep(10000);
+            await Promise.all([...checks].map(async ([url,test])=>{
+              try {
+                const r=await fetch(url,{redirect:'manual',signal:AbortSignal.timeout(10000),cache:'no-store'});
+                const ok=await test(r);
+                console.log(url,r.status,ok?'OK':'pending');
+                if (!r.bodyUsed) await r.body?.cancel();
+                if (ok) checks.delete(url);
+              } catch { console.log(url,'unavailable'); }
+            }));
+          }
+          for (const url of checks.keys()) console.log('::warning::Verify live routing at '+url);
+          NODE

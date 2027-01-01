@@ -126,7 +126,7 @@ function stageRoot(html,initial,next){
   write('sw.js',replaceOnce(base,"'VERSION'","'"+hash.update(base).digest('hex').slice(0,12)+"'"));
 }
 const lock='yeon-release.json';
-assert.equal(read('CNAME').trim(),'yeon.pro');
+assert.equal(read('CNAME').trim(),'yeon.at');
 assert(fs.existsSync('.nojekyll'));
 const homepage=read('index.html');
 const initial=JSON.parse(homepage.match(/^const releaseIDs=(.*);$/m)[1]);
