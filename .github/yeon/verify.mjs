@@ -5,8 +5,13 @@ import {createHash} from 'node:crypto';
 import {Script,runInNewContext} from 'node:vm';
 const read=file=>readFileSync(file,'utf8');
 const html=read('index.html'),sw=read('sw.js'),play=read('play/index.html');
-assert.equal(read('CNAME').trim(),'yeon.at');
-assert.equal(JSON.parse(read('manifest.webmanifest')).scope,'./');
+assert.equal(read('CNAME').trim(),'yeony.app');
+const manifest=JSON.parse(read('manifest.webmanifest'));
+assert.equal(manifest.scope,'./');
+assert.equal(manifest.name,'Yeony App Creative Suite');
+assert.equal(manifest.short_name,'Yeony App');
+assert(html.includes('<title>'+manifest.name+'</title>'));
+assert.equal(play.split('<b>Yeony App</b>&nbsp;<span>Creative Suite</span>').length-1,2);
 new Script(sw);
 for(const [,script] of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new Script(script);
 const sections=html.slice(html.indexOf('const catalog='),html.indexOf('const pages='));
@@ -18,7 +23,7 @@ assert.doesNotMatch(html,/location\.replace\(|\.get\(['"]open['"]\)|launch-scree
 assert(!play.includes('?open='));
 const sizes=JSON.parse(sw.match(/^const ESTIMATES = (.*);$/m)[1]);
 for(const a of apps){
- const origin='https://'+hosts[a.id]+'.yeon.at/';
+ const origin='https://'+hosts[a.id]+'.yeony.app/';
  assert.equal(a.url,origin+(a.id==='analog-soul'?'analog-soul-dsp.html':''));
  assert.equal(a.updateURL,origin+'update.html');
  assert.deepEqual(Object.keys(catalog[a.id]).sort(),['repo','revision','version']);

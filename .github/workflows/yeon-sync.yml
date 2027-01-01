@@ -1,5 +1,5 @@
-name: Verify and deploy yeon.at
-run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.scheduled_check && 'Cloudflare · Verify and deploy yeon.at' || github.event_name == 'schedule' && 'GitHub schedule · Verify and deploy yeon.at' || github.event.head_commit.message || 'Verify and deploy yeon.at' }}
+name: Verify and deploy yeony.app
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.scheduled_check && 'Cloudflare · Verify and deploy yeony.app' || github.event_name == 'schedule' && 'GitHub schedule · Verify and deploy yeony.app' || github.event.head_commit.message || 'Verify and deploy yeony.app' }}
 on:
   push:
     branches: [main]

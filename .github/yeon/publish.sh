@@ -8,12 +8,12 @@ pages=$(git rev-parse origin/gh-pages)
 git merge-base --is-ancestor "$pages" "$base" || { echo 'Pages diverged, refusing to overwrite.'; exit 1; }
 if ! git diff --cached --quiet; then
   git diff --cached --stat
-  git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish verified app releases to yeon.at'
+  git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish verified app releases to yeony.app'
 fi
 target=$(git rev-parse HEAD)
 config=$(gh api "$api/pages")
 jq -c '{cname,build_type,source,status}' <<<"$config"
-jq -e '.cname=="yeon.at" and (.source.branch=="main" or .source.branch=="gh-pages") and .source.path=="/" and .build_type=="legacy"' <<<"$config" >/dev/null
+jq -e '.cname=="yeony.app" and (.source.branch=="main" or .source.branch=="gh-pages") and .source.path=="/" and .build_type=="legacy"' <<<"$config" >/dev/null
 source_branch=$(jq -r '.source.branch' <<<"$config")
 
 read_heads() {
@@ -70,7 +70,7 @@ for poll in {1..49}; do
   if [[ "$deployed_sha" == "$target" ]] && (( success > prior_success )); then
     read_heads
     require_heads "$target" "$target"
-    echo "GitHub Pages deployment verified for https://yeon.at/ at $target (Pages #$success, $requests build requests)" | tee -a "$GITHUB_STEP_SUMMARY"
+    echo "GitHub Pages deployment verified for https://yeony.app/ at $target (Pages #$success, $requests build requests)" | tee -a "$GITHUB_STEP_SUMMARY"
     jq -r 'to_entries[] | "- " + .key + " · " + .value.revision' yeon-release.json >> "$GITHUB_STEP_SUMMARY"
     exit 0
   fi

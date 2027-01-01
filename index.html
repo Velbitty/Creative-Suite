@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Illustracy, Posity, Chordity, Posty, Analog Soul, Upscaly를 설치하고 여는 작업실.">
+<meta name="description" content="Yeony App Creative Suite에서 Illustracy, Posity, Chordity, Posty, Analog Soul, Upscaly를 열고 설치할 수 있습니다.">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Yeony Pro">
+<meta name="apple-mobile-web-app-title" content="Yeony App">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="canonical" href="https://yeon.at/">
+<link rel="canonical" href="https://yeony.app/">
 <link rel="manifest" crossorigin="use-credentials" href="./manifest.webmanifest">
 <link rel="icon" href="./assets/icon-192.png?v=073e7a66" type="image/png" sizes="192x192">
 <link rel="icon" href="./assets/yeony-073e7a66.webp" type="image/webp" sizes="1254x1254">
 <link rel="apple-touch-icon" href="./assets/icon-180.png?v=073e7a66">
-<title>Yeony Pro Creative Suite</title>
+<title>Yeony App Creative Suite</title>
 <script>try{if(localStorage.getItem('yeony:theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
 <script>
 try{
@@ -745,7 +745,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <body>
 <header class="topbar">
 <button id="drawer" class="symbol menu-btn mobile-only" data-icon="menu" aria-label="메뉴" aria-expanded="false" aria-controls="sidebar"></button>
-<a class="brand" href="./" aria-label="Yeony Pro Creative Suite 홈"><img src="./assets/yeony-073e7a66.webp" width="42" height="42" alt=""><span style="letter-spacing:-.035em">Yeony Pro<span class="suffix" style="font-size:.88em;letter-spacing:.014em;margin-left:.36em">Creative Suite</span></span></a>
+<a class="brand" href="./" aria-label="Yeony App Creative Suite 홈"><img src="./assets/yeony-073e7a66.webp" width="42" height="42" alt=""><span style="letter-spacing:-.035em">Yeony App<span class="suffix" style="font-size:.88em;letter-spacing:.014em;margin-left:.10em">&nbsp;Creative Suite</span></span></a>
 <form class="search" role="search">
 <span data-icon="search"></span>
 <input aria-label="앱 및 기능 검색" placeholder="앱 및 기능 검색" type="search" id="query" autocomplete="off" spellcheck="false">
@@ -754,7 +754,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </form>
 <div class="top-right">
 <button class="symbol mobile-search" data-icon="search" aria-label="검색"></button>
-<button class="btn" id="install" aria-label="Creative Suite 설치" title="Yeony Pro Creative Suite만 PWA로 설치"><i data-icon="install"></i><span class="long-install">Creative Suite 설치</span><span class="short-install">스위트 설치</span></button>
+<button class="btn" id="install" aria-label="Creative Suite 설치" title="Yeony App Creative Suite만 PWA로 설치"><i data-icon="install"></i><span class="long-install">Creative Suite 설치</span><span class="short-install">스위트 설치</span></button>
 <div class="divider"></div>
 <button class="symbol" id="theme-btn" aria-label="다크 모드" title="다크 모드"></button>
 <button class="avatar" id="avatar" aria-label="내 프로필 설정"></button>
@@ -775,7 +775,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div>
 </aside>
 <main><div class="workspace">
-<section class="banner" id="suite-release" aria-label="Yeony Pro 업데이트" hidden>
+<section class="banner" id="suite-release" aria-label="Yeony App 업데이트" hidden>
  <img src="./assets/yeony-073e7a66.webp" width="36" height="36" alt="">
  <strong id="suite-release-message" role="status"></strong>
  <button type="button" class="btn primary" id="suite-apply" aria-label="스위트 업데이트">업데이트</button>
@@ -874,7 +874,7 @@ const apps=[
  {id:'posty',name:'Posty',mark:'Po',colors:['#4f0c25','#731935','#ffa7bf'],category:'writing',domain:'posty',repo:'Posty',pos:'100% 50%',desc:'짧은 줄거리로 소설 초안을 만들고 장별로 다듬어 Word 문서로 내보냅니다.',tags:'포스티 글 원고 집필 한글 문서 워드 소설 책 writing',info:'140자에서 20만 자까지 줄거리를 입력하고 장르와 문체, 시점, 분량을 고릅니다. 초안을 장별로 다시 쓰고 완성한 원고를 문서로 저장하세요.'},
  {id:'analog-soul',name:'Analog Soul',mark:'Ag',colors:['#261e16','#4a3722','#ffd08b'],category:'music',domain:'efx',path:'analog-soul-dsp.html',repo:'efx',pos:'0% 100%',desc:'음색과 공간감을 다듬고 초고역을 복원해 고해상도 WAV로 저장합니다.',tags:'아날로그 소울 아날로그소울 에펙스 efx v3.1.19 마스터링 dsp 음원 음향 384kHz 오디오 믹싱',info:'음원과 프리셋에 맞춰 배음과 초고역 합성량을 조절합니다. 최대 384 kHz, 32비트 부동소수점 WAV로 내보낼 수 있습니다.'},
  {id:'upscaly',name:'Upscaly',mark:'Up',colors:['#03333c','#00505a','#7aefec'],category:'photo',domain:'upscaly',repo:'Upscaly',pos:'100% 100%',desc:'이미지에 맞는 프리셋을 찾아 노이즈를 줄이고 선명하게 확대합니다.',tags:'업스케일리 업스케일링 해상도 보정 디테일 화질 확대 복원 upscale',info:'자동 분석으로 그림과 사진에 맞는 프리셋을 고릅니다. 배율과 선명도, 노이즈 억제 강도를 바꿔 가는 선과 부드러운 곡선을 살릴 수 있습니다.'}
-].map(a=>({...a,...catalog[a.id],updateURL:'https://'+a.domain+'.yeon.at/update.html',url:'https://'+a.domain+'.yeon.at/'+(a.path||'')}));
+].map(a=>({...a,...catalog[a.id],updateURL:'https://'+a.domain+'.yeony.app/update.html',url:'https://'+a.domain+'.yeony.app/'+(a.path||'')}));
 const pages={all:['모든 앱','grid'],fav:['즐겨찾기','star'],recent:['최근 사용','clock'],art:['일러스트','layers'],photo:['사진 및 이미지','photo'],music:['음악 및 오디오','music'],writing:['글쓰기','pen']};
 const sorts={base:'기본 순서',name:'이름순',recent:'최근 사용순'};
 const byId=id=>apps.find(a=>a.id===id);
@@ -2974,7 +2974,7 @@ function help(){
 }
 // Only the Suite uses this registration. Apps own their installation pages.
 const suiteLabel='Creative Suite';
-const setupHome=location.protocol==='file:'?'https://yeon.at/':new URL('./',location.href).href;
+const setupHome=location.protocol==='file:'?'https://yeony.app/':new URL('./',location.href).href;
 const deviceNames={iphone:'iPhone',ipad:'iPad',android:'Android',mac:'Mac',pc:'Windows · PC'};
 const browsers={iphone:['Safari'],ipad:['Safari'],android:['Chrome'],mac:['Safari','Chrome','Edge'],pc:['Chrome','Edge']};
 function detectClient(ua,platform,touch){

@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light"><meta name="theme-color" content="#f8f8f4">
 <meta name="robots" content="index,follow"><meta name="description" content="파일을 서버로 올리지 않아도, 브라우저가 작업실이 됩니다. 저는 다른 프로그램을 참고하지 않고, 모든 프로그램을 처음부터 독자적으로 설계하고 개발했습니다.">
-<link rel="canonical" href="https://yeon.at/portfolio/">
+<link rel="canonical" href="https://yeony.app/portfolio/">
 <title>연이 · Velbitty</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%23ece1fa'/%3E%3Cpath d='M10 35C10 7 42 10 40 31S54 51 54 28C54 5 24 52 14 44' fill='none' stroke='%235a426e' stroke-width='7'/%3E%3C/svg%3E">
 <style>
@@ -130,7 +130,7 @@ es:{skip:'Ir a los proyectos',work:'Proyectos',about:'Mi enfoque',discover:'Expl
 for(const [lang,extra] of Object.entries(ADDITIONS.locales)){Object.assign(UI[lang],extra.ui);UI[lang].categories.push(...extra.categories)}
 for(const [lang,copy] of Object.entries(INTERACTIONS))Object.assign(UI[lang],copy);
 for(const [lang,copy] of Object.entries(EDITORIAL))Object.assign(UI[lang],copy.ui);
-const APP_URLS={"illustracy":"https://illustracy.yeon.at/","posity":"https://scanner.yeon.at/","chordity":"https://chordity.yeon.at/","analog-soul":"https://efx.yeon.at/analog-soul-dsp.html","upscaly":"https://upscaly.yeon.at/","film-filter-studio":"https://film.yeon.at/","macguard":"https://macguard.yeon.at/","photo-scorer":"https://photo-score.yeon.at/","posty":"https://posty.yeon.at/"};
+const APP_URLS={"illustracy":"https://illustracy.yeony.app/","posity":"https://scanner.yeony.app/","chordity":"https://chordity.yeony.app/","analog-soul":"https://efx.yeony.app/analog-soul-dsp.html","upscaly":"https://upscaly.yeony.app/","film-filter-studio":"https://film.yeony.app/","macguard":"https://macguard.yeony.app/","photo-scorer":"https://photo-score.yeony.app/","posty":"https://posty.yeony.app/"};
 const PROJECTS=[{id:'illustracy',name:'Illustracy',repo:'Illustracy',type:'image',banner:'One image. New layers.'},{id:'posity',name:'Posity',repo:'Scanner',type:'image',banner:'Bring negatives to light.'},{id:'chordity',name:'Chordity',repo:'Chordity',type:'audio',banner:'Find the harmony.'},{id:'analog-soul',name:'Analog Soul',repo:'efx',type:'audio',banner:'Give sound a little soul.'},{id:'upscaly',name:'Upscaly',repo:'Upscaly',type:'image',banner:'More room for every detail.'},{id:'film-filter-studio',name:'Film Filter Studio',repo:'Film_Sim',type:'image',banner:'A little analog nostalgia.'},...ADDITIONS.projects];
 let language='ko',filter='all',layerOpen=true,postyOpen=false,guardDetected=false,photoGuides=true,presetIndex=0,playing=false,audioEpoch=0,chordTimer=null,audioContext=null,audioNodes=[];
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];

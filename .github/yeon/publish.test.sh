@@ -52,7 +52,7 @@ gh() {
   local poll
   poll=$(cat poll)
   case "$2" in
-    */pages) echo '{"cname":"yeon.at","build_type":"legacy","source":{"branch":"main","path":"/"}}' ;;
+    */pages) echo '{"cname":"yeony.app","build_type":"legacy","source":{"branch":"main","path":"/"}}' ;;
     */heads/main)
       if [[ "$scenario" == advanced && "$poll" == 2 ]]; then echo newer; else git rev-parse origin/main; fi ;;
     */heads/gh-pages)
