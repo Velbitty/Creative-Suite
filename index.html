@@ -758,7 +758,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </form>
 <div class="top-right">
 <button class="symbol mobile-search" data-icon="search" aria-label="검색"></button>
-<button class="btn" id="install" aria-label="Yeony Pro 설치" title="Yeony Pro Creative Suite만 PWA로 설치"><i data-icon="install"></i><span class="long-install">Yeony Pro 설치</span><span class="short-install">스위트 설치</span></button>
+<button class="btn" id="install" aria-label="Creative Suite 설치" title="Yeony Pro Creative Suite만 PWA로 설치"><i data-icon="install"></i><span class="long-install">Creative Suite 설치</span><span class="short-install">스위트 설치</span></button>
 <div class="divider"></div>
 <button class="symbol" id="theme-btn" aria-label="다크 모드" title="다크 모드"></button>
 <button class="avatar" id="avatar" aria-label="내 프로필 설정"></button>
@@ -770,6 +770,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <nav aria-label="내 앱" id="nav"></nav>
 <div class="side-bottom">
 <button type="button" class="nav-item" id="suite-check" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6M4 20v-6h6M4 9a8.4 8.4 0 0 1 14-3l2 4M20 15a8.4 8.4 0 0 1-14 3l-2-4"/></svg><span>업데이트 확인</span></button>
+<a class="nav-item" href="./play/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M9 2h6v5H9zM8 14l3 3 5-6"/></svg>앱 체험하기</a>
 <button data-action="install" class="nav-item"><i data-icon="install"></i>스위트 설치 방법</button>
 <a class="nav-item" href="./refund.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3.5-2.2L12 21l-3.5-2.2L5 21V3ZM9 8h6M9 12h4"/></svg>환불 및 해지 안내</a>
 <button data-action="help" class="nav-item"><i data-icon="help"></i>도움말</button>
@@ -881,8 +882,8 @@ const apps=[
 const pages={all:['모든 앱','grid'],fav:['즐겨찾기','star'],recent:['최근 사용','clock'],art:['일러스트','layers'],photo:['사진 및 이미지','photo'],music:['음악 및 오디오','music'],writing:['글쓰기','pen']};
 const sorts={base:'기본 순서',name:'이름순',recent:'최근 사용순'};
 const byId=id=>apps.find(a=>a.id===id);
-const localDSP='./analog-soul/analog-soul-dsp.html';
-const launchTarget=a=>'./'+a.id+'/studio.html';
+// Retain offline access to previously opened, bundled editors.
+const launchTarget=a=>navigator.onLine===false&&storage.get('opened:'+a.id,'')?'./'+a.id+'/studio.html':a.url;
 const storage={
  get(k,def){try{return JSON.parse(localStorage.getItem('yeony:'+k)??'null')??def}catch{return def}},
  set(k,v){try{localStorage.setItem('yeony:'+k,JSON.stringify(v));return true}catch{return false}}
@@ -1851,13 +1852,8 @@ function popup(el,html){
  menu.style.top=Math.max(12,rect.bottom+h+17>innerHeight?rect.top-h-6:rect.bottom+6)+'px';
  menu.querySelector('button,a')?.focus({preventScroll:true})
 }
-function dspChoices(a,cls){
-
- const link=(href,label,glyph)=>'<a class="'+cls+'" data-launch="'+a.id+'"  rel="noopener noreferrer" href="'+href+'" target="'+(prefs.newTab?'_blank':'_self')+'">'+icon(glyph)+label+'</a>';
- return link(a.url,'공식 사이트에서 열기','link')+(a.id==='analog-soul'?link(localDSP,'v3.1.19 원본 바로 열기','music'):'')
-}
 function options(a,el){
- popup(el,'<button class="option" data-detail="'+a.id+'">'+icon('info')+'앱 정보</button>'+openLink(a,true)+appInstall(a,true)+dspChoices(a,'option')+'<button class="option" data-star="'+a.id+'">'+icon('star')+(fav.has(a.id)?'즐겨찾기 해제':'즐겨찾기 추가')+'</button><button class="option" data-copy="'+a.id+'">'+icon('link')+'앱 링크 복사</button>'+guide(a,'option'))
+ popup(el,'<button class="option" data-detail="'+a.id+'">'+icon('info')+'앱 정보</button>'+openLink(a,true)+appInstall(a,true)+'<button class="option" data-star="'+a.id+'">'+icon('star')+(fav.has(a.id)?'즐겨찾기 해제':'즐겨찾기 추가')+'</button><button class="option" data-copy="'+a.id+'">'+icon('link')+'앱 링크 복사</button>'+guide(a,'option'))
 }
 const guide=(a,cls='btn')=>'<button type="button" class="'+cls+'" data-guide="'+a.id+'">'+icon('book')+'사용 설명서</button>';
 const manuals=Object.freeze({
@@ -2009,7 +2005,7 @@ window.addEventListener('online',refreshVersions);
 window.addEventListener('offline',refreshVersions);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshVersions()});
 function showDetails(a){
- modal('<div class="app-head">'+appLogo(a)+'<div><h2 class="title" id="dialog-title">'+a.name+'</h2><span class="subtitle">'+pages[a.category][0]+'</span></div>'+starButton(a)+'</div><p class="article">'+a.info+'</p>'+versionInfo+'<p class="route-note">이 앱을 한 번 열고 오프라인 실행 준비가 완료되면 연결 없이도 다시 열 수 있습니다.</p>'+dspChoices(a,'option')+appInstall(a,true)+'<div class="actions">'+guide(a)+'<button class="btn" data-copy="'+a.id+'">링크 복사</button>'+openLink(a)+'</div>',cardArt(a,true));
+ modal('<div class="app-head">'+appLogo(a)+'<div><h2 class="title" id="dialog-title">'+a.name+'</h2><span class="subtitle">'+pages[a.category][0]+'</span></div>'+starButton(a)+'</div><p class="article">'+a.info+'</p>'+versionInfo+'<p class="route-note">이 앱을 한 번 열고 오프라인 실행 준비가 완료되면 연결 없이도 다시 열 수 있습니다.</p>'+appInstall(a,true)+'<div class="actions">'+guide(a)+'<button class="btn" data-copy="'+a.id+'">링크 복사</button>'+openLink(a)+'</div>',cardArt(a,true));
  dlg.querySelector('.app-versions').dataset.app=a.id;
  refreshVersions();
 }
@@ -2972,7 +2968,7 @@ function help(){
    <p>검색창에 <b>PSD</b>, <b>필름</b>, <b>코드</b>처럼 작업할 내용을 입력하세요. 결과가 하나면 Enter 키로 바로 열 수 있습니다. 자주 쓰는 앱은 별표를 눌러 즐겨찾기에 모아 두세요.</p>
    <p>앱 카드의 표지나 이름을 누르면 자세한 소개와 <b>사용 설명서</b>를 볼 수 있습니다. 작업 파일은 앱마다 직접 선택하며 다른 앱에 자동으로 전달되지 않습니다.</p>`)}
   ${topic('install','스위트와 개별 앱 설치하기',`
-   <p>스위트 전체를 열려면 상단의 <b>Yeony Pro 설치</b>를 누르세요. 휴대폰에서는 <b>스위트 설치</b>로 표시됩니다.</p>
+   <p>스위트 전체를 열려면 상단의 <b>Creative Suite 설치</b>를 누르세요. 휴대폰에서는 <b>스위트 설치</b>로 표시됩니다.</p>
    <p>한 앱만 바로 실행하려면 해당 앱 카드의 <b>설치</b>를 누르고 기기에 맞는 안내를 따라 주세요. 스위트와 개별 앱은 따로 설치할 수 있습니다.</p>
    <button type="button" class="help-jump" data-action="install">스위트 설치 방법 보기</button>`)}
   ${topic('clock','오프라인으로 작업하고 업데이트하기',`
@@ -3336,7 +3332,7 @@ function preparePWA(base,notify,watch=()=>{},suite=false){
 }
 
 async function copy(a,b){
- const url=new URL(launchTarget(a),setupHome).href;
+ const url=a.url;
  try{
   await navigator.clipboard.writeText(url);
   if(dlg.open){b.textContent='복사됨';setTimeout(()=>{b.textContent='링크 복사'},1400)}
@@ -3346,6 +3342,7 @@ async function copy(a,b){
  }
 }
 function connection(){
+ for(const link of $$('a[data-launch]'))link.href=launchTarget(byId(link.dataset.launch));
  document.body.classList.toggle('offline',!navigator.onLine);$('#online').textContent=navigator.onLine?'온라인':'오프라인';
  $('#notice').hidden=navigator.onLine;
  if(!navigator.onLine)$('#notice').textContent='오프라인입니다. 아직 기기에 저장하지 않은 앱을 열려면 인터넷에 연결하세요.'
@@ -3699,7 +3696,7 @@ if(byId(params.get('open'))){
  location.replace(launchTarget(byId(params.get('open'))));
 }else{
 $('#install').hidden=standalone();theme(isDark(),false);profile();restorePortrait();nameGuard.watch();setupNav();connection();
-window.addEventListener('pageshow',e=>{if(e.persisted)nameGuard.check()});
+window.addEventListener('pageshow',e=>{if(e.persisted){connection();nameGuard.check()}});
 const destination=params.get('view');
 if(Object.hasOwn(pages,destination))active=destination;
 render();

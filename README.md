@@ -6,16 +6,18 @@
 
 | 앱 | 주요 작업 | 개별 설치 |
 | --- | --- | --- |
-| Illustracy | 일러스트 레이어 분리와 PSD 저장 | [설치 안내](https://yeon.at/#install=illustracy) |
-| Posity | 필름 네거티브 변환과 디지털 인화 | [설치 안내](https://yeon.at/#install=posity) |
-| Chordity | 코드, 비트, 스트로크 분석과 악기 연주 | [설치 안내](https://yeon.at/#install=chordity) |
-| Posty | 소설 초안 작성과 원고 편집 | [설치 안내](https://yeon.at/#install=posty) |
-| Analog Soul | 오디오 마스터링과 WAV 내보내기 | [설치 안내](https://yeon.at/#install=analog-soul) |
-| Upscaly | 이미지 복원과 확대 | [설치 안내](https://yeon.at/#install=upscaly) |
+| [Illustracy](https://illustracy.yeon.at/) | 일러스트 레이어 분리와 PSD 저장 | [설치 안내](https://yeon.at/#install=illustracy) |
+| [Posity](https://scanner.yeon.at/) | 필름 네거티브 변환과 디지털 인화 | [설치 안내](https://yeon.at/#install=posity) |
+| [Chordity](https://chordity.yeon.at/) | 코드, 비트, 스트로크 분석과 악기 연주 | [설치 안내](https://yeon.at/#install=chordity) |
+| [Posty](https://posty.yeon.at/) | 소설 초안 작성과 원고 편집 | [설치 안내](https://yeon.at/#install=posty) |
+| [Analog Soul](https://efx.yeon.at/analog-soul-dsp.html) | 오디오 마스터링과 WAV 내보내기 | [설치 안내](https://yeon.at/#install=analog-soul) |
+| [Upscaly](https://upscaly.yeon.at/) | 이미지 복원과 확대 | [설치 안내](https://yeon.at/#install=upscaly) |
+
+사이드바에서 [앱 체험하기](https://yeon.at/play/)를 누르면 여섯 앱의 기능을 미리 살펴볼 수 있습니다.
 
 ## 기기에 설치하기
 
-- **작업실 전체**는 상단 [Yeony Pro 설치](https://yeon.at/#install)를 누릅니다. 휴대폰에서는 **스위트 설치**로 표시됩니다. 개별 앱은 따로 설치합니다.
+- **작업실 전체**는 상단 [Creative Suite 설치](https://yeon.at/#install)를 누릅니다. 휴대폰에서는 **스위트 설치**로 표시됩니다. 개별 앱은 따로 설치합니다.
 - **개별 앱**은 해당 카드에서 **설치**를 누릅니다. 브라우저가 직접 설치를 지원하면 **지금 설치**를 누릅니다. 그 외에는 **설치 페이지 열기**를 눌러 해당 앱 화면에서 설치하세요.
 - 기기와 브라우저를 선택하면 해당 환경에 맞는 순서가 표시됩니다. 확인 창에서 앱 이름을 확인하세요.
 

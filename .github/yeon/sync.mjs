@@ -149,10 +149,10 @@ try{
   if(id==='posty')required.push('information.html');
   const {revision,selected,pinned}=checkRelease(load,repo,sha,required);
   if(id==='posty'){
-    // Verify the original release first, then point the guide's launch links at the Suite.
+    // Verify the original release first, then point the guide's launch links at the official app.
     const guide=selected.get('information.html').toString();
     assert(guide.includes('id="panel-manual"'),'Posty product manual is missing');
-    selected.set('information.html',Buffer.from(guide.replaceAll('href="./index.html"','href="./studio.html" target="_blank" rel="noopener"')));
+    selected.set('information.html',Buffer.from(guide.replace(/href="\.\/(?:index|studio)\.html"/g,'href="https://posty.yeon.at/" target="_blank" rel="noopener"')));
   }
   for(const [name,b] of selected){
     const file=id+'/'+(name===entry?out:name);
