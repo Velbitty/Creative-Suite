@@ -15,7 +15,7 @@
 <link rel="icon" href="./assets/yeony-073e7a66.webp" type="image/webp" sizes="1254x1254">
 <link rel="apple-touch-icon" href="./assets/icon-180.png?v=073e7a66">
 <title>Yeony Pro Creative Suite</title>
-<script>if(new URLSearchParams(location.search).get('open')==='analog-soul')document.documentElement.classList.add('launching');try{if(localStorage.getItem('yeony:theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<script>try{if(localStorage.getItem('yeony:theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
 <script>
 try{
  const mode=JSON.parse(localStorage.getItem('yeony:prefs'))?.iconStyle;
@@ -259,11 +259,7 @@ img.app-logo.reference-logo{border-radius:24%;background:var(--soft);object-fit:
  :root{--pad:12px}.topbar{padding-inline:5px}.brand{font-size:1rem}.brand img{width:29px}.list .star-btn{display:none}
  .list .card{padding:12px}.top-right{gap:1px}.sort span{max-width:65px;text-overflow:ellipsis;overflow:hidden}
 }
-.launching .topbar,.launching aside,.launching body>main,.launching .shade{display:none}
-main.launch-screen{display:grid;place-items:center;min-height:100svh;margin:0;padding:18px}
-.launch-screen .card{width:min(100%,410px)}
-.launch-screen .art-dialog{height:auto;aspect-ratio:2.5}
-.launch-screen .actions{justify-content:space-between}
+.pwa-update:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .route-note{margin:0 0 12px;padding:12px 15px;background:var(--soft);border-radius:12px}
 .panel .option{font-weight:550;color:var(--selected)}
 
@@ -870,7 +866,7 @@ const symbols={
 };
 const icon=name=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">'+symbols[name]+'</svg>';
 $$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
-const releaseIDs={"illustracy":"8c5c741b43e1aa9d","posity":"aa80757b6b003d2b","chordity":"98540bb371b1bb67","posty":"1f1ebf7e8ffc32b1","analog-soul":"3ea4997571f2ea02","upscaly":"332e5a43e70a1b88"};
+const catalog={"illustracy":{"repo":"Illustracy","revision":"7c00e9b463a7de3f","version":"v0.62a;6_15[1]"},"posity":{"repo":"Scanner","revision":"aa80757b6b003d2b","version":"v2.12.0"},"chordity":{"repo":"Chordity","revision":"98540bb371b1bb67","version":"v1.28.1"},"posty":{"repo":"Posty","revision":"1f1ebf7e8ffc32b1","version":"v3.0.42"},"analog-soul":{"repo":"efx","revision":"3ea4997571f2ea02","version":"v3.1.19"},"upscaly":{"repo":"Upscaly","revision":"332e5a43e70a1b88","version":"v1.4.2"}};
 const apps=[
  {id:'illustracy',name:'Illustracy',mark:'Is',colors:['#101443','#272370','#abbfff'],category:'art',domain:'illustracy',repo:'Illustracy',pos:'0% 0%',desc:'한 장의 일러스트에서 배경과 러프, 선화와 채색을 분리해 PSD로 저장합니다.',tags:'일러스트레이시 일러스트러시 레이어 그림 스케치 그림자 포토샵 layer',info:'완성된 이미지에서 인물과 배경을 나누고, 선을 그리기 전의 러프를 추정합니다. 추출한 레이어는 PSD에서 개별 편집할 수 있습니다.'},
  {id:'posity',name:'Posity',mark:'Pt',colors:['#411807','#622708','#ffb668'],category:'photo',domain:'scanner',repo:'Scanner',pos:'100% 0%',desc:'필름 네거티브를 사진으로 변환하고 컷마다 색상과 노출을 자동으로 보정합니다.',tags:'포지티 스캔 스캐너 필름 네가티브 인화 scanner film ai+',info:'일반 변환으로 필름 네거티브를 스캔하거나 Ai+로 디지털 인화용 sRGB 색공간을 적용합니다. 여러 장을 불러와 각 사진에 맞게 조정할 수 있습니다.'},
@@ -878,12 +874,10 @@ const apps=[
  {id:'posty',name:'Posty',mark:'Po',colors:['#4f0c25','#731935','#ffa7bf'],category:'writing',domain:'posty',repo:'Posty',pos:'100% 50%',desc:'짧은 줄거리로 소설 초안을 만들고 장별로 다듬어 Word 문서로 내보냅니다.',tags:'포스티 글 원고 집필 한글 문서 워드 소설 책 writing',info:'140자에서 20만 자까지 줄거리를 입력하고 장르와 문체, 시점, 분량을 고릅니다. 초안을 장별로 다시 쓰고 완성한 원고를 문서로 저장하세요.'},
  {id:'analog-soul',name:'Analog Soul',mark:'Ag',colors:['#261e16','#4a3722','#ffd08b'],category:'music',domain:'efx',path:'analog-soul-dsp.html',repo:'efx',pos:'0% 100%',desc:'음색과 공간감을 다듬고 초고역을 복원해 고해상도 WAV로 저장합니다.',tags:'아날로그 소울 아날로그소울 에펙스 efx v3.1.19 마스터링 dsp 음원 음향 384kHz 오디오 믹싱',info:'음원과 프리셋에 맞춰 배음과 초고역 합성량을 조절합니다. 최대 384 kHz, 32비트 부동소수점 WAV로 내보낼 수 있습니다.'},
  {id:'upscaly',name:'Upscaly',mark:'Up',colors:['#03333c','#00505a','#7aefec'],category:'photo',domain:'upscaly',repo:'Upscaly',pos:'100% 100%',desc:'이미지에 맞는 프리셋을 찾아 노이즈를 줄이고 선명하게 확대합니다.',tags:'업스케일리 업스케일링 해상도 보정 디테일 화질 확대 복원 upscale',info:'자동 분석으로 그림과 사진에 맞는 프리셋을 고릅니다. 배율과 선명도, 노이즈 억제 강도를 바꿔 가는 선과 부드러운 곡선을 살릴 수 있습니다.'}
-].map(a=>({...a,revision:releaseIDs[a.id],url:'https://'+a.domain+'.yeon.at/'+(a.path||'')}));
+].map(a=>({...a,...catalog[a.id],updateURL:'https://'+a.domain+'.yeon.at/update.html',url:'https://'+a.domain+'.yeon.at/'+(a.path||'')}));
 const pages={all:['모든 앱','grid'],fav:['즐겨찾기','star'],recent:['최근 사용','clock'],art:['일러스트','layers'],photo:['사진 및 이미지','photo'],music:['음악 및 오디오','music'],writing:['글쓰기','pen']};
 const sorts={base:'기본 순서',name:'이름순',recent:'최근 사용순'};
 const byId=id=>apps.find(a=>a.id===id);
-// Retain offline access to previously opened, bundled editors.
-const launchTarget=a=>navigator.onLine===false&&storage.get('opened:'+a.id,'')?'./'+a.id+'/studio.html':a.url;
 const storage={
  get(k,def){try{return JSON.parse(localStorage.getItem('yeony:'+k)??'null')??def}catch{return def}},
  set(k,v){try{localStorage.setItem('yeony:'+k,JSON.stringify(v));return true}catch{return false}}
@@ -1781,7 +1775,7 @@ const logoPath=(a,style)=>'./'+a.id+'/'+(style==='pro'?'pro-icon-192.png':'refer
 const appLogo=a=>prefs.iconStyle!=='pro'?'<img data-app-logo="'+a.id+'" class="app-logo reference-logo" alt="" src="'+logoPath(a,'reference')+'">':'<span data-app-logo="'+a.id+'" class="app-logo" aria-hidden="true" style="--tile:'+a.colors[0]+';--tile2:'+a.colors[1]+';--letter:'+a.colors[2]+'">'+a.mark+'</span>';
 const starLabel=a=>a.name+(fav.has(a.id)?' 즐겨찾기 해제':' 즐겨찾기 추가');
 const starButton=a=>'<button class="symbol star-btn" data-star="'+a.id+'" title="'+starLabel(a)+'" aria-label="'+starLabel(a)+'" aria-pressed="'+fav.has(a.id)+'">'+icon('star')+'</button>';
-const openLink=(a,other=false)=>'<a href="'+launchTarget(a)+'" rel="noopener noreferrer" target="'+((other?!prefs.newTab:prefs.newTab)?'_blank':'_self')+'" data-launch="'+a.id+'" '+(other?'class="option">'+icon('window')+(prefs.newTab?'현재 창에서 열기':'새 탭에서 열기'):'class="btn primary" aria-label="'+a.name+' 열기">열기')+'</a>';
+const openLink=(a,other=false)=>'<a href="'+a.url+'" rel="noopener noreferrer" target="'+((other?!prefs.newTab:prefs.newTab)?'_blank':'_self')+'" data-launch="'+a.id+'" '+(other?'class="option">'+icon('window')+(prefs.newTab?'현재 창에서 열기':'새 탭에서 열기'):'class="btn primary" aria-label="'+a.name+' 열기">열기')+'</a>';
 const appInstall=(a,menu=false)=>'<button type="button" class="'+(menu?'option':'btn app-install')+'" data-install-app="'+a.id+'" aria-label="'+a.name+' 개별 앱 설치" title="'+a.name+' 설치">'+icon('install')+'<span>'+(menu?'개별 앱 설치':'설치')+'</span></button>';
 function timeLabel(id){
  const time=historyMap[id];if(!time)return '';
@@ -1790,7 +1784,7 @@ function timeLabel(id){
 }
 function card(a){
  const showTime=active==='recent'&&historyMap[a.id];
- return '<article class="card" aria-label="'+a.name+'">'+cardArt(a)+'<div class="inner"><button type="button" class="pwa-update" data-update-app="'+a.id+'" '+(updateLabel(a)?'':'hidden')+'>'+updateLabel(a)+'</button><div class="app-head"><button class="app-name" data-detail="'+a.id+'">'+appLogo(a)+'<span><span class="title">'+a.name+'</span><span class="subtitle">'+(showTime?timeLabel(a.id):pages[a.category][0])+'</span></span></button>'+starButton(a)+'</div><p class="desc">'+a.desc+'</p><div class="actions">'+openLink(a)+appInstall(a)+'<button class="symbol more" aria-label="'+a.name+' 더보기" title="더보기" aria-expanded="false" data-more="'+a.id+'">'+icon('more')+'</button></div></div></article>'
+ return '<article class="card" aria-label="'+a.name+'">'+cardArt(a)+'<div class="inner"><a class="pwa-update" target="_blank" rel="noopener noreferrer" href="'+a.updateURL+'" data-update-app="'+a.id+'" '+(updateLabel(a)?'':'hidden')+'>'+updateLabel(a)+'</a><div class="app-head"><button class="app-name" data-detail="'+a.id+'">'+appLogo(a)+'<span><span class="title">'+a.name+'</span><span class="subtitle">'+(showTime?timeLabel(a.id):pages[a.category][0])+'</span></span></button>'+starButton(a)+'</div><p class="desc">'+a.desc+'</p><div class="actions">'+openLink(a)+appInstall(a)+'<button class="symbol more" aria-label="'+a.name+' 더보기" title="더보기" aria-expanded="false" data-more="'+a.id+'">'+icon('more')+'</button></div></div></article>'
 }
 const normalize=s=>s.toLowerCase().replace(/[\s._-]/g,'');
 function visible(){
@@ -1852,8 +1846,11 @@ function popup(el,html){
  menu.style.top=Math.max(12,rect.bottom+h+17>innerHeight?rect.top-h-6:rect.bottom+6)+'px';
  menu.querySelector('button,a')?.focus({preventScroll:true})
 }
+function updateLink(a,cls='option'){
+ return '<a class="'+cls+'" href="'+a.updateURL+'" target="_blank" rel="noopener noreferrer" data-review="'+a.id+'">'+icon('link')+'공식 사이트에서 업데이트 확인</a>';
+}
 function options(a,el){
- popup(el,'<button class="option" data-detail="'+a.id+'">'+icon('info')+'앱 정보</button>'+openLink(a,true)+appInstall(a,true)+'<button class="option" data-star="'+a.id+'">'+icon('star')+(fav.has(a.id)?'즐겨찾기 해제':'즐겨찾기 추가')+'</button><button class="option" data-copy="'+a.id+'">'+icon('link')+'앱 링크 복사</button>'+guide(a,'option'))
+ popup(el,'<button class="option" data-detail="'+a.id+'">'+icon('info')+'앱 정보</button>'+openLink(a,true)+appInstall(a,true)+updateLink(a)+'<button class="option" data-star="'+a.id+'">'+icon('star')+(fav.has(a.id)?'즐겨찾기 해제':'즐겨찾기 추가')+'</button><button class="option" data-copy="'+a.id+'">'+icon('link')+'앱 링크 복사</button>'+guide(a,'option'))
 }
 const guide=(a,cls='btn')=>'<button type="button" class="'+cls+'" data-guide="'+a.id+'">'+icon('book')+'사용 설명서</button>';
 const manuals=Object.freeze({
@@ -1915,97 +1912,95 @@ function modal(html,art=''){
 }
 // Version labels belong to verified app releases. A studio worker has its own
 // cache key, which also changes for shell-only edits and is not the app version.
-const releaseVersions={"illustracy":{"d9e27ea23fcfacb2":"v0.61g;0_1[20]","5553a586d0d34fac":"v0.61g;0_1[20]","b7ba870112272244":"v0.61g;0_1[20]","8c5c741b43e1aa9d":"v0.62a;6_15[1]"},"posity":{"d25fec88f76a14a4":"v2.12.0","81d15976022b55f0":"v2.12.0","aa80757b6b003d2b":"v2.12.0"},"chordity":{"0aa0a681cddf6665":"v1.26.7","b29f9f2005b90697":"v1.26.7","5810342fee8aebe2":"v1.26.7","c81a55dc7b7179e1":"v1.27.0","287e1e1b9f42110e":"v1.27.1","899092616fc26b84":"v1.28.0","98540bb371b1bb67":"v1.28.1"},"posty":{"a7e309e5899f1559":"v2.0","1e1c72cf526dc6ed":"v2.2.4","0d539e074fad945f":"v2.4.12","b10dee75922beee4":"v2.4.12","d9582186a01c87d5":"v2.6.1","5f4cd449c9cf136f":"v2.6.1","d418c40ef60c9b1a":"v3.0.8","27282dfa8536edfc":"v3.0.9","14a2ce3f912941c0":"v3.0.10","16819640aec5312c":"v3.0.11","961e06db672442d1":"v3.0.12","6717dfb6cdf62f78":"v3.0.13","134dd393c33f6694":"v3.0.13","e3e57fea8a5cd499":"v3.0.21","0767969c08e73db6":"v3.0.22","306a89cfd5b6e5b0":"v3.0.31","11e00d21d657c653":"v3.0.34","89a172dac1fa6520":"v3.0.35","f77aed6e1864b930":"v3.0.36","c038153822256b88":"v3.0.38","6ced8e27bc6419a4":"v3.0.39","568cc7bb5a7660f4":"v3.0.40","ac05bc5a776fbd55":"v3.0.41","1f1ebf7e8ffc32b1":"v3.0.42"},"analog-soul":{"cd8514559c8379bf":"v3.1.19","ca65592320dcd9ab":"v3.1.19","3ea4997571f2ea02":"v3.1.19"},"upscaly":{"991e0b4e2c6e095e":"v1.3.1","7d38e9dc27082ca7":"v1.3.1","3f5bca4ba4629609":"v1.3.1","c6c1a9a4357aa840":"v1.4.1","332e5a43e70a1b88":"v1.4.2"}};
-const revisionOK=id=>typeof id==='string'&&/^[0-9a-f]{16}$/.test(id);
-const versionOK=v=>typeof v==='string'&&/^v[0-9][0-9a-zA-Z._;+\[\]-]{0,38}$/.test(v);
-const versionInfo='<section class="app-versions" aria-label="앱 버전" aria-live="polite" aria-atomic="true">'+
- '<dl><div><dt>현재 버전</dt><dd data-version="current">확인 중…</dd></div>'+
- '<div><dt>최신 버전</dt><dd data-version="latest">확인 중…</dd></div></dl>'+
- '<div class="app-version-note">배포 정보 확인 중…</div></section>';
-
-async function currentRelease(a){
- const opened=storage.get('opened:'+a.id,'');
- const fallback=()=>revisionOK(opened)?{revision:opened,source:'마지막 실행 기준'}:
-  {revision:a.revision,source:'스위트 제공 버전'};
- if(location.protocol==='file:'||!navigator.serviceWorker)return fallback();
- try{
-  const scope=new URL(a.id+'/',setupHome).href;
-  const reg=await navigator.serviceWorker.getRegistration(scope);
-  if(reg?.scope!==scope||!reg.active)return {revision:a.revision,source:'스위트 제공 버전'};
-  watchApp(a,reg);
-  // Activation prunes older shells. During an update the active shell precedes
-  // the candidate in CacheStorage creation order. Never include the root cache.
-  const prefix='velvitty-pwa:suite-'+a.id+':'+encodeURIComponent(scope)+':';
-  const shells=(await caches.keys()).filter(k=>k.startsWith(prefix)&&k.endsWith(':shell'));
-  for(const cacheName of shells){
-   const studio=await caches.match(scope+'studio.html',{cacheName});
-   if(!studio)continue;
-   const revision=(await studio.text()).match(/JSON\.stringify\('([a-f0-9]{16})'\)/)?.[1];
-   if(revision)return {revision,installed:true,source:'이 기기에 저장된 버전'};
-  }
- }catch{}
- return fallback();
-}
-async function latestRelease(a,signal){
- const key='release:'+a.id;
- const cached=storage.get(key,null);
- if(navigator.onLine&&location.protocol!=='file:'){
-  try{
-   const res=await fetch(new URL('yeon-release.json',setupHome),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal});
-   if(!res.ok)throw Error('Release unavailable');
-   const item=(await res.json())[a.id];
-   if(item?.repo!==a.repo||!revisionOK(item.revision))throw Error('Unexpected release');
-   const version=item.version||releaseVersions[a.id][item.revision]||'';
-   if(version&&!versionOK(version))throw Error('Invalid label');
-   const row={base:a.revision,revision:item.revision,version};
-   if(!signal.aborted)storage.set(key,row);
-   return {...row,live:true};
-  }catch{}
+// Public release metadata only. Apps never supply URLs or executable code.
+const validRevision=value=>typeof value==='string'&&/^[a-f0-9]{16}$/.test(value);
+function releasesFor(a){
+ const key='reviewed:'+a.id,cacheKey='published:'+a.id;
+ const known=key=>{
+  const value=storage.get(key,null);
+  return validRevision(value)?value:a.revision;
+ };
+ let baseline=known(key),current=known(cacheKey),live=false,pending;
+ if(!validRevision(storage.get(key,null)))storage.set(key,baseline);
+ const label=revision=>revision===a.revision?a.version:'빌드 '+revision.slice(0,8);
+ function snapshot(){
+  return {baseline:label(baseline),current:label(current),live:live&&navigator.onLine,updated:baseline!==current};
  }
- // Do not revive an outdated offline estimate after the Suite itself updates.
- if(cached?.base===a.revision&&revisionOK(cached.revision)&&versionOK(cached.version))return cached;
- return {revision:a.revision,version:releaseVersions[a.id][a.revision]};
+ function review(){
+  if(!navigator.onLine||!live)return;
+  baseline=current;
+  storage.set(key,current);
+ }
+ function reread(){
+  baseline=known(key);
+  const published=known(cacheKey);
+  if(current!==published){current=published;live=false}
+ }
+ async function read(){
+  live=false;
+  if(!navigator.onLine||location.protocol==='file:')return;
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+  try{
+   const response=await fetch('https://raw.githubusercontent.com/Velbitty/'+a.repo+'/main/pwa-release.json',
+    {credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal});
+   if(!response.ok)return;
+   const row=await response.json(),revision=row.release??row.revision;
+   if(!validRevision(revision)||(row.revision!=null&&revision!==row.revision))return;
+   current=revision;live=true;
+   storage.set(cacheKey,current);
+  }catch{}finally{clearTimeout(timer)}
+ }
+ function check(){
+  if(!pending)pending=read().finally(()=>{pending=null});
+  return pending;
+ }
+ return {snapshot,check,review,reread};
 }
-let versionCheck=null;
-function refreshVersions(){
- const box=dlg.querySelector('.app-versions');
- if(!dlg.open||!box)return;
- const a=byId(box.dataset.app);
- versionCheck?.abort();
- const controller=new AbortController();
- versionCheck=controller;
- const timer=setTimeout(()=>controller.abort(),5000);
- const current=box.querySelector('[data-version=current]'),latest=box.querySelector('[data-version=latest]');
- const label=rev=>releaseVersions[a.id][rev]||'빌드 '+rev.slice(0,8);
- const active=()=>versionCheck===controller&&box.isConnected&&dlg.open;
- const local=currentRelease(a).then(row=>{
-  if(active()){
-   current.textContent=label(row.revision);
-   if(row.installed){
-    installedRevisions.set(a.id,row.revision);
-    updateCard(a);
-   }
+const feeds=new Map(apps.map(a=>[a.id,releasesFor(a)]));
+function updateLabel(a){
+ return feeds.get(a.id).snapshot().updated?'공식 사이트에 새 버전 있음 ↗':'';
+}
+function updateCard(a){
+ const btn=document.querySelector('[data-update-app="'+a.id+'"]');
+ if(btn){btn.textContent=updateLabel(a);btn.hidden=!btn.textContent}
+ const box=dlg.querySelector('.app-versions[data-app="'+a.id+'"]');
+ if(!box)return;
+ const {baseline,current,live,updated}=feeds.get(a.id).snapshot();
+ box.querySelector('[data-version=current]').textContent=baseline;
+ box.querySelector('[data-version=latest]').textContent=current;
+ box.dataset.state=live?(updated?'update':'current'):'offline';
+ box.querySelector('.app-version-note').textContent=live?
+  (updated?'공식 사이트에 새 버전이 있습니다.':'공개 버전을 확인했습니다.'):
+  '마지막으로 확인한 공개 버전입니다.';
+}
+async function refreshVersions(){
+ const a=byId(dlg.querySelector('.app-versions')?.dataset.app);
+ if(!a)return;
+ updateCard(a);
+ await feeds.get(a.id).check();
+ updateCard(a);
+}
+let lastScan=0;
+async function scanUpdates(force=false){
+ if(document.hidden||(!force&&Date.now()-lastScan<60000))return;
+ lastScan=Date.now();
+ await Promise.all(apps.map(async a=>{await feeds.get(a.id).check();updateCard(a)}));
+}
+window.addEventListener('storage',e=>{
+ for(const a of apps){
+  if(e.key===null||['yeony:published:'+a.id,'yeony:reviewed:'+a.id].includes(e.key)){
+   feeds.get(a.id).reread();updateCard(a);
   }
-  return row;
- });
- Promise.all([local,latestRelease(a,controller.signal)]).then(([here,remote])=>{
-  if(!active())return;
-  const same=here.revision===remote.revision;
-  const value=remote.version||label(remote.revision);
-  latest.textContent=value;
-  if(same)current.textContent=value;
-  box.dataset.state=!remote.live?'offline':same?'current':'update';
-  const status=remote.live?(same?'최신 버전과 일치':'새 버전 있음'):
-   (navigator.onLine?'연결 확인 필요':'오프라인')+(remote.base?' · 마지막 확인 기준':' · 배포 당시 기준');
-  box.querySelector('.app-version-note').textContent=here.source+' · '+status;
- }).finally(()=>clearTimeout(timer));
-}
-dlg.addEventListener('close',()=>{if(!dlg.open){versionCheck?.abort();versionCheck=null}});
-window.addEventListener('online',refreshVersions);
-window.addEventListener('offline',refreshVersions);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshVersions()});
+ }
+});
+window.addEventListener('offline',()=>apps.forEach(updateCard));
+
+const versionInfo='<section class="app-versions" aria-label="앱 버전" aria-live="polite" aria-atomic="true">'+
+ '<dl><div><dt>알림 기준 버전</dt><dd data-version="current">확인 중…</dd></div>'+
+ '<div><dt>공개 버전</dt><dd data-version="latest">확인 중…</dd></div></dl>'+
+ '<div class="app-version-note">배포 정보 확인 중…</div></section>';
 function showDetails(a){
- modal('<div class="app-head">'+appLogo(a)+'<div><h2 class="title" id="dialog-title">'+a.name+'</h2><span class="subtitle">'+pages[a.category][0]+'</span></div>'+starButton(a)+'</div><p class="article">'+a.info+'</p>'+versionInfo+'<p class="route-note">이 앱을 한 번 열고 오프라인 실행 준비가 완료되면 연결 없이도 다시 열 수 있습니다.</p>'+appInstall(a,true)+'<div class="actions">'+guide(a)+'<button class="btn" data-copy="'+a.id+'">링크 복사</button>'+openLink(a)+'</div>',cardArt(a,true));
+ modal('<div class="app-head">'+appLogo(a)+'<div><h2 class="title" id="dialog-title">'+a.name+'</h2><span class="subtitle">'+pages[a.category][0]+'</span></div>'+starButton(a)+'</div><p class="article">'+a.info+'</p>'+versionInfo+'<p class="route-note">설치된 버전과 오프라인 사용 가능 여부는 각 앱의 공식 사이트에서 확인하세요.</p>'+appInstall(a,true)+updateLink(a)+'<div class="actions">'+guide(a)+'<button class="btn" data-copy="'+a.id+'">링크 복사</button>'+openLink(a)+'</div>',cardArt(a,true));
  dlg.querySelector('.app-versions').dataset.app=a.id;
  refreshVersions();
 }
@@ -2014,7 +2009,7 @@ function iconPicker(){
  const row=(style,label)=>'<label class="icon-choice"><input type="radio" name="iconStyle" value="'+style+'" '+(prefs.iconStyle===style?'checked':'')+'><span>'+label+'</span><span class="icon-preview" aria-hidden="true">'+apps.map(a=>'<img width="26" height="26" src="'+logoPath(a,style)+'" alt="">').join('')+'</span></label>';
  return '<fieldset class="icon-picker"><legend>앱 아이콘</legend>'+
   row('reference','레퍼런스 아이콘')+row('pro','프로 아이콘')+
-  '<p class="note">스위트의 여섯 앱과 새로 설치하는 앱에 적용됩니다. 이미 설치한 앱은 기기에 따라 아이콘이 나중에 바뀌거나 다시 설치해야 할 수 있습니다.</p></fieldset>';
+  '<p class="note">스위트에 보이는 앱 아이콘을 바꿉니다. 각 사이트에서 설치한 앱의 아이콘은 그대로 유지됩니다.</p></fieldset>';
 }
 // Only the finished square is persistent. The original stays in the open editor.
 let portraitURL='',portraitRevision=0;
@@ -2959,8 +2954,8 @@ function help(){
   ${topic('grid','레퍼런스 아이콘과 프로 아이콘은 어떻게 다른가요?',`
    <p><b>레퍼런스 아이콘 세트</b>는 각 앱 고유의 그림을 보여 줍니다. <b>프로 아이콘 세트</b>는 앱마다 다른 색과 영문 두 글자로 구분합니다. 어떤 세트를 골라도 기능은 같습니다.</p>
    <table class="help-icons"><caption class="sr">여섯 앱의 아이콘 비교</caption><thead><tr><th scope="col">앱</th><th scope="col">레퍼런스</th><th scope="col">프로</th></tr></thead><tbody>${rows}</tbody></table>
-   <p>지금은 <b>${prefs.iconStyle==='pro'?'프로':'레퍼런스'} 아이콘 세트</b>를 쓰고 있어요. 작업실 설정의 <b>앱 아이콘</b>에서 선택하고 저장하면 스위트와 새로 설치하는 앱에 적용됩니다.</p>
-   <p>이미 설치한 앱은 기기에 따라 아이콘이 늦게 바뀌거나 다시 설치해야 할 수 있습니다.</p>${settingsButton}`)}
+   <p>지금은 <b>${prefs.iconStyle==='pro'?'프로':'레퍼런스'} 아이콘 세트</b>를 쓰고 있어요. 작업실 설정의 <b>앱 아이콘</b>에서 선택하고 저장하면 스위트의 여섯 앱 카드에 적용됩니다.</p>
+   <p>개별 앱의 홈 화면 아이콘은 각 앱의 공식 사이트에서 제공합니다.</p>${settingsButton}`)}
   ${topic('photo','내 사진으로 프로필 이미지 만들기',`
    <p>오른쪽 위 프로필을 누르고 <b>프로필 이미지 만들기</b>를 선택하세요. 사진을 끌어 원 안에 맞춘 뒤 <b>확인</b>을 누르세요. 원 안쪽이 프로필에 표시됩니다.</p>
    <p>투명한 부분을 유지한 512 × 512 픽셀 이미지가 이 브라우저에 저장됩니다. 원본 사진은 기기 밖으로 보내지 않습니다. <b>이니셜로 변경</b>을 누르면 저장한 이미지를 지울 수 있어요.</p>${settingsButton}`)}
@@ -2973,15 +2968,13 @@ function help(){
    <button type="button" class="help-jump" data-action="install">스위트 설치 방법 보기</button>`)}
   ${topic('clock','오프라인으로 작업하고 업데이트하기',`
    <p><b>연결을 끊기 전에</b> 쓸 앱을 하나씩 열고 오프라인 실행 준비가 끝날 때까지 기다려 주세요. Illustracy는 모델 8개를 모두 저장해야 합니다. 홍보 PDF는 위의 <b>PDF 저장</b>으로 따로 보관할 수 있어요.</p>
-   <p><b>새 버전이 나오면</b> 먼저 작업을 저장하세요. 앱은 해당 카드에서, 스위트는 <b>스위트 업데이트</b>에서 각각 업데이트할 수 있습니다. 공식 사이트에 먼저 공개된 버전은 해당 사이트에서 확인하세요.</p>
+   <p><b>새 버전이 나오면</b> 먼저 작업을 저장하세요. 앱 카드의 <b>새 버전 있음</b>을 누르면 해당 앱의 설치 및 업데이트 페이지가 열립니다. 스위트는 <b>스위트 업데이트</b>에서 업데이트할 수 있습니다.</p>
    <p>브라우저의 사이트 데이터를 지우면 프로필, 즐겨찾기, 최근 기록과 오프라인용 파일도 사라질 수 있습니다.</p>`)}
  </section>`)
 }
-/* Shared by the Suite and the independent app install pages. */
-const isStudio=document.documentElement.hasAttribute('data-studio');
-const suiteLabel='Yeony Pro';
-const liveSuite='https://yeon.at/';
-const setupHome=location.protocol==='file:' ? liveSuite : new URL(isStudio?'../':'./',location.href).href;
+// Only the Suite uses this registration. Apps own their installation pages.
+const suiteLabel='Creative Suite';
+const setupHome=location.protocol==='file:'?'https://yeon.at/':new URL('./',location.href).href;
 const deviceNames={iphone:'iPhone',ipad:'iPad',android:'Android',mac:'Mac',pc:'Windows · PC'};
 const browsers={iphone:['Safari'],ipad:['Safari'],android:['Chrome'],mac:['Safari','Chrome','Edge'],pc:['Chrome','Edge']};
 function detectClient(ua,platform,touch){
@@ -3027,14 +3020,7 @@ let currentInstalled=false;
 let installBusy=false;
 let chosenDevice=client.device,chosenBrowser=client.browser;
 function setupTarget(a){
- const name=a?a.name:suiteLabel;
- const current=isStudio||!a;
- const analog=a&&a.id==='analog-soul';
- const base=!a?setupHome:new URL(a.id+'/',setupHome).href;
- const pro=a&&(isStudio?document.documentElement.dataset.iconStyle==='pro':typeof prefs!=='undefined'&&prefs.iconStyle==='pro');
- const url=a?new URL(pro?'studio.html?yeonyIcons=pro':'studio.html',base).href:base;
- const manifest=new URL(pro?'manifest-pro.webmanifest':'manifest.webmanifest',base).href;
- return {name,current,url,manifest,analog};
+ return {name:a?a.name:suiteLabel,current:!a,url:a?a.updateURL:setupHome};
 }
 function setupMessage(text){
  const status=$('#setup-status');
@@ -3046,8 +3032,7 @@ function nativeReady(t){
   if(standalone()||currentInstalled)return false;
   if(installEvent)return true;
  }
- // The bundled DSP manifest on a private site may require a signed-in visit.
- if(!t.current&&location.hostname.endsWith('.chatgpt.site'))return false;
+ if(!t.current)return false;
  return typeof navigator.install==='function';
 }
 function syncInstallButtons(){
@@ -3085,7 +3070,7 @@ function installRoute(){
  $('#setup-intro').innerHTML=(file?'<b>내려받은 파일에서는 설치할 수 없습니다.</b> ':'')+instructions;
  $('#setup-steps').innerHTML=path.map((s,i)=>'<li><span aria-hidden="true">'+(i+1)+'</span><div>'+s+'</div></li>').join('');
  $('#setup-tip').innerHTML=extra+hint;
- $('#setup-embedded').textContent='앱 안의 미리보기에서 보고 계신다면 아래 주소를 복사해 '+b+' 주소창에 붙여넣으세요.'+(location.hostname.endsWith('.chatgpt.site')&&(t.current||t.analog)?' 비공개 작업실은 로그인 후 이용할 수 있습니다.':'');
+ $('#setup-embedded').textContent='앱 안의 미리보기에서 보고 계신다면 아래 주소를 복사해 '+b+' 주소창에 붙여넣으세요.'+(location.hostname.endsWith('.chatgpt.site')&&t.current?' 비공개 작업실은 로그인 후 이용할 수 있습니다.':'');
  $('#setup-result').textContent=mobile?'설치 후 홈 화면에서 '+t.name+' 아이콘을 찾아보세요.':b==='Safari'?'':'설치 후 '+(m==='mac'?'Mac의 앱 목록':'시작 메뉴나 앱 목록')+'에서 '+t.name+' 아이콘을 찾아보세요.';
  $('#setup-result').hidden=!$('#setup-result').textContent;
  syncInstallButtons();
@@ -3102,7 +3087,7 @@ function installGuide(a=null){
  const t=installTarget;
  chosenDevice=client.device;chosenBrowser=client.browser;
  const mark=a?appLogo(a):'<img src="./yeony.svg" alt="" width="42" height="40">';
- const which=a?(t.analog?'설치 후 아이콘을 누르면 Analog Soul v3.1.19 편집기가 바로 열립니다.':'설치 후 아이콘을 누르면 '+escape(t.name)+' 앱이 바로 열립니다.'):'<b>Yeony Pro Creative Suite</b>만 설치합니다. 개별 앱은 각 카드의 <b>설치</b>를 눌러 필요한 앱만 따로 추가할 수 있습니다.';
+ const which=a?'<b>'+escape(t.name)+'</b> 공식 사이트에서 앱을 설치하거나 업데이트합니다.':'<b>Creative Suite</b>를 설치합니다. 개별 앱은 각 카드의 <b>설치</b>를 눌러 따로 추가할 수 있습니다.';
  const opts=Object.entries(deviceNames).map(([d,n])=>'<option value="'+d+'"'+(chosenDevice===d?' selected':'')+'>'+n+'</option>').join('');
  modal('<div class="setup-head">'+mark+'<div><div class="setup-kicker">PWA 설치 방법</div><h2 id="dialog-title">'+escape(t.name)+' 설치</h2></div></div>'+
   '<p class="setup-which">'+which+'</p>'+
@@ -3115,10 +3100,10 @@ function installGuide(a=null){
   '<div class="setup-copy"><input class="copybox" aria-label="설치 주소" value="'+escape(t.url)+'" readonly><button type="button" id="copy-install" class="btn">주소 복사</button></div>');
  dlg.classList.add('setup-modal');
  const line=$('#setup-offline');
- if(location.protocol!=='file:'){
-   const note=a?'':' · 개별 앱은 각 설치 화면에서 따로 준비하세요.';
-   preparePWA(t.url,text=>{if(line.isConnected)line.textContent=text+note},reg=>{if(a&&!isStudio)watchApp(a,reg)},!a);
- }else if(!a)line.textContent='각 앱은 처음 온라인에서 열고 오프라인 실행 준비 완료를 확인하세요.';
+ if(a)$('#install-page').dataset.review=a.id;
+ if(a)line.textContent='설치된 버전과 오프라인 준비 상태는 해당 사이트에서 확인하세요.';
+ else if(location.protocol!=='file:')preparePWA(t.url,text=>{if(line.isConnected)line.textContent=text},()=>{},true);
+ else line.textContent='온라인에서 스위트를 열어 주세요.';
  setupBrowsers();installRoute();
  $('#setup-device').onchange=e=>{
   chosenDevice=e.target.value;
@@ -3134,7 +3119,7 @@ function installGuide(a=null){
  };
 }
 async function promptForInstall(t){
- if(installBusy||!nativeReady(t))return;
+ if(installBusy||!t.current||!nativeReady(t))return;
  installBusy=true;
  const button=$('#native-install');
  button.disabled=true;
@@ -3146,9 +3131,7 @@ async function promptForInstall(t){
    const choice=await pending.userChoice;
    if(!currentInstalled)tell(choice.outcome==='accepted'?'브라우저에서 설치 요청을 수락했습니다.':'설치 창을 닫았습니다. 아래 안내에 따라 다시 진행할 수 있습니다.')
   }else{
-   // A prompt captured for Yeony Pro can never install an individual app.
-   if(t.current)await navigator.install();
-   else await navigator.install({manifest:t.manifest});
+   await navigator.install();
    tell(t.name+' 설치 또는 열기 요청을 처리했습니다.')
   }
  }catch(error){
@@ -3163,7 +3146,7 @@ window.addEventListener('beforeinstallprompt',e=>{
 window.addEventListener('appinstalled',()=>{
  currentInstalled=true;installEvent=null;
  if(dlg.open&&installTarget?.current&&$('#native-install')){setupMessage('이 기기에 앱을 설치했습니다.');$('#setup-status')?.focus({preventScroll:true})}
- else toast((isStudio?'Analog Soul':'Yeony Pro')+' 설치가 완료되었습니다.');
+ else toast(suiteLabel+' 설치가 완료되었습니다.');
  syncInstallButtons()
 });
 
@@ -3236,6 +3219,7 @@ async function updatePWA(reg,retrying=false){
  return status.check;
 }
 async function registerPWA(scope){
+ if(scope!==setupHome)throw {code:'scope'};
  const sw=navigator.serviceWorker,slot=pwaScope(scope);
  slot.failure=null;
  let reg;
@@ -3280,6 +3264,7 @@ async function retryPWA(scope,action,notify){
 }
 function preparePWA(base,notify,watch=()=>{},suite=false){
  const scope=new URL('./',base).href;
+ if(scope!==setupHome)return;
  if(!navigator.serviceWorker){notify('이 브라우저에서는 오프라인 저장을 지원하지 않습니다.',false);return}
  const current=pwaJobs.get(scope);
  if(current){
@@ -3342,7 +3327,6 @@ async function copy(a,b){
  }
 }
 function connection(){
- for(const link of $$('a[data-launch]'))link.href=launchTarget(byId(link.dataset.launch));
  document.body.classList.toggle('offline',!navigator.onLine);$('#online').textContent=navigator.onLine?'온라인':'오프라인';
  $('#notice').hidden=navigator.onLine;
  if(!navigator.onLine)$('#notice').textContent='오프라인입니다. 아직 기기에 저장하지 않은 앱을 열려면 인터넷에 연결하세요.'
@@ -3366,7 +3350,11 @@ document.addEventListener('click',e=>{
  if(!el||(!el.dataset.more&&el.id!=='sort'))closeMenu();
  if(!el)return;
  const d=el.dataset;
- if(d.updateApp){appUpdate(byId(d.updateApp));return}
+ if(d.updateApp||d.review){
+  const a=byId(d.updateApp||d.review);
+  if(a&&el.href===a.updateURL){feeds.get(a.id).review();setTimeout(()=>updateCard(a),0)}
+  return
+ }
  if(d.launch){track(byId(d.launch));if(dlg.open)dlg.close();setTimeout(render,0);return}
  if(el.matches('.brand')){e.preventDefault();changePage('all');return}
  if(d.installApp){installGuide(byId(d.installApp));return}
@@ -3433,111 +3421,30 @@ window.addEventListener('storage',e=>{
 });
 if(/Mac|iPhone|iPad/.test(navigator.platform))$('#shortcut').textContent='⌘ K';
 
-// Per-app update state. Scope matching prevents touching unrelated workers.
-const seenUpdate=a=>{const previous=installedRevisions.get(a.id)||storage.get('opened:'+a.id,'');return !!previous&&previous!==a.revision};
-const installedRevisions=new Map();
-const pendingApps=new Map(), newerOrigins=new Set(), watchedApps=new WeakSet();
-function updateLabel(a){
- if(pendingApps.get(a.id)?.waiting)return '새 버전 있음';
- if(seenUpdate(a))return '새 버전 있음';
- if(newerOrigins.has(a.id))return '공식 사이트에 새 버전 있음';
- return '';
-}
-function updateCard(a){
- const btn=document.querySelector('[data-update-app="'+a.id+'"]');
- if(btn){btn.textContent=updateLabel(a);btn.hidden=!btn.textContent}
-}
-function watchApp(a,reg){
- if(watchedApps.has(reg))return;
- watchedApps.add(reg);
- const check=()=>{
-  if(reg.waiting&&reg.active)pendingApps.set(a.id,reg);
-  else pendingApps.delete(a.id);
-  updateCard(a);
- };
- function installing(){
-  const worker=reg.installing||reg.waiting;
-  worker?.addEventListener?.('statechange',async()=>{
-   check();
-   if(worker.state!=='activated')return;
-   const row=await currentRelease(a);
-   if(row.installed)installedRevisions.set(a.id,row.revision);
-   updateCard(a);
-   if(dlg.querySelector('.app-versions')?.dataset.app===a.id)refreshVersions();
-  });
-  check();
- }
- reg.addEventListener('updatefound',installing);
- installing();
-}
-function requestSavedUpdate(reg,button,report,complete){
-  if(button.disabled)return;
-  const worker=reg?.waiting;
-  if(!worker){report('대기 중인 업데이트가 없습니다.');return}
-  const channel=new MessageChannel(),old=button.textContent;
-  button.disabled=true;button.textContent='작업 저장 중…';
-  let finished=false;
-  function finish(ok,reason){
-    if(finished)return;
-    finished=true;clearTimeout(timer);channel.port1.close();
-    worker.removeEventListener('statechange',changed);
-    button.disabled=false;button.textContent=old;
-    if(ok)complete();
-    else report('업데이트 보류 · '+(reason||'저장 완료를 확인할 수 없습니다. 작업창을 그대로 두고 다시 시도해 주세요.'));
-  }
-  const timer=setTimeout(()=>finish(false),70000);
-  const changed=()=>{if(worker.state==='redundant')finish(false,'새 버전을 다시 확인해 주세요.')};
-  worker.addEventListener('statechange',changed);
-  channel.port1.onmessage=event=>finish(event.data?.ok,event.data?.message);
-  channel.port1.onmessageerror=()=>finish(false);
-  try{worker.postMessage({type:'YEONY_SAVE_AND_APPLY'},[channel.port2])}catch{finish(false)}
-}
-function appUpdate(a){
- const reg=pendingApps.get(a.id);
- if(!reg?.waiting&&seenUpdate(a)){
-  modal('<h2 id="dialog-title">'+escape(a.name)+' · 새 버전 있음</h2><p>작업을 먼저 저장해 주세요. 앱을 다시 열면 새 버전을 확인할 수 있습니다. 앱에 업데이트 안내가 뜨면 저장 후 업데이트를 선택하세요.</p><a class="btn primary" href="'+launchTarget(a)+'" target="_blank" rel="noopener noreferrer">앱 열기</a>');
-  return
- }
- if(!reg?.waiting){
-  modal('<h2 id="dialog-title">'+escape(a.name)+' · 공식 사이트에 새 버전 있음</h2><p>공식 사이트에서 새 버전을 확인할 수 있습니다. 기존 작업을 저장한 뒤 열어 주세요. 스위트에 저장된 앱은 이곳에서 별도로 갱신됩니다.</p><a class="btn primary" href="'+escape(a.url)+'" target="_blank" rel="noopener noreferrer">공식 사이트 열기</a>');
-  return
- }
- modal('<h2 id="dialog-title">'+escape(a.name)+' · 새 버전 있음</h2><p id="save-app-note" role="status">이 앱의 열린 작업을 이 기기에 저장하고 새 버전으로 다시 엽니다. 저장에 실패하면 업데이트를 보류합니다.</p><div class="actions"><button class="btn" id="later">나중에</button><button class="btn primary" id="apply-app">저장 후 업데이트</button></div>');
- $('#later').onclick=()=>dlg.close();
- const button=$('#apply-app'),status=$('#save-app-note');
- button.onclick=()=>requestSavedUpdate(reg,button,text=>{status.textContent=text;if(!dlg.open)toast(text)},()=>{
-  pendingApps.delete(a.id);updateCard(a);
-  if(dlg.contains(button))dlg.close();
-  toast(a.name+' · 저장 확인 완료. 새 버전을 적용합니다.');
- });
-}
-let lastScan=0;
-async function scanUpdates(force=false){
- if(document.hidden||location.protocol==='file:'||(!force&&Date.now()-lastScan<60000))return;
- lastScan=Date.now();
- const regs=await navigator.serviceWorker?.getRegistrations().catch(()=>[])||[];
- for(const a of apps){
-  updateCard(a);
-  const reg=regs.find(r=>r.scope===new URL(a.id+'/',setupHome).href);
+// Retire only the old Suite-owned application bundles. No project or profile
+// storage is touched, and no open editor is reloaded or navigated.
+async function retireAppWorkers(){
+ const sw=navigator.serviceWorker;
+ if(!sw?.getRegistrations||location.protocol==='file:')return;
+ const regs=await sw.getRegistrations();
+ const keys=await globalThis.caches?.keys().catch(()=>[])||[];
+ await Promise.allSettled(apps.map(async ({id})=>{
+  const scope=new URL(id+'/',setupHome).href;
+  const reg=regs.find(x=>x.scope===scope);
   if(reg){
-   watchApp(a,reg);
-   pwaScope(reg.scope).warn=reason=>toast(a.name+' · '+reason);
-   updatePWA(reg).catch(()=>{});
+   const workers=[reg.installing,reg.waiting,reg.active].filter(Boolean);
+   if(!workers.length||workers.some(w=>w.scriptURL!==scope+'sw.js'))return;
+   if(!await reg.unregister())return;
   }
- }
- if(!navigator.onLine)return;
- // Compare public release IDs only. No device data, file names, or user input.
- await Promise.allSettled(apps.map(async a=>{
-  const request=await fetch('https://raw.githubusercontent.com/Velbitty/'+a.repo+'/main/pwa-release.json',{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error'});
-  if(!request.ok)return;
-  const {revision}=await request.json();
-  if(!/^[0-9a-f]{16}$/.test(revision))return;
-  if(revision!==a.revision)newerOrigins.add(a.id);else newerOrigins.delete(a.id);
-  updateCard(a)
+  const prefix='velvitty-pwa:suite-'+id+':'+encodeURIComponent(scope)+':';
+  for(const key of keys){
+   if(key.startsWith(prefix)&&/^(?:[a-f0-9]{16}:shell|model:[a-f0-9]{64})$/.test(key.slice(prefix.length))){
+    await caches.delete(key);
+   }
+  }
  }));
 }
 
-// Only the root registration controls the Suite. Each studio owns its worker.
 async function watchSuiteUpdates(){
  const sw=navigator.serviceWorker;
  if(!sw||location.protocol==='file:')return;
@@ -3692,28 +3599,19 @@ function openInstallLink(){
  try{history.replaceState(null,'',location.pathname+location.search)}catch{}
 }
 const params=new URLSearchParams(location.search);
-if(byId(params.get('open'))){
- location.replace(launchTarget(byId(params.get('open'))));
-}else{
 $('#install').hidden=standalone();theme(isDark(),false);profile();restorePortrait();nameGuard.watch();setupNav();connection();
 window.addEventListener('pageshow',e=>{if(e.persisted){connection();nameGuard.check()}});
 const destination=params.get('view');
 if(Object.hasOwn(pages,destination))active=destination;
 render();
-window.addEventListener('storage',e=>{
- if(e.key?.startsWith('yeony:opened:')){
-  installedRevisions.delete(e.key.slice('yeony:opened:'.length));
-  apps.forEach(updateCard);refreshVersions();
- }
-});
 scanUpdates(true);
 window.addEventListener('online',()=>scanUpdates(true));
 document.addEventListener('visibilitychange',()=>scanUpdates());
 setInterval(()=>scanUpdates(),15*60*1000);
 if(document.documentElement.classList.contains('choosing-icons'))presentIcons();else openInstallLink();
 window.addEventListener('hashchange',openInstallLink);
+retireAppWorkers().catch(()=>{});
 watchSuiteUpdates();
-}
 })();
 
 </script>

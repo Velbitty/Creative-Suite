@@ -3,16 +3,13 @@ run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.scheduled_check
 on:
   push:
     branches: [main]
-    paths:
-      - '.github/yeon/**'
-      - '.github/workflows/yeon-sync.yml'
   schedule:
     # Keep the five-minute cadence off the top of the hour.
     - cron: '3,8,13,18,23,28,33,38,43,48,53,58 * * * *'
   workflow_dispatch:
     inputs:
       scheduled_check:
-        description: Check verified revisions using the five-minute timer path
+        description: Verify Suite assets and confirm deployment on schedule
         type: boolean
         required: false
         default: false
@@ -54,17 +51,11 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - name: Verify pinned source files, app scripts, manifests and offline caches
-        env:
-          SCHEDULED_CHECK: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.scheduled_check) }}
+      - name: Verify the Suite, direct app links and offline files
         run: |
           set -euo pipefail
+          node .github/yeon/verify.mjs
           test -z "$(git status --porcelain)"
-          if [[ "$SCHEDULED_CHECK" == true ]]; then
-            node .github/yeon/sync.mjs
-          else
-            node .github/yeon/sync.mjs --full
-          fi
       - name: Publish the validated release and check the live site
         env:
           GH_TOKEN: ${{ github.token }}
