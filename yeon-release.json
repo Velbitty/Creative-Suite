@@ -11,12 +11,12 @@
   },
   "chordity": {
     "repo": "Chordity",
-    "revision": "98540bb371b1bb67",
+    "revision": "cf7d8b548c79c348",
     "version": "v1.28.1"
   },
   "posty": {
     "repo": "Posty",
-    "revision": "1f1ebf7e8ffc32b1",
+    "revision": "6366d1ff6754fb4b",
     "version": "v3.0.42"
   },
   "analog-soul": {
