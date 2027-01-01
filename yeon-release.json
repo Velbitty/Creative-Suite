@@ -1,13 +1,13 @@
 {
   "illustracy": {
     "repo": "Illustracy",
-    "revision": "7c00e9b463a7de3f",
+    "revision": "d8001fc88097b970",
     "version": "v0.62a;6_15[1]"
   },
   "posity": {
     "repo": "Scanner",
-    "revision": "aa80757b6b003d2b",
-    "version": "v2.12.0"
+    "revision": "d37397cf2e6a15f1",
+    "version": "v2.12.1"
   },
   "chordity": {
     "repo": "Chordity",
@@ -21,12 +21,12 @@
   },
   "analog-soul": {
     "repo": "efx",
-    "revision": "3ea4997571f2ea02",
-    "version": "v3.1.19"
+    "revision": "fd19a5fff62a05d5",
+    "version": "v3.1.20"
   },
   "upscaly": {
     "repo": "Upscaly",
-    "revision": "332e5a43e70a1b88",
-    "version": "v1.4.2"
+    "revision": "06f560b89360d86f",
+    "version": "v1.4.3"
   }
 }
